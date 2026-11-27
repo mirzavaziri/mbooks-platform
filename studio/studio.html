@@ -154,6 +154,9 @@ select{ width:auto }
 .r-person blockquote{ margin:.5rem 0 0; font-family:var(--f-body); font-style:italic; color:var(--ink) }
 .r-person .by{ font-style:normal; font-size:.85rem; color:var(--ink-2) }
 .r-person .cr{ font-size:.75rem; color:var(--ink-3); margin-top:.3rem }
+/* Margin pictures keep the portrait size whatever the file's resolution. */
+.r-margin img, .column-margin img{ max-width:100%; height:auto }
+.r-margin .pp img, img.portrait{ display:block; width:4.2rem; height:auto; border-radius:3px; margin-bottom:.4rem }
 .r-fig{ margin:.4rem 0; text-align:center } .r-fig img{ max-width:100%; height:auto; background:#fff; border-radius:3px }
 .r-fig figcaption{ font-size:.92rem; color:var(--ink-2); margin-top:.3rem }
 figure.inl-fig{ margin:.8rem auto; text-align:center }
