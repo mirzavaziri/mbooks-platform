@@ -5,6 +5,8 @@
 // first draft with no existing published Persian book to check them
 // against, so they may need visual adjustment once a real one is published.
 
+import { ACCOUNT_CSS, ACCOUNT_JS } from './account.js';
+
 export type PageFont = { family: string; url: string; weight: number };
 
 export type PageMeta = {
@@ -232,11 +234,12 @@ export function renderPage(meta: PageMeta, tocHtml: string, bodyHtml: string, fo
 ${googleFonts}
 <title>${escapeHtml(meta.title)}</title>
 ${meta.blockCrawlers ? '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">' : ''}
-<style>:root{--f-body:${bodyFontStack}}${meta.lang === 'fa' ? FA_FONTS_CSS : ''}${fontFaceCss(meta.fonts)}${BASE_CSS}${meta.lang === 'fa' ? FA_TYPE_CSS : ''}</style>
+<style>:root{--f-body:${bodyFontStack}}${meta.lang === 'fa' ? FA_FONTS_CSS : ''}${fontFaceCss(meta.fonts)}${BASE_CSS}${ACCOUNT_CSS}${meta.lang === 'fa' ? FA_TYPE_CSS : ''}</style>
 <script>${meta.lang === 'fa' ? 'window.__mjScale=1.25;' : ''}${MATHJAX_BOOT}</script>
 </head><body data-theme="light"${meta.fiction ? ' class="fiction"' : ''}>
 <div id="dir-root" dir="${dirAttr}">
 <header id="title-block-header">
+<div id="mb-account" class="mb-account"></div>
 <a class="home-link" href="/">${meta.lang === 'fa' ? 'همه‌ی کتاب‌های ام‌بوک' : 'All mbooks'}</a>
 <h1 class="title">${escapeHtml(meta.title)}</h1>
 ${meta.subtitle ? `<p class="subtitle">${escapeHtml(meta.subtitle)}</p>` : ''}
@@ -247,6 +250,7 @@ ${meta.affiliation ? `<p class="affiliation">${escapeHtml(meta.affiliation)}</p>
 ${bodyHtml}
 </div>
 <script>${CLIENT_JS}</script>
+<script>${ACCOUNT_JS}</script>
 <script>${footerJs}</script>
 </body></html>`;
 }

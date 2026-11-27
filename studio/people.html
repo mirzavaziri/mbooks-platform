@@ -137,7 +137,7 @@
     }).then(function (r) {
       if (!r.ok) { msg.className = 'msg err'; msg.textContent = 'Could not create the invite.'; return; }
       msg.className = 'msg ok';
-      msg.textContent = 'Send this token (they open /login, "one-time link", and paste it): ' + r.data.token;
+      msg.textContent = 'Send this token (they open /author/login, "one-time link", and paste it): ' + r.data.token;
     });
   };
 </script>

@@ -73,14 +73,14 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   get('/api/auth/me').then(function (r) {
-    if (!r.user) { location.href = '/login'; return; }
+    if (!r.user) { location.href = '/author/login'; return; }
     document.getElementById('who').textContent = r.user.name + ' · ' + (r.user.email || r.user.phone || '');
     if (r.user.isAdmin) document.getElementById('admin-panel').hidden = false;
     loadBooks();
   });
 
   document.getElementById('logout-btn').onclick = function () {
-    post('/api/auth/logout', {}).then(function () { location.href = '/login'; });
+    post('/api/auth/logout', {}).then(function () { location.href = '/author/login'; });
   };
 
   var TYPE_LABEL = { 'textbook-fa': 'Persian textbook', 'textbook-en': 'English textbook', 'fiction-fa': 'Persian fiction' };

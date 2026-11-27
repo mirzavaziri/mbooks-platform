@@ -50,7 +50,7 @@
 
 <script>
 // After signing in, go back to the page that sent the visitor here (a
-// private book's reader page sends /login?next=/<slug>/), same-site only.
+// private book's reader page sends /author/login?next=/<slug>/), same-site only.
 function nextPath(){ var n=new URLSearchParams(location.search).get('next'); return n && /^\/(?!\/)/.test(n) ? n : '/library'; }
 
   var loginView = document.getElementById('login-view');

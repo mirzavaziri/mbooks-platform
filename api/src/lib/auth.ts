@@ -10,6 +10,7 @@ export type SessionUser = {
   email: string | null;
   phone: string | null;
   name: string;
+  username: string | null;
   avatarUrl: string | null;
   color: string;
   isAdmin: boolean;
@@ -55,7 +56,7 @@ export async function currentUser(request: FastifyRequest): Promise<SessionUser 
   if (!token) return null;
 
   const { rows } = await pool.query(
-    `select u.id, u.email, u.phone, u.name, u.avatar_url, u.color, u.is_admin
+    `select u.id, u.email, u.phone, u.name, u.username, u.avatar_url, u.color, u.is_admin
        from sessions s
        join users u on u.id = s.user_id
       where s.token_hash = $1 and s.expires_at > now()`,
@@ -68,6 +69,7 @@ export async function currentUser(request: FastifyRequest): Promise<SessionUser 
     email: row.email,
     phone: row.phone,
     name: row.name,
+    username: row.username,
     avatarUrl: row.avatar_url,
     color: row.color,
     isAdmin: row.is_admin,
@@ -122,7 +124,15 @@ export function roleAtLeast(role: BookRole | null, min: BookRole): boolean {
 // by hand (base64url(header).base64url(payload).base64url(HMAC-SHA256))
 // rather than pulling in a JWT library for one verify call.
 
-export type SsoPayload = { phone_number: string; name: string; is_super_admin: boolean; exp: number };
+export type SsoPayload = {
+  phone_number: string;
+  name: string;
+  is_super_admin: boolean;
+  exp: number;
+  // Since 2026-11-27, for the reader's account row (photo, name and ID).
+  username?: string | null;
+  avatar_url?: string | null;
+};
 
 function ssoSecret(): string {
   const secret = process.env.MBOOKS_SSO_SECRET;
@@ -172,17 +182,16 @@ export async function findOrCreateSsoUser(payload: SsoPayload): Promise<string> 
   const existing = await pool.query('select id from users where phone = $1', [payload.phone_number]);
   if (existing.rows[0]) {
     const userId = existing.rows[0].id;
-    await pool.query('update users set name = $1, is_admin = $2, updated_at = now() where id = $3', [
-      payload.name,
-      payload.is_super_admin,
-      userId,
-    ]);
+    await pool.query(
+      'update users set name = $1, is_admin = $2, username = $3, avatar_url = coalesce($4, avatar_url), updated_at = now() where id = $5',
+      [payload.name, payload.is_super_admin, payload.username ?? null, payload.avatar_url ?? null, userId],
+    );
     return userId;
   }
 
   const created = await pool.query(
-    `insert into users (phone, name, color, is_admin) values ($1, $2, $3, $4) returning id`,
-    [payload.phone_number, payload.name, randomColor(), payload.is_super_admin],
+    `insert into users (phone, name, color, is_admin, username, avatar_url) values ($1, $2, $3, $4, $5, $6) returning id`,
+    [payload.phone_number, payload.name, randomColor(), payload.is_super_admin, payload.username ?? null, payload.avatar_url ?? null],
   );
   return created.rows[0].id;
 }

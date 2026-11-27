@@ -18,6 +18,7 @@ import donateRoutes from './routes/donate.js';
 import { currentUser, roleInBook } from './lib/auth.js';
 import { pool } from './db/pool.js';
 import { FA_FONTS_CSS } from './publish/page.js';
+import { ACCOUNT_CSS, ACCOUNT_JS } from './publish/account.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const studioDir = process.env.MBOOKS_STUDIO_DIR ?? join(here, '..', '..', 'studio');
@@ -50,15 +51,30 @@ const STUDIO_ANCHOR = '<script src="/vendor/mathjax-tex-svg.js" async></script>\
 
 const HTML = 'text/html; charset=utf-8';
 
-app.get('/login', async (_request, reply) => reply.type(HTML).send(loginHtml));
+// Two sign-ins (2026-11-27). Readers use their Arithland account: /login
+// hands them to the shared bazaar login (the same page as the education
+// market and the games), which comes back through /api/auth/sso to the page
+// they asked for. Authors and editors keep the email sign-in, now at
+// /author/login; nothing sends a reader there.
+const SAFE_NEXT = /^\/(?!\/)[A-Za-z0-9_.\/-]*$/;
+function bazaarLogin(request: { hostname: string }, next: string): string {
+  const tld = /(^|\.)arith\.ir$/.test(request.hostname) ? 'ir' : 'land';
+  const params = new URLSearchParams({ game: 'mbooks', next: SAFE_NEXT.test(next) ? next : '/', lang: 'fa' });
+  return `https://bazaar.arith.${tld}/game-login?${params.toString()}`;
+}
+app.get<{ Querystring: { next?: string } }>('/login', async (request, reply) =>
+  reply.redirect(bazaarLogin(request, String(request.query.next ?? '/'))),
+);
+app.get('/author/login', async (_request, reply) => reply.type(HTML).send(loginHtml));
 
 // nginx auth_request target for the published reader pages (static files
 // under /var/www/mbooks/<slug>/, see nginx/mbooks.conf in the
 // EducationMarket repo). nginx passes the requested path in
 // X-Original-URI; 204 lets the static file through, 401 makes nginx send
-// the visitor to /login?next=..., 403 means signed in but not a member.
-// Public and unlisted books are open to everyone; private ones only to
-// their members and admins. Paths that are not a book's folder are
+// the visitor to the login named in X-Login-Path, 403 means signed in but
+// not a member. Since 2026-11-27 every book needs a signed-in reader (the
+// Arithland account); a private one also needs membership, and its 401
+// goes to the authors' sign-in. Paths that are not a book's folder are
 // allowed (nginx then serves them or 404s as before).
 app.get('/_access', async (request, reply) => {
   const uri = String(request.headers['x-original-uri'] ?? '');
@@ -66,9 +82,13 @@ app.get('/_access', async (request, reply) => {
   if (!slug) return reply.code(204).send();
   const { rows } = await pool.query('select id, visibility from books where slug = $1 and deleted_at is null', [slug]);
   const book = rows[0];
-  if (!book || book.visibility !== 'private') return reply.code(204).send();
+  if (!book) return reply.code(204).send();
   const user = await currentUser(request);
-  if (!user) return reply.code(401).send();
+  if (!user) {
+    reply.header('x-login-path', book.visibility === 'private' ? '/author/login' : '/login');
+    return reply.code(401).send();
+  }
+  if (book.visibility !== 'private') return reply.code(204).send();
   const role = await roleInBook(user.id, book.id);
   return reply.code(role ? 204 : 403).send();
 });
@@ -78,7 +98,8 @@ app.get('/_access', async (request, reply) => {
 // one specific book (nginx/mbooks.conf in the EducationMarket repo used
 // to `return 302 /counting-in-graphs/` straight from nginx, before this
 // route ever existed to redirect to instead).
-app.get('/', async (_request, reply) => {
+app.get('/', async (request, reply) => {
+  if (!(await currentUser(request))) return reply.redirect('/login?next=/');
   const { rows } = await pool.query(
     `select b.slug, b.type, coalesce(bs.data->>'title', b.title) as title, bs.data->>'subtitle' as subtitle
        from books b
@@ -123,12 +144,15 @@ app.get('/', async (_request, reply) => {
   .card .subtitle{ font-size:.85rem; color:var(--ink-2); margin:0 0 .6rem }
   .card .type{ font-size:.78rem; color:var(--moss); }
   .empty{ color:var(--ink-2) }
+  ${ACCOUNT_CSS}
 </style></head><body>
 <div class="wrap">
+  <div id="mb-account" class="mb-account"></div>
   <h1>ام‌بوک‌ها</h1>
   <p class="lede">کتاب‌هایی از آریث‌لند که برای خواندن آزادند.</p>
   <div class="grid">${cards || '<p class="empty">هنوز کتابی منتشر نشده است.</p>'}</div>
 </div>
+<script>${ACCOUNT_JS}</script>
 </body></html>`;
 
   return reply.type(HTML).send(html);
@@ -143,13 +167,13 @@ function escapeHtmlPage(s: string | null): string {
 
 app.get('/library', async (request, reply) => {
   const user = await currentUser(request);
-  if (!user) return reply.redirect('/login');
+  if (!user) return reply.redirect('/author/login');
   return reply.type(HTML).send(libraryHtml);
 });
 
 app.get<{ Params: { bookId: string } }>('/book/:bookId', async (request, reply) => {
   const user = await currentUser(request);
-  if (!user) return reply.redirect('/login');
+  if (!user) return reply.redirect('/author/login');
   const role = await roleInBook(user.id, request.params.bookId);
   if (!role) return reply.code(404).type(HTML).send('<p>Book not found, or you are not a member of it.</p>');
 
@@ -181,7 +205,7 @@ app.get<{ Params: { bookId: string } }>('/book/:bookId', async (request, reply) 
 
 app.get<{ Params: { bookId: string } }>('/book/:bookId/people', async (request, reply) => {
   const user = await currentUser(request);
-  if (!user) return reply.redirect('/login');
+  if (!user) return reply.redirect('/author/login');
   const role = await roleInBook(user.id, request.params.bookId);
   if (!role) return reply.code(404).type(HTML).send('<p>Book not found, or you are not a member of it.</p>');
 
