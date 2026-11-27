@@ -958,9 +958,33 @@ function wireTools(f){
   bar.addEventListener('change',function(e){ var sl=e.target; if(!sl.value) return; var k=sl.hasAttribute('data-font')?'font':sl.hasAttribute('data-size')?'size':'color'; wrap('[',']{'+k+'="'+sl.value+'"}'); sl.value=''; });
 }
 var inlineImgTarget=null;
+/* Large photos are scaled down in the browser before upload, so a
+   high-resolution picture neither swamps the page nor slows the book:
+   at most 1600px on the long side. A photo becomes JPEG (quality .86);
+   a PNG stays PNG (diagrams, transparency). SVG and GIF are left alone,
+   and so is any file the resize would not make smaller. */
+var IMG_MAX=1600;
+function shrinkImage(file){
+  if(!file || !/^image\/(jpeg|png|webp)$/.test(file.type)) return Promise.resolve(file);
+  return new Promise(function(done){
+    var url=URL.createObjectURL(file), img=new Image();
+    img.onload=function(){
+      var w=img.naturalWidth, h=img.naturalHeight, k=Math.min(1, IMG_MAX/Math.max(w,h));
+      URL.revokeObjectURL(url);
+      if(k===1 && file.size<400*1024){ done(file); return; }
+      var c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k);
+      var png=file.type==='image/png', g=c.getContext('2d');
+      if(!png){ g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); }
+      g.imageSmoothingQuality='high'; g.drawImage(img,0,0,c.width,c.height);
+      c.toBlob(function(b){ done(b && b.size<file.size ? b : file); }, png?'image/png':'image/jpeg', .86);
+    };
+    img.onerror=function(){ URL.revokeObjectURL(url); done(file); };
+    img.src=url;
+  });
+}
 $('#inline-img-file').addEventListener('change',function(){
   var file=this.files&&this.files[0], ta=inlineImgTarget; if(!file||!ta||!assets) return;
-  assets.upload(file).then(function(r){
+  shrinkImage(file).then(function(b){ return assets.upload(b); }).then(function(r){
     var s0=ta.selectionStart, s1=ta.selectionEnd, v=ta.value, snippet='![]('+'asset:'+r.id+')';
     ta.value=v.slice(0,s0)+snippet+v.slice(s1); ta.focus(); ta.selectionStart=ta.selectionEnd=s0+snippet.length;
     ta.dispatchEvent(new Event('input',{bubbles:true}));
@@ -1177,7 +1201,7 @@ $('#img-file').addEventListener('change',function(){
   if (f==='cover'){ uploadCover(file); return; }
   if (!editing) return;
   var m=$('[data-imgmsg]',f); m.textContent='Uploading…';
-  assets.upload(file).then(function(r){ var old=editing.draft.image; editing.draft.image=r.id; m.textContent='Image attached'; $('[data-img]',f).textContent='Replace image'; preview(editing.el); editing.replacedImage=old||null; })
+  shrinkImage(file).then(function(b){ return assets.upload(b); }).then(function(r){ var old=editing.draft.image; editing.draft.image=r.id; m.textContent='Image attached'; $('[data-img]',f).textContent='Replace image'; preview(editing.el); editing.replacedImage=old||null; })
   .catch(function(e){ m.textContent=''; uploadFail(e); });
 });
 var fontName='';
@@ -1332,7 +1356,7 @@ function uploadCover(file){
   if(!assets){ toast('Uploading needs editor access.'); return; }
   if(settingsOpen) readSettings();
   var m=$('#bk-cover-msg'); if(m) m.textContent='Uploading…';
-  assets.upload(file).then(function(r){ bookDraft._oldCover=bookDraft._oldCover||book.cover||''; bookDraft.cover=r.id; renderSettings(); $('#bk-msg').textContent='Cover uploaded. Save to keep it.'; })
+  shrinkImage(file).then(function(b){ return assets.upload(b); }).then(function(r){ bookDraft._oldCover=bookDraft._oldCover||book.cover||''; bookDraft.cover=r.id; renderSettings(); $('#bk-msg').textContent='Cover uploaded. Save to keep it.'; })
   .catch(function(e){ if(m) m.textContent=''; uploadFail(e); });
 }
 function saveSettings(){
