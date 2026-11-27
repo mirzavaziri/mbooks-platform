@@ -166,6 +166,8 @@ h1{ font-size:clamp(1.7rem,3.6vw,2.3rem); font-weight:600; line-height:1.15; mar
 #dir-root blockquote:not(.mnote blockquote){ margin:1rem 0; padding:.2rem 0; padding-inline-start:1rem; border-inline-start:3px solid var(--rule); color:var(--ink-2) }
 #dir-root blockquote:not(.mnote blockquote) p{ margin:.35rem 0 }
 .bookfig{ margin:1.2rem 0; text-align:center }
+.inl-fig{ display:block; margin:.8rem 0; text-align:center } .inl-fig img{ max-width:100%; height:auto; border-radius:4px }
+.inl-cap{ display:block; font-size:.92rem; color:var(--ink-2); margin-top:.3rem }
 .bookfig img{ max-width:100%; height:auto; background:#fbf8f1; border-radius:4px; padding:.4rem }
 /* In a story the pictures are illustrations, not figures to read: at most
    about a third of the text column on a computer, two thirds on a phone,

@@ -14,6 +14,9 @@ export type InlineContext = {
   numbering: Map<string, NumberingEntry>;
   glossary: Map<string, GlossaryEntry>;
   unresolvedRefs: Set<string>;
+  // Resolves an image picked in the studio («Insert image» puts
+  // ![caption](asset:<id>){width=N%} into a text field).
+  resolveAsset?: (ref: string) => { url: string } | null;
 };
 
 function escapeHtml(s: string): string {
@@ -71,6 +74,20 @@ function renderPlainInline(text: string, ctx: InlineContext): string {
     codeSpans.push(`<code>${c}</code>`);
     return `\u0001${codeSpans.length - 1}\u0001`;
   });
+
+  // ![caption](asset:<id>){width=N%} - an image inserted in the studio,
+  // drawn as in the studio preview (60% wide unless a width is given).
+  // A span, not a <figure>, because it may sit inside a <p>.
+  out = out.replace(
+    /!\[([^\]]*)\]\(asset:([A-Za-z0-9_-]+)\)(?:\{width=(\d{1,3})%\})?/g,
+    (m, cap: string, id: string, w: string | undefined) => {
+      const asset = ctx.resolveAsset?.(id);
+      if (!asset) return m;
+      const width = w ? Math.min(Number(w), 100) : 60;
+      const caption = cap ? `<span class="inl-cap">${cap}</span>` : '';
+      return `<span class="inl-fig"><img src="${asset.url}" alt="${cap}" style="width:${width}%" loading="lazy">${caption}</span>`;
+    },
+  );
 
   // [term]{.gls key=some-key} - must run before bold/italic, which would
   // otherwise see the brackets as plain text.

@@ -71,7 +71,7 @@ export async function renderBookToHtml(bookId: string): Promise<PublishResult> {
 
   const numbering = buildNumbering(sections, blocksBySection, lang, settings.digits);
   const warnings: string[] = [];
-  const ctx: InlineContext = { numbering, glossary, unresolvedRefs: new Set() };
+  const ctx: InlineContext = { numbering, glossary, unresolvedRefs: new Set(), resolveAsset };
 
   // Group sections by chapter (in document order) for both the table of
   // contents and the chapter headings in the body.
