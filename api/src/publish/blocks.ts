@@ -228,7 +228,10 @@ function renderMarginNote(type: string, f: any, deps: RenderDeps): string {
       inner += `<p class="credit">${lang === 'fa' ? 'تصویر' : 'Portrait'}: ${escapeHtml(f.credit)}</p>`;
     }
   } else if (type === 'history') {
-    inner = `<p>${renderInline(f.body ?? '', ctx)}</p>`;
+    // Optional picture, drawn like a mathematician's portrait.
+    const pic = f.image ? deps.resolveAsset(f.image) : null;
+    if (pic) inner += `<p class="portrait"><img src="${escapeAttr(pic.url)}" alt="" loading="lazy"></p>`;
+    inner += `<p>${renderInline(f.body ?? '', ctx)}</p>`;
   } else if (type === 'quote') {
     // Optional portrait and years, as in the studio preview.
     const portrait = f.image ? deps.resolveAsset(f.image) : null;
