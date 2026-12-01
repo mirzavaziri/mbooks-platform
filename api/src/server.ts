@@ -149,7 +149,7 @@ app.get('/', async (request, reply) => {
 <div class="wrap">
   <div id="mb-account" class="mb-account"></div>
   <h1>ام‌بوک‌ها</h1>
-  <p class="lede">کتاب‌هایی از آریث‌لند که برای خواندن آزادند.</p>
+  <p class="lede">کتاب‌هایی از آریث‌لند که با اشتراک آریث‌لند خوانده می‌شوند.</p>
   <div class="grid">${cards || '<p class="empty">هنوز کتابی منتشر نشده است.</p>'}</div>
 </div>
 <script>${ACCOUNT_JS}</script>
