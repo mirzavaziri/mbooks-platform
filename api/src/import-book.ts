@@ -31,12 +31,15 @@ function parseArgs(): Args {
 const FONT_FILE_CONVENTIONS: Record<string, Record<number, string>> = {
   'Yekan Bakh Fanum': { 200: 'ExtraLight', 300: 'Light', 400: 'Regular', 500: 'Medium', 700: 'Bold', 900: 'Heavy' },
   Kamand: { 300: 'Light', 400: 'Regular', 500: 'Medium', 700: 'Bold', 800: 'ExtraBold', 900: 'Black' },
+  'EB Garamond': { 400: 'Regular', 700: 'Bold' },
 };
 
-function fontFilenameFor(family: string, weight: number, fontsDir: string): string | null {
+function fontFilenameFor(family: string, weight: number, fontsDir: string, style?: string): string | null {
   const convention = FONT_FILE_CONVENTIONS[family];
-  const suffix = convention?.[weight];
+  let suffix = convention?.[weight];
   if (!suffix) return null;
+  // italic faces: Regular -> Italic, Bold -> BoldItalic (EB Garamond's naming)
+  if (style === 'italic') suffix = suffix === 'Regular' ? 'Italic' : suffix + 'Italic';
   const wanted = (family.replace(/\s+/g, '') + '-' + suffix + '.woff2').toLowerCase();
   const match = readdirSync(fontsDir).find((f) => f.toLowerCase() === wanted);
   return match ? join(fontsDir, match) : null;
@@ -132,7 +135,7 @@ async function main() {
 
   if (Array.isArray(settings.fonts) && fontsDir && existsSync(fontsDir)) {
     for (const font of settings.fonts) {
-      const file = fontFilenameFor(font.name, Number(font.weight), fontsDir);
+      const file = fontFilenameFor(font.name, Number(font.weight), fontsDir, font.style);
       if (file) {
         font.asset = await importAsset(bookId, file, ownerId);
       } else {

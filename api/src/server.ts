@@ -80,9 +80,16 @@ app.get('/_access', async (request, reply) => {
   const uri = String(request.headers['x-original-uri'] ?? '');
   const slug = decodeURIComponent(uri.split('?')[0].split('/')[1] ?? '');
   if (!slug) return reply.code(204).send();
-  const { rows } = await pool.query('select id, visibility from books where slug = $1 and deleted_at is null', [slug]);
+  const { rows } = await pool.query(
+    `select b.id, b.visibility, bs.data->>'open' as open from books b left join book_settings bs on bs.book_id = b.id
+      where b.slug = $1 and b.deleted_at is null`,
+    [slug],
+  );
   const book = rows[0];
   if (!book) return reply.code(204).send();
+  // A public book with book_settings.open = true is free to read without
+  // signing in (the English novel, meant for readers outside Iran too).
+  if (book.visibility === 'public' && book.open === 'true') return reply.code(204).send();
   const user = await currentUser(request);
   if (!user) {
     reply.header('x-login-path', book.visibility === 'private' ? '/author/login' : '/login');
@@ -101,7 +108,7 @@ app.get('/_access', async (request, reply) => {
 app.get('/', async (request, reply) => {
   if (!(await currentUser(request))) return reply.redirect('/login?next=/');
   const { rows } = await pool.query(
-    `select b.slug, b.type, coalesce(bs.data->>'title', b.title) as title, bs.data->>'subtitle' as subtitle
+    `select b.slug, b.type, coalesce(bs.data->>'title', b.title) as title, bs.data->>'subtitle' as subtitle, bs.data->>'fiction' as fiction
        from books b
        join book_settings bs on bs.book_id = b.id
       where b.visibility = 'public' and b.deleted_at is null
@@ -121,7 +128,7 @@ app.get('/', async (request, reply) => {
     <a class="card" href="/${b.slug}/">
       <h2>${escapeHtmlPage(b.title)}</h2>
       ${b.subtitle ? `<p class="subtitle">${escapeHtmlPage(b.subtitle)}</p>` : ''}
-      <span class="type">${TYPE_LABEL[b.type] ?? b.type}</span>
+      <span class="type">${b.fiction === 'true' && b.type === 'textbook-en' ? 'English novel' : (TYPE_LABEL[b.type] ?? b.type)}</span>
     </a>`,
     )
     .join('\n');

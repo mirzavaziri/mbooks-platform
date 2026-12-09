@@ -71,7 +71,7 @@ export async function renderBookToHtml(bookId: string): Promise<PublishResult> {
 
   const numbering = buildNumbering(sections, blocksBySection, lang, settings.digits);
   const warnings: string[] = [];
-  const ctx: InlineContext = { numbering, glossary, unresolvedRefs: new Set(), resolveAsset };
+  const ctx: InlineContext = { numbering, glossary, unresolvedRefs: new Set(), resolveAsset, fnNext: { n: 0 } };
 
   // Group sections by chapter (in document order) for both the table of
   // contents and the chapter headings in the body.
@@ -135,7 +135,7 @@ export async function renderBookToHtml(bookId: string): Promise<PublishResult> {
   const fonts: PageFont[] = [];
   for (const f of settings.fonts ?? []) {
     const url = resolveAsset(`local:${f.asset}`)?.url ?? (await resolveAssetById(f.asset));
-    if (url) fonts.push({ family: f.name, url, weight: f.weight });
+    if (url) fonts.push({ family: f.name, url, weight: f.weight, style: f.style === 'italic' ? 'italic' : undefined });
     else warnings.push(`font asset not found: ${f.asset}`);
   }
 
@@ -153,7 +153,10 @@ export async function renderBookToHtml(bookId: string): Promise<PublishResult> {
       authors: settings.authors ?? [],
       affiliation: settings.affiliation,
       blockCrawlers: settings.crawlers === 'block',
-      fiction: book.type === 'fiction-fa',
+      // an English novel is stored as textbook-en with settings.fiction
+      fiction: book.type === 'fiction-fa' || settings.fiction === true,
+      coverUrl: settings.coverInPage && settings.cover ? (resolveAsset(`local:${settings.cover}`)?.url ?? (await resolveAssetById(settings.cover)) ?? undefined) : undefined,
+      description: settings.description,
       fonts,
       bodyFont: settings.bodyFont,
       headingFont: settings.headingFont,

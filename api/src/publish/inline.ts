@@ -17,6 +17,11 @@ export type InlineContext = {
   // Resolves an image picked in the studio («Insert image» puts
   // ![caption](asset:<id>){width=N%} into a text field).
   resolveAsset?: (ref: string) => { url: string } | null;
+  // Footnotes of the block being rendered: «⟦fn:k⟧» in its text is the
+  // k-th entry (1-based) of `notes`; `fnNext` numbers them across the book.
+  notes?: string[];
+  fnNext?: { n: number };
+  fnSeen?: Array<{ id: string; n: number; text: string }>;
 };
 
 function escapeHtml(s: string): string {
@@ -128,8 +133,28 @@ function renderPlainInline(text: string, ctx: InlineContext): string {
     return `<a href="#${entry.anchorId}">${entry.display}</a>`;
   });
 
+  // [text](https://...) - an external link (a book written from LaTeX
+  // keeps its \\href links).
+  out = out.replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+)\)/g, (_m, t: string, u: string) =>
+    `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
+
   out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   out = out.replace(/(?<![a-zA-Z0-9*])\*([^*]+)\*(?![a-zA-Z0-9*])/g, '<em>$1</em>');
+
+  // Stable deep-link anchors of a sentence: ⟦some-id⟧ ... ⟦/⟧ becomes a
+  // <span id> that a link like /book/#some-id opens and highlights.
+  out = out.replace(/⟦([a-z0-9][a-z0-9-]*)⟧/g, '<span class="sanc" id="$1">').replace(/⟦\/⟧/g, '</span>');
+  // a hard line break (verse) written as <br> in the source
+  out = out.replace(/&lt;br&gt;/g, '<br>');
+  // ⟦fn:k⟧ - the k-th footnote of this block, numbered across the book.
+  out = out.replace(/⟦fn:(\d+)⟧/g, (m, k: string) => {
+    const text = ctx.notes?.[Number(k) - 1];
+    if (text === undefined || !ctx.fnNext || !ctx.fnSeen) return '';
+    const n = ++ctx.fnNext.n;
+    const id = `fn-${n}`;
+    ctx.fnSeen.push({ id, n, text });
+    return `<sup class="fnref"><a href="#${id}" id="fnref-${n}">${n}</a></sup>`;
+  });
 
   return out.replace(/\u0001(\d+)\u0001/g, (_m, i) => codeSpans[Number(i)]);
 }

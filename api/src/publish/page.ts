@@ -7,7 +7,7 @@
 
 import { ACCOUNT_CSS, ACCOUNT_JS } from './account.js';
 
-export type PageFont = { family: string; url: string; weight: number };
+export type PageFont = { family: string; url: string; weight: number; style?: 'italic' };
 
 export type PageMeta = {
   lang: 'en' | 'fa';
@@ -23,6 +23,10 @@ export type PageMeta = {
   fonts?: PageFont[];
   bodyFont?: string;
   headingFont?: string;
+  // a novel's cover, drawn in the page header (book_settings.coverInPage)
+  coverUrl?: string;
+  // <meta name=description> (book_settings.description)
+  description?: string;
 };
 
 const BASE_CSS = `
@@ -200,13 +204,23 @@ h1{ font-size:clamp(1.7rem,3.6vw,2.3rem); font-weight:600; line-height:1.15; mar
   .column-margin{ float:none !important; width:auto !important; margin:1rem 0 !important; padding:.6rem .9rem; border-top:0;
     border-inline-start:3px solid var(--moss); background:var(--moss-wash) }
 }
+/* deep-link anchors (a paragraph or a sentence opened by #id) and footnotes */
+.anc, .sanc{ scroll-margin-top:30vh }
+.anc.flash, .sanc.flash{ animation:anc-flash 4s ease-out }
+@keyframes anc-flash{ 0%,35%{ background:#ffe39a; box-shadow:0 0 0 .2rem #ffe39a } 100%{ background:transparent; box-shadow:0 0 0 .2rem transparent } }
+.sup.fnref, sup.fnref{ line-height:0; font-size:.72em } sup.fnref a{ text-decoration:none; padding:0 .1em }
+.mnote.fn p{ margin:0 }
+.mnote.fn sup{ font-weight:700; color:var(--clay) }
+.verse p{ font-style:italic }
+.book-cover{ margin:1rem 0 .4rem } .book-cover img{ display:block; width:min(16rem, 70vw); height:auto; border-radius:4px; box-shadow:0 6px 22px rgba(15,25,40,.22) }
+.fiction p{ hyphens:auto }
 `;
 
 function fontFaceCss(fonts: PageFont[] | undefined): string {
   if (!fonts || fonts.length === 0) return '';
   return fonts
     .map(
-      (f) => `@font-face{ font-family:"${f.family}"; src:url("${f.url}"); font-weight:${f.weight}; font-display:swap }`,
+      (f) => `@font-face{ font-family:"${f.family}"; src:url("${f.url}"); font-weight:${f.weight};${f.style ? ` font-style:${f.style};` : ''} font-display:swap }`,
     )
     .join('\n');
 }
@@ -225,7 +239,7 @@ export function renderPage(meta: PageMeta, tocHtml: string, bodyHtml: string, fo
   const bodyFontStack = meta.lang === 'fa'
     ? (ownFont ? `"${meta.bodyFont}", ${FA_BODY}` : FA_BODY)
     : meta.bodyFont
-      ? `"${meta.bodyFont}", Tahoma, sans-serif`
+      ? `"${meta.bodyFont}", ${meta.fiction ? 'Georgia, serif' : 'Tahoma, sans-serif'}`
       : '"Source Serif 4", "Iowan Old Style", Georgia, serif';
 
   const authorsHtml = meta.authors.map((a) => `<p class="author">${a}</p>`).join('\n');
@@ -233,6 +247,7 @@ export function renderPage(meta: PageMeta, tocHtml: string, bodyHtml: string, fo
   return `<!doctype html><html lang="${meta.lang}" dir="${dirAttr}"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
 ${googleFonts}
 <title>${escapeHtml(meta.title)}</title>
+${meta.description ? `<meta name="description" content="${escapeHtml(meta.description).replace(/"/g, '&quot;')}">` : ''}
 ${meta.blockCrawlers ? '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">' : ''}
 <style>:root{--f-body:${bodyFontStack}}${meta.lang === 'fa' ? FA_FONTS_CSS : ''}${fontFaceCss(meta.fonts)}${BASE_CSS}${ACCOUNT_CSS}${meta.lang === 'fa' ? FA_TYPE_CSS : ''}</style>
 <script>${meta.lang === 'fa' ? 'window.__mjScale=1.25;' : ''}${MATHJAX_BOOT}</script>
@@ -244,6 +259,7 @@ ${meta.blockCrawlers ? '<meta name="robots" content="noindex, nofollow, noarchiv
 <h1 class="title">${escapeHtml(meta.title)}</h1>
 ${meta.subtitle ? `<p class="subtitle">${escapeHtml(meta.subtitle)}</p>` : ''}
 ${authorsHtml}
+${meta.coverUrl ? `<p class="book-cover"><img src="${meta.coverUrl}" alt="${escapeHtml(meta.title)}: cover"></p>` : ''}
 ${meta.affiliation ? `<p class="affiliation">${escapeHtml(meta.affiliation)}</p>` : ''}
 </header>
 <div class="contents" id="contents">${tocHtml}</div>
@@ -292,6 +308,21 @@ function escapeHtml(s: string): string {
 export const CLIENT_JS = `
 (function () {
   "use strict";
+  /* ---------- deep links: #id of a paragraph/sentence anchor scrolls there and flashes it ---------- */
+  function flashTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el || !(el.classList.contains("anc") || el.classList.contains("sanc"))) return;
+    el.scrollIntoView({ block: "center" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  }
+  window.addEventListener("hashchange", flashTarget);
+  if (location.hash) {
+    flashTarget();
+    // fonts and MathJax change the layout after load: settle on the target again
+    window.addEventListener("load", function () { setTimeout(flashTarget, 700); });
+  }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 

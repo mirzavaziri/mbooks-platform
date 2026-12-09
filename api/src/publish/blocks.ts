@@ -69,8 +69,19 @@ export function renderBlock(block: { id: string; type: string; fields: any }, de
   }
 
   switch (block.type) {
-    case 'paragraph':
-      return renderBody(f.text ?? '', ctx);
+    case 'paragraph': {
+      // A paragraph may carry a stable anchor id (a deep link opens and
+      // highlights it) and footnotes (⟦fn:k⟧ in the text), drawn in the
+      // margin right after the paragraph.
+      const seen: Array<{ id: string; n: number; text: string }> = [];
+      const pctx = Array.isArray(f.notes) && f.notes.length ? { ...ctx, notes: f.notes, fnSeen: seen } : ctx;
+      const body = renderBody(f.text ?? '', pctx);
+      const notes = seen
+        .map((x) => `<div class="column-margin"><div class="mnote aside fn" id="${x.id}"><p><sup>${x.n}</sup> ${renderInline(x.text, ctx)}</p></div></div>`)
+        .join('');
+      const cls = f.verse ? ' class="anc verse"' : ' class="anc"';
+      return (f.anchor ? `<div${cls} id="${escapeAttr(String(f.anchor))}">${body}</div>` : f.verse ? `<div class="verse">${body}</div>` : body) + notes;
+    }
 
     case 'heading': {
       const title = f.title ?? '';
@@ -219,7 +230,10 @@ function renderMarginNote(type: string, f: any, deps: RenderDeps): string {
     const portrait = f.image ? deps.resolveAsset(f.image) : null;
     if (portrait) inner += `<p class="portrait"><img src="${escapeAttr(portrait.url)}" alt="${escapeAttr(f.name ?? '')}" loading="lazy"></p>`;
     const latin = f.latin ? ` <span class="latin" dir="ltr">${escapeHtml(f.latin)}</span>` : '';
-    inner += `<p><strong>${renderInline(f.name ?? '', ctx)}</strong>${latin}${f.years ? ` (${escapeHtml(f.years)})` : ''}</p>`;
+    // fields.url: the name links out (e.g. to Wikipedia)
+    const nm = renderInline(f.name ?? '', ctx);
+    const named = f.url ? `<a href="${escapeAttr(f.url)}" target="_blank" rel="noopener">${nm}</a>` : nm;
+    inner += `<p><strong>${named}</strong>${latin}${f.years ? ` (${renderInline(f.years, ctx)})` : ''}</p>`;
     if (f.bio) inner += `<p>${renderInline(f.bio, ctx)}</p>`;
     if (f.quote) {
       inner += `<blockquote><p>${renderInline(f.quote, ctx)}</p>${f.qsource ? `<p>${escapeHtml(f.qsource)}</p>` : ''}</blockquote>`;
