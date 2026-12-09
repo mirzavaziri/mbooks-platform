@@ -26,6 +26,10 @@ HOST = 'https://mbooks.arith.land'
 text = open(SRC, encoding='utf8').read()
 text = re.sub(r'\[یادداشت برای بارگذاری‌کننده.*?\[پایان یادداشت\]\n', '', text, flags=re.S)
 
+# case start anchor -> comic episode anchor (content/sherlos-comic-fa/comic-map.json)
+_cm = os.path.join(CONTENT, 'sherlos-comic-fa', 'comic-map.json')
+COMIC = json.load(open(_cm, encoding='utf8')) if os.path.exists(_cm) else {}
+
 sections, blocks = [], []
 order = [0]
 
@@ -71,6 +75,9 @@ for line in text.split('\n'):
         if aid == 'sh-00-001':
             label = 'این کتاب به انگلیسی' if LANG == 'fa' else 'This book in Persian'
         add_block(sid, 'paragraph', {'text': '*[%s](%s/%s/#%s)*' % (label, HOST, OTHER, aid)})
+        if aid in COMIC:  # the same case in the comic edition (Persian only)
+            clabel = 'این پرونده به زبان کمیک' if LANG == 'fa' else 'This case as a comic (in Persian)'
+            add_block(sid, 'paragraph', {'text': '*[%s](%s/sherlos-comic-fa/#%s)*' % (clabel, HOST, COMIC[aid])})
         first_anchor_pending = None
     add_block(sid, 'paragraph', {'text': body, 'anchor': aid})
 
