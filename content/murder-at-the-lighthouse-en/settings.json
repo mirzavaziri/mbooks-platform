@@ -1,0 +1,43 @@
+{
+ "title": "Murder at the Lighthouse",
+ "authors": [
+  "Madjid Mirzavaziri"
+ ],
+ "affiliation": "Translated from the Persian by the author, with the assistance of an AI model (Claude, Anthropic)",
+ "description": "Murder at the Lighthouse: a detective story whose riddle is solved with propositional logic, by Madjid Mirzavaziri. Free to read online.",
+ "lang": "en",
+ "direction": "ltr",
+ "fiction": true,
+ "open": true,
+ "coverInPage": true,
+ "cover": "lgh-cover-en",
+ "bodyFont": "EB Garamond",
+ "fonts": [
+  {
+   "name": "EB Garamond",
+   "weight": 400,
+   "asset": "EBGaramond-Regular"
+  },
+  {
+   "name": "EB Garamond",
+   "weight": 400,
+   "style": "italic",
+   "asset": "EBGaramond-Italic"
+  },
+  {
+   "name": "EB Garamond",
+   "weight": 700,
+   "asset": "EBGaramond-Bold"
+  },
+  {
+   "name": "EB Garamond",
+   "weight": 700,
+   "style": "italic",
+   "asset": "EBGaramond-BoldItalic"
+  }
+ ],
+ "_cover": "cover/lgh-cover-en.jpg",
+ "_other": "murder-at-the-lighthouse-fa",
+ "_otherLabel": "This section in Persian",
+ "_figures": "figures.tsv"
+}
