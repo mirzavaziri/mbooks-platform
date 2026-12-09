@@ -1,0 +1,12 @@
+{"title": "The Second Turn", "subtitle": "A Tale of Two-Dimensional Time", "authors": ["Madjid Mirzavaziri"],
+ "affiliation": "Translated from the Persian by the author, with the assistance of an AI model (Claude, Anthropic)",
+ "description": "The Second Turn, a tale of two-dimensional time: two linked stories about mind, time and place by Madjid Mirzavaziri. Free to read online.",
+ "lang": "en", "direction": "ltr", "fiction": true, "open": true, "coverInPage": true, "cover": "dav-cover-en",
+ "bodyFont": "EB Garamond",
+ "fonts": [
+  {"name": "EB Garamond", "weight": 400, "asset": "EBGaramond-Regular"},
+  {"name": "EB Garamond", "weight": 400, "style": "italic", "asset": "EBGaramond-Italic"},
+  {"name": "EB Garamond", "weight": 700, "asset": "EBGaramond-Bold"},
+  {"name": "EB Garamond", "weight": 700, "style": "italic", "asset": "EBGaramond-BoldItalic"}],
+ "_cover": "cover/dav-cover-en.jpg",
+ "_other": "second-turn-fa", "_otherLabel": "This section in Persian"}

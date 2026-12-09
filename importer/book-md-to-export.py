@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Converts an author-format book markdown (the «داو دوم» / The Second Turn layout) into a
+studio export folder that api/src/import-book.ts loads: <out>/settings/book.json,
+sections/*.json, blocks/*.json (+ fonts/).
+
+Source layout (everything before the first `#! ` or `## ` line is the title page and skipped):
+  #! <part title>          sets the chapter name of the sections that follow
+  ## <section title>       a new section (one mbooks page section)
+  ⟦id⟧ text ⟦/⟧            a paragraph block whose `anchor` is id
+  > ⟦id⟧ … ⟦/⟧             the same, as a block quotation (the burnt book, epigraphs)
+  >> ⟦id⟧ … ⟦/⟧            a verse block (lines joined by <br>)
+  EN ⟦id⟧ … ⟦/⟧            a passage the Persian edition prints in English (block quotation)
+  □ □ □                     a scene break
+Footnotes are inline ⟦fn⟧ … ⟦/fn⟧ and become the block's `notes` with ⟦fn:k⟧ marks.
+A line starting with «- » is the author's dialogue mark, not a list item.
+Each section opens with a one-line link to the same place in the other-language edition.
+
+usage: book-md-to-export.py <settings.json> <source.md> <out dir> [<fonts dir>]
+settings.json holds the book.json fields plus "_other" (slug of the other edition),
+"_otherLabel" (link text) and optionally "_lang" ("fa" | "en") and "_cover" (an image file
+copied to covers/, with "cover" set to its asset name).
+"""
+import json
+import os
+import re
+import shutil
+import sys
+
+SETTINGS, SRC, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+FONTS = sys.argv[4] if len(sys.argv) > 4 else None
+HOST = 'https://mbooks.arith.land'
+
+settings = json.load(open(SETTINGS, encoding='utf8'))
+OTHER = settings.pop('_other', None)
+OTHER_LABEL = settings.pop('_otherLabel', None)
+LANG = settings.pop('_lang', settings.get('lang', 'fa'))
+COVER = settings.pop('_cover', None)  # a cover image file; settings.cover names it
+
+text = open(SRC, encoding='utf8').read()
+text = re.sub(r'\[یادداشت برای بارگذاری‌کننده.*?\[پایان یادداشت\]\n', '', text, flags=re.S)
+text = re.sub(r'\[Note for the uploader.*?\[End of note\]\n', '', text, flags=re.S)
+
+sections, blocks = [], []
+order = [0]
+
+
+def new_section(chapter, title):
+    sid = 's%02d' % (len(sections) + 1)
+    sections.append({'id': sid, 'chapter': chapter or title, 'title': title, 'num': '',
+                     'order': (len(sections) + 1) * 10, 'status': 'final', 'notes': ''})
+    order[0] = 0
+    return sid
+
+
+def add_block(sid, typ, fields):
+    order[0] += 10
+    blocks.append({'id': 'b%05d' % (len(blocks) + 1), 'section': sid, 'type': typ,
+                   'order': order[0], 'fields': fields})
+
+
+def notes_of(body):
+    notes = []
+
+    def fn(m):
+        notes.append(re.sub(r'<((?:https?://|mailto:)[^>\s]+)>', r'[\1](\1)', m.group(1).strip()))
+        return '⟦fn:%d⟧' % len(notes)
+    body = re.sub(r'⟦fn⟧(.*?)⟦/fn⟧', fn, body)
+    return body, notes
+
+
+started = False
+part = None
+sid = None
+link_pending = False
+for line in text.split('\n'):
+    line = line.rstrip()
+    if line.startswith('#! '):
+        part = line[3:].strip()
+        started = True
+        continue
+    if line.startswith('## '):
+        started = True
+        sid = new_section(part, line[3:].strip())
+        link_pending = True
+        continue
+    if not started or not line:
+        continue
+    if line.strip() == '□ □ □':
+        add_block(sid, 'paragraph', {'text': '<br>□ □ □<br>'})
+        continue
+    m = re.match(r'^(>> |> |EN )?⟦([a-z]+-[0-9]+-[0-9a-z]+)⟧(.*)⟦/⟧$', line)
+    if not m:
+        raise SystemExit('unparsed line: ' + line[:100])
+    kind, aid, body = m.group(1) or '', m.group(2), m.group(3)
+    if link_pending and OTHER:
+        add_block(sid, 'paragraph', {'text': '*[%s](%s/%s/#%s)*' % (OTHER_LABEL, HOST, OTHER, aid)})
+        link_pending = False
+    body, notes = notes_of(body)
+    if re.match(r'^[-+]\s', body):
+        body = ('‏' if LANG == 'fa' else '') + body
+    f = {'anchor': aid}
+    if kind == '>> ':
+        f['verse'] = True
+    elif kind in ('> ', 'EN '):
+        body = '> ' + body
+    f['text'] = body
+    if notes:
+        f['notes'] = notes
+    add_block(sid, 'paragraph', f)
+
+if os.path.exists(OUT):
+    shutil.rmtree(OUT)
+for d in ('settings', 'sections', 'blocks', 'assets', 'fonts', 'covers'):
+    os.makedirs(os.path.join(OUT, d))
+for s in sections:
+    json.dump(s, open(os.path.join(OUT, 'sections', s['id'] + '.json'), 'w', encoding='utf8'), ensure_ascii=False)
+for b in blocks:
+    json.dump(b, open(os.path.join(OUT, 'blocks', b['id'] + '.json'), 'w', encoding='utf8'), ensure_ascii=False)
+if COVER:
+    shutil.copy(COVER, os.path.join(OUT, 'covers', os.path.basename(COVER)))
+if FONTS:
+    for f in os.listdir(FONTS):
+        shutil.copy(os.path.join(FONTS, f), os.path.join(OUT, 'fonts', f))
+json.dump(settings, open(os.path.join(OUT, 'settings', 'book.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+anchors = sum(1 for b in blocks if b['fields'].get('anchor'))
+print('sections', len(sections), 'blocks', len(blocks), 'anchors', anchors)
