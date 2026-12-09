@@ -18,7 +18,9 @@ Each section opens with a one-line link to the same place in the other-language 
 usage: book-md-to-export.py <settings.json> <source.md> <out dir> [<fonts dir>]
 settings.json holds the book.json fields plus "_other" (slug of the other edition),
 "_otherLabel" (link text) and optionally "_lang" ("fa" | "en") and "_cover" (an image file
-copied to covers/, with "cover" set to its asset name).
+copied to covers/, with "cover" set to its asset name) and "_figures" (a TSV of
+anchor<TAB>image file<TAB>alt text: a decorative figure block, no caption, placed just
+before the paragraph with that anchor; the image is copied to assets/).
 """
 import json
 import os
@@ -35,6 +37,14 @@ OTHER = settings.pop('_other', None)
 OTHER_LABEL = settings.pop('_otherLabel', None)
 LANG = settings.pop('_lang', settings.get('lang', 'fa'))
 COVER = settings.pop('_cover', None)  # a cover image file; settings.cover names it
+FIGURES = {}
+_fig = settings.pop('_figures', None)
+if _fig:
+    base = os.path.dirname(os.path.abspath(_fig))
+    for row in open(_fig, encoding='utf8').read().splitlines():
+        if row.strip() and not row.startswith('#'):
+            a, img, alt = row.split('\t')[:3]
+            FIGURES[a] = (os.path.join(base, img), alt)
 
 text = open(SRC, encoding='utf8').read()
 text = re.sub(r'\[یادداشت برای بارگذاری‌کننده.*?\[پایان یادداشت\]\n', '', text, flags=re.S)
@@ -95,6 +105,10 @@ for line in text.split('\n'):
     if link_pending and OTHER:
         add_block(sid, 'paragraph', {'text': '*[%s](%s/%s/#%s)*' % (OTHER_LABEL, HOST, OTHER, aid)})
         link_pending = False
+    if aid in FIGURES:
+        img, alt = FIGURES.pop(aid)
+        add_block(sid, 'figure', {'image': 'local:' + os.path.splitext(os.path.basename(img))[0], 'alt': alt})
+        FIGURES[aid + '#used'] = (img, alt)
     body, notes = notes_of(body)
     if re.match(r'^[-+]\s', body):
         body = ('‏' if LANG == 'fa' else '') + body
@@ -116,6 +130,11 @@ for s in sections:
     json.dump(s, open(os.path.join(OUT, 'sections', s['id'] + '.json'), 'w', encoding='utf8'), ensure_ascii=False)
 for b in blocks:
     json.dump(b, open(os.path.join(OUT, 'blocks', b['id'] + '.json'), 'w', encoding='utf8'), ensure_ascii=False)
+unplaced = [a for a in FIGURES if not a.endswith('#used')]
+if unplaced:
+    raise SystemExit('figures with no such anchor: ' + ', '.join(unplaced))
+for a, (img, alt) in FIGURES.items():
+    shutil.copy(img, os.path.join(OUT, 'assets', os.path.basename(img)))
 if COVER:
     shutil.copy(COVER, os.path.join(OUT, 'covers', os.path.basename(COVER)))
 if FONTS:
@@ -123,4 +142,5 @@ if FONTS:
         shutil.copy(os.path.join(FONTS, f), os.path.join(OUT, 'fonts', f))
 json.dump(settings, open(os.path.join(OUT, 'settings', 'book.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 anchors = sum(1 for b in blocks if b['fields'].get('anchor'))
+print('figures', sum(1 for b in blocks if b['type'] == 'figure'))
 print('sections', len(sections), 'blocks', len(blocks), 'anchors', anchors)
