@@ -1,5 +1,16 @@
-{"title": "سیصد و یازده", "authors": ["مجید میرزاوزیری"],
+{
+ "title": "سیصد و یازده",
+ "authors": [
+  "مجید میرزاوزیری"
+ ],
  "description": "سیصد و یازده: داستانی معمایی درباره‌ی بادا، هشتاد و یک معما در یک سال و روزی فراموش‌شده، نوشته‌ی مجید میرزاوزیری. خواندن آن رایگان است.",
- "lang": "fa", "direction": "rtl", "open": true, "coverInPage": true, "cover": "t311-cover-fa",
+ "lang": "fa",
+ "direction": "rtl",
+ "open": true,
+ "coverInPage": true,
+ "cover": "t311-cover-fa",
  "_cover": "cover/t311-cover-fa.jpg",
- "_other": "three-hundred-eleven-en", "_otherLabel": "این فصل به انگلیسی"}
+ "_other": "three-hundred-eleven-en",
+ "_otherLabel": "این فصل به انگلیسی",
+ "_figures": "figures.tsv"
+}

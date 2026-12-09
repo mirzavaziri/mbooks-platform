@@ -38,6 +38,14 @@ COVER = settings.pop('_cover', None)
 COPYRIGHT = settings.pop('_copyright', None)
 LANG = settings.get('lang', 'fa')
 base = os.path.dirname(os.path.abspath(SETTINGS))
+FIGURES = {}  # "_figures": TSV anchor<TAB>image<TAB>alt; a captionless figure just before that paragraph
+_fig = settings.pop('_figures', None)
+if _fig:
+    for row in open(os.path.join(base, _fig), encoding='utf8').read().splitlines():
+        if row.strip() and not row.startswith('#'):
+            a, img, alt = row.split('\t')[:3]
+            FIGURES.setdefault(a, []).append((os.path.join(base, img), alt))
+USED = []
 
 sections, blocks = [], []
 order = [0]
@@ -131,6 +139,9 @@ for line in lines:
         if COPYRIGHT and len(sections) == 1:
             add_block(sid, 'paragraph', {'text': COPYRIGHT})
         link_pending = False
+    for img, alt in FIGURES.pop(aid, []):
+        add_block(sid, 'figure', {'image': 'local:' + os.path.splitext(os.path.basename(img))[0], 'alt': alt})
+        USED.append(img)
     refs = re.findall(r'\[\^(\d+)\]', body)
     k = [0]
 
@@ -165,6 +176,10 @@ for s in sections:
     json.dump(s, open(os.path.join(OUT, 'sections', s['id'] + '.json'), 'w', encoding='utf8'), ensure_ascii=False)
 for b in blocks:
     json.dump(b, open(os.path.join(OUT, 'blocks', b['id'] + '.json'), 'w', encoding='utf8'), ensure_ascii=False)
+if FIGURES:
+    raise SystemExit('figures with no such anchor: ' + ', '.join(FIGURES))
+for img in USED:
+    shutil.copy(img, os.path.join(OUT, 'assets', os.path.basename(img)))
 if COVER:
     shutil.copy(os.path.join(base, COVER), os.path.join(OUT, 'covers', os.path.basename(COVER)))
 if FONTS:

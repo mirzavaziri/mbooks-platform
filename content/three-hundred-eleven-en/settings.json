@@ -1,13 +1,44 @@
-{"title": "Three Hundred and Eleven", "authors": ["Madjid Mirzavaziri"],
+{
+ "title": "Three Hundred and Eleven",
+ "authors": [
+  "Madjid Mirzavaziri"
+ ],
  "affiliation": "Translated from the Persian by the author, with the assistance of an AI model (Claude, Anthropic)",
  "description": "Three Hundred and Eleven: a puzzle story about Badaa, eighty-one puzzles in one year and a forgotten day, by Madjid Mirzavaziri. Free to read online.",
- "lang": "en", "direction": "ltr", "fiction": true, "open": true, "coverInPage": true, "cover": "t311-cover-en",
+ "lang": "en",
+ "direction": "ltr",
+ "fiction": true,
+ "open": true,
+ "coverInPage": true,
+ "cover": "t311-cover-en",
  "bodyFont": "EB Garamond",
  "fonts": [
-  {"name": "EB Garamond", "weight": 400, "asset": "EBGaramond-Regular"},
-  {"name": "EB Garamond", "weight": 400, "style": "italic", "asset": "EBGaramond-Italic"},
-  {"name": "EB Garamond", "weight": 700, "asset": "EBGaramond-Bold"},
-  {"name": "EB Garamond", "weight": 700, "style": "italic", "asset": "EBGaramond-BoldItalic"}],
+  {
+   "name": "EB Garamond",
+   "weight": 400,
+   "asset": "EBGaramond-Regular"
+  },
+  {
+   "name": "EB Garamond",
+   "weight": 400,
+   "style": "italic",
+   "asset": "EBGaramond-Italic"
+  },
+  {
+   "name": "EB Garamond",
+   "weight": 700,
+   "asset": "EBGaramond-Bold"
+  },
+  {
+   "name": "EB Garamond",
+   "weight": 700,
+   "style": "italic",
+   "asset": "EBGaramond-BoldItalic"
+  }
+ ],
  "_cover": "cover/t311-cover-en.jpg",
  "_copyright": "© Madjid Mirzavaziri. All rights reserved. Free to read online.",
- "_other": "three-hundred-eleven-fa", "_otherLabel": "This chapter in Persian"}
+ "_other": "three-hundred-eleven-fa",
+ "_otherLabel": "This chapter in Persian",
+ "_figures": "figures.tsv"
+}
