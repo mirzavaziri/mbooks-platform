@@ -39,5 +39,6 @@
  ],
  "_cover": "cover/pst-cover-en.jpg",
  "_other": "past-that-is-coming-fa",
- "_otherLabel": "This section in Persian"
+ "_otherLabel": "This section in Persian",
+ "_figures": "figures.tsv"
 }
