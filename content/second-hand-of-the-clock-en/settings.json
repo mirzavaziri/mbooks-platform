@@ -1,0 +1,42 @@
+{
+ "title": "The Second Hand of the Clock",
+ "authors": [
+  "Madjid Mirzavaziri"
+ ],
+ "affiliation": "Translated from the Persian by the author, with the assistance of an AI model (Claude, Anthropic)",
+ "description": "The Second Hand of the Clock: the tale of a single second, a journey of the mind through twelve galaxies and twelve branches of mathematics, following the moaning of a sock-selling little girl. By Madjid Mirzavaziri. Free to read online.",
+ "lang": "en",
+ "direction": "ltr",
+ "fiction": true,
+ "open": true,
+ "coverInPage": true,
+ "cover": "shc-cover-en",
+ "bodyFont": "EB Garamond",
+ "fonts": [
+  {
+   "name": "EB Garamond",
+   "weight": 400,
+   "asset": "EBGaramond-Regular"
+  },
+  {
+   "name": "EB Garamond",
+   "weight": 400,
+   "style": "italic",
+   "asset": "EBGaramond-Italic"
+  },
+  {
+   "name": "EB Garamond",
+   "weight": 700,
+   "asset": "EBGaramond-Bold"
+  },
+  {
+   "name": "EB Garamond",
+   "weight": 700,
+   "style": "italic",
+   "asset": "EBGaramond-BoldItalic"
+  }
+ ],
+ "_cover": "cover/shc-cover-en.jpg",
+ "_other": "second-hand-of-the-clock-fa",
+ "_otherLabel": "This section in Persian"
+}
