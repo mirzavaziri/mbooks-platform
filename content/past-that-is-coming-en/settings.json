@@ -1,0 +1,43 @@
+{
+ "title": "The Past That Is Coming",
+ "subtitle": "and Four Other Stories",
+ "authors": [
+  "Madjid Mirzavaziri"
+ ],
+ "affiliation": "Translated from the Persian by the author, with the assistance of an AI model (Claude, Anthropic)",
+ "description": "The Past That Is Coming, and Four Other Stories: five stories by Madjid Mirzavaziri, each in its own way caught up with the question of time. Free to read online.",
+ "lang": "en",
+ "direction": "ltr",
+ "fiction": true,
+ "open": true,
+ "coverInPage": true,
+ "cover": "pst-cover-en",
+ "bodyFont": "EB Garamond",
+ "fonts": [
+  {
+   "name": "EB Garamond",
+   "weight": 400,
+   "asset": "EBGaramond-Regular"
+  },
+  {
+   "name": "EB Garamond",
+   "weight": 400,
+   "style": "italic",
+   "asset": "EBGaramond-Italic"
+  },
+  {
+   "name": "EB Garamond",
+   "weight": 700,
+   "asset": "EBGaramond-Bold"
+  },
+  {
+   "name": "EB Garamond",
+   "weight": 700,
+   "style": "italic",
+   "asset": "EBGaramond-BoldItalic"
+  }
+ ],
+ "_cover": "cover/pst-cover-en.jpg",
+ "_other": "past-that-is-coming-fa",
+ "_otherLabel": "This section in Persian"
+}

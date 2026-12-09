@@ -1,0 +1,7 @@
+# printed_page	precedes_id	note
+# None. The tex has no active \setcounter{page} jumps (only commented story-start counters), and the
+# printed PDF (past-print.pdf, 431 pp = 8 front-matter pages + printed pp. 1-423) has consecutive
+# page numbers with no photo pages. Its only images are on pdf pages 1-4 (publisher logo, title
+# calligraphy, rules). Blank pages pdf 6, 98, 156, 226 are blank versos before story openings
+# (stories 2, 3, 4 start on rectos pdf 99, 157, 227; story 5 starts at pdf 333 directly).
+# PDF page 1 is the «به نام او» page, not a cover, so no cover could be cropped.

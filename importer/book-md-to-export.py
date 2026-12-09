@@ -11,6 +11,8 @@ Source layout (everything before the first `#! ` or `## ` line is the title page
   >> ⟦id⟧ … ⟦/⟧            a verse block (lines joined by <br>)
   EN ⟦id⟧ … ⟦/⟧            a passage the Persian edition prints in English (block quotation)
   □ □ □                     a scene break
+  ※ <ornament>              a scene break drawn with the author's own ornament (may be $math$)
+  ⏎ inside a line           a line break kept in the block text (pipe tables)
 Footnotes are inline ⟦fn⟧ … ⟦/fn⟧ and become the block's `notes` with ⟦fn:k⟧ marks.
 A line starting with «- » is the author's dialogue mark, not a list item.
 Each section opens with a one-line link to the same place in the other-language edition.
@@ -98,6 +100,9 @@ for line in text.split('\n'):
     if line.strip() == '□ □ □':
         add_block(sid, 'paragraph', {'text': '<br>□ □ □<br>'})
         continue
+    if line.startswith('※ '):
+        add_block(sid, 'paragraph', {'text': '<br>' + line[2:].strip() + '<br>'})
+        continue
     m = re.match(r'^(>> |> |EN )?⟦([a-z]+-[0-9]+-[0-9a-z]+)⟧(.*)⟦/⟧$', line)
     if not m:
         raise SystemExit('unparsed line: ' + line[:100])
@@ -117,7 +122,7 @@ for line in text.split('\n'):
         f['verse'] = True
     elif kind in ('> ', 'EN '):
         body = '> ' + body
-    f['text'] = body
+    f['text'] = body.replace('⏎', '\n')
     if notes:
         f['notes'] = notes
     add_block(sid, 'paragraph', f)
