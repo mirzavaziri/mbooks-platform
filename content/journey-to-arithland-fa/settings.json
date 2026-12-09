@@ -1,0 +1,17 @@
+{
+ "title": "سفر به شهر ریاضی",
+ "subtitle": "ماجرای من و فرزندم در سرزمین ریاضیات",
+ "authors": [
+  "مجید میرزاوزیری"
+ ],
+ "description": "سفر به شهر ریاضی، ماجرای من و فرزندم در سرزمین ریاضیات: داستانی برای دانش‌آموزان با سی مسأله‌ی حل‌شده و سی مسأله‌ی حل‌نشده، نوشته‌ی مجید میرزاوزیری. خواندن آن رایگان است.",
+ "lang": "fa",
+ "direction": "rtl",
+ "open": true,
+ "coverInPage": true,
+ "cover": "journey-cover-fa",
+ "_cover": "cover/journey-cover-fa.jpg",
+ "_other": "journey-to-arithland-en",
+ "_otherLabel": "این بخش به انگلیسی",
+ "_figures": "figures.tsv"
+}
