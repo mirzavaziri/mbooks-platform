@@ -1,0 +1,49 @@
+{
+ "title": "Return to the Destination",
+ "authors": [
+  "Madjid Mirzavaziri"
+ ],
+ "affiliation": "Translated from the Persian by the author, with the assistance of an AI model (Claude, Anthropic)",
+ "description": "Return to the Destination by Madjid Mirzavaziri: Dcad and his son Badab journey from the zeroth stage to the seventh through the paradoxes of mathematical logic, a book written in memory of the author's father. Free to read online.",
+ "lang": "en",
+ "direction": "ltr",
+ "open": true,
+ "coverInPage": true,
+ "cover": "rtd-cover-en",
+ "bodyFont": "EB Garamond",
+ "fonts": [
+  {
+   "name": "EB Garamond",
+   "weight": 400,
+   "asset": "EBGaramond-Regular"
+  },
+  {
+   "name": "EB Garamond",
+   "weight": 400,
+   "style": "italic",
+   "asset": "EBGaramond-Italic"
+  },
+  {
+   "name": "EB Garamond",
+   "weight": 700,
+   "asset": "EBGaramond-Bold"
+  },
+  {
+   "name": "EB Garamond",
+   "weight": 700,
+   "style": "italic",
+   "asset": "EBGaramond-BoldItalic"
+  }
+ ],
+ "_cover": "cover/rtd-cover-en.jpg",
+ "_other": "return-to-the-destination-fa",
+ "_otherLabel": "This section in Persian",
+ "_noOtherLink": [
+  "rtd-00-tn1"
+ ],
+ "_frontLines": [
+  "*Translated from the Persian by the author, with the assistance of an AI model (Claude, Anthropic).*",
+  "© Madjid Mirzavaziri. All rights reserved. Free to read online."
+ ],
+ "_figures": "figures.tsv"
+}
