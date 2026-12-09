@@ -21,11 +21,11 @@ Author: Madjid Mirzavaziri
 ⟦gal-00-007⟧**Vahid**, my friend who thinks differently, disagreed with the very premise of the story. He believed that to offer superior work we should not fear the prevailing ways of thinking, and that we should declare boldly that one does not rise to distinction by following clichéd rules. He managed, beautifully, to predict all the secrets hidden in the story's clues, and he felt that in some parts of the book the plainness of the telling is so conspicuous that it robs the reader of the pleasure of thinking. In any case, in the lovely design he offered for the cover, he put everything he wanted me to understand.⟦/⟧
 ⟦gal-00-008⟧**Kimia**, my wife, spent a great deal of time listening to corners of the book that were not yet fit to show anyone and had taken shape only in my mind. Her interesting ideas made the story more mysterious, and that may be what keeps the reader absorbed until the last pages.⟦/⟧
 ⟦gal-00-009⟧**Kamyar**, my son, learnt to read this year, and I cannot deny the pleasure I felt as he read my book with great eagerness. In the end he managed to find a few typos in the first page or two of the drafts, and that was when I realised how quickly the selfless devotion of his teacher, **Ms Minoo Zandbaf**, had borne fruit.⟦/⟧
-⟦gal-00-010⟧Including my email address, `mirzavaziri@math.um.ac.ir`, in my previous book brought me into closer contact with my dear readers, and their constructive comments encouraged me to do the same again.⟦/⟧
+⟦gal-00-010⟧Including my email address, `mirzavaziri@gmail.com`, in my previous book brought me into closer contact with my dear readers, and their constructive comments encouraged me to do the same again.⟦/⟧
 ⟦gal-00-011⟧**Madjid Mirzavaziri**⟦/⟧
 ⟦gal-00-012⟧**Ferdowsi University of Mashhad**⟦/⟧
 ⟦gal-00-013⟧**Winter 1384 (2005–06)**⟦/⟧
-⟦gal-00-014⟧*This English translation was made by the author with the assistance of an AI model (Claude, Anthropic). The email address above is the one printed in the Persian edition.*⟦/⟧
+⟦gal-00-014⟧*This English translation was made by the author with the assistance of an AI model (Claude, Anthropic). The email address above is the author’s current one; the printed Persian edition gave his university address of the time.*⟦/⟧
 
 ### The Greek Alphabet
 
