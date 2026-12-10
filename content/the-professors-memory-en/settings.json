@@ -1,0 +1,42 @@
+{
+ "title": "The Professor's Memory",
+ "authors": [
+  "Madjid Mirzavaziri"
+ ],
+ "affiliation": "Translated from the Persian by the author, with the assistance of an AI model (Claude, Anthropic)",
+ "description": "The Professor's Memory: the tale of a professor who loses his speech after a stroke, and of his wife and students who look for a way to talk with him through a code of logical letters and the couplets of Hafez. By Madjid Mirzavaziri. Free to read online.",
+ "lang": "en",
+ "direction": "ltr",
+ "fiction": true,
+ "open": true,
+ "coverInPage": true,
+ "cover": "mem-cover-en",
+ "bodyFont": "EB Garamond",
+ "fonts": [
+  {
+   "name": "EB Garamond",
+   "weight": 400,
+   "asset": "EBGaramond-Regular"
+  },
+  {
+   "name": "EB Garamond",
+   "weight": 400,
+   "style": "italic",
+   "asset": "EBGaramond-Italic"
+  },
+  {
+   "name": "EB Garamond",
+   "weight": 700,
+   "asset": "EBGaramond-Bold"
+  },
+  {
+   "name": "EB Garamond",
+   "weight": 700,
+   "style": "italic",
+   "asset": "EBGaramond-BoldItalic"
+  }
+ ],
+ "_cover": "cover/mem-cover-en.jpg",
+ "_other": "the-professors-memory-fa",
+ "_otherLabel": "This section in Persian"
+}
