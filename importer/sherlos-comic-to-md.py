@@ -36,6 +36,6 @@ open(C+'/sherlos-comic-fa-mbooks.md','w').write('\n'.join(md))
 open(C+'/figures.tsv','w').write('\n'.join(fig)+'\n')
 json.dump({'title':'ماجراهای شرلوز هلمک، کمیک','subtitle':'به همراه دکتر وان جاتسون','authors':['مجید میرزاوزیری'],
  'description':'کمیک ماجراهای شرلوز هلمک به همراه دکتر وان جاتسون: هشت قسمت مصور از پرونده‌های معمایی ریاضی، نوشته‌ی مجید میرزاوزیری. خواندن آن رایگان است.',
- 'lang':'fa','direction':'rtl','open':True,'_figures':'figures.tsv'},open(C+'/settings.json','w'),ensure_ascii=False,indent=1)
+ 'lang':'fa','direction':'rtl','open':True,'_figures':'figures.tsv','_cover':'cover/sherlos-comic-fa-cover-v1.jpg','cover':'sherlos-comic-fa-cover-v1','coverInPage':True},open(C+'/settings.json','w'),ensure_ascii=False,indent=1)
 json.dump(comicmap,open(C+'/comic-map.json','w'),ensure_ascii=False,indent=1)
 print(len(fig),'panels',comicmap)

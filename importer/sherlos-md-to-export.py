@@ -116,6 +116,12 @@ else:
     }
     for f in os.listdir(FONTS):
         shutil.copy(os.path.join(FONTS, f), os.path.join(OUT, 'fonts', f))
+# the library-family cover (content/sherlos-xx/cover/sherlos-xx-cover-v1.jpg, set 2026-12-10)
+_cov = os.path.join(CONTENT, 'sherlos-%s' % LANG, 'cover', 'sherlos-%s-cover-v1.jpg' % LANG)
+if os.path.exists(_cov):
+    shutil.copy(_cov, os.path.join(OUT, 'covers', os.path.basename(_cov)))
+    settings['cover'] = 'sherlos-%s-cover-v1' % LANG
+    settings['coverInPage'] = True
 json.dump(settings, open(os.path.join(OUT, 'settings', 'book.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 anchors = sum(1 for b in blocks if b['fields'].get('anchor'))
 print('sections', len(sections), 'blocks', len(blocks), 'anchors', anchors)

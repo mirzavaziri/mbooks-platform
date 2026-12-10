@@ -8,5 +8,8 @@
  "lang": "fa",
  "direction": "rtl",
  "open": true,
- "_figures": "figures.tsv"
+ "_figures": "figures.tsv",
+ "_cover": "cover/sherlos-comic-fa-cover-v1.jpg",
+ "cover": "sherlos-comic-fa-cover-v1",
+ "coverInPage": true
 }

@@ -1,4 +1,5 @@
-«منطق» (سری کتاب‌های ریشه، جلد ۱) — moved from the bazaar «محتواها» section on 2026-12-09.
-Source: bazaar backend database/seeders/data/logicbook_puzzles.json → importer/contents-to-author-md.py → logic.author.md
-→ node api/dist/convert-author-md.js --in logic.author.md --out <export> --title "منطق" --authors "مجید میرزاوزیری"
-(then settings/book.json: subtitle «از سری کتاب‌های ریشه», description) → import-book.js --type textbook-fa. Public, login-gated (not open).
+«منطق؛ ضامن استدلال» (سری کتاب‌های ریشه، جلد اول; EN "Logic", logic-root-en). Moved from the bazaar «محتواها» section on 2026-12-09.
+Source: bazaar logicbook_puzzles.json → importer/contents-to-author-md.py (fix_logic repairs the Word-extraction losses: formulas, flattened tables as arrays in RTL page order, reversed number lists, statement/answer split) → logic.author.md
+Build: importer/build-logic-fa.sh (title, subtitle, printed cover cover/logic-root-cover-v1.jpg = the front of the printed cover, spine cropped). Public, login-gated.
+The printed cover says «۷۷ مسئله»; the book has 75 (a known printed mistake, keep the cover as is).
+Author slips found during translation are fixed only in English (see ../logic-root-en/src/notes-*.md); the Persian awaits the owner's approval.

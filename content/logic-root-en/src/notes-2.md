@@ -1,0 +1,19 @@
+# Notes for chunk 2 (chapter 3: Weights, Coins and Balances)
+
+Check script: scratch dir logic2/check.py (outside en/), all checks pass.
+
+3.0 OK: Cantor quote given in the standard English rendering of his 1867 thesis line "In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi" ("In mathematics the art of proposing a question must be held of higher value than solving it"). Speaker: Georg Cantor.
+3.1 OK (checked by script: ternary split finds the heavy coin among 81 in 4 weighings for all 81 cases)
+3.2 FIXED: the fa says that in the case ABE=CDF we know the fake is heavier "from the second weighing" («با توجه به توزین دوم»). It actually follows from the first weighing (G, H were in the heavier pan), so the English says "from the first weighing". Author's strategy checked by script for all 24 (coin, lighter/heavier) cases, including the mirror cases covered by "for example".
+3.3 OK (checked by script: every placement of the light/heavy fakes among the 4 groups and every light+heavy < = > 2·genuine; the answer is right and never takes more than 4 weighings; in case 3 the third weighing never balances)
+3.4 OK (checked by script; the fa's mixed-digit "5۰5۰۰" is 50500)
+3.5 OK (by hand). The lower-bound remark about putting several weights in a pan is the author's informal argument; kept as written.
+3.6 FIXED: second round says "weight 30 is lighter than weight 31" («وزنهٔ سی‌ام از وزنهٔ سی و یکم سبک‌تر») but 31 was eliminated in round 1; the pair is 30 vs 32, so English says "weight 30 is lighter than weight 32". Checked by script: with the author's labelling the losers to 32 are exactly 31, 30, 28, 24, 16; random trials confirm 31+4 = 35 comparisons find first and second. (The book shows 35 suffices; it does not prove 35 is the minimum. Left as is.)
+3.7 OK (checked by script: all 20 fake cases plus the no-fake case)
+3.8 FIXED: fa says "we can use the poisoned bottle" («بطری مسموم را استفاده کنیم»), an obvious slip for "find" (پیدا کنیم); English says "find".
+3.9 OK (checked by script: 8·103+2·100 = 1024, 7·10+3·11 = 103; 3 rounds within 4 hours)
+3.10 ADAPTED: the worked example. In the fa the result is written as the string ۰۰۰۰۰۰۰۱۰۱, which matches row 6 only when the columns are read right to left (column 10 on the left, as in the RTL table). In an LTR English table row 6 reads 1 0 1 0 0 0 0 0 0 0, so the string would look wrong. English now says "machines 1, 2, 3, ..., 10 give the results 1, 0, 1, 0, 0, 0, 0, 0, 0, 0 respectively (that is, only the first and third machines detect poison)", which holds whatever the column order. Checked by script: bottle k = binary of k-1 with column j = bit j-1; all 1024 codes are distinct, and the rows shown (1-6, 1024) match.
+3.10 TABLE (layout, not translation): in the source the code table is flattened into one cell per paragraph (header 1..10, then each row = 10 digits followed by its row number; rows 1-6, a row of "...", row 1024). I mirrored it line for line with Latin digits so the en and fa files stay line-aligned (all structural lines are at the same line numbers as in fa-2.md). It would read much better rebuilt as a real table in BOTH editions (in LTR: columns 1..10 left to right, row number as the first column).
+3.11 ADAPTED (clarification): the solution's upper-bound part silently assumes d is lighter than e in the second weighing (e.g. "suspect d and c" when b is lightest). English adds "(naming the last two weights so that d is lighter than e)". Checked by script: no adaptive 2-weighing strategy exists (exhaustive search over all 120 orders), and the author's 3-weighing strategy finds the median for all 120 orders.
+
+Unresolved doubts: none affecting correctness. Small points: 3.5 lower-bound argument for multi-weight pans is informal (author's); 3.6 does not prove 35 is optimal (it is, by Kislitsyn's theorem n + ceil(log2 n) - 2, but nothing was added).
