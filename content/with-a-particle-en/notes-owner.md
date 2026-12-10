@@ -322,3 +322,9 @@ Checked and correct: metric axioms; stereographic correspondence (inside the cir
 
 - 11-307-3 mentions states 43, 46, 53, 54 and 68. These are MSC codes (Dcad's own state 46 = functional analysis). No note was added, because the subject list in ch. 13 makes this clear.
 - 12-320-2 «شما هم از دبافک کم نمی‌آورید» is rendered "You are every bit as good at this as Dabafc!"
+
+# ===== RESOLVED by the owner 2026-12-10 (applied to BOTH editions; tools/owner_fixes_20261210.py in /root/review-s1/bazarre)
+- All clear slips fixed in Persian too (cipher 2→4 + repeated 6 removed, if-then rule, directed/undirected, «حروف» cipher, speaker دبافک at 07-252-6).
+- All wrong/dated claims rewritten true (card ℝ = 𝔠 = 2^ℵ₀ and CH independent; Russell's paradox; Euler Swiss; Hamiltonian = cycle; Ramanujan wrote to Hardy from India; Gauss about 15; Bertrand for every n>1; Z_p is the field, Z_p* its multiplicative group; few named transcendentals; RH non-trivial zeros on Re(s)=1/2; MSC "1991 classification").
+- 11 rebuilt words accepted. ch08 bec/fe/ecd/df/ehd/ee = Persian number names in abjad code (پنج, سه, هشت, دو, هفت, نه); English note rewritten, sums 5+3=8, 2+7=9.
+- Email: dcad.dabgafgaba@46.functional-analysis.math. Meal: ناهار. kimiā note, Infinitesimal Generator, Head of Secret Affairs approved. Ch05 couplet already attributed to Hafez in full in the Persian (191-9).
