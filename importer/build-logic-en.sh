@@ -20,7 +20,7 @@ p=D+'/settings/book.json';s=json.load(open(p))
 s.update({'title':'Logic','subtitle':'The Root Series, Volume 1','authors':['Madjid Mirzavaziri'],
  'affiliation':'Translated from the Persian by the author, with the assistance of an AI model (Claude, Anthropic)',
  'description':'Logic, volume 1 of The Root Series, by Madjid Mirzavaziri: seventy-five logic puzzles (truth-tellers and liars, weights and balances, finding the wanted answer, least and most), each with a full solution.',
- 'lang':'en','direction':'ltr','bodyFont':'EB Garamond','cover':'logic-root-en-cover-v1','coverInPage':True,
+ 'lang':'en','direction':'ltr','bodyFont':'EB Garamond','cover':'logic-root-en-cover-v1','coverInPage':True,'open':True,
  'fonts':[{'name':'EB Garamond','weight':400,'asset':'EBGaramond-Regular'},{'name':'EB Garamond','weight':400,'style':'italic','asset':'EBGaramond-Italic'},{'name':'EB Garamond','weight':700,'asset':'EBGaramond-Bold'},{'name':'EB Garamond','weight':700,'style':'italic','asset':'EBGaramond-BoldItalic'}]})
 json.dump(s,open(p,'w'),ensure_ascii=False,indent=2)
 for k in ('fonts','covers'): os.makedirs(D+'/'+k,exist_ok=True)

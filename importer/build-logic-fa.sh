@@ -16,7 +16,7 @@ D='/root/review-s1/contents-move/logic/export'
 p=D+'/settings/book.json';s=json.load(open(p))
 s['subtitle']='سری کتاب‌های ریشه، جلد اول'
 s['description']='منطق؛ ضامن استدلال، جلد اول از سری کتاب‌های ریشه، نوشته‌ی مجید میرزاوزیری: ۷۵ معمای منطقی (راستگو و دروغگو، وزنه و ترازو، پیدا کردن پاسخ، کمترین و بیشترین) با حل کامل.'
-s['cover']='logic-root-cover-v1'; s['coverInPage']=True
+s['cover']='logic-root-cover-v1'; s['coverInPage']=True; s['open']=True  # free to read, no login (owner, 2026-12-10)
 json.dump(s,open(p,'w'),ensure_ascii=False,indent=2)
 os.makedirs(D+'/covers',exist_ok=True); shutil.copy('/root/mbooks-platform/content/logic-root/cover/logic-root-cover-v1.jpg',D+'/covers/')
 P
