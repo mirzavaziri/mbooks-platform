@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""Sherlos comic (bazaar content 5, prod captions) → content/sherlos-comic-fa (book-md-to-export.py layout)."""
+"""Sherlos comic (bazaar content 5, prod captions) → content/sherlos-comic-fa (book-md-to-export.py layout).
+Import it as --type textbook-fa (not fiction-fa): a fiction page draws pictures at a third of the
+column, too small to read the lettered panels."""
 import json, os, re
 from PIL import Image
 FA=str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹')
 E_=json.load(open('/root/review-s1/contents-move/sherlos-prod.json'))
 C='/root/mbooks-platform/content/sherlos-comic-fa'
 SRC='/root/EducationMarket/backend/database/seeders/data/sherlos_images'
+# panels whose empty caption strips/bubbles now carry their text (lettering/letter.py):
+# the figure uses the lettered image, its alt holds the whole text, and the text is not
+# repeated as paragraphs under it
+LET={p['anchor']:p for p in json.load(open(C+'/lettering/spec.json'))}
 md=['[یادداشت برای بارگذاری‌کننده، منتشر نشود]','کمیک «ماجراهای شرلوز هلمک»، از بخش محتواهای بازار (متن گفت‌وگوها همان متن بازبینی‌شده‌ی سایت است). شناسه‌ها scm-EE-PPx.','[پایان یادداشت]','']
 fig=[];comicmap={}
 for e in E_:
@@ -22,6 +28,13 @@ for e in E_:
             im=Image.open(SRC+'/'+os.path.basename(p['image_path'])).convert('RGB');im.thumbnail((1000,1000));im.save(dst,'JPEG',quality=82,optimize=True)
         caps=p.get('captions') or []
         if not caps: caps=[{'type':'narration','text':'…'}]
+        aid0='scm-%s-%02da'%(ee,pi)
+        if aid0 in LET:
+            assert [re.sub(r'\s+',' ',c['text']).strip() for c in caps]==[c['text'] for c in LET[aid0]['captions']], aid0
+            alt='تصویر %s از «%s»: '%(str(pi).translate(FA),e['title'])+' '.join((c['speaker']+': ' if c['speaker'] else '')+c['text'] for c in LET[aid0]['captions'])
+            fig.append('%s\tfigures/%s\t%s'%(aid0,LET[aid0]['out'],alt))
+            md.append('⟦%s⟧⟦/⟧'%aid0); md.append('')
+            continue
         for ci,c in enumerate(caps):
             aid='scm-%s-%02d%s'%(ee,pi,'abcdefgh'[ci])
             if ci==0:

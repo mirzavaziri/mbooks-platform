@@ -13,6 +13,7 @@ Source layout (everything before the first `#! ` or `## ` line is the title page
   □ □ □                     a scene break
   ※ <ornament>              a scene break drawn with the author's own ornament (may be $math$)
   ⏎ inside a line           a line break kept in the block text (pipe tables)
+  ⟦id⟧⟦/⟧                   (empty) only places the figure of that anchor, no paragraph
 Footnotes are inline ⟦fn⟧ … ⟦/fn⟧ and become the block's `notes` with ⟦fn:k⟧ marks.
 A line starting with «- » is the author's dialogue mark, not a list item.
 Each section opens with a one-line link to the same place in the other-language edition.
@@ -114,6 +115,8 @@ for line in text.split('\n'):
         img, alt = FIGURES.pop(aid)
         add_block(sid, 'figure', {'image': 'local:' + os.path.splitext(os.path.basename(img))[0], 'alt': alt})
         FIGURES[aid + '#used'] = (img, alt)
+    if not body and aid + '#used' in FIGURES:
+        continue  # ⟦id⟧⟦/⟧ under a figure: the picture alone (its text is in the image and its alt)
     body, notes = notes_of(body)
     if re.match(r'^[-+]\s', body):
         body = ('‏' if LANG == 'fa' else '') + body
