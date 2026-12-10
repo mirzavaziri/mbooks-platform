@@ -125,7 +125,10 @@ export function roleAtLeast(role: BookRole | null, min: BookRole): boolean {
 // rather than pulling in a JWT library for one verify call.
 
 export type SsoPayload = {
-  phone_number: string;
+  // Since 2026-12-10 the reader's key; older tokens may lack it.
+  arith_user_id?: number | null;
+  // May be null for a Google-only Arithland account.
+  phone_number: string | null;
   name: string;
   is_super_admin: boolean;
   exp: number;
@@ -170,30 +173,66 @@ export function verifySsoToken(token: string): SsoPayload | null {
   } catch {
     return null;
   }
-  if (!payload.phone_number || !payload.exp || Date.now() / 1000 > payload.exp) return null;
+  const id = payload.arith_user_id;
+  const hasId = typeof id === 'number' && Number.isInteger(id) && id > 0;
+  if ((!hasId && !payload.phone_number) || !payload.exp || Date.now() / 1000 > payload.exp) return null;
+  if (!hasId) payload.arith_user_id = null;
   return payload;
 }
 
-// Finds the user for this phone, creating one on first visit. Trusts the
-// token's is_super_admin claim every time (not just at creation), so a
-// promotion/demotion on the bazaar side takes effect on that person's next
-// sign-in here without any manual step on mbooks.
+// Finds the reader, creating one on first visit: by arith_user_id first
+// (the bazaar account), then by phone (readers from before 2026-12-10, whose
+// row then gets the id). The phone is kept up to date when the token has
+// one and never cleared; a phone already held by ANOTHER row is not taken
+// from it. Trusts the token's is_super_admin claim every time (not just at
+// creation), so a promotion/demotion on the bazaar side takes effect on
+// that person's next sign-in here without any manual step on mbooks.
 export async function findOrCreateSsoUser(payload: SsoPayload): Promise<string> {
-  const existing = await pool.query('select id from users where phone = $1', [payload.phone_number]);
-  if (existing.rows[0]) {
-    const userId = existing.rows[0].id;
-    await pool.query(
-      'update users set name = $1, is_admin = $2, username = $3, avatar_url = coalesce($4, avatar_url), updated_at = now() where id = $5',
-      [payload.name, payload.is_super_admin, payload.username ?? null, payload.avatar_url ?? null, userId],
-    );
-    return userId;
-  }
+  const arithId = payload.arith_user_id ?? null;
+  const phone = payload.phone_number || null;
+  const client = await pool.connect();
+  try {
+    await client.query('begin');
+    let row: { id: string; phone: string | null; arith_user_id: string | null } | undefined;
+    if (arithId !== null) {
+      row = (await client.query('select id, phone, arith_user_id from users where arith_user_id = $1 for update', [arithId])).rows[0];
+    }
+    if (!row && phone) {
+      const byPhone = (await client.query('select id, phone, arith_user_id from users where phone = $1 for update', [phone])).rows[0];
+      // a phone row that belongs to another bazaar account is not this reader
+      if (byPhone && (arithId === null || byPhone.arith_user_id === null || Number(byPhone.arith_user_id) === arithId)) row = byPhone;
+    }
 
-  const created = await pool.query(
-    `insert into users (phone, name, color, is_admin, username, avatar_url) values ($1, $2, $3, $4, $5, $6) returning id`,
-    [payload.phone_number, payload.name, randomColor(), payload.is_super_admin, payload.username ?? null, payload.avatar_url ?? null],
-  );
-  return created.rows[0].id;
+    // the phone may be set only when no other row holds it
+    let newPhone: string | null = null;
+    if (phone && (!row || row.phone !== phone)) {
+      const holder = (await client.query('select id from users where phone = $1', [phone])).rows[0];
+      if (!holder) newPhone = phone;
+    }
+
+    let userId: string;
+    if (row) {
+      userId = row.id;
+      await client.query(
+        `update users set name = $1, is_admin = $2, username = $3, avatar_url = coalesce($4, avatar_url),
+           arith_user_id = coalesce(arith_user_id, $5), phone = coalesce($6, phone), updated_at = now() where id = $7`,
+        [payload.name, payload.is_super_admin, payload.username ?? null, payload.avatar_url ?? null, arithId, newPhone, userId],
+      );
+    } else {
+      const created = await client.query(
+        `insert into users (phone, arith_user_id, name, color, is_admin, username, avatar_url) values ($1, $2, $3, $4, $5, $6, $7) returning id`,
+        [newPhone, arithId, payload.name, randomColor(), payload.is_super_admin, payload.username ?? null, payload.avatar_url ?? null],
+      );
+      userId = created.rows[0].id;
+    }
+    await client.query('commit');
+    return userId;
+  } catch (err) {
+    await client.query('rollback');
+    throw err;
+  } finally {
+    client.release();
+  }
 }
 
 function randomColor(): string {
