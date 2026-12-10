@@ -52,7 +52,7 @@ export default async function authRoutes(app: FastifyInstance) {
     await createSession(userId, request.headers['user-agent'], reply);
     // Only a same-site path is accepted as a return address.
     const next = request.query.next;
-    // A reader (the login is the Arithland account) lands on the catalog.
+    // A reader (the login is the Arithland account) lands on the library (/ redirects there).
     return reply.redirect(next && /^\/(?!\/)/.test(next) ? next : '/');
   });
 

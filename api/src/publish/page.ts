@@ -255,7 +255,7 @@ ${meta.blockCrawlers ? '<meta name="robots" content="noindex, nofollow, noarchiv
 <div id="dir-root" dir="${dirAttr}">
 <header id="title-block-header">
 <div id="mb-account" class="mb-account"></div>
-<a class="home-link" href="/">${meta.lang === 'fa' ? 'همه‌ی کتاب‌های ام‌بوک' : 'All mbooks'}</a>
+<a class="home-link" href="https://arith.land/library${meta.lang === 'fa' ? '' : '#english'}">${meta.lang === 'fa' ? 'کتابخانه‌ی آریث‌لند' : 'Arithland Library'}</a>
 <h1 class="title">${escapeHtml(meta.title)}</h1>
 ${meta.subtitle ? `<p class="subtitle">${escapeHtml(meta.subtitle)}</p>` : ''}
 ${authorsHtml}
@@ -443,11 +443,17 @@ export const CLIENT_JS = `
     g.exs[0].parentNode.insertBefore(bar, g.exs[0]);
   });
 
+  // The one library is arith.land/library (owner, 2026-12-10); a page read
+  // on mbooks.arith.ir links to arith.ir/library, English books to the
+  // English shelf. The header link is baked with arith.land and fixed here.
+  var fa = document.documentElement.lang === "fa";
+  var library = "https://arith." + (/(^|\\.)arith\\.ir$/.test(location.hostname) ? "ir" : "land") + "/library" + (fa ? "" : "#english");
+  document.querySelectorAll("a.home-link").forEach(function (a) { a.href = library; });
+
   var cont = $(".contents");
   if (cont) {
     var tools = document.createElement("div"); tools.className = "page-tools";
-    var fa = document.documentElement.lang === "fa";
-    tools.innerHTML = '<a href="/">' + (fa ? "همه‌ی کتاب‌ها" : "All books") + '</a> <a href="#contents">' + (fa ? "فهرست" : "Contents") + '</a>';
+    tools.innerHTML = '<a href="' + library + '">' + (fa ? "کتابخانه" : "Library") + '</a> <a href="#contents">' + (fa ? "فهرست" : "Contents") + '</a>';
     document.body.appendChild(tools);
   }
 })();
