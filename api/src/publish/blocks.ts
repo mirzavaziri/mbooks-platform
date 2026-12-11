@@ -135,6 +135,9 @@ export function renderBlock(block: { id: string; type: string; fields: any }, de
     case 'proofs':
       return renderProofsBox(f, deps);
 
+    case 'keyfact':
+      return renderKeyFactBox(f, deps);
+
     default:
       return `<!-- unrecognized block type: ${escapeAttr(block.type)} -->`;
   }
@@ -293,6 +296,14 @@ function renderProofsBox(f: any, deps: RenderDeps): string {
   const { ctx, lang } = deps;
   const kicker = lang === 'fa' ? 'مسیر اثبات' : 'Proof roadmap';
   return `<div class="box box-proofs"><div class="box-title">${kicker}</div><p>${renderInline(f.body ?? '', ctx)}</p></div>`;
+}
+
+// A boxed key fact, marked with a large «R» as in the LMSL books: "this is
+// important for solving problems". The body may hold several paragraphs.
+function renderKeyFactBox(f: any, deps: RenderDeps): string {
+  const { ctx, lang } = deps;
+  const label = lang === 'fa' ? 'نکته‌ی مهم برای حل مسئله' : 'Key fact for solving problems';
+  return `<div class="box box-key"><div class="box-title"><span class="key-r" aria-hidden="true">R</span><span class="sr-only">${label}</span></div>${renderBody(f.body ?? '', ctx)}</div>`;
 }
 
 function escapeHtml(s: string): string {

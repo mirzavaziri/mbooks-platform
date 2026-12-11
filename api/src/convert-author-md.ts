@@ -70,6 +70,7 @@ const KIND: Record<string, string> = {
   'جعبه-پژوهشی': 'thread',
   'جعبه-کار-خودمان': 'authors',
   'جعبه-مسیر-اثبات': 'proofs',
+  'جعبه-مهم': 'keyfact',
 };
 
 const TAG: Record<string, string> = {
@@ -352,6 +353,7 @@ function main() {
         f.body = text;
         break;
       case 'proofs':
+      case 'keyfact':
         f.body = text;
         break;
     }

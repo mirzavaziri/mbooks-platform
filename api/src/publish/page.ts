@@ -112,6 +112,10 @@ box-shadow:0 10px 30px rgba(15,25,40,.18) }
 .box-proofs .box-title{ color:var(--slate) } .box-proofs{ border-inline-start:4px solid var(--slate) }
 .box-thread .box-title{ color:var(--moss) } .box-thread{ border-inline-start:4px solid var(--moss) }
 .box-authors .box-title{ color:var(--clay) } .box-authors{ border-inline-start:4px dashed var(--clay) }
+.box-key{ border:2px solid var(--clay); border-radius:6px; position:relative; padding-top:1.4rem }
+.box-key .box-title{ position:absolute; top:-1.05rem; inset-inline-start:1rem; margin:0; background:var(--sheet); padding:0 .45rem; line-height:1 }
+.box-key .key-r{ font-family:Georgia,'Times New Roman',serif; font-style:italic; font-weight:700; font-size:1.9rem; color:var(--clay) }
+.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
 
 .code-win{ margin:1.2rem 0; border:1px solid var(--rule); border-radius:4px; background:var(--code-bg); overflow:hidden }
 .code-bar{ display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.4rem .6rem; border-bottom:1px solid var(--rule); font-family:var(--f-label); letter-spacing:.05em; font-size:.88rem; color:var(--ink-2) }
