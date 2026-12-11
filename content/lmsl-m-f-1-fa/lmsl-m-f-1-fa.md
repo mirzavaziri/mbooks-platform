@@ -2939,16 +2939,16 @@ $\infty-\infty$ هم معنای مشخصی ندارد. سه آزمایش زیر 
 نمودارها و تصویرهای داستان این نسخه برای ام‌بوک از نو کشیده شده‌اند. تصویرهای دیگر از ویکی‌مدیا کامنز آمده‌اند و منبع و مجوز هر یک در زیر آمده است.
 
 - **اریک تمپل بل**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Eric_Temple_Bell_sketch_1931.png)، Carl Rudolph Gist (sketch, Caltech yearbook The Big T, 1931)، مالکیت عمومی
-- **فرانسوا آراگو**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Arago.jpg)، unknown (19th-century engraving)، مالکیت عمومی
+- **فرانسوا آراگو**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Arago.jpg)، مالکیت عمومی
 - **فیثاغورس**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Kapitolinischer_Pythagoras_adjusted.jpg)، photo: Galilea (de.wikipedia); Roman bust, Capitoline Museums، مالکیت عمومی
-- **گئورگ کانتور**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Georg_Cantor2.jpg)، unknown (photo, early 1900s)، مالکیت عمومی
-- **ریچارد ددکیند**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Dedekind.jpeg)، unknown (photo, c. 1870)، مالکیت عمومی
+- **گئورگ کانتور**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Georg_Cantor2.jpg)، مالکیت عمومی
+- **ریچارد ددکیند**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Dedekind.jpeg)، مالکیت عمومی
 - **افلاطون**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Plato_Pio-Clemetino_Inv305.jpg)، photo: Jastrow; Roman copy, Vatican Museums، مالکیت عمومی
-- **دیوید هیلبرت**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Hilbert.jpg)، unknown (photo, 1912)، مالکیت عمومی
-- **هنری پوانکاره**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Henri_Poincar%C3%A9-2.jpg)، unknown (photo)، مالکیت عمومی
-- **جان نپر**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:John_Napier.jpg)، unknown (painting, 1616); cropped، مالکیت عمومی
-- **لئوپولد کرونکر**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Leopold_Kronecker_1865.jpg)، unknown (photo, 1865)، مالکیت عمومی
-- **جورج بول**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:George_Boole_color.jpg)، unknown (c. 1864)، مالکیت عمومی
+- **دیوید هیلبرت**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Hilbert.jpg)، مالکیت عمومی
+- **هنری پوانکاره**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Henri_Poincar%C3%A9-2.jpg)، مالکیت عمومی
+- **جان نپر**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:John_Napier.jpg)، مالکیت عمومی
+- **لئوپولد کرونکر**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Leopold_Kronecker_1865.jpg)، مالکیت عمومی
+- **جورج بول**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:George_Boole_color.jpg)، مالکیت عمومی
 - **جان لیتلوود**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:John_Edensor_Littlewood_(The_Illustrated_London_News,_1905).png)، Stearn (photographer), The Illustrated London News, 24 June 1905، مالکیت عمومی
 - **ارسطو**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg)، photo: Jastrow; Roman copy after Lysippos, Palazzo Altemps، مالکیت عمومی
 - **پاول اردوش**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Erdos_budapest_fall_1992_(cropped).jpg)، Kmhkmh، CC BY 3.0
@@ -2956,7 +2956,7 @@ $\infty-\infty$ هم معنای مشخصی ندارد. سه آزمایش زیر 
 - **لئونارد اویلر**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Leonhard_Euler.jpg)، Jakob Emanuel Handmann (1753)، مالکیت عمومی
 - **نیلز آبل**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Niels_Henrik_Abel.jpg)، Johan Gørbitz (1826)، مالکیت عمومی
 - **توماس کارلایل**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Julia_Margaret_Cameron_-_Thomas_Carlyle_(1795_-_1881)_-_Google_Art_Project.jpg)، Julia Margaret Cameron (1867)، مالکیت عمومی
-- **تکه‌ای از اصول اقلیدس بر پاپیروس**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:P._Oxy._I_29.jpg)، unknown scribe; Penn Museum (OPenn scan)، مالکیت عمومی
+- **تکه‌ای از اصول اقلیدس بر پاپیروس**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:P._Oxy._I_29.jpg)، مالکیت عمومی
 - **تحریر اصول اقلیدس منسوب به خواجه نصیرالدین طوسی**: [ویکی‌مدیا کامنز](https://commons.wikimedia.org/wiki/File:Houghton_56-1235_-_Euclid,_Elements_(Arabic),_1594.jpg)، Houghton Library, Harvard، مالکیت عمومی
 
 # واژه‌نامه

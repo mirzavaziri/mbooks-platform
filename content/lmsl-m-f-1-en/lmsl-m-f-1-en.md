@@ -381,7 +381,7 @@ A number is [[divisible]] by 2 if its units digit is [[even]]. To see whether a 
 ⟦lm1-02-044⟧- Mr Gholipour says that when you know the answer, you must have known the reason. So the reason can't be very important.⟦/⟧
 
 ::: حاشیه-آزاد #m02-12
-It is easy to find a divisibility rule for any number. To do so, it is enough to know the divisibility rules for prime numbers. With the method explained here, you can find the divisibility rule for any [[prime number]] you like. In fact, we must find the remainders when the powers of 10 are divided by that prime number.
+It is easy to find a divisibility rule for any number. To do so, it is enough to know the divisibility rules for [[prime number|prime numbers]]. With the method explained here, you can find the divisibility rule for any prime number you like. In fact, we must find the [[remainder|remainders]] when the [[power (exponent)|powers]] of 10 are divided by that prime number.
 :::
 
 ⟦lm1-02-045⟧- Is he a mathematician?⟦/⟧
@@ -398,9 +398,9 @@ It is easy to find a divisibility rule for any number. To do so, it is enough to
 
 ⟦lm1-02-051⟧Fithi got up and said: I must bring out a few numbers as examples to tell you the reason. Let me see... where did I put those numbers?⟦/⟧
 
-⟦lm1-02-052⟧He opened his coat pocket and a great many numbers, big and small, spilled onto the floor. Nima was dripping with sweat. Only Negar could help him. Suddenly he felt how much he loved Negar. His room was full of all sorts of numbers; [[natural numbers]], fractions, decimals, positive and negative. Nima didn't know some of these numbers, of course. The only thing he could understand at that moment was that if Mum or Dad saw his room in that state, he was certain to get a proper punishment. In cases like this Negar would come and tidy the room. Whenever he invented something and made a mess of his room, it was Negar who rescued him. He really did love Negar very much.⟦/⟧
+⟦lm1-02-052⟧He opened his coat pocket and a great many numbers, big and small, spilled onto the floor. Nima was dripping with sweat. Only Negar could help him. Suddenly he felt how much he loved Negar. His room was full of all sorts of numbers; [[natural numbers]], fractions, [[decimal|decimals]], positive and negative. Nima didn't know some of these numbers, of course. The only thing he could understand at that moment was that if Mum or Dad saw his room in that state, he was certain to get a proper punishment. In cases like this Negar would come and tidy the room. Whenever he invented something and made a mess of his room, it was Negar who rescued him. He really did love Negar very much.⟦/⟧
 
-⟦lm1-02-053⟧Without paying any attention to the mess he had made for Nima, Fithi said: Aha! I've found it. This is a good number. Look. Look at this number 57234. See how meek it is. The poor little thing has been stuck in my pocket for ages. It never complains to me. I'm very fond of it. I write this number as $$57234=(5\times 10000)+(7\times 1000)+(2\times 100)+(3\times 10)+4$$ Now, on both sides of this equality, I put in place of each number the [[remainder]] of its division by 9. So the remainder of 57234 divided by 9 equals the remainder of the number $$(5\times 1)+(7\times 1)+(2\times 1)+(3\times 1)+4$$ divided by 9, because the remainders of 10, 100, 1000 and 10000 divided by 9 are 1.⟦/⟧
+⟦lm1-02-053⟧Without paying any attention to the mess he had made for Nima, Fithi said: Aha! I've found it. This is a good number. Look. Look at this number 57234. See how meek it is. The poor little thing has been stuck in my pocket for ages. It never complains to me. I'm very fond of it. I write this number as $$57234=(5\times 10000)+(7\times 1000)+(2\times 100)+(3\times 10)+4$$ Now, on both sides of this equality, I put in place of each number the remainder of its division by 9. So the remainder of 57234 divided by 9 equals the remainder of the number $$(5\times 1)+(7\times 1)+(2\times 1)+(3\times 1)+4$$ divided by 9, because the remainders of 10, 100, 1000 and 10000 divided by 9 are 1.⟦/⟧
 
 ⟦lm1-02-054⟧Nima said happily: And this number is just the sum of the digits of 57234. How interesting! When you know the reason for something, you understand it much better.⟦/⟧
 
@@ -521,13 +521,13 @@ The German mathematician was born in 1845. He is known as the inventor of set th
 
 ⟦lm1-03-007⟧- I don't understand what you mean.⟦/⟧
 
-⟦lm1-03-008⟧- Look. When we put a few things together in one group, we say we have made a set. Like the set of the people in our family, which has four ⟦ix-10⟧⟦/⟧*members*⟦fn⟧fa: عضو⟦/fn⟧; me, you, Mum and Dad.⟦/⟧
+⟦lm1-03-008⟧- Look. When we put a few things together in one group, we say we have made a set. Like the set of the people in our family, which has four ⟦ix-10⟧⟦/⟧*[[member, element|members]]*⟦fn⟧fa: عضو⟦/fn⟧; me, you, Mum and Dad.⟦/⟧
 
 ⟦lm1-03-009⟧Nima muttered: Or maybe five members...⟦/⟧
 
 ⟦lm1-03-010⟧- Did you say something, Nima? Are you talking to yourself?⟦/⟧
 
-⟦lm1-03-011⟧- No... I meant that another [[member, element|member]] might be added to the set of our family. Isn't that possible?⟦/⟧
+⟦lm1-03-011⟧- No... I meant that another member might be added to the set of our family. Isn't that possible?⟦/⟧
 
 ⟦lm1-03-012⟧- Like a baby brother, or...⟦/⟧
 
@@ -643,7 +643,7 @@ Geometry is a branch of mathematics that deals with questions such as size, shap
 
 ⟦lm1-04-006⟧Fithi's suggestion was to decorate their flower bed so that it would be geometrically beautiful, and so that the look of the flower bed would also help them understand their lessons better. Negar was so delighted with Fithi's suggestion that she couldn't help letting out one of her ear-splitting shrieks. That wasn't good for the old man at all. He wasn't used to this way of showing happiness at all.⟦/⟧
 
-⟦lm1-04-007⟧The old man's method was this: using wooden fences, he made a ⟦ix-12⟧⟦/⟧*rectangle*⟦fn⟧fa: مستطیل⟦/fn⟧ 3 metres wide and 4 metres long inside the flower bed. Then, at the midpoint of the upper width of the rectangle, he planted a flower that had exactly 36 buds. Now it was time to make a path for moving through the flower bed. He did this very carefully. It took him about an hour. The flowers he had planted in the bed each had a number of buds. No two flowers had the same number of buds, and the last flower he planted had only one bud. Negar looked at the flowers and counted the buds on each one: “1, 2, 3, 4, 6, 9, 12, 18 and 36.” Then she paused a little and said: How interesting! The ⟦ix-13⟧⟦/⟧*divisors*⟦fn⟧fa: مقسوم‌علیه⟦/fn⟧ of 36 are all here. But why have you planted them in such a strange way?⟦/⟧
+⟦lm1-04-007⟧The old man's method was this: using wooden fences, he made a ⟦ix-12⟧⟦/⟧*rectangle*⟦fn⟧fa: مستطیل⟦/fn⟧ 3 metres wide and 4 metres long inside the flower bed. Then, at the midpoint of the upper width of the rectangle, he planted a flower that had exactly 36 buds. Now it was time to make a path for moving through the flower bed. He did this very carefully. It took him about an hour. The flowers he had planted in the bed each had a number of buds. No two flowers had the same number of buds, and the last flower he planted had only one bud. Negar looked at the flowers and counted the buds on each one: “1, 2, 3, 4, 6, 9, 12, 18 and 36.” Then she paused a little and said: How interesting! The ⟦ix-13⟧⟦/⟧*[[divisor|divisors]]*⟦fn⟧fa: مقسوم‌علیه⟦/fn⟧ of 36 are all here. But why have you planted them in such a strange way?⟦/⟧
 
 ::: حاشیه-آزاد #m04-19
 In abstract algebra a figure like this is called a lattice. Such figures are used to show the subgroups of a group.
@@ -764,7 +764,7 @@ Ancient Greek mathematics begins around the sixth century BC with the work of **
 
 ⟦lm1-05-024⟧- Like 2, 3, 5, 7, 11, 13, 17, 19.⟦/⟧
 
-⟦lm1-05-025⟧- Well done! In mathematics these numbers are called ⟦ix-15⟧⟦/⟧*prime numbers*⟦fn⟧fa: عدد اول⟦/fn⟧.⟦/⟧
+⟦lm1-05-025⟧- Well done! In mathematics these numbers are called ⟦ix-15⟧⟦/⟧*[[prime number|prime numbers]]*⟦fn⟧fa: عدد اول⟦/fn⟧.⟦/⟧
 
 ::: حاشیه-آزاد #m05-23
 *A physicist was asked: “Is the conjecture that all odd numbers greater than 1 are prime true?” He answered: Yes. 3 is prime. 5 is prime. 7 is prime. 9 is an experimental error. 11 is prime. 13 is prime...* ☺
@@ -784,7 +784,7 @@ Ancient Greek mathematics begins around the sixth century BC with the work of **
 
 ⟦lm1-05-032⟧Nima nodded thoughtfully and said: We have to find a number that has at least 3 divisors; that is, it mustn't be prime.⟦/⟧
 
-⟦lm1-05-033⟧If they first chose a number with at least 3 divisors, then they could not choose the number just before it, because the only case in which a number can be a divisor of the number after it is the numbers 1 and 2. And since 2 is a [[prime number]], they weren't allowed to choose 2 as their first choice. The problem this caused was that, this way, the three of them couldn't sit next to one another. But in the end Negar managed to find a way for them to be as close as possible. Negar said: We'd better find a number that has exactly 3 divisors; like 9. The divisors of 9 are 1, 3 and 9. But if we choose 9, we'll have to sit very far apart, and that's no fun at all. We wanted to come to the cinema together and watch the film together. So we'd better choose as small a number as we can. The first number that has 3 divisors is 4. The divisors of 4 are 1, 2 and 4. So first we buy the ticket for seat number 4, and then numbers 1 and 2. That way two of us sit next to each other, and the third is one seat away from those two.⟦/⟧
+⟦lm1-05-033⟧If they first chose a number with at least 3 divisors, then they could not choose the number just before it, because the only case in which a number can be a divisor of the number after it is the numbers 1 and 2. And since 2 is a prime number, they weren't allowed to choose 2 as their first choice. The problem this caused was that, this way, the three of them couldn't sit next to one another. But in the end Negar managed to find a way for them to be as close as possible. Negar said: We'd better find a number that has exactly 3 divisors; like 9. The divisors of 9 are 1, 3 and 9. But if we choose 9, we'll have to sit very far apart, and that's no fun at all. We wanted to come to the cinema together and watch the film together. So we'd better choose as small a number as we can. The first number that has 3 divisors is 4. The divisors of 4 are 1, 2 and 4. So first we buy the ticket for seat number 4, and then numbers 1 and 2. That way two of us sit next to each other, and the third is one seat away from those two.⟦/⟧
 
 ::: حاشیه-آزاد #m05-24
 If 4 people were going to the cinema, which seat number would be best for them to buy the first ticket for? (Hints and answer: @q05-1)
@@ -842,7 +842,7 @@ Just at the moment when the film had reached its most exciting point and everyon
 
 ⟦lm1-06-006⟧Although he was still frightened, the old man tried to lean back in his seat and watch the rest of the film.⟦/⟧
 
-⟦lm1-06-007⟧Nima, who was not paying the slightest attention to the film, spent the whole time finding prime numbers in his head. This business of prime numbers fascinated him. He wanted to identify all the prime numbers less than 100, but without pen and paper, doing it only in his head, it seemed very hard. First of all he noticed that the only ⟦ix-17⟧⟦/⟧*even*⟦fn⟧fa: زوج⟦/fn⟧ [[prime number]] is 2, because all the other even numbers, apart from themselves and 1, also have 2 as a [[divisor]], so they cannot be prime. So, right at the start, the even numbers other than 2 were removed from his search. In the same way he could conclude that the only prime number that is a [[multiple]] of 3 is 3 itself, because all the other numbers that are multiples of 3, apart from themselves and 1, also have 3 as a divisor.⟦/⟧
+⟦lm1-06-007⟧Nima, who was not paying the slightest attention to the film, spent the whole time finding [[prime number|prime numbers]] in his head. This business of prime numbers fascinated him. He wanted to identify all the prime numbers less than 100, but without pen and paper, doing it only in his head, it seemed very hard. First of all he noticed that the only ⟦ix-17⟧⟦/⟧*even*⟦fn⟧fa: زوج⟦/fn⟧ prime number is 2, because all the other even numbers, apart from themselves and 1, also have 2 as a [[divisor]], so they cannot be prime. So, right at the start, the even numbers other than 2 were removed from his search. In the same way he could conclude that the only prime number that is a [[multiple]] of 3 is 3 itself, because all the other numbers that are multiples of 3, apart from themselves and 1, also have 3 as a divisor.⟦/⟧
 
 ::: حاشیه-شخص #m06-26
 نام: Plato
@@ -948,7 +948,7 @@ A German mathematician, born in 1862; he died in 1943. He holds that: **Mathemat
 
 ⟦lm1-07-015⟧Nima went down to the storeroom more than before, and Negar went with him. They had told Mum that they could study better in the storeroom. In fact, being with Grandpa made them keener to learn. He knew all sorts of ways of teaching maths, and Negar and Nima found every one of them fascinating. But Mum had realised that something fishy was going on. Several times she had decided to go and listen behind the storeroom door to find out what they were up to, but Dad had stopped her. Dad said it was a good thing they weren’t setting things on fire. You don’t know what we used to get up to when we were children. Everyone suffered because of us.⟦/⟧
 
-⟦lm1-07-016⟧That day Fithi wanted to teach the two of them about divisors through a game. He took a sheet of paper from Nima and, in beautiful handwriting, wrote the following two sets on it: $$\begin{eqnarray*}\mbox{The set of divisors of the number 30}&=&\{1,2,3,5,6,10,15,30\}\\ \mbox{The set of divisors of the number 105}&=&\{1,3,5,7,15,21,35,105\}\end{eqnarray*}$$ Then he explained: These sets are very interesting. You can learn a great many things from them. For example, what we learn from the first [[set]] is that 30 is [[divisible]] by 2, 3 and 5. If we divide 30 by 2 we get 15, and if we divide 15 by 3 we get 5. So the [[decomposition (prime factorisation)|decomposition]] of 30 is $30=2\times3\times5$. Now, the other divisors of 30 are obtained by multiplying two of these three numbers together. If we multiply 2 and 3 we get 6, by multiplying 2 and 5 we get 10, and by multiplying 3 and 5 we get 15. Well, it is obvious that I must also write 1 and 30 itself. In the same way, from the second set we learn that the decomposition of 105 is $105=3\times5\times7$. Another important thing is the divisors that appear in both of these sets. These numbers are 1, 3, 5 and 15. We call these numbers the common divisors of 30 and 105. ⟦ix-19⟧⟦/⟧*The greatest common [[divisor]]*⟦fn⟧fa: بزرگ‌ترین مقسوم‌علیه مشترک⟦/fn⟧ of these two numbers, that is 15, is also very important to us. To show this, we write $30\sqcap105=15$ and read it as *the [[greatest common divisor]] of the two numbers 30 and 105 is 15*.⟦/⟧
+⟦lm1-07-016⟧That day Fithi wanted to teach the two of them about [[divisor|divisors]] through a game. He took a sheet of paper from Nima and, in beautiful handwriting, wrote the following two [[set|sets]] on it: $$\begin{eqnarray*}\mbox{The set of divisors of the number 30}&=&\{1,2,3,5,6,10,15,30\}\\ \mbox{The set of divisors of the number 105}&=&\{1,3,5,7,15,21,35,105\}\end{eqnarray*}$$ Then he explained: These sets are very interesting. You can learn a great many things from them. For example, what we learn from the first set is that 30 is [[divisible]] by 2, 3 and 5. If we divide 30 by 2 we get 15, and if we divide 15 by 3 we get 5. So the [[decomposition (prime factorisation)|decomposition]] of 30 is $30=2\times3\times5$. Now, the other divisors of 30 are obtained by multiplying two of these three numbers together. If we multiply 2 and 3 we get 6, by multiplying 2 and 5 we get 10, and by multiplying 3 and 5 we get 15. Well, it is obvious that I must also write 1 and 30 itself. In the same way, from the second set we learn that the decomposition of 105 is $105=3\times5\times7$. Another important thing is the divisors that appear in both of these sets. These numbers are 1, 3, 5 and 15. We call these numbers the common divisors of 30 and 105. ⟦ix-19⟧⟦/⟧*The [[greatest common divisor]]*⟦fn⟧fa: بزرگ‌ترین مقسوم‌علیه مشترک⟦/fn⟧ of these two numbers, that is 15, is also very important to us. To show this, we write $30\sqcap105=15$ and read it as *the greatest common divisor of the two numbers 30 and 105 is 15*.⟦/⟧
 
 ::: حاشیه-آزاد #m07-30
 Can you find a formula for the greatest common divisor of two numbers, based on their decompositions? Do you have a reason why your formula is correct? (Hints and answer: @q07-1)
@@ -1048,7 +1048,7 @@ What happens if, on your turn, the smaller pile has 1 stone? If the smaller pile
 
 ⟦lm1-08-002⟧Dad smiled and said: You’re imagining things, woman. What would a strange man be doing in the storeroom? They’re doing their studying. When I was a child, I always wanted a cosy little place of my own too.⟦/⟧
 
-⟦lm1-08-003⟧- I agree they’re not doing anything dangerous. Yesterday, when I heard them talking, they were talking about their lessons too: divisors and that sort of thing. But I’ve got a bad feeling. What if they’ve made friends with someone? You can’t trust anyone these days.⟦/⟧
+⟦lm1-08-003⟧- I agree they’re not doing anything dangerous. Yesterday, when I heard them talking, they were talking about their lessons too: [[divisor|divisors]] and that sort of thing. But I’ve got a bad feeling. What if they’ve made friends with someone? You can’t trust anyone these days.⟦/⟧
 
 ⟦lm1-08-004⟧- Maybe it was their teacher. Say Nima asked his teacher to come round to help him with something he was stuck on.⟦/⟧
 
@@ -1230,10 +1230,10 @@ So on day 24 all four get better together, there is nobody ill left to visit, an
 Letters usually begin with a greeting, or something like it. A clever person can crack the code of letters.
 :::
 
-⟦lm1-09-001⟧Negar was pleased that she had been able to solve the problem of Dad’s colleagues’ illness by using a mathematical idea. She wrote down the multiples of each number and looked to find the common multiples. In fact, she took the first common [[multiple]], that is, ⟦ix-20⟧⟦/⟧*the [[least common multiple]]*⟦fn⟧fa: کوچک‌ترین مضرب مشترک⟦/fn⟧. On the one hand she was pleased that she had been able to solve the problem without Fithi’s help, and on the other hand she was sad that Fithi had left the house. It was now almost a week since they had had any news of Fithi.⟦/⟧
+⟦lm1-09-001⟧Negar was pleased that she had been able to solve the problem of Dad’s colleagues’ illness by using a mathematical idea. She wrote down the [[multiple|multiples]] of each number and looked to find the common multiples. In fact, she took the first common multiple, that is, ⟦ix-20⟧⟦/⟧*the [[least common multiple]]*⟦fn⟧fa: کوچک‌ترین مضرب مشترک⟦/fn⟧. On the one hand she was pleased that she had been able to solve the problem without Fithi’s help, and on the other hand she was sad that Fithi had left the house. It was now almost a week since they had had any news of Fithi.⟦/⟧
 
 ::: حاشیه-آزاد #m09-36
-Can you find a formula for the least common multiple of two numbers, based on their decompositions? Do you have a reason why your formula is correct? (Hints and answer: @q09-1)
+Can you find a formula for the least common multiple of two numbers, based on their [[decomposition (prime factorisation)|decompositions]]? Do you have a reason why your formula is correct? (Hints and answer: @q09-1)
 :::
 
 ⟦lm1-09-002⟧That day Negar was in her room, studying. Ever since Fithi had left, she no longer felt like going to the storeroom. Mum had noticed this too and was rather pleased. Still, the question of why they went to the storeroom remained unsolved for Mum.⟦/⟧
@@ -1294,7 +1294,7 @@ A famous French mathematician, physicist and philosopher of science, born in 185
 
 ⟦lm1-09-027⟧- What machine is this, Nima? Have you just built it?⟦/⟧
 
-⟦lm1-09-028⟧Nima, who was very pleased by Negar’s question, said: Wait and I’ll explain it to you. This is my new invention for teaching ⟦ix-21⟧⟦/⟧*powers*⟦fn⟧fa: توان⟦/fn⟧, or ⟦ix-22⟧⟦/⟧*exponents*⟦fn⟧fa: نما⟦/fn⟧. Look. This machine has different switches, which are numbered. As you go from top to bottom, the first switch is number 1, and so on; I’ve given it 10 switches altogether. Each switch can be in two positions: right and left. If you flip a switch to the right, a red lamp lights up, and if you flip it to the left, a green one. So I’ve also got 10 red lamps and 10 green lamps. Now look at just the first three switches. I put the first one to the right, the second to the right as well, and the third to the left. So the lamps that light up are red, red and green. How many positions do you think we have with two switches?⟦/⟧
+⟦lm1-09-028⟧Nima, who was very pleased by Negar’s question, said: Wait and I’ll explain it to you. This is my new invention for teaching ⟦ix-21⟧⟦/⟧*[[power (exponent)|powers]]*⟦fn⟧fa: توان⟦/fn⟧, or ⟦ix-22⟧⟦/⟧*exponents*⟦fn⟧fa: نما⟦/fn⟧. Look. This machine has different switches, which are numbered. As you go from top to bottom, the first switch is number 1, and so on; I’ve given it 10 switches altogether. Each switch can be in two positions: right and left. If you flip a switch to the right, a red lamp lights up, and if you flip it to the left, a green one. So I’ve also got 10 red lamps and 10 green lamps. Now look at just the first three switches. I put the first one to the right, the second to the right as well, and the third to the left. So the lamps that light up are red, red and green. How many positions do you think we have with two switches?⟦/⟧
 
 ::: حاشیه-شخص #m09-38
 نام: John Napier
@@ -1314,15 +1314,15 @@ A famous Scottish mathematician, physicist and astronomer, born in 1550; he died
 
 ⟦lm1-09-034⟧- What?⟦/⟧
 
-⟦lm1-09-035⟧- If you remember, at the cinema I asked Fithi about the number of divisors of a number.⟦/⟧
+⟦lm1-09-035⟧- If you remember, at the cinema I asked Fithi about the number of [[divisor|divisors]] of a number.⟦/⟧
 
 ⟦lm1-09-036⟧- I don’t remember. I was absorbed in the film, and in Fithi showing us up, of course. Oh, how I miss the old man! The funny things he used to do. Poor thing. Who knows where he is now. Well, what did you learn?⟦/⟧
 
-⟦lm1-09-037⟧- Look. We can write the decompositions of numbers in a better way. For example, the [[decomposition (prime factorisation)|decomposition]] of 60 is $60=2\times2\times3\times5$, but it can also be written as $60=2^2\times3^1\times5^1$.⟦/⟧
+⟦lm1-09-037⟧- Look. We can write the decompositions of numbers in a better way. For example, the decomposition of 60 is $60=2\times2\times3\times5$, but it can also be written as $60=2^2\times3^1\times5^1$.⟦/⟧
 
 ⟦lm1-09-038⟧- Well, what’s the use of doing that?⟦/⟧
 
-⟦lm1-09-039⟧- The use is that now the number of divisors is very easy to find. We add one to each [[power (exponent)|power]] and multiply them together.⟦/⟧
+⟦lm1-09-039⟧- The use is that now the number of divisors is very easy to find. We add one to each power and multiply them together.⟦/⟧
 
 ⟦lm1-09-040⟧- What does that mean?⟦/⟧
 
@@ -1454,7 +1454,7 @@ A slice for me and a sector for you. Clever is the one who can count 5 crows on 
 
 ⟦lm1-10-001⟧Dad was getting very tired in those days, and so Negar and Nima decided to do something to cheer him up. They knew that all Dad’s hard work was so that they would have more income and could go on a good trip in the summer. Dad very much wanted to be able to take the family to Cyprus; he still had not understood that Greece is very different from Cyprus, or why Nima and Negar had chosen Greece.⟦/⟧
 
-⟦lm1-10-002⟧Dad’s birthday had arrived, and the best thing to do was to invite Dad’s old friends to his birthday party. They knew this would make Dad very happy. Finding the old friends was not so hard. They were all members of the university alumni association, and their addresses and telephone numbers were kept at the association. From among the old friends, Negar and Nima had chosen 12 who were closest to him. Together with themselves, there were 16 people in all, and a suitable birthday cake had to be ordered. Mum had already done that.⟦/⟧
+⟦lm1-10-002⟧Dad’s birthday had arrived, and the best thing to do was to invite Dad’s old friends to his birthday party. They knew this would make Dad very happy. Finding the old friends was not so hard. They were all [[member, element|members]] of the university alumni association, and their addresses and telephone numbers were kept at the association. From among the old friends, Negar and Nima had chosen 12 who were closest to him. Together with themselves, there were 16 people in all, and a suitable birthday cake had to be ordered. Mum had already done that.⟦/⟧
 
 ::: حاشیه-آزاد #m10-41
 If we want to divide a birthday cake into 16 pieces, not necessarily equal, what is the smallest number of cuts we need? (Hints and answer: @q10-1)
@@ -1473,7 +1473,7 @@ If we want to divide a birthday cake into 16 pieces, not necessarily equal, what
 ⟦lm1-10-008⟧The guests kept arriving one after another. Many of them did not know one another, and Dad did not [[even]] remember some of them. It had been years since they had seen each other, and their faces had changed a lot. Mind you, Dad did not have a bad memory, and with one introduction he remembered everything. Especially as Negar and Nima had tried to choose people whose names they had heard from Dad most often and who seemed closest to him.⟦/⟧
 
 ::: حاشیه-آزاد #m10-42
-The ancient Egyptians knew about fractions. But they had only devised symbols for fractions with numerator 1. So when they came across a [[fraction]] whose numerator was not 1, they wrote it as the sum of several fractions with numerator 1. The fractions they used, however, had to have different denominators. For example, instead of $\frac7{12}$ they would write $\frac13+\frac14$.
+The ancient Egyptians knew about [[fraction|fractions]]. But they had only devised symbols for fractions with numerator 1. So when they came across a fraction whose numerator was not 1, they wrote it as the sum of several fractions with numerator 1. The fractions they used, however, had to have different [[denominator|denominators]]. For example, instead of $\frac7{12}$ they would write $\frac13+\frac14$.
 :::
 
 ⟦lm1-10-009⟧When all the guests had arrived and it was time to cut the cake, Nima said: “There are 16 of us...” Dad interrupted him and said: 17, my boy!⟦/⟧
@@ -1510,7 +1510,7 @@ The ancient Egyptians knew about fractions. But they had only devised symbols fo
 
 ⟦lm1-10-023⟧Everyone burst out laughing. Everybody had an opinion about numbers. One said: “If we just had these numbers one and two, three and four, that would be enough, and we wouldn’t need any other numbers. How much do we earn, anyway, that we should want to use a number like $\pi$ for our affairs? Even these are more than we need.” Another replied with a thoughtful look: But Nima is right. Every number there is in the world already existed, and mankind has only discovered them. It was a great discovery, of course. After all, we need fractions too.⟦/⟧
 
-⟦lm1-10-024⟧One of the guests, who seemed older than the rest, said: But just think about it. These fractions and ⟦ix-24⟧⟦/⟧*mixed numbers*⟦fn⟧fa: مخلوط⟦/fn⟧ and who knows what other weird and wonderful numbers we have, have caused a whole lot of trouble. First we have to learn the numbers themselves, then how to add, subtract, multiply and divide them. Do you remember the torment these very numbers put us through at school? We wanted to add the ⟦ix-25⟧⟦/⟧*numerators*⟦fn⟧fa: صورت⟦/fn⟧ together and the ⟦ix-26⟧⟦/⟧*denominators*⟦fn⟧fa: مخرج⟦/fn⟧ together, but our teacher insisted that we had to find a common [[denominator]].⟦/⟧
+⟦lm1-10-024⟧One of the guests, who seemed older than the rest, said: But just think about it. These fractions and ⟦ix-24⟧⟦/⟧*mixed numbers*⟦fn⟧fa: مخلوط⟦/fn⟧ and who knows what other weird and wonderful numbers we have, have caused a whole lot of trouble. First we have to learn the numbers themselves, then how to add, subtract, multiply and divide them. Do you remember the torment these very numbers put us through at school? We wanted to add the ⟦ix-25⟧⟦/⟧*numerators*⟦fn⟧fa: صورت⟦/fn⟧ together and the ⟦ix-26⟧⟦/⟧*denominators*⟦fn⟧fa: مخرج⟦/fn⟧ together, but our teacher insisted that we had to find a common denominator.⟦/⟧
 
 ⟦lm1-10-025⟧Negar said: But a common denominator isn’t anything hard. If you’ve learnt the least common [[multiple]] properly, you won’t have any problem finding a common denominator.⟦/⟧
 
@@ -1591,10 +1591,10 @@ If you are also allowed to cut the cake horizontally or at a slant, 6 flat cuts 
 Perhaps the reason is that we have 10 fingers, my girl. Imagine if we had only one hand, or two hands with two fingers on one and three on the other: then decimals would be no use at all.
 :::
 
-⟦lm1-11-001⟧The question of numbers that had come up at the party had caught Negar's attention. She was very keen to know more about how numbers came about and how they took shape. Above all, she wanted to look at the question historically. How had people realised that they needed to bring new numbers into their lives? Couldn't we have lived without fractions? She knew that if Fithi were there, he could have explained it all to them very well. Of course, Fithi's knowledge of mathematics went back only about two thousand five hundred years, but [[even]] that would have been enough for Negar. It seemed that the history of numbers went back much, much further than two thousand five hundred years.⟦/⟧
+⟦lm1-11-001⟧The question of numbers that had come up at the party had caught Negar's attention. She was very keen to know more about how numbers came about and how they took shape. Above all, she wanted to look at the question historically. How had people realised that they needed to bring new numbers into their lives? Couldn't we have lived without [[fraction|fractions]]? She knew that if Fithi were there, he could have explained it all to them very well. Of course, Fithi's knowledge of mathematics went back only about two thousand five hundred years, but [[even]] that would have been enough for Negar. It seemed that the history of numbers went back much, much further than two thousand five hundred years.⟦/⟧
 
 ::: حاشیه-آزاد #m11-45
-The Hindu–Arabic numeral system uses powers of 10 with place value, but the Roman numeral system uses the numbers 1, 10, 100, 1000 and 5, 50, 500 and so on, and the order in which the symbols are written determines the value of the number.
+The Hindu–Arabic numeral system uses [[power (exponent)|powers]] of 10 with place value, but the Roman numeral system uses the numbers 1, 10, 100, 1000 and 5, 50, 500 and so on, and the order in which the symbols are written determines the value of the number.
 :::
 
 ⟦lm1-11-002⟧Negar shared the matter with Nima.⟦/⟧
@@ -1689,7 +1689,7 @@ An English mathematician and philosopher, born in 1815 in England, died in 1864.
 
 ⟦lm1-11-039⟧Nima said: Yes. Grandpa built this set in the storeroom out of my things...⟦/⟧
 
-⟦lm1-11-040⟧The professor looked at Nima in surprise. He wanted to ask who Grandpa was, but luckily he decided not to. He went on: At first, number systems were not base ten, or ⟦ix-28⟧⟦/⟧*decimal*⟦fn⟧fa: اعشاری⟦/fn⟧; bases of 20 and 60 were used too, and traces of them still remain in some languages. In most languages the names of numbers repeat after 10; that is, 11, 12 and so on are made by combining ten with the digits before it.⟦/⟧
+⟦lm1-11-040⟧The professor looked at Nima in surprise. He wanted to ask who Grandpa was, but luckily he decided not to. He went on: At first, [[number system|number systems]] were not base ten, or ⟦ix-28⟧⟦/⟧*decimal*⟦fn⟧fa: اعشاری⟦/fn⟧; bases of 20 and 60 were used too, and traces of them still remain in some languages. In most languages the names of numbers repeat after 10; that is, 11, 12 and so on are made by combining ten with the digits before it.⟦/⟧
 
 ⟦lm1-11-041⟧- But why 10?⟦/⟧
 
@@ -2257,7 +2257,7 @@ Sentences stated in the form if “A” then “B” are called conditional sent
 When we divide one natural number by another natural number, the first number is called the *dividend* and the second the divisor. Every division has a *quotient* and a *remainder*; the remainder is a whole number that can range from 0 up to one less than the divisor. The *[[Euclidean algorithm]]* is a method by which, through successive divisions, we can find the [[greatest common divisor]] of two numbers.
 :::
 
-⟦lm1-16-016⟧Euclid muttered in surprise: “⟦ix-54⟧⟦/⟧*Euclidean algorithm*⟦fn⟧fa: الگوریتم اقلیدسی⟦/fn⟧? What does the word algorithm mean?” So he had to search for this word on the internet as well. He found out that when a task is done by repeating an operation, people say it is done by this algorithm. For example, to work out the average of several marks, we must add the first mark to the second, then add the result to the third, and keep repeating this until we have the total of all the marks, and at the end we must divide the total by the number of marks. Only when he understood what algorithm meant did he remember that he had described the method of finding the greatest common divisor in his book called the ⟦ix-55⟧⟦/⟧*Elements*⟦fn⟧fa: اصول⟦/fn⟧.⟦/⟧
+⟦lm1-16-016⟧Euclid muttered in surprise: “⟦ix-54⟧⟦/⟧*Euclidean algorithm*⟦fn⟧fa: الگوریتم اقلیدسی⟦/fn⟧? What does the word algorithm mean?” So he had to search for this word on the internet as well. He found out that when a task is done by repeating an operation, people say it is done by this algorithm. For example, to work out the average of several marks, we must add the first mark to the second, then add the result to the third, and keep repeating this until we have the total of all the marks, and at the end we must divide the total by the number of marks. Only when he understood what algorithm meant did he remember that he had described the method of finding the greatest common divisor in his book called the ⟦ix-55⟧⟦/⟧*[[member, element|Elements]]*⟦fn⟧fa: اصول⟦/fn⟧.⟦/⟧
 
 ::: حاشیه-تاریخی #m16-67
 ⟦img:Elements-v1⟧
@@ -2392,7 +2392,7 @@ What properties does the system of [[integers]] have that the system of [[natura
 
 ⟦lm1-18-006⟧- Oh. Yes. A stool. That is a very important matter. In mathematics, too, we pay a lot of attention to this matter. Of course, the number of legs may not be four. I've recently become interested in the work of my friend Euclid. He has built a geometry that stands on five legs.⟦/⟧
 
-⟦lm1-18-007⟧Ostad Javad said: “Five is one too many. Unless we want to add an extra leg just for looks.” Fithi replied: No. It really is needed. It has been proved that none of those legs is superfluous. We call those legs *axioms*. When no leg is superfluous, we say that our ⟦ix-58⟧⟦/⟧*system*⟦fn⟧fa: دستگاه⟦/fn⟧ is ⟦ix-59⟧⟦/⟧*independent*⟦fn⟧fa: مستقل⟦/fn⟧.⟦/⟧
+⟦lm1-18-007⟧Ostad Javad said: “Five is one too many. Unless we want to add an extra leg just for looks.” Fithi replied: No. It really is needed. It has been proved that none of those legs is superfluous. We call those legs *[[axiom|axioms]]*. When no leg is superfluous, we say that our ⟦ix-58⟧⟦/⟧*system*⟦fn⟧fa: دستگاه⟦/fn⟧ is ⟦ix-59⟧⟦/⟧*independent*⟦fn⟧fa: مستقل⟦/fn⟧.⟦/⟧
 
 ⟦lm1-18-008⟧Reaching for Fithi's suitcase, Ostad Javad said: Let me help you. You must be tired.⟦/⟧
 
@@ -2534,7 +2534,7 @@ Multiplication has five similar properties. For multiplication, the number $1$ p
 As Ostad Javad was tightening the screws, panting, he said: God curse the wicked devil! Nima knew all about it. Why hasn't he said anything?
 :::
 
-⟦lm1-19-001⟧The next morning, when Fithi woke up for breakfast, he saw that Ostad Javad had gone. Apparently he had had to leave the guesthouse very early. Fithi had his breakfast too and got ready to go to the school to give his talk. He meant to talk to the children about *the theory of groups and fields*. Fithi believed that we should not be afraid of talking about big things with small children. The idea that children don't understand things and that we shouldn't tell them certain things is not really right. In fact his view was that when we teach someone something, we must do it in depth. In this way children's vocabulary gradually grows, and they can talk about big things too.⟦/⟧
+⟦lm1-19-001⟧The next morning, when Fithi woke up for breakfast, he saw that Ostad Javad had gone. Apparently he had had to leave the guesthouse very early. Fithi had his breakfast too and got ready to go to the school to give his talk. He meant to talk to the children about *the theory of groups and [[field|fields]]*. Fithi believed that we should not be afraid of talking about big things with small children. The idea that children don't understand things and that we shouldn't tell them certain things is not really right. In fact his view was that when we teach someone something, we must do it in depth. In this way children's vocabulary gradually grows, and they can talk about big things too.⟦/⟧
 
 ::: حاشیه-تاریخی #m19-75
 ⟦img:Cube-v1⟧
@@ -2543,7 +2543,7 @@ The Rubik's Cube puzzle, invented in 1974 by the Hungarian sculptor and architec
 
 ⟦lm1-19-002⟧On the other hand, he believed that making a discussion complicated cannot help children learn. Teaching something in depth is very different from talking in a complicated way. Learning mathematics is just like learning a language. When a small child is in a setting where grown-ups talk to each other, he gets the chance to become familiar with words. At first he may not know the meaning of the words he hears, but this very thing gradually gets his ear used to the words, and in fact the first steps in learning a language are exactly this: placing the child in a setting full of all kinds of words.⟦/⟧
 
-⟦lm1-19-003⟧Fithi knew that the children who would be at his talk that day were familiar with [[natural numbers]], whole numbers, [[integers]], [[rational numbers]] and decimals, and he knew that they knew how to add, subtract, multiply and divide such numbers. Well. That was enough to get to know number systems. He meant to talk to the children about the 11 important properties of the system of [[real numbers]], and he was sure they would become interested in this subject.⟦/⟧
+⟦lm1-19-003⟧Fithi knew that the children who would be at his talk that day were familiar with [[natural numbers]], whole numbers, [[integers]], [[rational numbers]] and [[decimal|decimals]], and he knew that they knew how to add, subtract, multiply and divide such numbers. Well. That was enough to get to know [[number system|number systems]]. He meant to talk to the children about the 11 important properties of the system of [[real numbers]], and he was sure they would become interested in this subject.⟦/⟧
 
 ⟦lm1-19-004⟧- Hello, children. I've come here today to talk about numbers and the four basic operations...⟦/⟧
 
@@ -2571,10 +2571,10 @@ Can you come up with a trick for winning this game? (Hints and answer: @q19-1)
 
 ⟦lm1-19-014⟧- By the way, you were going to tell me about those 11 properties.⟦/⟧
 
-⟦lm1-19-015⟧- As it happens, that was the subject of my talk at the school. It's not too late now. I'll tell you sometime. I'd have liked to talk about conic sections too, but there wasn't time.⟦/⟧
+⟦lm1-19-015⟧- As it happens, that was the subject of my talk at the school. It's not too late now. I'll tell you sometime. I'd have liked to talk about [[conic section|conic sections]] too, but there wasn't time.⟦/⟧
 
 ::: حاشیه-آزاد #m19-77
-Do you know any [[conic section]] other than the [[circle]] and the [[ellipse]]? (Hints and answer: @q19-2)
+Do you know any conic section other than the [[circle]] and the [[ellipse]]? (Hints and answer: @q19-2)
 :::
 
 ⟦lm1-19-016⟧- Then hold the end of this railing so that I can put it in its place. This job needs a great deal of precision. We have to put them all in place at the same time and be careful they don't fall down.⟦/⟧
