@@ -4,9 +4,9 @@
 
 *Learning Mathematics as a Second Language* is a series of mathematical story-books for pupils of middle school (in Persian *dowre-ye rahnamayi*, the three school years after primary school; the letter M in the name of each volume stands for it). The plan was three volumes for every school year: one for the first term, one for the second term, and a summer volume telling the story of a journey into history, for instance to Egypt or Greece. Three volumes of this plan were written:
 
-- **Level M-F-One**: grade 6, first term.
+- [Level M-F-One](https://mbooks.arith.land/lmsl-m-f-1-en/): grade 6, first term.
 - **Level M-F-Two**: grade 6, second term; this book.
-- **Level M-S-One**: grade 7, first term.
+- [Level M-S-One](https://mbooks.arith.land/lmsl-m-s-1-en/): grade 7, first term.
 
 This book, **Level M-F-Two**, was written for pupils in grade 6, second term.
 
