@@ -74,8 +74,9 @@ At the end of the book, after the references, come the List of Symbols and the I
 
 
 
-::: حاشیه-آزاد
+::: حاشیه-نقل‌قول
 Logic is the beginning of wisdom, not the end of it.
+گوینده: Spock, Star Trek VI: The Undiscovered Country
 :::
 
 In this chapter we introduce the language of mathematics, namely logic. Logic should be regarded, on the one hand, as a means of guaranteeing the correctness of reasoning and, on the other, as a tool for expressing mathematical concepts and truths. Some people raise the value of logic so high that they regard mathematics as a branch of logic. This view of logic, as a science that encompasses mathematics and the other basic sciences, shows its great importance in conveying scientific findings. On the other hand, although mathematics rests on logic, the formal existence of logic is not possible except with the help of a mathematical outlook, and so separating logic from mathematics is an impossible task.
@@ -196,7 +197,7 @@ Let $p$ be the expression “*there exists a prime number that is even*”. Then
 How can we prove that a proposition is neither provable nor refutable?
 :::
 
-To show that a particular proposition is true it is enough to give an example that shows it holds. In the last example, since the number 2 is prime and even, $p$ has truth value true. Note that there is a clear difference between the expression “*there exists a prime number that is even*” and the expression “*there exists **only** one prime number that is even*”. For the second expression, giving the example 2 is not enough to show that the proposition is true, since in addition we must show that there is no other even number apart from 2.
+To show that a particular proposition is true it is enough to give an example that shows it holds. In the last example, since the number 2 is prime and even, $p$ has truth value true. Note that there is a clear difference between the expression “*there exists a prime number that is even*” and the expression “*there exists **only** one prime number that is even*”. For the second expression, giving the example 2 is not enough to show that the proposition is true, since in addition we must show that there is no other even prime number apart from 2.
 
 It is essential to note that there may be many true examples for a true particular proposition, and giving just one of them will prove the truth of the proposition.
 
@@ -782,7 +783,7 @@ $((P\Rightarrow Q)\wedge\sim Q) \vdash \sim P$. $\square$
 :::
 
 ::: قضیه «Rule of ⟦ix-73⟧⟦/⟧reductio ad absurdum»
-$((P\Rightarrow Q)\equiv ((P\wedge\sim Q)\Rightarrow (Q\wedge\sim Q))$. $\square$
+$(P\Rightarrow Q)\equiv ((P\wedge\sim Q)\Rightarrow (Q\wedge\sim Q))$. $\square$
 :::
 
 ::: قضیه «Law of ⟦ix-74⟧⟦/⟧absorption»
@@ -841,7 +842,7 @@ So we are looking for rules according to which we can write complicated compound
 
 Universal propositions, written using the [[universal quantifier]], usually come with a [[conditional]] clause. Of course, every conditional proposition such as $p\Rightarrow q$ can also be written in the form $\sim p\vee q$, and the reason we say that universal propositions *usually* come with conditionals is that this way of putting things sounds more familiar to our ears. For example, the proposition “*every walnut is round*” mentioned above can also be expressed as “*everything either is not a walnut or is round*”, but this kind of wording does not feel very natural to us. So we agree that we shall always state universal propositions with the universal quantifier using conditionals. Hence, if the symbolic form of a proposition begins with $\forall$, we expect a conditional to appear after it.
 
-Likewise, particular propositions, written using the [[existential quantifier]], usually come with a conjunctive clause. Of course, every conjunctive proposition can also be written, using De Morgan's laws, in disjunctive and hence also in conditional form, and the reason we say that universal propositions *usually* come with [[conjunction|conjunctions]] is, again, that this way of putting things sounds more familiar to our ears. For example, the proposition “*there is a round thing that is not a walnut*” can also be expressed as “*there is something whose being round does not imply its being a walnut*”, but this kind of wording does not feel very natural to us either. So we agree that we shall always state particular propositions with the existential quantifier using conjunctions. Hence, if the symbolic form of a proposition begins with $\exists$, we expect a conjunction to appear after it.
+Likewise, particular propositions, written using the [[existential quantifier]], usually come with a conjunctive clause. Of course, every conjunctive proposition can also be written, using De Morgan's laws, in disjunctive and hence also in conditional form, and the reason we say that particular propositions *usually* come with [[conjunction|conjunctions]] is, again, that this way of putting things sounds more familiar to our ears. For example, the proposition “*there is a round thing that is not a walnut*” can also be expressed as “*there is something whose being round does not imply its being a walnut*”, but this kind of wording does not feel very natural to us either. So we agree that we shall always state particular propositions with the existential quantifier using conjunctions. Hence, if the symbolic form of a proposition begins with $\exists$, we expect a conjunction to appear after it.
 
 ::: حاشیه-آزاد
 Are the two propositions $\forall x(F(x)\Rightarrow~G(x))$ and $\forall x~F(x) \Rightarrow\forall x~G(x)$ equivalent?
@@ -914,7 +915,7 @@ We want to write the expression
 *there are exactly two things that have property $F$*
 
 in symbolic form. We have
-$$\exists x\exists y(y\neq x\wedge F(x)\wedge F(y)\wedge \forall z((z\neq x\wedge z\neq y)\Rightarrow \sim F(z)).$$
+$$\exists x\exists y(y\neq x\wedge F(x)\wedge F(y)\wedge \forall z((z\neq x\wedge z\neq y)\Rightarrow \sim F(z))).$$
 Note that we wrote $\exists x\exists y$ and did not write it in the abbreviated form $\exists x,y$.
 :::
 
@@ -990,7 +991,7 @@ Therefore the negation of the sentence can be expressed as follows: *all nights 
 
 ::: مثال
 We return to @2chiz. We have
-$$\begin{eqnarray*}&&\sim\exists x\exists y(y\neq x\wedge F(x)\wedge F(y)\wedge \forall z((z\neq x\wedge z\neq y)\Rightarrow \sim F(z))\\ &&\equiv\forall x\forall y\sim(y\neq x\wedge F(x)\wedge F(y)\wedge \forall z((z\neq x\wedge z\neq y)\Rightarrow \sim F(z))\\ &&\equiv\forall x\forall y\sim(y\neq x\wedge F(x)\wedge F(y)\wedge \forall z((z\neq x\wedge z\neq y)\Rightarrow \sim F(z))\\ &&\equiv\forall x\forall y(y= x\vee \sim F(x)\vee \sim F(y)\vee \sim\forall z((z\neq x\wedge z\neq y)\Rightarrow \sim F(z))\\ &&\equiv\forall x\forall y(y= x\vee \sim F(x)\vee \sim F(y)\vee \exists z\sim((z\neq x\wedge z\neq y)\Rightarrow \sim F(z))\\ &&\equiv\forall x\forall y(y= x\vee \sim F(x)\vee \sim F(y)\vee \exists z((z\neq x\wedge z\neq y)\wedge \sim\sim F(z))\\ &&\equiv\forall x\forall y(y= x\vee \sim F(x)\vee \sim F(y)\vee \exists z((z\neq x\wedge z\neq y)\wedge F(z))\end{eqnarray*}$$
+$$\begin{eqnarray*}&&\sim\exists x\exists y(y\neq x\wedge F(x)\wedge F(y)\wedge \forall z((z\neq x\wedge z\neq y)\Rightarrow \sim F(z)))\\ &&\equiv\forall x\forall y\sim(y\neq x\wedge F(x)\wedge F(y)\wedge \forall z((z\neq x\wedge z\neq y)\Rightarrow \sim F(z)))\\ &&\equiv\forall x\forall y(y= x\vee \sim F(x)\vee \sim F(y)\vee \sim\forall z((z\neq x\wedge z\neq y)\Rightarrow \sim F(z)))\\ &&\equiv\forall x\forall y(y= x\vee \sim F(x)\vee \sim F(y)\vee \exists z\sim((z\neq x\wedge z\neq y)\Rightarrow \sim F(z)))\\ &&\equiv\forall x\forall y(y= x\vee \sim F(x)\vee \sim F(y)\vee \exists z((z\neq x\wedge z\neq y)\wedge \sim\sim F(z)))\\ &&\equiv\forall x\forall y(y= x\vee \sim F(x)\vee \sim F(y)\vee \exists z((z\neq x\wedge z\neq y)\wedge F(z)))\end{eqnarray*}$$
 Therefore the negation of the sentence can be expressed as follows: *for any two things, the two things are equal, or one of them does not have property $F$, or there is another thing that has property $F$.* In other words, *nothing has property $F$, or only one thing has property $F$, or more than two things have property $F$*.
 :::
 
@@ -1350,13 +1351,13 @@ $xviii$. $\exists x\exists y(x\neq y\wedge F(x)\wedge F(y))$.
 :::
 
 ::: تمرین #x1-7-8 [محض]
-Find the [[negation|negations]] of the following propositions using the partner principle and write them in English.
+Find the [[negation|negations]] of the propositions of @x1-7-7 using the partner principle and write them in English.
 --- راهنمایی 1
-This exercise has no list. What is meant is the propositions of @x1-7-7. Start from the symbolic forms of that exercise.
+Start from the symbolic forms of the propositions of @x1-7-7.
 --- راهنمایی 2
 The pairing method: first turn each $A\Rightarrow B$ into $\sim A\vee B$ and take the negations in front of parentheses or quantifiers inside. Then interchange $\forall$ and $\exists$ and interchange $\wedge$ and $\vee$, remove every $\sim$, and put $\sim$ in front of every simple proposition that has no $\sim$ (for instance, $x=y$ becomes $x\neq y$).
 --- پاسخ
-If what is meant is the propositions of @x1-7-7 (the list of propositions does not appear in the statement of the exercise), then with the same notation the negations are as follows.
+With the notation of @x1-7-7 the negations are as follows.
 
 $i$. $p\Rightarrow q\equiv\sim p\vee q$, and its partner is $p\wedge\sim q$: he has passed the exam but he is not happy.
 
@@ -1449,7 +1450,7 @@ $iii$. If it rains, the grass turns green. If the grass turns green, the sheep d
 
 $iv$. If wages rise, prices go up. Prices do not go up. So wages do not rise.
 
-$v$. If wages rise, prices go up. If prices go up, inflation increases. Therefore if prices go up, inflation increases.
+$v$. If wages rise, prices go up. If prices go up, inflation increases. Therefore if wages rise, inflation increases.
 
 $vi$. A sufficient condition for Parviz to have a good reputation among people is that, if he has capital, he has earned it honestly. Parviz does not have a good reputation among people. So Parviz has capital but has not earned it honestly.
 
@@ -1473,7 +1474,7 @@ $iii$. Let $b$: “it rains”, $g$: “the grass turns green”, $t$: “the sh
 
 $iv$. Let $h$: “wages rise” and $k$: “prices go up”. From $h\Rightarrow k$ and $\sim k$, $\sim h$ follows by modus tollens.
 
-$v$. Let $h$: “wages rise”, $k$: “prices go up” and $m$: “inflation increases”. The premises are $h\Rightarrow k$ and $k\Rightarrow m$. The conclusion, as printed, is just the second premise $k\Rightarrow m$, and it is obtained at once from $(h\Rightarrow k)\wedge(k\Rightarrow m)$ by simplification. Probably what was meant is “if wages rise, inflation increases”. If that is what is meant, then from $h\Rightarrow k$ and $k\Rightarrow m$ we get $h\Rightarrow m$ by logical implication.
+$v$. Let $h$: “wages rise”, $k$: “prices go up” and $m$: “inflation increases”. The premises are $h\Rightarrow k$ and $k\Rightarrow m$. The conclusion is $h\Rightarrow m$, which we get from $h\Rightarrow k$ and $k\Rightarrow m$ by logical implication.
 
 $vi$. Let $v$: “Parviz has a good reputation among people”, $c$: “Parviz has capital” and $d$: “Parviz has earned the capital honestly”. The first premise is $(c\Rightarrow d)\Rightarrow v$ and the second premise is $\sim v$. By modus tollens we get $\sim(c\Rightarrow d)$, which is equivalent to $c\wedge\sim d$. That is, Parviz has capital but has not earned it honestly.
 
@@ -1686,13 +1687,13 @@ Third question, to $X$: “Is $A$ the villain?” Since we know what kind of per
 :::
 
 ::: تمرین #x1-7-23 [محض]
-Four people have been sentenced to prison, but there is room in the prison for only three. So the jailer decides to set a puzzle and tells them that if they can answer the puzzle they will be released from prison, but if they cannot answer it, all four of them will be executed. He brings two red hats and two blue hats and tells the four of them that three must stay in the prison (whom we call $A$, $B$ and $C$) and one must leave the room (whom we call $D$). Then he blindfolds all four and puts a hat on the head of each of them. The jailer places $A$, $B$ and $C$ in a queue and removes their blindfolds. $C$ can see the hats of $B$ and $A$ but cannot see his own hat, $B$ can see the hat of $A$ but cannot see his own hat, and $A$ cannot see his own hat either. Naturally $D$ cannot see anyone's hat, and they cannot see $D$'s hat either. Explain how these people can free themselves from prison.
+Four people have been sentenced to prison, but there is room in the prison for only three. So the jailer decides to set a puzzle and tells them that if they can answer the puzzle they will be released from prison, but if they cannot answer it, all four of them will be executed. He brings two red hats and two blue hats and tells the four of them that three must stay in the prison (whom we call $A$, $B$ and $C$) and one must leave the room (whom we call $D$). Then he blindfolds all four and puts a hat on the head of each of them. The jailer places $A$, $B$ and $C$ in a queue and removes their blindfolds. $C$ can see the hats of $B$ and $A$ but cannot see his own hat, $B$ can see the hat of $A$ but cannot see his own hat, and $A$ cannot see his own hat either. Naturally $D$ cannot see anyone's hat, and they cannot see $D$'s hat either. If one of the four announces the colour of his own hat correctly and with certainty, all of them are released. Apart from announcing the colour of their own hats, they are not allowed any conversation. Explain how these people can free themselves from prison.
 --- راهنمایی 1
-Suppose the rule is that they are released if one of them states the colour of his own hat correctly and with certainty. $C$ sees the two hats of $A$ and $B$. If these two are the same colour, what does $C$ know?
+They are released if one of them states the colour of his own hat correctly and with certainty. $C$ sees the two hats of $A$ and $B$. If these two are the same colour, what does $C$ know?
 --- راهنمایی 2
 If $C$ stays silent for a while, what does $B$ conclude from his silence?
 --- پاسخ
-We assume (as is usual in this puzzle) that the rule is this: if one of the four people announces the colour of his own hat correctly and with certainty, all are released, and apart from announcing the colour of their own hats they are not allowed any conversation.
+By the statement of the puzzle, if one of the four people announces the colour of his own hat correctly and with certainty, all are released, and apart from announcing the colour of their own hats they are not allowed any conversation.
 
 There are two cases. If the hats of $A$ and $B$ are the same colour, say both red, then $C$, who sees them, knows that both red hats have been used and that his own hat is blue. So he immediately announces the colour of his hat.
 
@@ -2246,7 +2247,7 @@ That is, ${\mathcal{P}}(S)=\{\phi,\{a\},\{b\},\{c\},\{a,b\},\{a,c\},\{b,c\},S\}$
 
 ::: تمرین #x2-4-7 [محض]
 Suppose the [[proposition]] $\forall x((x\in{\mathcal{V}}\wedge F(x))\Rightarrow G(x))$ is a true proposition. Prove that $\{x\in{\mathcal{V}}:F(x)\}\subseteq\{x\in{\mathcal{V}}:G(x)\}$, and conclude that if the proposition
-$$\forall x(x\in{\mathcal{V}}\Rightarrow (F(x)\Longleftrightarrow G(x))$$
+$$\forall x(x\in{\mathcal{V}}\Rightarrow (F(x)\Longleftrightarrow G(x)))$$
 is true, then $\{x\in{\mathcal{V}}:F(x)\}=\{x\in{\mathcal{V}}:G(x)\}$. Is this condition necessary and sufficient?
 --- راهنمایی 1
 To prove the inclusion, take an arbitrary member of $\{x\in{\mathcal{V}}:F(x)\}$ and use the hypothesis. For the equality, use @st2.
@@ -2597,13 +2598,13 @@ $$a_n=\frac{2^n+\alpha_n}{3},\qquad \alpha_n=\begin{cases}2 & n\equiv 0\\ 1 & n\
 :::
 
 ::: تمرین #x2-4-30 [محض]
-Prove that for every set such as $A$ we have $\bigcap_{\phi\neq B\in{\mathcal{P}}(A)}B=\phi$.
+Prove that for every set such as $A$ with at least two members we have $\bigcap_{\phi\neq B\in{\mathcal{P}}(A)}B=\phi$.
 --- راهنمایی 1
-First try the cases $A=\phi$ and $A=\{a\}$. Is the statement true in these cases?
+Why is the condition of at least two members needed? Try the cases $A=\phi$ and $A=\{a\}$.
 --- راهنمایی 2
 If $A$ has at least two members and $x\in A$, find a non-empty subset of $A$ that does not contain $x$.
 --- پاسخ
-As printed, the statement is false for sets with fewer than two members. If $A=\{a\}$, its only non-empty subset is $A$ itself, and the intersection is $\{a\}\neq\phi$. If $A=\phi$, there are no non-empty subsets at all; then, by the definition of intersection, every object lies in the intersection because the antecedent is always false (compare @x2-4-23), and the intersection is not empty. So we read the statement for sets with at least two members.
+The condition of at least two members is needed. If $A=\{a\}$, its only non-empty subset is $A$ itself, and the intersection is $\{a\}\neq\phi$. If $A=\phi$, there are no non-empty subsets at all; then, by the definition of intersection, every object lies in the intersection because the antecedent is always false (compare @x2-4-23), and the intersection is not empty.
 
 Suppose $A$ has at least two members, and let $\mathcal{A}$ be the set of non-empty subsets of $A$. Suppose $x\in\bigcap_{B\in{\mathcal{A}}}B$. Since $A\in{\mathcal{A}}$, we have $x\in A$. Since $A$ has at least two members, there is some $y\in A$ with $y\neq x$. The set $\{y\}$ is a non-empty subset of $A$, so $x\in\{y\}$, that is, $x=y$, a contradiction. Therefore the intersection has no members and equals $\phi$.
 :::
@@ -2896,12 +2897,12 @@ Any two arithmetic numbers such as $n$ and $m$ are comparable.
 ::: حاشیه-نقل‌قول
 There are only two kinds of math books: those you cannot read beyond the first sentence, and those you cannot read beyond the first page.
 گوینده: Chen Ning Yang
-سال‌ها: 22 Sept 1922
+سال‌ها: 22 Sept 1922 – 18 Oct 2025
 منبع: The Nobel Prize in Physics 1957
 :::
 
 ::: اثبات @st8
-We may assume that $n,m\neq 0$. We proceed by induction on $m$. For $m=1$ we have $m\in n$. Suppose $n$ and $m$ are comparable. If $n=m$, then $n^+=m^+$, and so $n\in m^+$; hence $n$ and $m^+$ are comparable. If $n\in m$, then $n\in m^+$, and so $n$ and $m^+$ are comparable. And finally, if $m\in n$, then either $m^+\in n$ or $m^+=n$, and in either case $n$ and $m^+$ are comparable.
+We may assume that $n,m\neq 0$. We proceed by induction on $m$. For $m=1$ we have $m\in n$ or $m=n$. Suppose $n$ and $m$ are comparable. If $n=m$, then $n^+=m^+$, and so $n\in m^+$; hence $n$ and $m^+$ are comparable. If $n\in m$, then $n\in m^+$, and so $n$ and $m^+$ are comparable. And finally, if $m\in n$, then either $m^+\in n$ or $m^+=n$, and in either case $n$ and $m^+$ are comparable.
 :::
 
 ::: حاشیه-آزاد
@@ -3435,7 +3436,7 @@ Let $A$ be an arbitrary set in $\mathcal{V}$. Consider the proper inclusion rela
 Neither of the two relations in the above examples is a total order, since, for example, for the two sets $\{a\}$ and $\{b\}$ neither is a subset of the other.
 
 ::: مثال
-The set of natural numbers together with the usual less-than relation is a totally ordered set.
+The set of natural numbers together with the usual less-than-or-equal relation is a totally ordered set.
 :::
 
 Partial orders and strict orders are closely related to each other. See the next theorem.
@@ -3897,7 +3898,7 @@ Then the family ${\mathcal{M}}$ is called a ⟦ix-208⟧⟦/⟧ *partition* of $
 Let us return to @equiv7equiv. Let
 $$\Gamma=\{1,2,3,4,5,6,7\}.$$
 Then the family ${\mathcal{M}}=\{A_\gamma\}_{\gamma\in\Gamma}$, where
-$$A_\gamma=[\gamma]_{\equiv7},\hspace{1cm}\gamma=1,2,3,4,5,6,7$$
+$$A_\gamma=[\gamma]_{\equiv_7},\hspace{1cm}\gamma=1,2,3,4,5,6,7$$
 is a partition of $\mathbb{N}$.
 :::
 
@@ -3984,7 +3985,7 @@ Let $A$ be an arbitrary set. Then there is a [[one-to-one]] correspondence betwe
 :::
 
 ::: حاشیه-آزاد
-On $\mathbb{R}$ we define the relation $\sim$ as follows: $x\simeq~y$ if and only if $x-y$ is an integer. Determine the equivalence classes under this relation.
+On $\mathbb{R}$ we define the relation $\simeq$ as follows: $x\simeq~y$ if and only if $x-y$ is an integer. Determine the equivalence classes under this relation.
 :::
 
 ::: اثبات @st23
@@ -4009,7 +4010,7 @@ Read it as *black-letter R*. This letter belongs to the German Gothic alphabet a
 Read it as *black-letter M*. This letter, too, belongs to the Gothic alphabet and corresponds to the letter M. Note the difference between M, ${\mathcal{M}}$ and $\mathfrak{M}$.
 :::
 
-From now on we assume that $X$ is the finite set $\{x_1,\ldots,x_n\}$. An important problem in this case is finding the number of partitions of $A$, or equivalently finding the number of equivalence relations on $X$, which has given rise to very interesting areas of research. To answer a question, different ways of stating the question can be helpful. If a problem about a particular concept is at hand, then characterising that concept in other terms can help us understand the concept better, and hence understand the problem better, since a better understanding of a question leads to its answer. Here we want to link relations with a new concept, namely zero–one matrices. From now on we denote the set
+From now on we assume that $X$ is the finite set $\{x_1,\ldots,x_n\}$. An important problem in this case is finding the number of partitions of $X$, or equivalently finding the number of equivalence relations on $X$, which has given rise to very interesting areas of research. To answer a question, different ways of stating the question can be helpful. If a problem about a particular concept is at hand, then characterising that concept in other terms can help us understand the concept better, and hence understand the problem better, since a better understanding of a question leads to its answer. Here we want to link relations with a new concept, namely zero–one matrices. From now on we denote the set
 $$\{1,\ldots,n\}$$
 by $\mathbb{N}_n$.
 
@@ -4121,7 +4122,7 @@ Let $b_1$ and $b_2$ be least elements of $B$. Since $b_1$ is a lower bound of $B
 Let $B$ be an arbitrary subset of $A$ and $L$ the set of lower bounds of $B$. The greatest element of $L$, if it exists, is called the ⟦ix-231⟧⟦/⟧ *infimum* or the ⟦ix-232⟧⟦/⟧ *greatest lower bound* of $B$ and is denoted by ⟦sym-60⟧⟦/⟧$\inf B$ or ⟦sym-61⟧⟦/⟧$\mbox{glb } B$. Similarly, if $U$ is the set of upper bounds of $B$, then the least element of $U$, if it exists, is called the ⟦ix-233⟧⟦/⟧ *supremum* of $B$ or the ⟦ix-234⟧⟦/⟧ *least upper bound* of $B$ and is denoted by $\sup B$ or $\mbox{lub } B$.
 :::
 
-Obviously, since the least and greatest elements are unique, the supremum and infimum of a set, if they exist, are unique. Also, the following lemma is easily proved.
+Obviously, since the least and greatest elements are unique, the supremum and infimum of a set, if they exist, are unique. Also, the following theorem is easily proved.
 
 ::: قضیه
 $\sup B=\max B$ if and only if $\sup B\in B$. $\square$
@@ -4326,7 +4327,7 @@ $B'_0=B_0$.
 
 ::: حاشیه-شخص
 نام: Bronislaw Knaster
-سال‌ها: 1893 – 1990
+سال‌ها: 1893 – 1980
 :::
 
 ::: حاشیه-شخص
@@ -4335,7 +4336,7 @@ $B'_0=B_0$.
 :::
 
 ::: اثبات @st29
-It is obvious that $B'_0\subseteq B_0$. To prove $B_0\subseteq B'_0$ we show that $B'_0\in{\mathcal{B}}$. Then, since $B$ is the [[intersection]] of all the members of $\mathcal{B}$, the claim follows.
+It is obvious that $B'_0\subseteq B_0$. To prove $B_0\subseteq B'_0$ we show that $B'_0\in{\mathcal{B}}$. Then, since $B_0$ is the [[intersection]] of all the members of $\mathcal{B}$, the claim follows.
 
 First we prove that $f(B'_0)\subseteq B'_0$. Let $w$ be an arbitrary member of $f(B'_0)$. Therefore there exists a $z$ in $B'_0$ such that $w=f(z)$. To show that $w\in B'_0$, we prove the condition stated in the definition of $B'_0$. Let $y$ be an arbitrary member of $B_0$ such that $y\prec w=f(z)$. Since $z\in B'_0$ and $y\in B_0$, by the lemma above we have $y\preceq z\vee f(z)\preceq y$. Now, since $y\prec f(z)$, by disjunctive syllogism we have $y\preceq z$.
 
@@ -4343,11 +4344,11 @@ If $y=z$, then $f(y)=f(z)\preceq f(z)$. And if $y\prec z$, then by the definitio
 $$w=f(z)\in B'_0.$$
 and hence $f(B'_0)\subseteq B'_0$.
 
-Now let $C$ be an arbitrary non-empty chain in $B'_0$ and $c_0=\sup C$. We claim that $c_0\in B'_0$. For this purpose we prove the condition stated in the definition of $B'_0$. Let $y$ be an arbitrary member of $B_0$ such that $y\prec c_0$. For every $c\in B'_0$, by the lemma above, we have $y\preceq c\vee f(c)\preceq y$.
+Now let $C$ be an arbitrary non-empty chain in $B'_0$ and $c_0=\sup C$. We claim that $c_0\in B'_0$. For this purpose we prove the condition stated in the definition of $B'_0$. Let $y$ be an arbitrary member of $B_0$ such that $y\prec c_0$. For every $c\in C$, by the lemma above, we have $y\preceq c\vee f(c)\preceq y$.
 
-If $f(c)\preceq y$ held for all the $c$ in $B'_0$, then $y$ would be an upper bound for $C$, which, in view of $y\prec c_0$, contradicts $c_0$ being the least upper bound. So there is a $c$ in $C$ for which $f(c)\preceq y$ does not hold, and consequently we have $y\preceq c$.
+If $f(c)\preceq y$ held for all the $c$ in $C$, then $y$ would be an upper bound for $C$, which, in view of $y\prec c_0$, contradicts $c_0$ being the least upper bound. So there is a $c$ in $C$ for which $f(c)\preceq y$ does not hold, and consequently we have $y\preceq c$.
 
-Now if $y=c$, then, since $y\preceq c_0$, $y$ cannot be an upper bound of $C$, and hence there exists a $c'$ in $C$ such that $c'\not\preceq y$. But $c',y\in C$, and since $C$ is a chain, $y\preceq c'$. Therefore, by the definition of $B'_0$, we have $f(y)\preceq c'$, and hence $f(y)\preceq c'\preceq c_0$. So $c_0\in B'_0$.
+Now if $y=c$, then, since $y\prec c_0$, $y$ cannot be an upper bound of $C$, and hence there exists a $c'$ in $C$ such that $c'\not\preceq y$. But $c',y\in C$, and since $C$ is a chain, $y\preceq c'$. Therefore, by the definition of $B'_0$, we have $f(y)\preceq c'$, and hence $f(y)\preceq c'\preceq c_0$. So $c_0\in B'_0$.
 
 Also, if $y\prec c$, then by the definition of $B'_0$ we have $f(y)\preceq c\preceq c_0$, and consequently $c_0\in B'_0$. So in every case we have $c_0=\sup C\in B'_0$, and hence $B'_0\in {\mathcal{B}}$.
 :::
@@ -4632,7 +4633,7 @@ Prove that
 
 $i$. $(T\cup S)\circ R=(T\circ R)\cup(S\circ R)$.
 
-$ii$. $(T\cap S)\circ R=(T\circ R)\cap(S\circ R)$.
+$ii$. $(T\cap S)\circ R\subseteq(T\circ R)\cap(S\circ R)$, and if $R$ is a [[function]], equality holds.
 
 $iii$. If $R\subseteq S$, then $R\circ R\subseteq S\circ S$.
 --- راهنمایی 1
@@ -4644,9 +4645,9 @@ $i$. For every $(a,c)$ we have
 $$\begin{aligned}(a,c)\in(T\cup S)\circ R&\Longleftrightarrow\exists b\big(aRb\wedge(bTc\vee bSc)\big)\\&\Longleftrightarrow\exists b\big((aRb\wedge bTc)\vee(aRb\wedge bSc)\big)\\&\Longleftrightarrow\exists b(aRb\wedge bTc)\ \vee\ \exists b(aRb\wedge bSc)\\&\Longleftrightarrow(a,c)\in(T\circ R)\cup(S\circ R).\end{aligned}$$
 So by the axiom of extension the equality holds.
 
-$ii$. As an equality, this statement is false in general. If the inclusion $(T\cap S)\circ R\subseteq(T\circ R)\cap(S\circ R)$ is meant, it is true. Proof: if $(a,c)\in(T\cap S)\circ R$, then there is a $b$ with $aRb$ and $bTc$ and $bSc$. So $(a,c)\in T\circ R$ and $(a,c)\in S\circ R$.
+$ii$. First we prove the inclusion. If $(a,c)\in(T\cap S)\circ R$, then there is a $b$ with $aRb$ and $bTc$ and $bSc$. So $(a,c)\in T\circ R$ and $(a,c)\in S\circ R$.
 
-A counter-example to equality: $R=\{(1,2),(1,3)\}$, $T=\{(2,4)\}$ and $S=\{(3,4)\}$. Then $T\cap S=\phi$ and hence $(T\cap S)\circ R=\phi$, while $T\circ R=S\circ R=\{(1,4)\}$ and hence $(T\circ R)\cap(S\circ R)=\{(1,4)\}$.
+Without $R$ being a function, equality may fail. For example, let $R=\{(1,2),(1,3)\}$, $T=\{(2,4)\}$ and $S=\{(3,4)\}$. Then $T\cap S=\phi$ and hence $(T\cap S)\circ R=\phi$, while $T\circ R=S\circ R=\{(1,4)\}$ and hence $(T\circ R)\cap(S\circ R)=\{(1,4)\}$.
 
 If $R$ is a function, the equality holds: if $(a,c)$ is in the right-hand side, then there are $b_1$ and $b_2$ with $aRb_1$, $b_1Tc$, $aRb_2$ and $b_2Sc$. Since $R$ is a function, $b_1=b_2$, and hence $b_1\,(T\cap S)\,c$, that is, $(a,c)\in(T\cap S)\circ R$.
 
@@ -4654,7 +4655,7 @@ $iii$. Suppose $R\subseteq S$ and $(a,c)\in R\circ R$. So there is a $b$ with $(
 :::
 
 ::: تمرین #x4-7-16 [محض]
-How many [[function|functions]] are there from an $n$-element set to an $m$-element set? How many of them are [[one-to-one]]? How many are onto?
+How many functions are there from an $n$-element set to an $m$-element set? How many of them are [[one-to-one]]? How many are onto?
 --- راهنمایی 1
 A function on $X=\{x_1,\ldots,x_n\}$ is completely determined by knowing $f(x_1)$, $\ldots$, $f(x_n)$. How many choices do you have for each $x_i$? For a one-to-one function, after choosing $f(x_1)$, how many choices remain for $f(x_2)$?
 --- راهنمایی 2
@@ -4888,11 +4889,11 @@ and this relation, being the composition of two functions, is a function by @st1
 :::
 
 ::: تمرین #x4-7-31 [محض]
-Prove that if $f\circ g$ is a one-to-one function, then $g$ is one-to-one.
+Prove that if $f\circ g$ is a one-to-one function and ${\mathcal{R}}(g)\subseteq{\mathcal{D}}(f)$, then $g$ is one-to-one.
 --- راهنمایی 1
 Suppose $g(x_1)=g(x_2)$. Apply the function $f$ to both sides.
 --- پاسخ
-We assume $g:X\to Y$ and $f:Y\to Z$, with $f$ defined on $Y$ (or at least ${\mathcal{R}}(g)\subseteq{\mathcal{D}}(f)$). This assumption is necessary: if, for example, $g:\{1,2\}\to\{0\}$ is the constant function 0 and $f=\phi$, then $f\circ g=\phi$ is one-to-one but $g$ is not one-to-one.
+The assumption ${\mathcal{R}}(g)\subseteq{\mathcal{D}}(f)$ is necessary: if, for example, $g:\{1,2\}\to\{0\}$ is the constant function 0 and $f=\phi$, then $f\circ g=\phi$ is one-to-one but $g$ is not one-to-one.
 
 Suppose $x_1,x_2\in{\mathcal{D}}(g)$ and $g(x_1)=g(x_2)$. Since $g(x_1)\in{\mathcal{D}}(f)$, by @st17 we have
 $$(f\circ g)(x_1)=f(g(x_1))=f(g(x_2))=(f\circ g)(x_2).$$
@@ -4982,13 +4983,13 @@ So $R$ is the smallest equivalence relation containing $S$. By the axiom of exte
 ::: تمرین #x4-7-37 [محض]
 Let $X$ be a set. We define the relation $\sim$ on ${\mathcal{P}}(X)$ by
 $$A\sim B\Longleftrightarrow A\Delta B=\{x_1,\ldots,x_n\}$$
-for $A,B\in{\mathcal{P}}(X)$. Prove that $\sim$ is an equivalence relation on ${\mathcal{P}}(X)$.
+for $A,B\in{\mathcal{P}}(X)$, where $n$ is an arithmetic number and the case $n=0$, that is, $A\Delta B=\phi$, is also allowed. Prove that $\sim$ is an equivalence relation on ${\mathcal{P}}(X)$.
 --- راهنمایی 1
-Read the expression “$A\Delta B=\{x_1,\ldots,x_n\}$” as meaning that $A\Delta B$ is finite, which also includes the case $n=0$, that is, $A\Delta B=\phi$. Otherwise $\sim$ will not be reflexive.
+The expression “$A\Delta B=\{x_1,\ldots,x_n\}$” means that $A\Delta B$ is finite, and it includes the case $n=0$, that is, $A\Delta B=\phi$. Without this case $\sim$ would not be reflexive.
 --- راهنمایی 2
 For transitivity, prove that $A\Delta C\subseteq(A\Delta B)\cup(B\Delta C)$. Examine each $x\in A\setminus C$ according to whether or not it is in $B$.
 --- پاسخ
-We read the expression $A\Delta B=\{x_1,\ldots,x_n\}$ as meaning that $A\Delta B$ is a finite set, that is, for some $n\in\mathbb{W}$ its members can be listed as $x_1,\ldots,x_n$. The case $n=0$ means $A\Delta B=\phi$. (If $n\geq1$ were required, then $A\Delta A=\phi$ would show that $\sim$ is not reflexive.)
+The expression $A\Delta B=\{x_1,\ldots,x_n\}$ means that $A\Delta B$ is a finite set, that is, for some $n\in\mathbb{W}$ its members can be listed as $x_1,\ldots,x_n$. The case $n=0$ means $A\Delta B=\phi$. (Without the case $n=0$, $A\Delta A=\phi$ would show that $\sim$ is not reflexive.)
 
 Reflexive. $A\Delta A=(A\setminus A)\cup(A\setminus A)=\phi$, which is finite. So $A\sim A$.
 
@@ -5032,23 +5033,23 @@ For the function $f(x)=\sin x$, how are the real numbers ordered?
 :::
 
 ::: تمرین #x4-7-39 [محض]
-Let $(Y,\leq)$ be a partially ordered set and $f:X\to Y$ a function. We define the relation $\preceq$ on $X$ by
+Let $(Y,\leq)$ be a partially ordered set and $f:X\to Y$ a one-to-one function. We define the relation $\preceq$ on $X$ by
 $$x_1\preceq x_2\Longleftrightarrow f(x_1)\leq f(x_2)$$
 for every $x_1,x_2\in X$. Prove that $(X,\preceq)$ is a partially ordered set.
 --- راهنمایی 1
-The reflexivity and transitivity of $\preceq$ follow directly from the same properties of $\leq$. Test anti-symmetry with a constant function.
+The reflexivity and transitivity of $\preceq$ follow directly from the same properties of $\leq$. For anti-symmetry, use the fact that $f$ is one-to-one.
 --- راهنمایی 2
 From $x_1\preceq x_2$ and $x_2\preceq x_1$ only $f(x_1)=f(x_2)$ follows. What property of $f$ is needed to reach $x_1=x_2$?
 --- پاسخ
-As written, this statement is false in general. If $f$ is defined on $X$ and is one-to-one, then $(X,\preceq)$ is a partially ordered set. Without one-to-oneness, $\preceq$ is only reflexive and transitive.
+We check the three conditions of a partial order. The assumption that $f$ is one-to-one is needed only for anti-symmetry. Without it, $\preceq$ is only reflexive and transitive.
 
 Reflexive. For every $x\in X$ we have $f(x)\leq f(x)$, because $\leq$ is reflexive. So $x\preceq x$.
 
 Transitive. If $x_1\preceq x_2$ and $x_2\preceq x_3$, then $f(x_1)\leq f(x_2)$ and $f(x_2)\leq f(x_3)$, and by the transitivity of $\leq$ we have $f(x_1)\leq f(x_3)$, that is, $x_1\preceq x_3$.
 
-Anti-symmetric. If $x_1\preceq x_2$ and $x_2\preceq x_1$, then $f(x_1)\leq f(x_2)$ and $f(x_2)\leq f(x_1)$, and by the anti-symmetry of $\leq$ we have $f(x_1)=f(x_2)$. If $f$ is one-to-one, it follows that $x_1=x_2$.
+Anti-symmetric. If $x_1\preceq x_2$ and $x_2\preceq x_1$, then $f(x_1)\leq f(x_2)$ and $f(x_2)\leq f(x_1)$, and by the anti-symmetry of $\leq$ we have $f(x_1)=f(x_2)$. Since $f$ is one-to-one, it follows that $x_1=x_2$.
 
-A counter-example without one-to-oneness. Let $X=\{1,2\}$, $Y=\{0\}$ with the order $0\leq0$, and $f(1)=f(2)=0$. Then $1\preceq2$ and $2\preceq1$ but $1\neq2$. So $\preceq$ is not anti-symmetric.
+The assumption of one-to-oneness is needed. Let $X=\{1,2\}$, $Y=\{0\}$ with the order $0\leq0$, and $f(1)=f(2)=0$. Then $1\preceq2$ and $2\preceq1$ but $1\neq2$. So $\preceq$ is not anti-symmetric.
 
 Compare also with @x4-7-34: in general $x_1\preceq x_2\wedge x_2\preceq x_1$ is an equivalence relation on $X$, and $\preceq$ induces a partial order on its classes.
 :::
@@ -5224,7 +5225,7 @@ Let $[(a,b)]$ be an integer. Then there is an arithmetic number $n$ such that $[
 :::
 
 ::: اثبات @st37
-By the strong trichotomy principle for the less-than relation in $\mathbb{N}$, we have either $a<b$ or $a=b$ or $b<a$. If $a<b$, then we take $n$ such that $b=a+n$. Then $[(a,b)=[(0,n)]$. If $a=b$, then we put $n=0$. Then $[(a,b)]=[(0,0)]=[(n,0)]$. And finally, if $b<a$, then we take $n$ such that $a=b+n$. Hence $[(a,b)]=[(n,0)]$.
+By the strong trichotomy principle for the less-than relation in $\mathbb{N}$, we have either $a<b$ or $a=b$ or $b<a$. If $a<b$, then we take $n$ such that $b=a+n$. Then $[(a,b)]=[(0,n)]$. If $a=b$, then we put $n=0$. Then $[(a,b)]=[(0,0)]=[(n,0)]$. And finally, if $b<a$, then we take $n$ such that $a=b+n$. Hence $[(a,b)]=[(n,0)]$.
 :::
 
 ::: حاشیه-آزاد
@@ -5350,7 +5351,7 @@ And with this definition, is the multiplication function on the rational numbers
 We can also extend the operation of multiplication to $\mathbb{Q}$.
 
 ::: تعریف
-Let $[(x,y)]$ and $[(z,w)]$ be two arbitrary integers. Then the ⟦ix-267⟧⟦/⟧ *product* of these two numbers, denoted by $[(x,y)]\cdot[(z,w)]$, is defined to be $[(xz,yw)]$.
+Let $[(x,y)]$ and $[(z,w)]$ be two arbitrary rational numbers. Then the ⟦ix-267⟧⟦/⟧ *product* of these two numbers, denoted by $[(x,y)]\cdot[(z,w)]$, is defined to be $[(xz,yw)]$.
 :::
 
 Clearly we must also show that the operation of multiplication is well-defined.
@@ -5369,7 +5370,7 @@ $$[(x,y)]\cdot[(z,w)]=[(a,b)]\cdot[(c,d)].$$
 Moreover, we can also define a less-than relation on $\mathbb{Q}$. Note that for $[(x,y)]$ there is always a representative $(x',y')$ with $y'>0$.
 
 ::: تعریف
-Let $[(x,y)]$ and $[(z,w)]$ be two arbitrary rational numbers. We say that $[(x,y)]$ is ⟦ix-268⟧⟦/⟧ *less than* $[(y,w)]$, and we write
+Let $[(x,y)]$ and $[(z,w)]$ be two arbitrary rational numbers. We say that $[(x,y)]$ is ⟦ix-268⟧⟦/⟧ *less than* $[(z,w)]$, and we write
 $$[(x,y)]<[(z,w)]$$
 if $xw<yz$.
 :::
@@ -5379,7 +5380,7 @@ The less-than relation on $\mathbb{Q}$ is well-defined.
 :::
 
 ::: اثبات @st41
-Suppose $[(x,y)]=[(a,b)]$, $[(z,w)]=[(c,d)]$ and $[(x,y)]<[(z,w)]$. Then $xb=ya$, $zd=wc$ and $xw<yz$. We may assume that $y,w,b,d>0$. Hence $bdxyw^2<bdy^2w^2$, and consequently $ady^2w^2<bcy^2w^2$. Hence $ad<bc$. Thus $[(a,b)]<[(c,d)]$.
+Suppose $[(x,y)]=[(a,b)]$, $[(z,w)]=[(c,d)]$ and $[(x,y)]<[(z,w)]$. Then $xb=ya$, $zd=wc$ and $xw<yz$. We may assume that $y,w,b,d>0$. Hence $bdxyw^2<bdy^2wz$, and consequently $ady^2w^2<bcy^2w^2$. Hence $ad<bc$. Thus $[(a,b)]<[(c,d)]$.
 :::
 
 ::: حاشیه-آزاد
@@ -5399,7 +5400,7 @@ That $\varphi$ is well-defined is obvious. For its being one-to-one, suppose $\v
 From now on we denote rational numbers simply by letters $r$, $s$ and the like instead of the symbol $[(x,y)]$. Some properties of $\mathbb{Q}$ are given in the following theorem, which can be proved easily.
 
 ::: قضیه
-Let $p,q,r,s\in~\mathbb{Z}$ with $r\neq 0$ and $s>0$. Then
+Let $p,q,r,s\in~\mathbb{Q}$ with $r\neq 0$ and $s>0$. Then
 
 $i$. $p=q$ if and only if $p+r=q+r$;
 
@@ -5439,7 +5440,7 @@ $ix$. $r1=1r=r$;
 
 $x$. $r+(-r)=-r+r=0$;
 
-$xi$. if $r\neq 0$, then its ⟦ix-270⟧⟦/⟧ *inverse*, namely $r^{-1}$, exists in $\mathbb{Q}$, with $rr^{-1}=r^{-1}=1$. $\square$
+$xi$. if $r\neq 0$, then its ⟦ix-270⟧⟦/⟧ *inverse*, namely $r^{-1}$, exists in $\mathbb{Q}$, with $rr^{-1}=r^{-1}r=1$. $\square$
 :::
 
 ::: حاشیه-آزاد
@@ -5710,7 +5711,7 @@ $-(\hat{x}+\hat{y})=-\hat{x}+(-\hat{y})$.
 ::: اثبات @st52
 We have
 $$-\hat{x}+(-\hat{y})=\{r+s:r\in-\hat{x}\wedge s\in-\hat{y}\}.$$
-Hence for every $r\in\-\hat{x}$ and every $p\in\hat{x}$ we have $r+p<0$, and for every $s\in-\hat{y}$ and every $q\in\hat{y}$ we also have $s+q<0$. Therefore for every $(p+q)\in\hat{x}+\hat{y}$ we have $r+s+p+q<0$, and consequently
+Hence for every $r\in-\hat{x}$ and every $p\in\hat{x}$ we have $r+p<0$, and for every $s\in-\hat{y}$ and every $q\in\hat{y}$ we also have $s+q<0$. Therefore for every $(p+q)\in\hat{x}+\hat{y}$ we have $r+s+p+q<0$, and consequently
 $$\begin{eqnarray*}-\hat{x}+(-\hat{y})&=&\{r+s:r\in-\hat{x}\wedge s\in-\hat{y}\\&&\wedge\forall p\forall q((p\in\hat{x}\wedge q\in\hat{y})\Rightarrow r+s+p+q<0\}.\end{eqnarray*}$$
 We also have
 $$\begin{eqnarray*}&&-(\hat{x}+\hat{y})\\ &=&\{t\in\mathbb{Q}:\forall p\forall q((p\in\hat{x}\wedge q\in\hat{y})\Rightarrow t+(p+q)<0)\}.\end{eqnarray*}$$
@@ -5729,7 +5730,7 @@ We now turn to extending the definition of the operation of multiplication to $\
 
 ::: تعریف
 Let $\hat{x}$ and $\hat{y}$ be two arbitrary positive real numbers. Then the ⟦ix-280⟧⟦/⟧ *product* of these two numbers, denoted by $\hat{x}\cdot\hat{y}$, is defined to be the set
-$$\{r\in\mathbb{Q}:\exists p\exists q(0<p\in\hat{x}\wedge 0<q\in\hat{y})\wedge r<pq)\}$$
+$$\{r\in\mathbb{Q}:\exists p\exists q(0<p\in\hat{x}\wedge 0<q\in\hat{y}\wedge r<pq)\}$$
 This is how the product is defined.
 :::
 
@@ -5744,11 +5745,11 @@ The operation of multiplication on the set of positive real numbers is closed.
 ::: اثبات @st53
 Let $\hat{x}$ and $\hat{y}$ be two positive real numbers. We show that $\hat{x}\hat{y}$ is a cut.
 
-$i$. Since $\hat{x},\hat{y}>\hat{0}$, there exist some $p$ in $\hat{x}$ and some $q$ in $\hat{y}$ with $p>0$ and $q>0$. Therefore $pq>0$, and hence $\hat{x}\hat{y}\neq\phi$. Also, since $\hat{x},\hat{y}\neq~\mathbb{Q}$, there exist some $r\in~\mathbb{Q}$ and some $s\in~\mathbb{Q}$ with $r\notin\hat{x}$ and $s\notin\hat{y}$. Hence $rs\notin\hat{x}\hat{y}$, and consequently $\hat{x},\hat{y}\neq~\mathbb{Q}$.
+$i$. Since $\hat{x},\hat{y}>\hat{0}$, there exist some $p$ in $\hat{x}$ and some $q$ in $\hat{y}$ with $p>0$ and $q>0$. Therefore $pq>0$, and hence $\hat{x}\hat{y}\neq\phi$. Also, since $\hat{x},\hat{y}\neq~\mathbb{Q}$, there exist some $r\in~\mathbb{Q}$ and some $s\in~\mathbb{Q}$ with $r\notin\hat{x}$ and $s\notin\hat{y}$. Hence $rs\notin\hat{x}\hat{y}$, and consequently $\hat{x}\hat{y}\neq~\mathbb{Q}$.
 
 $ii$. Suppose $r\in\hat{x}\hat{y}$. Then there exist some $p$ in $\hat{x}$ and some $q$ in $\hat{y}$ such that $r<pq$. If $s<r$, then $s<pq$, and hence $s\in\hat{x}\hat{y}$.
 
-$iii$. Suppose $r\in\hat{x}\hat{y}$. Then there exist some $p$ in $\hat{x}$ and some $q$ in $\hat{y}$ such that $r<pq$. Now by the third condition of the definition of a cut, applied to $\hat{x}$, there exists a member $s$ of $\hat{x}$ such that $p<s$, and for the same reason there exists a member $t$ of $\hat{y}$ such that $q<t$. Hence, and consequently, we have found $pq\in\hat{x}\hat{y}$ with $r<pq$.
+$iii$. Suppose $r\in\hat{x}\hat{y}$. Then there exist some $p$ in $\hat{x}$ and some $q$ in $\hat{y}$ such that $r<pq$. Now by the third condition of the definition of a cut, applied to $\hat{x}$, there exists a member $s$ of $\hat{x}$ such that $p<s$, and for the same reason there exists a member $t$ of $\hat{y}$ such that $q<t$. Hence $r<pq<st$, and consequently we have found $pq\in\hat{x}\hat{y}$ with $r<pq$.
 
 So far we have shown that $\hat{x}\hat{y}$ is a cut. It remains to show that $\hat{x}\hat{y}$ is positive. Since $\hat{0}<\hat{x}$, we have $0\in\hat{x}$, and hence by the third condition of the definition of a cut, applied to $\hat{x}$, there exists a member $p$ of $\hat{x}$ such that $0<p$. For the same reason there exists a member $q$ of $\hat{y}$ such that $0<q$. Therefore $0<\frac{pq}2\in\hat{x}\hat{y}$, and hence $\hat{x}\hat{y}\neq\hat{0}$. On the other hand, for every $r\in\hat{x}$ and every $s\in\hat{y}$ with $r>0$ and $s>0$ we have $rs>0$, and hence $\hat{0}\subseteq\hat{x}\hat{y}$. So $\hat{0}<\hat{x}\hat{y}$.
 :::
@@ -5778,7 +5779,7 @@ The operation of multiplication on the set of real numbers is commutative and as
 :::
 
 ::: لم
-For any two rational numbers $r$ and $s$ we have $\hat{r}+\hat{s}=\widehat{r+s}$. $\square$
+For any two rational numbers $r$ and $s$ we have $\hat{r}\hat{s}=\widehat{rs}$. $\square$
 :::
 
 ::: حاشیه-آزاد
@@ -5791,10 +5792,10 @@ The number $\hat{1}$ is the identity element for multiplication on $\mathbb{R}$;
 
 ::: اثبات @st54
 First suppose that $\hat{x}>\hat{0}$. Then
-$$\hat{x}\hat{1}=\{r\in\mathbb{Q}:\exists p\exists q(0<p\in\hat{x}\wedge 0<q\in\hat{1})\wedge r<pq)\}.$$
+$$\hat{x}\hat{1}=\{r\in\mathbb{Q}:\exists p\exists q(0<p\in\hat{x}\wedge 0<q\in\hat{1}\wedge r<pq)\}.$$
 Now if $t\in\hat{x}\hat{1}$, then there are some $p$ in $\hat{x}$ and some $q$ in $\hat{1}$ such that $p>0$, $q>0$ and $t<pq<p\in\hat{x}$. Hence $t\in\hat{x}$.
 
-Conversely, if $t\in\hat{x}$, then there is some $q$ in $\hat{x}$ with $t<q$, and we may assume that $q>0$. But we have $t<\frac{t+q}2<q$ and $\frac{t+q}2<1$. So $t<q(\frac{t+q}{2q})$, and hence $t\in\hat{x}\hat{1}$. And by the axiom of extension we have $\hat{x}\hat{1}=\hat{x}$.
+Conversely, if $t\in\hat{x}$, then there is some $q$ in $\hat{x}$ with $t<q$, and we may assume that $q>0$. But we have $t<\frac{t+q}2<q$ and $\frac{t+q}{2q}<1$. So $t<q(\frac{t+q}{2q})$, and hence $t\in\hat{x}\hat{1}$. And by the axiom of extension we have $\hat{x}\hat{1}=\hat{x}$.
 
 Now suppose $\hat{x}=\hat{0}$. Clearly $\hat{0}\hat{1}=\hat{0}$. Also, if $\hat{x}<\hat{0}$, then
 $$\hat{x}\hat{1}=-((-\hat{x})\hat{1})=-(-\hat{x})=\hat{x}.$$
@@ -5863,7 +5864,7 @@ We give the proof in six cases.
 $$\hat{x}(\hat{y}+\hat{z})=\{t:\exists p\exists s(0<p\in\hat{x}\wedge 0<s\in\hat{y}+\hat{z}\wedge t<ps)\}.$$
 
 $i$. If $\hat{y}$ and $\hat{z}$ are both positive, then for $s\in\hat{y}+\hat{z}$ we can write $s=q+r$, where $q\in\hat{y}$, $r\in\hat{z}$ and $q,r>0$. Hence we have
-$$\begin{eqnarray*}&&\hat{x}(\hat{y}+\hat{z})=\{t:\exists p\exists r\\ &&(0<p\in\hat{x}\wedge 0<q\in\hat{y}\wedge 0<r\in\hat{z}\wedge t<p(q+r)=pq+pr)\}.\end{eqnarray*}$$
+$$\begin{eqnarray*}&&\hat{x}(\hat{y}+\hat{z})=\{t:\exists p\exists q\exists r\\ &&(0<p\in\hat{x}\wedge 0<q\in\hat{y}\wedge 0<r\in\hat{z}\wedge t<p(q+r)=pq+pr)\}.\end{eqnarray*}$$
 On the other hand,
 $$\begin{eqnarray*}\hat{x}\hat{y}+\hat{x}\hat{z}&=&\{t:\exists u\exists v(u\in\hat{x}\hat{y}\wedge v\in\hat{x}\hat{z} \wedge t<u+v)\}\\ &=&\{t:\exists p\exists p'\exists q\exists r\\ &&(0<p,p'\in\hat{x}\wedge q\in\hat{y}\wedge r\in\hat{z}\wedge t<pq+p'r)\}.\end{eqnarray*}$$
 Hence
@@ -5881,21 +5882,21 @@ $$\begin{eqnarray*}&&\hat{x}(\hat{y}+\hat{z})=\{t:\exists p\exists q\exists r\\&
 On the other hand, we have
 $$\begin{eqnarray*}\hat{x}\hat{y}+\hat{x}\hat{z}&=&\hat{x}\hat{y}-\hat{x}(-\hat{z})\\&=& \{t:\exists p\exists q(p\in\hat{x}\hat{y}\wedge q\in\hat{x}(-\hat{z})\wedge t<p-q)\},\end{eqnarray*}$$
 and we can write $p=su$ and $q=rv$, where $s\in\hat{x}$, $u\in\hat{y}$, $r\in\hat{x}$ and $v\in-\hat{z}$. Hence
-$$\begin{eqnarray*}\hat{x}\hat{y}+\hat{x}\hat{z}&=&\hat{z}\hat{y}-\hat{x}(-\hat{z})\\&=&\{t:\exists s \exists u\exists r\exists v\\&&(s\in\hat{x}\wedge u\in\hat{y}\wedge r\in\hat{x}\wedge v\in-\hat{z}\wedge t<su-rv)\}.\end{eqnarray*}$$
+$$\begin{eqnarray*}\hat{x}\hat{y}+\hat{x}\hat{z}&=&\hat{x}\hat{y}-\hat{x}(-\hat{z})\\&=&\{t:\exists s \exists u\exists r\exists v\\&&(s\in\hat{x}\wedge u\in\hat{y}\wedge r\in\hat{x}\wedge v\in-\hat{z}\wedge t<su-rv)\}.\end{eqnarray*}$$
 Hence $(*)$ holds again.
 
 Also, as we said in $i$, either $\frac{r}s<1$ or $\frac{s}r<1$. Therefore $\frac{s}r u\in\hat{y}$ or $\frac{r}s v\in-\hat{z}$. Hence $su-rv=s(u-\frac{r}s v)=r(\frac{s}r u-v)$, and one of these two lies in $\hat{x}(\hat{y}+\hat{z})$. So $(**)$ also holds again, and the axiom of extension will give the result.
 
 **Case 2.** Suppose $\hat{x}>\hat{0}$ and $\hat{y}+\hat{z}<\hat{0}$. Then
-$$\begin{eqnarray*} \hat{x}(\hat{y}+\hat{z})&=&-(\hat{x}(-(\hat{y}+\hat{z}))\\ &=&-(\hat{x}(-\hat{y}-\hat{z}))\\&=&-(-\hat{x}\hat{y}-\hat{x}\hat{z})\\&=&\hat{x}\hat{y}+\hat{x}\hat{z}.\end{eqnarray*}$$
+$$\begin{eqnarray*} \hat{x}(\hat{y}+\hat{z})&=&-(\hat{x}(-(\hat{y}+\hat{z})))\\ &=&-(\hat{x}(-\hat{y}-\hat{z}))\\&=&-(-\hat{x}\hat{y}-\hat{x}\hat{z})\\&=&\hat{x}\hat{y}+\hat{x}\hat{z}.\end{eqnarray*}$$
 **Case 3.** Suppose $\hat{x}<\hat{0}$ and $\hat{y}+\hat{z}>\hat{0}$. Then
-$$\begin{eqnarray*} \hat{x}(\hat{y}+\hat{z})&=&-(-\hat{x}(\hat{y}+\hat{z}))\\ &=&-(\hat{x}\hat{y}-\hat{z}\hat{z}))\\&=&\hat{x}\hat{y}+\hat{x}\hat{z}.\end{eqnarray*}$$
+$$\begin{eqnarray*} \hat{x}(\hat{y}+\hat{z})&=&-(-\hat{x}(\hat{y}+\hat{z}))\\ &=&-(-\hat{x}\hat{y}-\hat{x}\hat{z})\\&=&\hat{x}\hat{y}+\hat{x}\hat{z}.\end{eqnarray*}$$
 **Case 4.** Suppose $\hat{x}<\hat{0}$ and $\hat{y}+\hat{z}<\hat{0}$. Then
-$$\begin{eqnarray*} \hat{x}(\hat{y}+\hat{z})&=&(-\hat{x})(-(\hat{y}+\hat{z})\\ &=&(-\hat{x}(-\hat{y}-\hat{z}))\\&=&(-\hat{x})(-\hat{y})+(-\hat{x})(-\hat{z})\\ &=&-(\hat{x}(-\hat{y})+\hat{x}(-\hat{z}))\\&=&-(-(\hat{x}\hat{y}+\hat{x}\hat{z}))\\&=&\hat{x}\hat{y}+\hat{x}\hat{z}.\end{eqnarray*}$$
+$$\begin{eqnarray*} \hat{x}(\hat{y}+\hat{z})&=&(-\hat{x})(-(\hat{y}+\hat{z}))\\ &=&(-\hat{x}(-\hat{y}-\hat{z}))\\&=&(-\hat{x})(-\hat{y})+(-\hat{x})(-\hat{z})\\ &=&-(\hat{x}(-\hat{y})+\hat{x}(-\hat{z}))\\&=&-(-(\hat{x}\hat{y}+\hat{x}\hat{z}))\\&=&\hat{x}\hat{y}+\hat{x}\hat{z}.\end{eqnarray*}$$
 **Case 5.** Suppose $\hat{y}+\hat{z}=\hat{0}$. Then $\hat{z}=-\hat{y}$, and we have $\hat{x}(\hat{y}+\hat{z})=\hat{x}\hat{0}=\hat{0}$ and $\hat{x}\hat{y}+\hat{x}\hat{z}=\hat{x}\hat{y}+\hat{x}(-\hat{y})=\hat{x}\hat{y}-\hat{x}\hat{y}=\hat{0}$. So the result holds.
 
 **Case 6.** Suppose $\hat{x}=\hat{0}$. Then
-$$\hat{x}(\hat{y}+\hat{z})=\hat{0}(\hat{y}+\hat{z})=\hat{0}= \hat{0}\hat{y}+\hat{0}\hat{x}=\hat{x}\hat{y}+\hat{x}\hat{z}.$$
+$$\hat{x}(\hat{y}+\hat{z})=\hat{0}(\hat{y}+\hat{z})=\hat{0}= \hat{0}\hat{y}+\hat{0}\hat{z}=\hat{x}\hat{y}+\hat{x}\hat{z}.$$
 :::
 
 What we have proved so far shows that $\mathbb{R}$ is an [[ordered field]]. We saw that $\mathbb{Q}$ is an ordered field too. So what is all this trouble for? Have we merely constructed a new set that has the same property as the previous one? In fact $\mathbb{R}$ is much more than this. $\mathbb{R}$ is a *complete* ordered field. Not being complete counts as the greatest gap in $\mathbb{Q}$, and $\mathbb{R}$ is free of this gap. This is the enormous difference between $\mathbb{R}$ and $\mathbb{Q}$.
@@ -5929,7 +5930,7 @@ $iii$. Suppose $p\in\hat{\alpha}$. Then there exists some $\widehat{x_0}$ in $A$
 
 Therefore $\hat{\alpha}$ is a cut and hence a real number. Now we show that $\hat{\alpha}=\sup A$.
 
-First, for every $\hat{x}$ in $A$ we have $\hat{x}\subseteq\hat{\alpha}$, and hence $\hat{x}\leq\hat{\alpha}$. Therefore $\alpha$ is an upper bound for $A$.
+First, for every $\hat{x}$ in $A$ we have $\hat{x}\subseteq\hat{\alpha}$, and hence $\hat{x}\leq\hat{\alpha}$. Therefore $\hat{\alpha}$ is an upper bound for $A$.
 
 Second, if $\hat{y}<\hat{\alpha}$, then there is some $p$ with $p\in\hat{\alpha}$ but $p\notin\hat{y}$. Since $p\in\hat{\alpha}$, there exists some $\widehat{x_0}$ in $A$ with $p\in\widehat{x_0}$, and since $p\notin\hat{y}$, we get $\hat{y}<\hat{p}$. Hence $\hat{y}<\hat{p}<\widehat{x_0}$. Therefore $\hat{y}$ cannot be an upper bound of $A$, and hence $\hat{\alpha}$ is the least upper bound of $A$.
 :::
@@ -6044,7 +6045,7 @@ In 1746 d'Alembert developed the theory of complex numbers further and made the 
 
 ::: قضیه «Fundamental theorem of algebra»
 Every equation of the form
-$$a_0+a_1z++\ldots+a_nz^n=0,$$
+$$a_0+a_1z+\ldots+a_nz^n=0,$$
 where $a_0$, $a_1$, $\ldots$, $a_n$ are complex and $n\in~\mathbb{N}$, has at least one root in $\mathbb{C}$. $\square$
 :::
 
@@ -6077,7 +6078,7 @@ So we have gained something (being algebraically closed) and lost something (bei
 
 
 ::: تمرین #x5-6-1 [محض]
-Prove that $7-(9-5)=3$.
+Prove that $7-(9-5)=3$, where $m-n$ means $m+(-n)$.
 --- راهنمایی 1
 The natural number $n$ is $[(n,0)]$ and $-n$ is $[(0,n)]$; read the subtraction $m-n$ as $m+(-n)$. Then work with the definition of addition in $\mathbb{Z}$ and the definition of the relation $\simeq$.
 --- راهنمایی 2
@@ -6095,7 +6096,7 @@ Since $7+0=4+3$, we have $(7,4)\simeq(3,0)$, and therefore $7-(9-5)=[(3,0)]=3$.
 :::
 
 ::: تمرین #x5-6-2 [محض]
-Prove that $\frac{a}b+\frac{c}d=\frac{ad+bc}{bd}$.
+Let $a$, $b$, $c$ and $d$ be [[integers]] with $b,d\neq0$. Prove that $\frac{a}b+\frac{c}d=\frac{ad+bc}{bd}$.
 --- راهنمایی 1
 The fraction $\frac{a}b$ (with $a,b\in\mathbb{Z}$ and $b\neq0$) is the rational number $[(a,b)]$. Write down the definition of addition in $\mathbb{Q}$.
 --- پاسخ
@@ -6103,7 +6104,7 @@ Let $a,c\in\mathbb{Z}$ and $b,d\in\mathbb{Z}\setminus\{0\}$, and let $\frac{a}b$
 $$\frac{a}b+\frac{c}d=[(a,b)]+[(c,d)]=[(ad+cb,bd)]=[(ad+bc,bd)]=\frac{ad+bc}{bd}.$$
 By @st39 the result does not depend on the choice of representatives.
 
-If the intended meaning is that $a$, $b$, $c$, $d$ are arbitrary elements of a field (for instance $\mathbb{Q}$ or $\mathbb{R}$) with $b,d\neq0$ and $\frac{a}b=ab^{-1}$, the statement still holds. Note that $(bd)(b^{-1}d^{-1})=(bb^{-1})(dd^{-1})=1$, so by the uniqueness of inverses $(bd)^{-1}=b^{-1}d^{-1}$. Hence $ab^{-1}=ab^{-1}(dd^{-1})=(ad)(bd)^{-1}$ and likewise $cd^{-1}=(bc)(bd)^{-1}$. Distributivity now gives
+The same statement holds for arbitrary elements $a$, $b$, $c$, $d$ of any field (for instance $\mathbb{Q}$ or $\mathbb{R}$) with $b,d\neq0$, if $\frac{a}b$ is read as $ab^{-1}$. Note that $(bd)(b^{-1}d^{-1})=(bb^{-1})(dd^{-1})=1$, so by the uniqueness of inverses $(bd)^{-1}=b^{-1}d^{-1}$. Hence $ab^{-1}=ab^{-1}(dd^{-1})=(ad)(bd)^{-1}$ and likewise $cd^{-1}=(bc)(bd)^{-1}$. Distributivity now gives
 $$\frac{a}b+\frac{c}d=(ad)(bd)^{-1}+(bc)(bd)^{-1}=(ad+bc)(bd)^{-1}=\frac{ad+bc}{bd}.$$
 :::
 
@@ -6122,11 +6123,11 @@ The condition for equality. Equality holds if and only if $(ad-bc)^2=0$. If $ad-
 :::
 
 ::: تمرین #x5-6-4 [محض]
-Let $A$ be a non-empty bounded [[subset]] of the [[real numbers]]. Prove that every lower bound of $A$ is less than every [[upper bound]] of $A$. Deduce that $\inf(A)\leq\sup(A)$.
+Let $A$ be a non-empty bounded [[subset]] of the [[real numbers]]. Prove that every lower bound of $A$ is less than or equal to every [[upper bound]] of $A$. Deduce that $\inf(A)\leq\sup(A)$.
 --- راهنمایی 1
 Take a lower bound $\ell$ and an upper bound $u$. Since $A$ is non-empty, pick an element $a$ of it and compare $a$ with $\ell$ and with $u$.
 --- پاسخ
-Note that the statement is true with "less than or equal to", not with "strictly less than". For example, for $A=\{1\}$ the number $1$ is both a lower bound and an upper bound. So we prove the statement in the form $\ell\leq u$.
+Note that the inequality need not be strict. For example, for $A=\{1\}$ the number $1$ is both a lower bound and an upper bound.
 
 Let $\ell$ be a lower bound and $u$ an upper bound of $A$. Since $A$ is non-empty, there is an element $a\in A$. By the definition of a lower bound $\ell\leq a$, and by the definition of an upper bound $a\leq u$. Since $\leq$ is transitive, $\ell\leq u$.
 
@@ -6170,13 +6171,13 @@ Prove that $\sqrt3$ is not rational.
 ::: تمرین #x5-6-7 [محض]
 Let
 $$A=\{r\in\mathbb{Q}: r^2\leq 3\}.$$
-Prove that the [[supremum]] of $A$ exists and is equal to $\sqrt3$.
+Prove that the [[supremum]] of $A$ in $\mathbb{R}$ exists and is equal to $\sqrt3$, the unique non-negative real number whose square is $3$ (@x5-6-16).
 --- راهنمایی 1
 Regard $A$ as a subset of $\mathbb{R}$ via the embedding of $\mathbb{Q}$ in $\mathbb{R}$. Show that it is non-empty and bounded above (for example by $2$), so that by @st58 its supremum, say $s$, exists. It then suffices to show that $s>0$ and $s^2=3$.
 --- راهنمایی 2
 Rule out the two cases $s^2<3$ and $s^2>3$ by contradiction. In the first case find a small number $h>0$ with $(s+h)^2<3$ and place a rational number between $s$ and $s+h$ (@x5-6-17). In the second case find $h>0$ with $(s-h)^2>3$ and show that $s-h$ is also an upper bound of $A$.
 --- پاسخ
-The supremum is meant in $\mathbb{R}$ (in $\mathbb{Q}$ this set has no supremum), and $\sqrt3$ means the unique non-negative real number whose square is $3$ (@x5-6-16).
+Recall that this set has no supremum in $\mathbb{Q}$, which is why we look for its supremum in $\mathbb{R}$.
 
 The set $A$ is non-empty, since $1\in A$. Also $2$ is an upper bound of $A$, since if $r>2$ then $r^2>4>3$, so $r\notin A$. So by @st58 the number $s=\sup(A)$ exists, and since $1\in A$ we have $s\geq1>0$. We show that $s^2=3$.
 
@@ -6268,7 +6269,7 @@ Therefore $0$ is the greatest lower bound of $A$, that is, $\inf(A)=0$. Note tha
 :::
 
 ::: تمرین #x5-6-13 [محض]
-Let $A$ and $B$ be two subsets of the real numbers that are bounded above, and
+Let $A$ and $B$ be two non-empty subsets of the real numbers that are bounded above, and
 $$A+B=\{a+b:a\in A\wedge b\in B\}.$$
 Prove that $\sup(A+B)$ exists and is equal to $\sup(A)+\sup(B)$.
 --- راهنمایی 1
@@ -6276,7 +6277,7 @@ Let $\alpha=\sup(A)$ and $\beta=\sup(B)$. Show that $\alpha+\beta$ is an upper b
 --- راهنمایی 2
 Use @x5-6-6 with $\frac\varepsilon2$ for each of $A$ and $B$.
 --- پاسخ
-We must assume that $A$ and $B$ are non-empty. If, say, $A=\phi$, then $A+B=\phi$, and neither $\sup(A)$ nor $\sup(A+B)$ exists. So we prove the statement for non-empty $A$ and $B$ that are bounded above.
+The assumption that the sets are non-empty is needed, because if, say, $A=\phi$, then $A+B=\phi$, and neither $\sup(A)$ nor $\sup(A+B)$ exists.
 
 By @st58 the numbers $\alpha=\sup(A)$ and $\beta=\sup(B)$ exist. The set $A+B$ is non-empty. For every $a\in A$ and $b\in B$ we have $a\leq\alpha$ and $b\leq\beta$, so by the first condition in the definition of an ordered field
 $$a+b\leq\alpha+b\leq\alpha+\beta.$$
@@ -6288,7 +6289,7 @@ Therefore $\alpha+\beta$ is an upper bound of $A+B$ satisfying the condition of 
 :::
 
 ::: تمرین #x5-6-14 [محض]
-Prove that every real number lies between two [[integers]].
+Prove that every real number lies between two integers.
 --- راهنمایی 1
 Apply the Archimedean property (@x5-6-10) once to $x$ and once to $-x$.
 --- پاسخ
@@ -6508,7 +6509,7 @@ Note that a well-ordered set such as $(X,\preceq)$ must be connected, that is, a
 We saw that the set of arithmetic numbers with the usual less-than relation is well-ordered; in other words, we have been able to well-order $\mathbb{W}$. But the ⟦ix-298⟧⟦/⟧ *well-ordering principle* is a much stronger statement than this. This principle states that *every set can be well-ordered*; in other words, *for every arbitrary set $X$ there exists an order relation $\preceq$ on $X$ that makes $X$ well-ordered*.
 
 ::: حاشیه-آزاد
-In 1934 Zorn presented his famous lemma. (**Max August Zorn**, 6 June 1906 – 9 March 1993)
+In 1935 Zorn presented his famous lemma. (**Max August Zorn**, 6 June 1906 – 9 March 1993)
 :::
 
 Another statement, known as ⟦ix-299⟧⟦/⟧ *Zorn's lemma*, states that *if $(X,\preceq)$ is an ordered set in which every chain is bounded above, then $X$ has at least one maximal member*. If we call the axiom of choice $P$, Zorn's lemma $Q$ and the well-ordering principle $R$, we intend to prove that $P\Longleftrightarrow Q\Longleftrightarrow R$. For this we show that $P\Rightarrow Q$, $Q\Rightarrow R$ and $R\Rightarrow P$.
@@ -6548,7 +6549,7 @@ Now, by the maximality of $(M,\preceq)$, we have $M=M'=M\cup\{x\}$. So $x\in M$,
 
 $iii$. The well-ordering principle implies the axiom of choice.
 
-Let $\{X\gamma\}_{\gamma\in\Gamma}$ be a nonempty family of nonempty sets. Put $X=\bigcup_{\gamma\in\Gamma}X_\gamma$. By the well-ordering principle there exists a relation $\preceq$ on $X$ that makes it well-ordered. Now let $\gamma$ be an arbitrary member of $\Gamma$. Since $X_\gamma$ is a nonempty subset of $X$, it has a least element. Let $x_\gamma$ be the least element of $X_\gamma$. Define the function $f:\Gamma\to X$ by $f(\gamma)=x_\gamma$. Since the least element is unique, $f$ is a function, and since we have $f(\gamma)=x_\gamma\in X_\gamma$, $f$ is a choice function.
+Let $\{X_\gamma\}_{\gamma\in\Gamma}$ be a nonempty family of nonempty sets. Put $X=\bigcup_{\gamma\in\Gamma}X_\gamma$. By the well-ordering principle there exists a relation $\preceq$ on $X$ that makes it well-ordered. Now let $\gamma$ be an arbitrary member of $\Gamma$. Since $X_\gamma$ is a nonempty subset of $X$, it has a least element. Let $x_\gamma$ be the least element of $X_\gamma$. Define the function $f:\Gamma\to X$ by $f(\gamma)=x_\gamma$. Since the least element is unique, $f$ is a function, and since we have $f(\gamma)=x_\gamma\in X_\gamma$, $f$ is a choice function.
 :::
 
 Note that in the part proving the well-ordering principle from Zorn's lemma, we did not really *construct* the relation $\preceq$; rather, we proved its existence in a certain way. Such proofs are called *existence proofs*. In contrast, there are proofs in mathematics which, in order to present a particular object, *construct* it. Such proofs are called *constructive*. The basis of our method in this book for introducing the various sets of numbers is constructive proofs, and so we have in fact been dealing with the *construction of numbers*.
@@ -6627,7 +6628,7 @@ Let $S\subseteq\mathbb{Q}$ be nonempty. By @st9 the set $\{h(r):r\in S\}$ has a 
 :::
 
 ::: تمرین #x6-4-5 [محض]
-Let $(A,\preceq)$ be a partially [[ordered set]] and $A=\{a_1,\ldots,a_n\}$, where $n\in~\mathbb{N}$. Prove that $A$ is well-ordered.
+Let $(A,\preceq)$ be a totally [[ordered set]] and $A=\{a_1,\ldots,a_n\}$, where $n\in~\mathbb{N}$. Prove that $A$ is well-ordered.
 --- راهنمایی 1
 Is a partial order on a two-member set in which the two members are not comparable a well-order? See the margin note after the definition of well-ordered.
 
@@ -6635,7 +6636,7 @@ Is a partial order on a two-member set in which the two members are not comparab
 If the order is total, show by induction on $k$ that every set $\{b_1,\ldots,b_k\}\subseteq A$ has a minimum.
 
 --- پاسخ
-The statement is not true for partial orders. Let $A=\{a_1,a_2\}$ with $a_1\neq a_2$, and let $\preceq$ be the equality relation. This is a partial order, but $\{a_1,a_2\}$ has no minimum. In fact every well-ordered set is a chain. So what is meant is a finite set that is totally ordered. We now prove the statement under this assumption.
+The assumption that the order is total is needed: the statement is not true for partial orders. Let $A=\{a_1,a_2\}$ with $a_1\neq a_2$, and let $\preceq$ be the equality relation. This is a partial order, but $\{a_1,a_2\}$ has no minimum. In fact every well-ordered set is a chain.
 
 We take the property $F(k)$, for $k\in\mathbb{N}$, to be: “every set of the form $\{b_1,\ldots,b_k\}$ with $b_i\in A$ has a minimum”. $F(1)$ is true, because $b_1$ is the minimum of $\{b_1\}$. Suppose $F(k)$ is true and let $B=\{b_1,\ldots,b_k,b_{k+1}\}$. By the induction hypothesis $\{b_1,\ldots,b_k\}$ has a minimum, say $m$. Since $\preceq$ is total, $m\preceq b_{k+1}$ or $b_{k+1}\preceq m$. In the first case $m$, and in the second case $b_{k+1}$, is the minimum of $B$ (in the second case use transitivity). So $F(k+1)$ is true, and by induction $F(k)$ holds for every $k\in\mathbb{N}$.
 
@@ -6643,7 +6644,7 @@ Now every nonempty subset $S$ of $A=\{a_1,\ldots,a_n\}$ is of the form $\{a_{i_1
 :::
 
 ::: تمرین #x6-4-6 [محض]
-Let $(A,\preceq)$ be an ordered set. Prove that $A$ is well-ordered if and only if there is no sequence $\{a_n\}$ in $A$ such that $a_1\succ a_2\succ a_3\succ\ldots$.
+Let $(A,\preceq)$ be a totally ordered set. Prove that $A$ is well-ordered if and only if there is no sequence $\{a_n\}$ in $A$ such that $a_1\succ a_2\succ a_3\succ\ldots$.
 --- راهنمایی 1
 If $A$ is well-ordered, consider the set of terms of the sequence and look at its minimum.
 
@@ -6651,7 +6652,7 @@ If $A$ is well-ordered, consider the set of terms of the sequence and look at it
 For the converse, suppose $S$ is a nonempty subset with no minimum. Using a choice function on the nonempty subsets of $A$, build the sequence inductively: each time choose a member of $S$ that is smaller than the previous term.
 
 --- پاسخ
-If $\preceq$ is only partial, the statement is not true: in $A=\{a,b\}$ with $a\neq b$ and $\preceq$ equal to the equality relation, there is no strictly decreasing sequence, but $A$ is not well-ordered. So by “ordered” in this exercise is meant totally ordered, and we prove the statement under this assumption.
+The assumption that the order is total is needed. If $\preceq$ is only partial, the statement is not true: in $A=\{a,b\}$ with $a\neq b$ and $\preceq$ equal to the equality relation, there is no strictly decreasing sequence, but $A$ is not well-ordered.
 
 Suppose $A$ is well-ordered and there is a sequence with $a_1\succ a_2\succ\ldots$. The set $\{a_n:n\in\mathbb{N}\}$ is nonempty and has a minimum, say $a_k$. But $a_{k+1}\prec a_k$, and this contradicts $a_k$ being the minimum.
 
@@ -6797,7 +6798,7 @@ Repeat the same construction for $E_1$ to build $E_2\supseteq E_1$, and so on, o
 :::
 
 ::: تمرین #x6-4-15 [محض]
-Let $A_1$, $\ldots$, $A_n$ be arbitrary sets. Prove that $\prod_{i=1}^nA_i$ is nonempty. Can you prove this without using the axiom of choice?
+Let $A_1$, $\ldots$, $A_n$ be nonempty sets. Prove that $\prod_{i=1}^nA_i$ is nonempty. Can you prove this without using the axiom of choice?
 --- راهنمایی 1
 What happens if one of the $A_i$ is empty?
 
@@ -6805,7 +6806,7 @@ What happens if one of the $A_i$ is empty?
 Assuming the $A_i$ are nonempty, proceed by induction on $n$: extend a choice function for $n$ sets by adding a pair $(n+1,a)$.
 
 --- پاسخ
-If one of the $A_i$, say $A_j$, is empty, then there is no choice function, because $f(j)\in A_j$ is impossible. So $\prod_{i=1}^nA_i=\phi$. Therefore what is meant is nonempty sets, and we prove the statement under this assumption.
+If one of the $A_i$, say $A_j$, is empty, then there is no choice function, because $f(j)\in A_j$ is impossible. So $\prod_{i=1}^nA_i=\phi$. Therefore the assumption that the sets are nonempty is needed.
 
 We prove the statement without using the axiom of choice, by induction on $n\in\mathbb{N}$. For $n=1$, since $A_1\neq\phi$ it has a member, say $a\in A_1$, and $\{(1,a)\}$ is a choice function. Suppose the statement is true for $n$ and $A_1,\ldots,A_{n+1}$ are nonempty. By the induction hypothesis there is a function $f\in\prod_{i=1}^nA_i$. Take a member $a\in A_{n+1}$. Then $f\cup\{(n+1,a)\}$ is a function on $\{1,\ldots,n+1\}$ whose value at $i$ is a member of $A_i$. So $\prod_{i=1}^{n+1}A_i\neq\phi$.
 
@@ -6813,7 +6814,7 @@ So the answer to the second question is yes: at each step only one choice is mad
 :::
 
 ::: تمرین #x6-4-16 [محض]
-Let $(A,\preceq)$ be a partially ordered set of the form $A_1\cup A_2$. Prove that if $(A_1,\preceq)$ and $(A_2,\preceq)$ are well-ordered, then so is $(A,\preceq)$.
+Let $(A,\preceq)$ be a totally ordered set of the form $A_1\cup A_2$. Prove that if $(A_1,\preceq)$ and $(A_2,\preceq)$ are well-ordered, then so is $(A,\preceq)$.
 --- راهنمایی 1
 Could a member of $A_1$ and a member of $A_2$ be incomparable?
 
@@ -6821,7 +6822,7 @@ Could a member of $A_1$ and a member of $A_2$ be incomparable?
 If $\preceq$ is total, for a nonempty subset $S$ compare the minima of $S\cap A_1$ and $S\cap A_2$ with each other.
 
 --- پاسخ
-If $\preceq$ is only partial, the statement is not true. Let $A=\{a,b\}$ with $a\neq b$, $\preceq$ the equality relation, $A_1=\{a\}$ and $A_2=\{b\}$. Both $A_1$ and $A_2$ are well-ordered, but $\{a,b\}$ has no minimum. So what is meant is that $(A,\preceq)$ is totally ordered, and we prove the statement under this assumption.
+The assumption that the order is total is needed: if $\preceq$ is only partial, the statement is not true. Let $A=\{a,b\}$ with $a\neq b$, $\preceq$ the equality relation, $A_1=\{a\}$ and $A_2=\{b\}$. Both $A_1$ and $A_2$ are well-ordered, but $\{a,b\}$ has no minimum.
 
 Let $S\subseteq A$ be nonempty. If $S\cap A_2=\phi$ then $S\subseteq A_1$, and the minimum of $S$ in $A_1$ is the minimum of $S$. Similarly if $S\cap A_1=\phi$. Otherwise consider the minimum $m_1$ of $S\cap A_1$ and the minimum $m_2$ of $S\cap A_2$, and take $m$ to be the smaller of $m_1$ and $m_2$ (the order is total). If $s\in S$ then $s\in A_1$ or $s\in A_2$. In the first case $m\preceq m_1\preceq s$ and in the second case $m\preceq m_2\preceq s$. So $m\in S$ is the minimum of $S$, and $(A,\preceq)$ is well-ordered.
 :::
@@ -6974,7 +6975,7 @@ Let $\mathfrak{a}~={\mathrm{Card}(A)=[A]_\simeq}$ and $\mathfrak{b}~={\mathrm{Ca
 Instead of this long statement of the theorem, we often say that the equality of cardinal numbers *is independent of the choice of representatives*.
 
 ::: حاشیه-آزاد
-In 1985 Cantor set about developing his theory of cardinal numbers. (**Georg Ferdinand Ludwig Philipp Cantor**, 3 March 1845 – 6 Jan 1918)
+In 1895 Cantor set about developing his theory of cardinal numbers. (**Georg Ferdinand Ludwig Philipp Cantor**, 3 March 1845 – 6 Jan 1918)
 :::
 
 Now let us increase our knowledge of finite and infinite sets a little.
@@ -7036,7 +7037,7 @@ In this case there is an $a_1$ in $A$ such that $a_0=f(a_1)$. Take a fixed eleme
 $$g:A\setminus\{a_0\}\to A\setminus\{a_0\}$$
 by
 $$g(a) = \left\{ \begin{array}{lcr}f(a) & a\neq a_1\\ a_2 & a=a_1\\ \end{array}\right. \hspace{1cm}$$
-Then the well-definedness of $g$ is obvious, and moreover $g$ is a one-to-one function, because if $g(a)=g(a')$ then either $a$ and $a'$ are both equal to $a_1$, or neither is equal to $a_1$, or one of them is equal to $a_1$ and the other is not. In the first case, by the one-to-oneness of $f$, we have $a=a'$; in the second case obviously $a=a'$; and the third case does not occur at all, since $a_2\notin f(A)$. Also we have
+Then the well-definedness of $g$ is obvious, and moreover $g$ is a one-to-one function, because if $g(a)=g(a')$ then either $a$ and $a'$ are both equal to $a_1$, or neither is equal to $a_1$, or one of them is equal to $a_1$ and the other is not. In the first case obviously $a=a'$; in the second case, by the one-to-oneness of $f$, we have $a=a'$; and the third case does not occur at all, since $a_2\notin f(A)$. Also we have
 $$\begin{eqnarray*} g(A\setminus\{a_0\})&=&f(A\setminus\{a_0,a_1\})\cup\{a_2\}\\&\subset& A\setminus\{f(a_0),a_0\}\cup\{a_2\}\\&\subseteq& A\setminus\{a_0\}.\end{eqnarray*}$$
 and so $g$ is not onto.
 
@@ -7177,8 +7178,8 @@ $$\begin{eqnarray*} A_1\times A_2&=&\{(a_n,b_m):n,m\in\mathbb{N}\}\\ &=&\bigcup_
 and so $A_1\times A_2$ is a countable union of countable sets, and hence it is countable.
 
 Now suppose the statement holds for $n$ and let $A_1$, $A_2$, $\ldots$, $A_{n+1}$ be countable sets. Then, since
-$$A_1\times\ldots A_n\times A_{n+1}\simeq (A_1\times\ldots A_n)\times A_{n+1}$$
-and the sets $A_1\times\ldots A_n$ and $A_{n+1}$ are countable, by the case $n=2$ the set $A_1\times\ldots A_n\times A_{n+1}$ is countable as well.
+$$A_1\times\ldots\times A_n\times A_{n+1}\simeq (A_1\times\ldots\times A_n)\times A_{n+1}$$
+and the sets $A_1\times\ldots\times A_n$ and $A_{n+1}$ are countable, by the case $n=2$ the set $A_1\times\ldots\times A_n\times A_{n+1}$ is countable as well.
 :::
 
 As for a countable product of countable sets, we shall talk about it later.
@@ -7286,7 +7287,7 @@ $A\preceq B$ if and only if there is a function from $B$ onto $A$.
 :::
 
 ::: اثبات @st75
-By the lemma above, $A\preceq B$ if and only if there is a one-to-one function $f:A \twoheadrightarrow B$; but then the function $g=f^{-1}$ is from $B$ onto $A$.
+By the lemma above, $A\preceq B$ if and only if there is a one-to-one function $f:A \rightarrowtail B$; but then, if $a_0$ is a fixed member of $A$, the function $g$ that equals $f^{-1}$ on $f(A)$ and takes the value $a_0$ on $B\setminus f(A)$ is from $B$ onto $A$.
 :::
 
 ::: قضیه #presets
@@ -7384,7 +7385,7 @@ Then $\mathcal{A}$ is a subset of ${\mathcal{P}}(A)$, and $f(a)=\{a\}$ establish
 
 We claim that ${\mathcal{P}}(A)$ is not equinumerous with any subset of $A$. Suppose, for a contradiction, that this is not so. Then there is a subset $B$ of $A$ such that $B\simeq {\mathcal{P}}(A)$. Consequently there is a one-to-one function $f$ from $B$ onto ${\mathcal{P}}(A)$. Put
 $$B_0=\{b\in B: b\notin f(b)\}.$$
-Note that $f(b)$ is an element of ${\mathcal{P}}(A)$ and hence a subset of $A$, so $b\notin f(b)$ makes sense. Since $B_0\subseteq B\subseteq A$, we have $B_0\in{\mathcal{P}}(A)$, and so, $f$ being onto, there is a $b_0$ in $B$ such that $B_0=f(b_0)$. Now if $b_0\in f(b_0)$, then by the definition of $B_0$ we must have $b_0\notin B_o=f(b_0)$, and if $b_0\notin f(b_0)$, then by the definition of $B_0$ we must have $b_0\in B_o=f(b_0)$. So in either case we reach a contradiction; consequently the assumption is false and the statement holds.
+Note that $f(b)$ is an element of ${\mathcal{P}}(A)$ and hence a subset of $A$, so $b\notin f(b)$ makes sense. Since $B_0\subseteq B\subseteq A$, we have $B_0\in{\mathcal{P}}(A)$, and so, $f$ being onto, there is a $b_0$ in $B$ such that $B_0=f(b_0)$. Now if $b_0\in f(b_0)$, then by the definition of $B_0$ we must have $b_0\notin B_0=f(b_0)$, and if $b_0\notin f(b_0)$, then by the definition of $B_0$ we must have $b_0\in B_0=f(b_0)$. So in either case we reach a contradiction; consequently the assumption is false and the statement holds.
 :::
 
 ::: نتیجه #st79
@@ -7629,7 +7630,7 @@ $\mathbb{R}~\simeq{\mathcal{P}}(\mathbb{N})$.
 :::
 
 ::: اثبات @st86
-We show that $\mathbb{R}~\simeq 2^{\mathbb{N}}$. For this, since $[0,1]\simeq~\mathbb{R}$, we may prove that $[0,1]\simeq 2^{\mathbb{N}}$. We know that every number $x$ in $[0,1]$ has a base-2 representation of the form $0.x_1x_2\ldots$, where the $x_i$s are 0 or 1. To make the representation unique, we take it to be non-terminating. Now define $\varphi:[0,1]\to 2^{\mathbb{N}}$ by $\varphi(x)=\chi_{_{A_x}}$, where $A_x$ is the set of all indices $i$ such that $x_i=1$. Then it is easy to see that $\varphi$ is a one-to-one correspondence from $[0,1]$ onto $2^{\mathbb{N}}$, and so the statement holds.
+We show that $\mathbb{R}~\simeq 2^{\mathbb{N}}$. For this, since $[0,1]\simeq~\mathbb{R}$, we may prove that $[0,1]\simeq 2^{\mathbb{N}}$. We know that every number $x$ in $(0,1]$ has a base-2 representation of the form $0.x_1x_2\ldots$, where the $x_i$s are 0 or 1. To make the representation unique, we take it to be non-terminating. Now define $\varphi:(0,1]\to 2^{\mathbb{N}}$ by $\varphi(x)=\chi_{_{A_x}}$, where $A_x$ is the set of all indices $i$ such that $x_i=1$. Then $\varphi$ is one-to-one, but it is not onto, because the sequences that are zero from some point on are not obtained. Since the function $x\mapsto\frac{x+1}2$ is a one-to-one function from $[0,1]$ into $(0,1]$, its composition with $\varphi$ is a one-to-one function from $[0,1]$ into $2^{\mathbb{N}}$, and so by @st74 we have $[0,1]\preceq 2^{\mathbb{N}}$. Conversely, define $\psi:2^{\mathbb{N}}\to[0,1]$ by $\psi(\chi_{_A})=\sum_{i\in A}3^{-(i+1)}$. In other words, $\psi(\chi_{_A})$ is the number whose base-3 representation uses only the digits 0 and 1 and whose $(i+1)$th digit is 1 if and only if $i\in A$. Two different base-3 representations without the digit 2 represent different numbers, and so $\psi$ is one-to-one. Hence $2^{\mathbb{N}}\preceq[0,1]$, and by @st77 we have $[0,1]\simeq 2^{\mathbb{N}}$. So the statement holds.
 :::
 
 Now let us list some properties of addition, multiplication and exponentiation. We prove some of these statements and leave others as exercises.
@@ -7809,11 +7810,11 @@ Another way is to note that, since there are infinitely many prime numbers, each
 :::
 
 ::: تمرین #x7-6-10 [محض]
-Let $A$ be a finite set and $B$ a countable set. Prove that $A\times B$ is countable.
+Let $A$ be a finite non-empty set and $B$ a countable set. Prove that $A\times B$ is countable.
 --- راهنمایی 1
 $A$ is equinumerous with $\mathbb{N}_k$. So $A\times B$ is equinumerous with $\mathbb{N}_k\times\mathbb{N}$, which is a subset of $\mathbb{N}\times\mathbb{N}$.
 --- پاسخ
-If $A=\phi$ then $A\times B=\phi$ is not countable. So we prove the statement for a finite non-empty $A$, which is what the exercise intends.
+The assumption that $A$ is non-empty is needed, because if $A=\phi$ then $A\times B=\phi$ is not countable.
 
 By @nk there is a number $k\in\mathbb{N}$ such that $A\simeq\mathbb{N}_k$. Also $B\simeq\mathbb{N}$. As in the proof of @st83, if $f:A\to\mathbb{N}_k$ and $g:B\to\mathbb{N}$ are one-to-one correspondences, then $(a,b)\mapsto(f(a),g(b))$ is a one-to-one correspondence between $A\times B$ and $\mathbb{N}_k\times\mathbb{N}$.
 
@@ -7909,12 +7910,10 @@ By the well-definedness of the operations (@st82, @st83 and @st84), all three eq
 :::
 
 ::: تمرین #x7-6-16 [محض]
-Let $\mathfrak{a}$, $\mathfrak{b}$ and $\mathfrak{c}$ be three arbitrary cardinal numbers with $\mathfrak{a}$ $\preceq$ $\mathfrak{b}$. Prove that $\mathfrak{a}$c $\preceq$ $\mathfrak{b}$c.
+Let $\mathfrak{a}$, $\mathfrak{b}$ and $\mathfrak{c}$ be three arbitrary cardinal numbers with $\mathfrak{a}$ $\preceq$ $\mathfrak{b}$. Prove that $\mathfrak{a}\mathfrak{c}\preceq\mathfrak{b}\mathfrak{c}$.
 --- راهنمایی 1
 If $f:A\to B$ is one-to-one, consider the function $(x,z)\mapsto(f(x),z)$ on $A\times C$.
 --- پاسخ
-In the text of the exercise the letter c appears outside the mathematical notation. What is meant is $\mathfrak{a}\cdot\mathfrak{c}\preceq\mathfrak{b}\cdot\mathfrak{c}$.
-
 Let $A$, $B$ and $C$ be representatives of $\mathfrak{a}$, $\mathfrak{b}$ and $\mathfrak{c}$. Since $\mathfrak{a}\preceq\mathfrak{b}$, by @st74 there is a one-to-one function $f:A\to B$. We define the function $F:A\times C\to B\times C$ by $F(x,z)=(f(x),z)$. If $F(x,z)=F(x',z')$ then $f(x)=f(x')$ and $z=z'$, and since $f$ is one-to-one, $x=x'$. So $F$ is one-to-one, and by @st74 we have $A\times C\preceq B\times C$, that is, $\mathfrak{a}\cdot\mathfrak{c}\preceq\mathfrak{b}\cdot\mathfrak{c}$.
 :::
 
@@ -7931,17 +7930,17 @@ $1^{\mathfrak{a}}$ is the cardinal number of $\{*\}^A$. Every function on $A$ in
 :::
 
 ::: تمرین #x7-6-18 [محض]
-Let $\mathfrak{a}$, $\mathfrak{b}$ and $\mathfrak{c}$ be three arbitrary cardinal numbers with $\mathfrak{a}$ $\preceq$ $\mathfrak{b}$. Prove that $\mathfrak{c}^{\mathfrak{a}}\preceq\mathfrak{c}^{\mathfrak{b}}$ and $\mathfrak{a}^{\mathfrak{c}}\preceq\mathfrak{b}^{\mathfrak{c}}$.
+Let $\mathfrak{a}$, $\mathfrak{b}$ and $\mathfrak{c}$ be three arbitrary cardinal numbers with $\mathfrak{a}$ $\preceq$ $\mathfrak{b}$. Prove that if $\mathfrak{c}\neq0$ then $\mathfrak{c}^{\mathfrak{a}}\preceq\mathfrak{c}^{\mathfrak{b}}$. Also prove that $\mathfrak{a}^{\mathfrak{c}}\preceq\mathfrak{b}^{\mathfrak{c}}$.
 --- راهنمایی 1
 For the second statement, if $f:A\to B$ is one-to-one, consider $\varphi\mapsto f\circ\varphi$.
 --- راهنمایی 2
-For the first statement, extend a function on $A$, with the help of $f$, to a function on $B$, and outside $f(A)$ give it a constant value from $C$. What happens when $C$ is empty?
+For the first statement, extend a function on $A$, with the help of $f$, to a function on $B$, and outside $f(A)$ give it a constant value from $C$. The assumption $\mathfrak{c}\neq0$ guarantees that such a value exists.
 --- پاسخ
 Let $A$, $B$ and $C$ be representatives of $\mathfrak{a}$, $\mathfrak{b}$ and $\mathfrak{c}$, and by @st74 let $f:A\to B$ be a one-to-one function.
 
 $\mathfrak{a}^{\mathfrak{c}}\preceq\mathfrak{b}^{\mathfrak{c}}$. We define the function $\Phi:A^C\to B^C$ by $\Phi(\varphi)=f\circ\varphi$. If $f\circ\varphi=f\circ\psi$ then for every $z\in C$ we have $f(\varphi(z))=f(\psi(z))$, and since $f$ is one-to-one, $\varphi(z)=\psi(z)$. So $\Phi$ is one-to-one and $A^C\preceq B^C$.
 
-$\mathfrak{c}^{\mathfrak{a}}\preceq\mathfrak{c}^{\mathfrak{b}}$. This statement is false when $\mathfrak{c}=0$ and $\mathfrak{a}=0\neq\mathfrak{b}$: $0^0={\mathrm{Card}(\phi^\phi)}=1$, because the empty function is the only function on $\phi$, but $0^{\mathfrak{b}}=0$ for $\mathfrak{b}\neq0$, because there is no function on a non-empty set into $\phi$. So we assume $\mathfrak{c}\neq0$ (if $\mathfrak{c}=0$ and $\mathfrak{a}\neq0$ then $\mathfrak{c}^{\mathfrak{a}}=0$ and the statement is trivial).
+$\mathfrak{c}^{\mathfrak{a}}\preceq\mathfrak{c}^{\mathfrak{b}}$. The assumption $\mathfrak{c}\neq0$ is needed, because this statement is false when $\mathfrak{c}=0$ and $\mathfrak{a}=0\neq\mathfrak{b}$: $0^0={\mathrm{Card}(\phi^\phi)}=1$, because the empty function is the only function on $\phi$, but $0^{\mathfrak{b}}=0$ for $\mathfrak{b}\neq0$, because there is no function on a non-empty set into $\phi$. (If $\mathfrak{c}=0$ and $\mathfrak{a}\neq0$ then $\mathfrak{c}^{\mathfrak{a}}=0$ and the statement is trivial.) Since $\mathfrak{c}\neq0$, the set $C$ is non-empty.
 
 We choose an element $c_0\in C$. For $\varphi\in C^A$ we define the function $\Psi(\varphi):B\to C$ as follows: if $y=f(x)$ then $\Psi(\varphi)(y)=\varphi(x)$, and if $y\notin f(A)$ then $\Psi(\varphi)(y)=c_0$. Since $f$ is one-to-one, $x$ is uniquely determined by $y$, and $\Psi(\varphi)$ is well defined. If $\Psi(\varphi)=\Psi(\psi)$ then for every $x\in A$ we have $\varphi(x)=\Psi(\varphi)(f(x))=\Psi(\psi)(f(x))=\psi(x)$. So $\Psi$ is one-to-one and $C^A\preceq C^B$.
 :::
@@ -8185,133 +8184,133 @@ $$\sum_{\mathfrak{b}\prec\mathfrak{a}}\mathfrak{c}_{\mathfrak{b}}\prec\prod_{\ma
 
 ⟦bib-33⟧[33]⟦/⟧ `http://www.folj.com/puzzles`
 
-⟦bib-34⟧[34]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Aristotle.html`
+⟦bib-34⟧[34]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Aristotle/`
 
-⟦bib-35⟧[35]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Banach.html`
+⟦bib-35⟧[35]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Banach/`
 
-⟦bib-36⟧[36]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Bernstein_Felix.html`
+⟦bib-36⟧[36]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Bernstein_Felix/`
 
-⟦bib-37⟧[37]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Bombelli.html`
+⟦bib-37⟧[37]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Bombelli/`
 
-⟦bib-38⟧[38]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Brahmagupta.html`
+⟦bib-38⟧[38]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/`
 
-⟦bib-39⟧[39]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Cantor.html`
+⟦bib-39⟧[39]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/`
 
-⟦bib-40⟧[40]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/D'Alembert.html`
+⟦bib-40⟧[40]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/DAlembert/`
 
-⟦bib-41⟧[41]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Dedekind.html`
+⟦bib-41⟧[41]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Dedekind/`
 
-⟦bib-42⟧[42]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/De_Moivre.html`
+⟦bib-42⟧[42]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/De_Moivre/`
 
-⟦bib-43⟧[43]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Descartes.html`
+⟦bib-43⟧[43]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/`
 
-⟦bib-44⟧[44]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Dirac.html`
+⟦bib-44⟧[44]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Dirac/`
 
-⟦bib-45⟧[45]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Dirichlet.html`
+⟦bib-45⟧[45]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Dirichlet/`
 
-⟦bib-46⟧[46]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Einstein.html`
+⟦bib-46⟧[46]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/`
 
-⟦bib-47⟧[47]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Euler.html`
+⟦bib-47⟧[47]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Euler/`
 
-⟦bib-48⟧[48]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Gauss.html`
+⟦bib-48⟧[48]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/`
 
-⟦bib-49⟧[49]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Hardy.html`
+⟦bib-49⟧[49]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Hardy/`
 
-⟦bib-50⟧[50]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Hausdorff.html`
+⟦bib-50⟧[50]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Hausdorff/`
 
-⟦bib-51⟧[51]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Hilbert.html`
+⟦bib-51⟧[51]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Hilbert/`
 
-⟦bib-52⟧[52]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Jacobi.html`
+⟦bib-52⟧[52]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Jacobi/`
 
-⟦bib-53⟧[53]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Kronecker.html`
+⟦bib-53⟧[53]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Kronecker/`
 
-⟦bib-54⟧[54]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Lambert.html`
+⟦bib-54⟧[54]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Lambert/`
 
-⟦bib-55⟧[55]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Landau.html`
+⟦bib-55⟧[55]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Landau/`
 
-⟦bib-56⟧[56]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Lehmer_Derrick.html`
+⟦bib-56⟧[56]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Lehmer_Derrick/`
 
-⟦bib-57⟧[57]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Leibniz.html`
+⟦bib-57⟧[57]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Leibniz/`
 
-⟦bib-58⟧[58]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Pascal.html`
+⟦bib-58⟧[58]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Pascal/`
 
-⟦bib-59⟧[59]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Peano.html`
+⟦bib-59⟧[59]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Peano/`
 
-⟦bib-60⟧[60]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Pythagoras.html`
+⟦bib-60⟧[60]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Pythagoras/`
 
-⟦bib-61⟧[61]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Rota.html`
+⟦bib-61⟧[61]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Rota/`
 
-⟦bib-62⟧[62]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Schroder.html`
+⟦bib-62⟧[62]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Schroder/`
 
-⟦bib-63⟧[63]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Smith.html`
+⟦bib-63⟧[63]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Smith/`
 
-⟦bib-64⟧[64]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Tarski.html`
+⟦bib-64⟧[64]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Tarski/`
 
-⟦bib-65⟧[65]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Thom.html`
+⟦bib-65⟧[65]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Thom/`
 
-⟦bib-66⟧[66]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Turan.html`
+⟦bib-66⟧[66]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Turan/`
 
-⟦bib-67⟧[67]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Viete.html`
+⟦bib-67⟧[67]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Viete/`
 
-⟦bib-68⟧[68]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Wittgenstein.html`
+⟦bib-68⟧[68]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Wittgenstein/`
 
-⟦bib-69⟧[69]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Zermelo.html`
+⟦bib-69⟧[69]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Zermelo/`
 
-⟦bib-70⟧[70]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Biographies/Zorn.html`
+⟦bib-70⟧[70]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Zorn/`
 
-⟦bib-71⟧[71]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Chronology/1840_1850.html`
+⟦bib-71⟧[71]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Chronology/22/`
 
-⟦bib-72⟧[72]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Chronology/fn.html`
+⟦bib-72⟧[72]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Chronology/`
 
-⟦bib-73⟧[73]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/HistTopics/Functions.html`
+⟦bib-73⟧[73]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/HistTopics/Functions/`
 
-⟦bib-74⟧[74]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/HistTopics/Real_numbers_1.html`
+⟦bib-74⟧[74]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/HistTopics/Real_numbers_1/`
 
-⟦bib-75⟧[75]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Aristotle.html`
+⟦bib-75⟧[75]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Aristotle/quotations/`
 
-⟦bib-76⟧[76]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Banach.html`
+⟦bib-76⟧[76]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Banach/quotations/`
 
-⟦bib-77⟧[77]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/D'Alembert.html`
+⟦bib-77⟧[77]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/DAlembert/quotations/`
 
-⟦bib-78⟧[78]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Dedekind.html`
+⟦bib-78⟧[78]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Dedekind/quotations/`
 
-⟦bib-79⟧[79]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Descartes.html`
+⟦bib-79⟧[79]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/quotations/`
 
-⟦bib-80⟧[80]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Dirac.html`
+⟦bib-80⟧[80]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Dirac/quotations/`
 
-⟦bib-81⟧[81]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Euler.html`
+⟦bib-81⟧[81]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Euler/quotations/`
 
-⟦bib-82⟧[82]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Gauss.html`
+⟦bib-82⟧[82]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/quotations/`
 
-⟦bib-83⟧[83]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Halmos.html`
+⟦bib-83⟧[83]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Halmos/quotations/`
 
-⟦bib-84⟧[84]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Hilbert.html`
+⟦bib-84⟧[84]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Hilbert/quotations/`
 
-⟦bib-85⟧[85]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Jacobi.html`
+⟦bib-85⟧[85]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Jacobi/quotations/`
 
-⟦bib-86⟧[86]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Kronecker.html`
+⟦bib-86⟧[86]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Kronecker/quotations/`
 
-⟦bib-87⟧[87]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Landau.html`
+⟦bib-87⟧[87]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Landau/quotations/`
 
-⟦bib-88⟧[88]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Lehmer_Derrick.html`
+⟦bib-88⟧[88]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Lehmer_Derrick/quotations/`
 
-⟦bib-89⟧[89]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Leibniz.html`
+⟦bib-89⟧[89]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Leibniz/quotations/`
 
-⟦bib-90⟧[90]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Pascal.html`
+⟦bib-90⟧[90]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Pascal/quotations/`
 
-⟦bib-91⟧[91]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Peano.html`
+⟦bib-91⟧[91]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Peano/quotations/`
 
-⟦bib-92⟧[92]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Pythagoras.html`
+⟦bib-92⟧[92]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Pythagoras/quotations/`
 
-⟦bib-93⟧[93]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Rota.html`
+⟦bib-93⟧[93]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Rota/quotations/`
 
-⟦bib-94⟧[94]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Smith.html`
+⟦bib-94⟧[94]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Smith/quotations/`
 
-⟦bib-95⟧[95]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Thom.html`
+⟦bib-95⟧[95]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Thom/quotations/`
 
-⟦bib-96⟧[96]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Wittgenstein.html`
+⟦bib-96⟧[96]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Wittgenstein/quotations/`
 
-⟦bib-97⟧[97]⟦/⟧ `http://www-history.mcs.st-andrews.ac.uk/Quotations/Zermelo.html`
+⟦bib-97⟧[97]⟦/⟧ `https://mathshistory.st-andrews.ac.uk/Biographies/Zermelo/quotations/`
 
 ⟦bib-98⟧[98]⟦/⟧ `http://www.johnpratt.com/items/puzzles/logic_puzzles.html`
 
