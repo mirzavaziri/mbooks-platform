@@ -5029,7 +5029,7 @@ In the first three cases $(x,y)\prec(u,v)$ because $x<_1u$, and in the fourth ca
 :::
 
 ::: حاشیه-آزاد
-For the function $f(x)=\sin x$, how are the real numbers ordered?
+The function $f(x)=\sin x$ is not one-to-one. If we used it in this exercise instead of a one-to-one function, which property of a [[partial order]] would be lost?
 :::
 
 ::: تمرین #x4-7-39 [محض]
@@ -5892,7 +5892,7 @@ $$\begin{eqnarray*} \hat{x}(\hat{y}+\hat{z})&=&-(\hat{x}(-(\hat{y}+\hat{z})))\\ 
 **Case 3.** Suppose $\hat{x}<\hat{0}$ and $\hat{y}+\hat{z}>\hat{0}$. Then
 $$\begin{eqnarray*} \hat{x}(\hat{y}+\hat{z})&=&-(-\hat{x}(\hat{y}+\hat{z}))\\ &=&-(-\hat{x}\hat{y}-\hat{x}\hat{z})\\&=&\hat{x}\hat{y}+\hat{x}\hat{z}.\end{eqnarray*}$$
 **Case 4.** Suppose $\hat{x}<\hat{0}$ and $\hat{y}+\hat{z}<\hat{0}$. Then
-$$\begin{eqnarray*} \hat{x}(\hat{y}+\hat{z})&=&(-\hat{x})(-(\hat{y}+\hat{z}))\\ &=&(-\hat{x}(-\hat{y}-\hat{z}))\\&=&(-\hat{x})(-\hat{y})+(-\hat{x})(-\hat{z})\\ &=&-(\hat{x}(-\hat{y})+\hat{x}(-\hat{z}))\\&=&-(-(\hat{x}\hat{y}+\hat{x}\hat{z}))\\&=&\hat{x}\hat{y}+\hat{x}\hat{z}.\end{eqnarray*}$$
+$$\begin{eqnarray*} \hat{x}(\hat{y}+\hat{z})&=&(-\hat{x})(-(\hat{y}+\hat{z}))\\ &=&(-\hat{x})(-\hat{y}-\hat{z})\\&=&(-\hat{x})(-\hat{y})+(-\hat{x})(-\hat{z})\\ &=&-(\hat{x}(-\hat{y})+\hat{x}(-\hat{z}))\\&=&-(-(\hat{x}\hat{y}+\hat{x}\hat{z}))\\&=&\hat{x}\hat{y}+\hat{x}\hat{z}.\end{eqnarray*}$$
 **Case 5.** Suppose $\hat{y}+\hat{z}=\hat{0}$. Then $\hat{z}=-\hat{y}$, and we have $\hat{x}(\hat{y}+\hat{z})=\hat{x}\hat{0}=\hat{0}$ and $\hat{x}\hat{y}+\hat{x}\hat{z}=\hat{x}\hat{y}+\hat{x}(-\hat{y})=\hat{x}\hat{y}-\hat{x}\hat{y}=\hat{0}$. So the result holds.
 
 **Case 6.** Suppose $\hat{x}=\hat{0}$. Then
@@ -7283,11 +7283,13 @@ Conversely, suppose there is a one-to-one function $f:A \rightarrowtail B$. Put 
 :::
 
 ::: لم #st75
-$A\preceq B$ if and only if there is a function from $B$ onto $A$.
+Let $A\neq\phi$. Then $A\preceq B$ if and only if there is a function from $B$ onto $A$.
 :::
 
 ::: اثبات @st75
 By the lemma above, $A\preceq B$ if and only if there is a one-to-one function $f:A \rightarrowtail B$; but then, if $a_0$ is a fixed member of $A$, the function $g$ that equals $f^{-1}$ on $f(A)$ and takes the value $a_0$ on $B\setminus f(A)$ is from $B$ onto $A$.
+
+The proof of the converse needs the [[axiom of choice]]. If $g$ is a function from $B$ onto $A$, the axiom of choice lets us pick a member $f(a)$ of each non-empty set $g^{-1}(\{a\})$, and this gives a one-to-one function $f:A\to B$.
 :::
 
 ::: قضیه #presets
@@ -7930,7 +7932,7 @@ $1^{\mathfrak{a}}$ is the cardinal number of $\{*\}^A$. Every function on $A$ in
 :::
 
 ::: تمرین #x7-6-18 [محض]
-Let $\mathfrak{a}$, $\mathfrak{b}$ and $\mathfrak{c}$ be three arbitrary cardinal numbers with $\mathfrak{a}$ $\preceq$ $\mathfrak{b}$. Prove that if $\mathfrak{c}\neq0$ then $\mathfrak{c}^{\mathfrak{a}}\preceq\mathfrak{c}^{\mathfrak{b}}$. Also prove that $\mathfrak{a}^{\mathfrak{c}}\preceq\mathfrak{b}^{\mathfrak{c}}$.
+Let $\mathfrak{a}$, $\mathfrak{b}$ and $\mathfrak{c}$ be three arbitrary cardinal numbers with $\mathfrak{a}$ $\preceq$ $\mathfrak{b}$. Prove that if $\mathfrak{c}\neq0$ then $\mathfrak{c}^{\mathfrak{a}}\preceq\mathfrak{c}^{\mathfrak{b}}$. Also prove that $\mathfrak{a}^{\mathfrak{c}}\preceq\mathfrak{b}^{\mathfrak{c}}$. Note that if $\mathfrak{c}=0$ and $\mathfrak{a}\neq0$, then $\mathfrak{c}^{\mathfrak{a}}=\mathfrak{c}^{\mathfrak{b}}=0$ and the first statement still holds. The only case in which the first statement fails is $\mathfrak{c}=0$ and $\mathfrak{a}=0\neq\mathfrak{b}$, since $0^0=1$ and $0^{\mathfrak{b}}=0$.
 --- راهنمایی 1
 For the second statement, if $f:A\to B$ is one-to-one, consider $\varphi\mapsto f\circ\varphi$.
 --- راهنمایی 2

@@ -439,7 +439,7 @@ $$v(p\vee q)=v(p)+v(q)-v(p)v(q)$$
 :::
 
 ::: تعریف
-فرض کنیم $p$ و $q$ دو گزاره‌ی دلخواه باشند. ⟦ix-35⟧⟦/⟧ *ترکیب شرطی* (conditional) این دو گزاره با نماد ⟦sym-12⟧⟦/⟧$p\Rightarrow q$ گزاره‌ای است که ارزش درستی آن توسط $v(p\Rightarrow q)=1-v(p)(1-v(q))$ تعریف می‌شود. رابط $\Rightarrow$ را ⟦ix-36⟧⟦/⟧ *رابط شرطی* می‌نامیم. در ترکیب $p\Rightarrow q$ گزاره‌ی $p$ را ⟦ix-37⟧⟦/⟧ *مقدم* (antecedent, protasis) یا ⟦ix-38⟧⟦/⟧ *شرط کافی* (sufficient condition) یا ⟦ix-39⟧⟦/⟧ *فرض* (hypothesis) و گزاره‌ی $q$ را ⟦ix-40⟧⟦/⟧ *تالی* (consequent, apodasis) یا ⟦ix-41⟧⟦/⟧ *شرط لازم* (necessary condition) یا ⟦ix-42⟧⟦/⟧ *حکم* (judgment) می‌گوییم.
+فرض کنیم $p$ و $q$ دو گزاره‌ی دلخواه باشند. ⟦ix-35⟧⟦/⟧ *ترکیب شرطی* (conditional) این دو گزاره با نماد ⟦sym-12⟧⟦/⟧$p\Rightarrow q$ گزاره‌ای است که ارزش درستی آن توسط $v(p\Rightarrow q)=1-v(p)(1-v(q))$ تعریف می‌شود. رابط $\Rightarrow$ را ⟦ix-36⟧⟦/⟧ *رابط شرطی* می‌نامیم. در ترکیب $p\Rightarrow q$ گزاره‌ی $p$ را ⟦ix-37⟧⟦/⟧ *مقدم* (antecedent, protasis) یا ⟦ix-38⟧⟦/⟧ *شرط کافی* (sufficient condition) یا ⟦ix-39⟧⟦/⟧ *فرض* (hypothesis) و گزاره‌ی $q$ را ⟦ix-40⟧⟦/⟧ *تالی* (consequent, apodosis) یا ⟦ix-41⟧⟦/⟧ *شرط لازم* (necessary condition) یا ⟦ix-42⟧⟦/⟧ *حکم* (judgment) می‌گوییم.
 :::
 
 ::: حاشیه-آزاد
@@ -5023,7 +5023,7 @@ $$(x,y)\prec(z,w)\Longleftrightarrow \left(x<_1z \vee (x=z\wedge y<_2w)\right)$$
 :::
 
 ::: حاشیه-آزاد
-برای تابع $f(x)=\sin x$ اعداد حقیقی چگونه مرتب می‌شوند؟
+تابع $f(x)=\sin x$ یک به یک نیست. اگر در این تمرین به جای تابعی یک به یک این تابع را به کار ببریم، کدام ویژگی [[ترتیبی جزئی|ترتیب جزئی]] از دست می‌رود؟
 :::
 
 ::: تمرین #x4-7-39 [محض]
@@ -5886,7 +5886,7 @@ $$\begin{eqnarray*} \hat{x}(\hat{y}+\hat{z})&=&-(\hat{x}(-(\hat{y}+\hat{z})))\\ 
 **حالت سوم.** فرض کنیم $\hat{x}<\hat{0}$ و $\hat{y}+\hat{z}>\hat{0}$. در این صورت
 $$\begin{eqnarray*} \hat{x}(\hat{y}+\hat{z})&=&-(-\hat{x}(\hat{y}+\hat{z}))\\ &=&-(-\hat{x}\hat{y}-\hat{x}\hat{z})\\&=&\hat{x}\hat{y}+\hat{x}\hat{z}.\end{eqnarray*}$$
 **حالت چهارم.** فرض کنیم $\hat{x}<\hat{0}$ و $\hat{y}+\hat{z}<\hat{0}$. در این صورت
-$$\begin{eqnarray*} \hat{x}(\hat{y}+\hat{z})&=&(-\hat{x})(-(\hat{y}+\hat{z}))\\ &=&(-\hat{x}(-\hat{y}-\hat{z}))\\&=&(-\hat{x})(-\hat{y})+(-\hat{x})(-\hat{z})\\ &=&-(\hat{x}(-\hat{y})+\hat{x}(-\hat{z}))\\&=&-(-(\hat{x}\hat{y}+\hat{x}\hat{z}))\\&=&\hat{x}\hat{y}+\hat{x}\hat{z}.\end{eqnarray*}$$
+$$\begin{eqnarray*} \hat{x}(\hat{y}+\hat{z})&=&(-\hat{x})(-(\hat{y}+\hat{z}))\\ &=&(-\hat{x})(-\hat{y}-\hat{z})\\&=&(-\hat{x})(-\hat{y})+(-\hat{x})(-\hat{z})\\ &=&-(\hat{x}(-\hat{y})+\hat{x}(-\hat{z}))\\&=&-(-(\hat{x}\hat{y}+\hat{x}\hat{z}))\\&=&\hat{x}\hat{y}+\hat{x}\hat{z}.\end{eqnarray*}$$
 **حالت پنجم.** فرض کنیم $\hat{y}+\hat{z}=\hat{0}$. در این صورت $\hat{z}=-\hat{y}$ و داریم $\hat{x}(\hat{y}+\hat{z})=\hat{x}\hat{0}=\hat{0}$ و $\hat{x}\hat{y}+\hat{x}\hat{z}=\hat{x}\hat{y}+\hat{x}(-\hat{y})=\hat{x}\hat{y}-\hat{x}\hat{y}=\hat{0}$. پس حکم برقرار است.
 
 **حالت ششم.** فرض کنیم $\hat{x}=\hat{0}$. در این صورت
@@ -7279,11 +7279,13 @@ $A\preceq B$ فقط و فقط وقتی که [[تابع|تابعی]] یک به ی
 :::
 
 ::: لم #st75
-$A\preceq B$ فقط و فقط وقتی که تابعی از $B$ بروی $A$ موجود باشد.
+فرض کنیم $A\neq\phi$. در این صورت $A\preceq B$ فقط و فقط وقتی که تابعی از $B$ بروی $A$ موجود باشد.
 :::
 
 ::: اثبات @st75
 بنابر لم فوق $A\preceq B$ فقط و فقط وقتی که تابعی یک به یک مانند $f:A \rightarrowtail B$ موجود باشد، اما در این صورت اگر $a_0$ عضو ثابتی از $A$ باشد، تابع $g$ که روی $f(A)$ برابر $f^{-1}$ و روی $B\setminus f(A)$ برابر $a_0$ است، از $B$ بروی $A$ خواهد بود.
+
+برهان جهت عکس به [[اصل انتخاب]] نیاز دارد. اگر $g$ تابعی از $B$ بروی $A$ باشد، به کمک اصل انتخاب از هر مجموعه‌ی ناتهی $g^{-1}(\{a\})$ عضوی مانند $f(a)$ برمی‌گزینیم و به این ترتیب تابع یک به یک $f:A\to B$ به دست می‌آید.
 :::
 
 ::: قضیه #presets
@@ -7926,7 +7928,7 @@ $1^{\mathfrak{a}}$ عدد اصلی $\{*\}^A$ است. هر تابع بر $A$ بت
 :::
 
 ::: تمرین #x7-6-18 [محض]
-فرض کنیم $\mathfrak{a}$، $\mathfrak{b}$ و $\mathfrak{c}$ سه عدد اصلی دلخواه باشند و $\mathfrak{a}$ $\preceq$ $\mathfrak{b}$. ثابت کنید اگر $\mathfrak{c}\neq0$ آن‌گاه $\mathfrak{c}^{\mathfrak{a}}\preceq\mathfrak{c}^{\mathfrak{b}}$. همچنین ثابت کنید $\mathfrak{a}^{\mathfrak{c}}\preceq\mathfrak{b}^{\mathfrak{c}}$.
+فرض کنیم $\mathfrak{a}$، $\mathfrak{b}$ و $\mathfrak{c}$ سه عدد اصلی دلخواه باشند و $\mathfrak{a}$ $\preceq$ $\mathfrak{b}$. ثابت کنید اگر $\mathfrak{c}\neq0$ آن‌گاه $\mathfrak{c}^{\mathfrak{a}}\preceq\mathfrak{c}^{\mathfrak{b}}$. همچنین ثابت کنید $\mathfrak{a}^{\mathfrak{c}}\preceq\mathfrak{b}^{\mathfrak{c}}$. توجه کنید که اگر $\mathfrak{c}=0$ و $\mathfrak{a}\neq0$، آن‌گاه $\mathfrak{c}^{\mathfrak{a}}=\mathfrak{c}^{\mathfrak{b}}=0$ و حکم نخست باز هم برقرار است. تنها حالتی که حکم نخست در آن نادرست است $\mathfrak{c}=0$ و $\mathfrak{a}=0\neq\mathfrak{b}$ است، زیرا $0^0=1$ و $0^{\mathfrak{b}}=0$.
 --- راهنمایی 1
 برای حکم دوم، اگر $f:A\to B$ یک به یک باشد، $\varphi\mapsto f\circ\varphi$ را در نظر بگیرید.
 --- راهنمایی 2
