@@ -784,7 +784,7 @@ Ancient Greek mathematics begins around the sixth century BC with the work of **
 
 ⟦lm1-05-032⟧Nima nodded thoughtfully and said: We have to find a number that has at least 3 divisors; that is, it mustn't be prime.⟦/⟧
 
-⟦lm1-05-033⟧If they first chose a number with at least 3 divisors, then they could not choose the number just before it, because the only case in which a number can be a divisor of the number after it is the numbers 1 and 2. And since 2 is a prime number, they weren't allowed to choose 2 as their first choice. The problem this caused was that, this way, the three of them couldn't sit next to one another. But in the end Negar managed to find a way for them to be as close as possible. Negar said: We'd better find a number that has exactly 3 divisors; like 9. The divisors of 9 are 1, 3 and 9. But if we choose 9, we'll have to sit very far apart, and that's no fun at all. We wanted to come to the cinema together and watch the film together. So we'd better choose as small a number as we can. The first number that has 3 divisors is 4. The divisors of 4 are 1, 2 and 4. So first we buy the ticket for seat number 4, and then numbers 1 and 2. That way two of us sit next to each other, and the third is one seat away from those two.⟦/⟧
+⟦lm1-05-033⟧If they first chose a number with at least 3 divisors, then they could not choose the number just before it, because the only number that is a divisor of the number after it is 1. And since 2 is a prime number, they weren't allowed to choose 2 as their first choice. The problem this caused was that, this way, the three of them couldn't sit next to one another. But in the end Negar managed to find a way for them to be as close as possible. Negar said: We'd better find a number that has exactly 3 divisors; like 9. The divisors of 9 are 1, 3 and 9. But if we choose 9, we'll have to sit very far apart, and that's no fun at all. We wanted to come to the cinema together and watch the film together. So we'd better choose as small a number as we can. The first number that has 3 divisors is 4. The divisors of 4 are 1, 2 and 4. So first we buy the ticket for seat number 4, and then numbers 1 and 2. That way two of us sit next to each other, and the third is one seat away from those two.⟦/⟧
 
 ::: حاشیه-آزاد #m05-24
 If 4 people were going to the cinema, which seat number would be best for them to buy the first ticket for? (Hints and answer: @q05-1)
@@ -847,7 +847,7 @@ Just at the moment when the film had reached its most exciting point and everyon
 ::: حاشیه-شخص #m06-26
 نام: Plato
 ⟦img:plato-v1⟧
-A Greek mathematician and philosopher, born in Greece in 427 BC. He is the founder of his famous Academy in Athens. He died in 348 BC. Above the entrance of his Academy he had written: **Let no one who does not know mathematics [or geometry] enter.**
+A Greek mathematician and philosopher, born in Greece in 427 BC. He is the founder of his famous Academy in Athens. He died in 348 BC. It is said that above the entrance of his Academy he had written: **Let no one who does not know mathematics [or geometry] enter.**
 :::
 
 ⟦lm1-06-008⟧Fithi kept making strange noises from deep in his throat, and this kept distracting Nima. He thought he really was in the middle of a battlefield, and with every blow that any of the soldiers in the film struck, he let out a groan too. Negar, who was sitting on Fithi’s other side, kept jabbing the old man in the ribs with her elbow and asking him to be quiet. Nima saw that the best way to take Fithi’s mind off the film was to ask him a maths question. So he put his mouth close to Fithi’s ear and said: Fithi dear, I’ve got a question.⟦/⟧
@@ -891,7 +891,7 @@ A Greek mathematician and philosopher, born in Greece in 427 BC. He is the found
 ⟦lm1-06-027⟧Negar and Nima had become completely absorbed in the film and, just at the moment when the film had reached its most exciting point and everyone was holding their breath, Fithi appeared on the screen! He had gone into the film, wearing the same clothes and the same V-neck jumper. He took a scroll out from the front of his robe, and the following appeared on the screen:⟦/⟧
 
 ::: حاشیه-آزاد #m06-27
-Decomposition into prime numbers is unique, apart from the order in which the factors are written. The fact that every natural number can be decomposed into prime numbers in a unique way is a famous [[theorem]] in number theory, which is called *the [[fundamental theorem of arithmetic|Fundamental Theorem of Arithmetic]]*.
+Decomposition into prime numbers is unique, apart from the order in which the factors are written. The fact that every natural number greater than 1 can be decomposed into prime numbers in a unique way is a famous [[theorem]] in number theory, which is called *the [[fundamental theorem of arithmetic|Fundamental Theorem of Arithmetic]]*.
 :::
 
 ::: جعبه-مهم
@@ -925,7 +925,7 @@ Game theory is a branch of applied mathematics in which mathematical games and t
 ::: حاشیه-شخص #m07-29
 نام: David Hilbert
 ⟦img:946-v1⟧
-A German mathematician, born in 1862; he died in 1943. He holds that: **Mathematics is a game played according to certain simple rules with meaningless marks on paper.**
+A German mathematician, born in 1862; he died in 1943. The following saying is attributed to him: **Mathematics is a game played according to certain simple rules with meaningless marks on paper.**
 :::
 
 ⟦lm1-07-006⟧- Why? Isn’t understanding enough?⟦/⟧
@@ -1299,7 +1299,7 @@ A famous French mathematician, physicist and philosopher of science, born in 185
 ::: حاشیه-شخص #m09-38
 نام: John Napier
 ⟦img:Napier-v1⟧
-A famous Scottish mathematician, physicist and astronomer, born in 1550; he died in 1617. He is known as the discoverer of logarithms. Taking a logarithm can be thought of as the reverse of raising to a power.
+A famous Scottish mathematician, astronomer and theologian, born in 1550; he died in 1617. He is known as the discoverer of logarithms. Taking a logarithm can be thought of as the reverse of raising to a power.
 :::
 
 ⟦lm1-09-029⟧- Well... let me see... four positions. Red, red. Red, green. Green, red. Green, green.⟦/⟧
@@ -1705,7 +1705,7 @@ Is there a number whose square equals $-1$? Will this question lead to new numbe
 
 ⟦lm1-11-045⟧Negar asked: What's the difference between decimal numbers and fractions?⟦/⟧
 
-⟦lm1-11-046⟧- Some numbers cannot be written as fractions. That is, these numbers are not fractions at all. Like the number $\pi$, which you surely know. Fractions are called ⟦ix-30⟧⟦/⟧*[[rational numbers]]*⟦fn⟧fa: عدد گویا⟦/fn⟧. The set of rational numbers is denoted by $\mathbb Q$.⟦/⟧
+⟦lm1-11-046⟧- Some numbers cannot be written as fractions. That is, these numbers are not fractions at all. Like the number $\pi$, which you surely know. But every decimal whose digits after the decimal point come to an end, or repeat one block of digits over and over, such as 0.25 or 0.333…, can be written as a fraction. Numbers that can be written as fractions (positive or negative) are called ⟦ix-30⟧⟦/⟧*[[rational numbers]]*⟦fn⟧fa: عدد گویا⟦/fn⟧. The set of rational numbers is denoted by $\mathbb Q$.⟦/⟧
 
 ⟦lm1-11-047⟧Nima said: Yes...⟦/⟧
 
@@ -1847,7 +1847,7 @@ The great Greek philosopher was a pupil of **Plato**. He was born in 384 BC and 
 What is the definition of two [[complementary angles]]? (Hints and answer: @q12-1)
 :::
 
-⟦lm1-12-021⟧Nima asked: “Supplementary angles? You mean the ones that add up to $180^\circ$? What has that got to do with angles?” Mum smiled and said: Be quiet. This boy of ours is very curious. Please excuse him.⟦/⟧
+⟦lm1-12-021⟧Nima asked: “Supplementary angles? You mean the ones that add up to $180^\circ$? What has that got to do with building a room?” Mum smiled and said: Be quiet. This boy of ours is very curious. Please excuse him.⟦/⟧
 
 ⟦lm1-12-022⟧- No. Actually, it's very good. Look, young man. We have to do our work very precisely so that the wall doesn't end up crooked. Well, for that we have to use geometry. That is, we have to work so that our work is *mokammel* to the previous work. Now I'll build a *mokammel* wall here, and then I'll complete the rest of the work based on it. *Mokammel* means complete. It means having no defect at all, you see.⟦/⟧
 
@@ -1940,7 +1940,7 @@ What I know now is that I know nothing!
 
 ⟦lm1-13-022⟧Nima drew the exact address of their home and the exact place of his wardrobe mirror as a map on a piece of paper and pushed it through the mirror towards the man. Then he came out of the fitting room and said: It's a really nice shirt. This is the one I like.⟦/⟧
 
-⟦lm1-13-023⟧The shopkeeper said: That was quick! You're [[even]] worse than brides, young man.⟦/⟧
+⟦lm1-13-023⟧The shopkeeper said sarcastically: That was quick! You're [[even]] worse than brides, young man.⟦/⟧
 
 ⟦lm1-13-024⟧They left the shop. On the way back, Nima and Negar were sitting in the back of the car, talking quietly so that Dad and Mum wouldn't hear them.⟦/⟧
 
@@ -1995,7 +1995,7 @@ When a young man had learnt the first [[theorem]] from Euclid, he asked: What sh
 ## 14.1 The Story
 
 ::: حاشیه-نقل‌قول #ep14
-The set of all points that are at the same distance from a fixed point called the centre.
+The set of all points in a plane that are at the same distance from a fixed point called the centre.
 :::
 
 ⟦lm1-14-001⟧Mum's visits with Nahid Khanom always caused trouble for the children, but this time things were very different. Mum had been invited to Nahid Khanom's house again, and you could predict that afterwards a flood of Mum's advice would pour down on Negar and Nima. Nahid Khanom had told Mum that she had invited an educational counsellor to her house. That was why she had invited Mum as well. And Mum was simply mad about this sort of thing.⟦/⟧
@@ -2057,7 +2057,7 @@ A famous Greek mathematician who lived around 300 BC. He is regarded as the fath
 ⟦lm1-14-024⟧- I'm so glad you agreed to come to our house. I'm very worried about the children's progress at school. From the very day I met you at Nahid Khanom's house, I said to myself that I must invite you to our home one day.⟦/⟧
 
 ::: حاشیه-آزاد #m14-59
-A statement that can neither be proved nor disproved, and whose truth we accept, is called an [[axiom]] or a postulate. Axioms are usually very simple statements that seem obvious.
+A statement whose truth we accept without proof is called an [[axiom]] or a postulate. Axioms are usually very simple statements that seem obvious.
 :::
 
 ⟦lm1-14-025⟧- Not at all. I often go to children's houses, and suddenly something happens and I can't even say goodbye to them.⟦/⟧
@@ -2077,12 +2077,12 @@ A statement that can neither be proved nor disproved, and whose truth we accept,
 ⟦lm1-14-032⟧- It seems strange. You would think it ought to be provable. What definitions have you taken?⟦/⟧
 
 ::: حاشیه-آزاد #m14-60
-When we accept some axioms, an axiomatic system is created. The fifth axiom of [[Euclidean geometry]] has been discussed and studied by mathematicians more than any other axiom.
+When we accept some axioms, an axiomatic system is created. The fifth axiom of [[Euclidean geometry]] has been discussed and studied by mathematicians more than any other axiom. The sentence given here for the fifth axiom is an equivalent form of it, known as *Playfair's axiom*. Euclid himself stated the fifth axiom differently: if a line crosses two lines and the two interior [[angle|angles]] on one side of it add up to less than two right angles, then the two lines, if extended far enough, meet on that side.
 :::
 
 ⟦lm1-14-033⟧- ⟦ix-38⟧⟦/⟧*Point*⟦fn⟧fa: نقطه⟦/fn⟧, ⟦ix-39⟧⟦/⟧*line*⟦fn⟧fa: خط⟦/fn⟧, ⟦ix-40⟧⟦/⟧*circle*⟦fn⟧fa: دایره⟦/fn⟧ and things like that.⟦/⟧
 
-⟦lm1-14-034⟧- Oh. Yes. A circle: the [[set]] of all points that are at the same distance from a fixed point called the centre. As for the axioms, you must make sure that they do not imply one another and are not in ⟦ix-41⟧⟦/⟧*[[contradiction]]*⟦fn⟧fa: تناقض⟦/fn⟧ with one another. This is a very important matter...⟦/⟧
+⟦lm1-14-034⟧- Oh. Yes. A circle: the [[set]] of all points in a plane that are at the same distance from a fixed point called the centre. As for the axioms, you must make sure that they do not imply one another and are not in ⟦ix-41⟧⟦/⟧*[[contradiction]]*⟦fn⟧fa: تناقض⟦/fn⟧ with one another. This is a very important matter...⟦/⟧
 
 ⟦lm1-14-035⟧Pythagoras and Euclid were so deep in conversation that they completely forgot that the others were there too. Mum and Dad, who understood nothing of what the two were saying, just turned their heads this way and that with their mouths open, watching the two men's lips. Only once did Dad say: When I was a child, I heard a few things about Euclidean geometry. You talk about this geometry with such feeling that one would think, God forbid, you were Euclid himself.⟦/⟧
 
@@ -2217,7 +2217,7 @@ He walked into the shop with a clothing voucher and chose the smartest suit ther
 
 ⟦lm1-16-001⟧Poor Euclid could not work out how to escape from Mum, who was standing by the door like a mountain. Just at the moment when he was dragging himself along the floor like a cat to find a way out, Mum's hands grabbed the back of his jacket, and the ripping sound that followed told the tale: Mum had won this battle. For a moment Euclid felt he had been caught in the claws of Zeus. Letting out a terrible roar and moving on all fours across the floor, he reached the door. His jacket had been torn by Mum. And his trousers, which had caught on the bottom edge of the door, had ended up in the same state as his jacket.⟦/⟧
 
-⟦lm1-16-002⟧Well. Euclid's luck was that he chose the shortest path to escape from Mum. If he had not, he might not have got away alive and might have been caught. He moved exactly along a straight line and reached the door. In [[Euclidean geometry]] this is the shortest way, and in fact this is precisely the definition of a straight line.⟦/⟧
+⟦lm1-16-002⟧Well. Euclid's luck was that he chose the shortest path to escape from Mum. If he had not, he might not have got away alive and might have been caught. He moved exactly along a straight line and reached the door. In [[Euclidean geometry]] the shortest way between two points is the straight line [[segment (line segment)|segment]].⟦/⟧
 
 ::: حاشیه-آزاد #m16-65
 Is the shortest distance between two points really along the straight line between those two points? Is this also true for two points on a sphere? (Hints and answer: @q16-1)
@@ -2238,7 +2238,7 @@ Is the shortest distance between two points really along the straight line betwe
 ⟦lm1-16-009⟧When he had chosen his clothes, he went to the till. He handed the clothing voucher to the cashier and said: We are always troubling your chain stores.⟦/⟧
 
 ::: حاشیه-آزاد #m16-66
-Sentences stated in the form if “A” then “B” are called conditional sentences. Usually “A” is called the hypothesis and “B” the conclusion. A conditional sentence that is always true is called a [[theorem]].
+Sentences stated in the form if “A” then “B” are called conditional sentences. Usually “A” is called the hypothesis and “B” the conclusion. A conditional sentence whose truth has been proved is called a [[theorem]].
 :::
 
 ⟦lm1-16-010⟧- Not at all. It's an honour for us, sir. The clothes you have chosen are a little cheaper than the value of this voucher. Would you like to take the rest in goods, or shall I give it to you in cash?⟦/⟧
@@ -2251,7 +2251,7 @@ Sentences stated in the form if “A” then “B” are called conditional sent
 
 ⟦lm1-16-014⟧The first thing he did after leaving the shop was to go to an internet café. He meant to send Nima an email and explain what mission he had been given. That way some of the confusion would be cleared up, and Mum might forgive him. It would be very good if he could find his way back into the storeroom, because then he could get on the internet easily.⟦/⟧
 
-⟦lm1-16-015⟧When he sat down at the computer, before doing anything else, he searched for his own name. He had grown very fond of doing this, and whenever he saw his name on the internet he felt proud. He wanted to know whether he would find anything about the ⟦ix-50⟧⟦/⟧*[[fundamental theorem of arithmetic]]*⟦fn⟧fa: قضیه اساسی حساب⟦/fn⟧, ⟦ix-51⟧⟦/⟧*[[dividend]]*⟦fn⟧fa: مقسوم⟦/fn⟧, [[divisor]], ⟦ix-52⟧⟦/⟧*[[quotient]]*⟦fn⟧fa: خارج قسمت⟦/fn⟧ and ⟦ix-53⟧⟦/⟧*[[remainder]]*⟦fn⟧fa: باقیمانده⟦/fn⟧. When he searched for his name, this long scroll appeared on the computer screen:⟦/⟧
+⟦lm1-16-015⟧When he sat down at the computer, before doing anything else, he searched for his own name. He had grown very fond of doing this, and whenever he saw his name on the internet he felt proud. He wanted to know whether he would find anything about the ⟦ix-50⟧⟦/⟧*[[fundamental theorem of arithmetic]]*⟦fn⟧fa: قضیه اساسی حساب⟦/fn⟧, ⟦ix-51⟧⟦/⟧*[[dividend]]*⟦fn⟧fa: مقسوم⟦/fn⟧, *[[divisor]]*⟦fn⟧fa: مقسوم‌علیه⟦/fn⟧, ⟦ix-52⟧⟦/⟧*[[quotient]]*⟦fn⟧fa: خارج قسمت⟦/fn⟧ and ⟦ix-53⟧⟦/⟧*[[remainder]]*⟦fn⟧fa: باقیمانده⟦/fn⟧. When he searched for his name, this long scroll appeared on the computer screen:⟦/⟧
 
 ::: جعبه-مهم
 When we divide one natural number by another natural number, the first number is called the *dividend* and the second the divisor. Every division has a *quotient* and a *remainder*; the remainder is a whole number that can range from 0 up to one less than the divisor. The *[[Euclidean algorithm]]* is a method by which, through successive divisions, we can find the [[greatest common divisor]] of two numbers.
@@ -2270,7 +2270,7 @@ A fragment of Euclid's Elements written on papyrus.
 
 ::: حاشیه-تاریخی #m16-68
 ⟦img:EleFarsi-v1⟧
-Part of Euclid's Elements translated into Arabic by **Nasir al-Din al-Tusi**.
+Part of an Arabic recension (*Tahrir*) of Euclid's Elements attributed to **Nasir al-Din al-Tusi**.
 :::
 
 ⟦lm1-16-019⟧Negar showed no reaction through all this, and only sighed and said: What a pity. What a great pity. We could have learnt so much from him. I hope he isn't hurt with us.⟦/⟧
@@ -2332,7 +2332,7 @@ What should we do to divide negative numbers? (Hints and answer: @q17-1)
 
 ::: حاشیه-نقل‌قول #m17-71
 Geometry is the knowledge of eternal being.
-گوینده: Pythagoras
+گوینده: Plato
 :::
 
 ⟦lm1-17-008⟧That railway station was deserted in the sense that it was not one of the main stations, and people rarely got on or off there. There was almost nobody at the station: no railway official, no switchman, and not [[even]] a guard to look after the station.⟦/⟧
@@ -2341,7 +2341,7 @@ Geometry is the knowledge of eternal being.
 
 ::: شکل #fig-Golden
 پرونده: Golden-en-v1.png
-An example of the use of the golden ratio in the Parthenon temple in ancient Greece
+People have looked for the golden ratio in the façade of the Parthenon.
 :::
 
 ## 17.2 Questions
@@ -2392,7 +2392,7 @@ What properties does the system of [[integers]] have that the system of [[natura
 
 ⟦lm1-18-006⟧- Oh. Yes. A stool. That is a very important matter. In mathematics, too, we pay a lot of attention to this matter. Of course, the number of legs may not be four. I've recently become interested in the work of my friend Euclid. He has built a geometry that stands on five legs.⟦/⟧
 
-⟦lm1-18-007⟧Ostad Javad said: “Five is one too many. Unless we want to add an extra leg just for looks.” Fithi replied: No. It really is needed. It has been proved that none of those legs is superfluous. We call those legs *[[axiom|axioms]]*. When no leg is superfluous, we say that our ⟦ix-58⟧⟦/⟧*system*⟦fn⟧fa: دستگاه⟦/fn⟧ is ⟦ix-59⟧⟦/⟧*independent*⟦fn⟧fa: مستقل⟦/fn⟧.⟦/⟧
+⟦lm1-18-007⟧Ostad Javad said: “Five is one too many. Unless we want to add an extra leg just for looks.” Fithi replied: No. It really is needed. It has been proved that the fifth leg cannot be deduced from the other four. We call those legs *[[axiom|axioms]]*. When no leg is superfluous, we say that our ⟦ix-58⟧⟦/⟧*system*⟦fn⟧fa: دستگاه⟦/fn⟧ is ⟦ix-59⟧⟦/⟧*independent*⟦fn⟧fa: مستقل⟦/fn⟧.⟦/⟧
 
 ⟦lm1-18-008⟧Reaching for Fithi's suitcase, Ostad Javad said: Let me help you. You must be tired.⟦/⟧
 
@@ -2437,7 +2437,7 @@ Is infinity a number? Does $\infty-\infty$ make sense? (Hints and answer: @q18-2
 ::: حاشیه-شخص #m18-74
 نام: Niels Henrik Abel
 ⟦img:Abel-v1⟧
-A famous Norwegian mathematician, he was born in 1802 and died in 1829. He proved that polynomial equations of degree five cannot be solved by radicals. He says: **It appears to me that if one wants to make progress in mathematics, one should study the masters and not the pupils.**
+A famous Norwegian mathematician, he was born in 1802 and died in 1829. He proved that the general polynomial equation of degree five cannot be solved by radicals. He says: **It appears to me that if one wants to make progress in mathematics, one should study the masters and not the pupils.**
 :::
 
 ⟦lm1-18-026⟧- This is one of those properties I adore. Whenever it comes up, I catch the scent of a cup of hot tea from the northern lands. My whole being suddenly warms up. We call it the property of ⟦ix-62⟧⟦/⟧*[[commutativity]]*⟦fn⟧fa: تعویض‌پذیری⟦/fn⟧ or *interchangeability*.⟦/⟧
@@ -2553,7 +2553,7 @@ The Rubik's Cube puzzle, invented in 1974 by the Hungarian sculptor and architec
 
 ⟦lm1-19-007⟧The children laughed. Obviously everyone knows how to play. Fithi went on: I mean a mathematical game. A mathematical game is determined by 5 features. First, we must say how many players the game has. Second, when it is which player's turn. Third, we must [[set]] out the rules of the game, that is, say what each player may do and what each player must do on their turn. Fourth, we must decide when the game ends. And the fifth point is that we make clear who will be the winner at the end. Today I'll teach you a game and ask a few of you to play it with me. Whoever wins gets a prize from me.⟦/⟧
 
-⟦lm1-19-008⟧Little by little, more and more of them had become interested in what Fithi was saying. He went on: I'll describe a two-player game in which the two players take turns. I write two numbers here. For example, 13 and 20. On your turn you may either subtract any number from one of these numbers, or subtract the same amount from both numbers. The game ends when we reach the position 0, 0. Whoever manages to create this position is the winner.⟦/⟧
+⟦lm1-19-008⟧Little by little, more and more of them had become interested in what Fithi was saying. He went on: I'll describe a two-player game in which the two players take turns. I write two numbers here. For example, 13 and 20. On your turn you may either subtract any number from one of these numbers, or subtract the same amount from both numbers, provided that neither number becomes less than zero. The game ends when we reach the position 0, 0. Whoever manages to create this position is the winner.⟦/⟧
 
 ::: حاشیه-آزاد #m19-76
 Can you come up with a trick for winning this game? (Hints and answer: @q19-1)
@@ -2598,7 +2598,7 @@ Do you know any conic section other than the [[circle]] and the [[ellipse]]? (Hi
 ⟦lm1-19-025⟧Fithi knew that by egg Ostad Javad meant an ⟦ix-63⟧⟦/⟧*ellipse*⟦fn⟧fa: بیضی⟦/fn⟧. So he said: No. You've built it correctly. What I meant was that this isn't a semicircle; it's an ⟦ix-64⟧⟦/⟧*[[arc]]*⟦fn⟧fa: کمان⟦/fn⟧ of a very large circle. That's different from a semicircle.⟦/⟧
 
 ::: حاشیه-آزاد #m19-78
-In fact an egg is an ellipsoid, not an ellipse.
+In fact an egg is like an ellipsoid, not an ellipse. It is not exactly an ellipsoid either, because one end is broader than the other.
 :::
 
 ⟦lm1-19-026⟧Ostad Javad said in surprise: “You mean a straight line on the circle?” Fithi, whose arms and legs were still in that strange position and who could hardly speak, said: No. What you're describing is called a ⟦ix-65⟧⟦/⟧*[[chord]]*⟦fn⟧fa: وتر⟦/fn⟧.⟦/⟧
@@ -2732,7 +2732,7 @@ A Scottish historian, he was born in 1795 and died in 1881. He says: **He that h
 
 ⟦lm1-20-021⟧With tears welling up in her eyes, Mum read the letter.⟦/⟧
 
-⟦lm1-20-022⟧**Hello, my good mother*<br>*I know you don't know this, but... I love you very much, Mum! Happy birthday, my lovely Mum.**⟦/⟧
+⟦lm1-20-022⟧**Hello, my good mother**<br>**I know you don't know this, but... I love you very much, Mum! Happy birthday, my lovely Mum.**⟦/⟧
 
 ⟦lm1-20-023⟧Mum was now well past the stage of welling tears, and sobbing her heart out she said: My darling boy... how I... I... oh... I had completely... I'd completely forgotten... I didn't remember myself... I didn't remember that today... today is my birthday...⟦/⟧
 

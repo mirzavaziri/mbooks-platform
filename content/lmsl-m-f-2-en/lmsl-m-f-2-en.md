@@ -142,7 +142,7 @@ American mathematician, born in Hungary in 1916; he died in 2006. In his memoirs
 ::: حاشیه-شخص #m01-06
 نام: Thales
 ⟦img:thales-miletus-v1⟧
-Greek philosopher, born in Miletus in Greece in 624 BC; he died in 546 BC. Aristotle says of him: **For Thales the first question was not what we know, but how we know.**
+Greek philosopher, born in 624 BC in Miletus, a Greek city in Ionia that is now in Turkey; he died in 546 BC. A saying about him is attributed to Aristotle: **For Thales the first question was not what we know, but how we know.**
 :::
 
 ⟦lm2-01-017⟧Ostad Javad accepted Nima's orders and invited five Greek mathematicians and philosophers to their house for Thursday evening. They were Pythagoras, Euclid, ⟦ix-1⟧⟦/⟧*Thales*⟦fn⟧fa: تالس⟦/fn⟧, ⟦ix-2⟧⟦/⟧*Archimedes*⟦fn⟧fa: ارشمیدس⟦/fn⟧ and ⟦ix-3⟧⟦/⟧*Hippasus*⟦fn⟧fa: هیپاسوس⟦/fn⟧. When Negar heard the news she was amazed.⟦/⟧
@@ -166,7 +166,7 @@ Greek philosopher, born in Miletus in Greece in 624 BC; he died in 546 BC. Arist
 ::: حاشیه-شخص #m01-07
 نام: Archimedes
 ⟦img:Arch-v1⟧
-Greek philosopher, born in 287 BC in Syracuse on the island of Sicily, Greece; he died in 212 BC. He said: **Give me a place to stand, and you will see that I will move the earth.**
+Greek mathematician, born in 287 BC in Syracuse, a Greek city on the island of Sicily; he died in 212 BC. He said: **Give me a place to stand, and you will see that I will move the earth.**
 :::
 
 ⟦lm2-01-026⟧- Most scientists are like that. Our Nima has the same habit.⟦/⟧
@@ -214,7 +214,7 @@ Archimedes is known as a mathematician, physicist, engineer, inventor and astron
 ⟦lm2-02-003⟧Dad said: Yes. It's a very great honour. When I was a child I couldn't have foreseen such a thing even in my dreams. Five great scientists have gathered in our house, and all of it is because we have good children.⟦/⟧
 
 ::: حاشیه-آزاد #m02-09
-**Hippasus**, a Greek philosopher, lived around the fifth century BC and came from Metapontum. He was one of Pythagoras's pupils and founded the sect of the Pythagoreans.
+**Hippasus**, a Greek philosopher, lived around the fifth century BC and came from Metapontum. He was one of Pythagoras's pupils and a member of the sect of the Pythagoreans.
 :::
 
 ⟦lm2-02-004⟧- Yes. When I asked them to come here, they all agreed that Nima and Negar deserved it. They spoke very highly of the children's hospitality and kindness.⟦/⟧
@@ -229,7 +229,7 @@ Archimedes is known as a mathematician, physicist, engineer, inventor and astron
 
 ⟦lm2-02-009⟧Dad looked at Hippasus and said: Why are you sitting there so quietly? Tell us about yourself.⟦/⟧
 
-⟦lm2-02-010⟧- I am Hippasus of Metapontum. Of course, I was born after the great Pythagoras, and I founded the sect of the Pythagoreans. The discovery of the existence of ⟦ix-4⟧⟦/⟧*[[irrational numbers]]*⟦fn⟧fa: عدد اصم⟦/fn⟧ is usually credited to me.⟦/⟧
+⟦lm2-02-010⟧- I am Hippasus of Metapontum. Of course, I was born after the great Pythagoras, and I was a member of the sect of the Pythagoreans. The discovery of the existence of ⟦ix-4⟧⟦/⟧*[[irrational numbers]]*⟦fn⟧fa: عدد اصم⟦/fn⟧ is usually credited to me.⟦/⟧
 
 ::: حاشیه-آزاد #m02-10
 Irrational numbers are of two kinds. Some of them are roots of polynomials with integer coefficients; these are called [[algebraic numbers]]. For example, root two is an algebraic number because it is a root of the equation $x^2=2$. Irrational numbers that are not algebraic are called transcendental. The numbers $e$ and $\pi$ are well-known [[transcendental number|transcendental numbers]].
@@ -373,9 +373,9 @@ The different branches of mathematics are labelled by a two-digit number, a lett
 
 ⟦lm2-03-011⟧- Very vast. It must be very, very vast.⟦/⟧
 
-⟦lm2-03-012⟧- Much more than you can imagine. And that is why you can't say whether you have a talent for mathematics or not. You might learn some parts of maths very well and not be very good at other parts. From now on you must try to find out which part of maths you like and in which part you can show more ability. And the important point is that to do great work in any field you must be thoroughly familiar with the work that has already been done in it. Each of the topics put into your school lessons makes up a very important part of today's knowledge, and the aim of the people who wrote them was to introduce you to different areas. Each of these topics holds a whole world of knowledge. In the time since I got to know the internet I have learnt a great many things. Nowadays mathematics has been divided into branches, and anyone can specialise in at most four or five branches out of the more than ten thousand branches there are in mathematics.⟦/⟧
+⟦lm2-03-012⟧- Much more than you can imagine. And that is why you can't say whether you have a talent for mathematics or not. You might learn some parts of maths very well and not be very good at other parts. From now on you must try to find out which part of maths you like and in which part you can show more ability. And the important point is that to do great work in any field you must be thoroughly familiar with the work that has already been done in it. Each of the topics put into your school lessons makes up a very important part of today's knowledge, and the aim of the people who wrote them was to introduce you to different areas. Each of these topics holds a whole world of knowledge. In the time since I got to know the internet I have learnt a great many things. Nowadays mathematics has been divided into branches, and anyone can specialise in at most four or five branches out of the roughly six thousand branches there are in mathematics.⟦/⟧
 
-⟦lm2-03-013⟧- Ten thousand branches? That's so many! How many branches were there in your time?⟦/⟧
+⟦lm2-03-013⟧- Six thousand branches? That's so many! How many branches were there in your time?⟦/⟧
 
 ⟦lm2-03-014⟧- Oh. Not very many. Back then I never imagined that mathematics would spread so far. Today everything has changed.⟦/⟧
 
@@ -407,7 +407,7 @@ The different branches of mathematics are labelled by a two-digit number, a lett
 
 ::: حاشیه-تاریخی #m03-15
 ⟦img:Spiral-v1⟧
-This is a picture of an Archimedean spiral, which is also called a snail spiral.
+This is a picture of an Archimedean spiral. It is sometimes called a snail spiral, although a snail's shell is closer to a logarithmic spiral.
 :::
 
 ⟦lm2-03-028⟧- A snail? Oh. No. I'm so sorry. Don't tell me it was in the salad? I washed the lettuces very carefully.⟦/⟧
@@ -445,7 +445,7 @@ When something is out of place, it holds a secret. Read this: «مخبور بو�
 ⟦lm2-04-001⟧All the next day Nima and Negar kept thinking about the party of the night before. They had been very lucky to have the honour of being in such company. Nima had drawn up a very precise plan for himself to study properly. He had become keen not only on maths but on all his subjects, because he had understood what a great place scientists have in society. He would have loved to be able, one day, to play the same part for the children who would be born after him. Did scientists love science only so that people would praise them? It didn't seem so. The only thing kind Fithi never thought about was what others thought of him. He was very humble, and perhaps that was also the secret of his success.⟦/⟧
 
 ::: حاشیه-آزاد #m04-17
-[[cryptography|Cryptography]] is the science that studies the principles and methods of passing on or storing information securely. It seems that the first person to turn a text into code was Caesar, the ruler of Rome. His way of encoding was to replace each letter of the alphabet by the letter a few places after it. This method of encoding is called the Caesar cipher.
+[[cryptography|Cryptography]] is the science that studies the principles and methods of passing on or storing information securely. It seems that the first person to turn a text into code was Caesar, the Roman general and statesman. His way of encoding was to replace each letter of the alphabet by the letter a few places after it. This method of encoding is called the Caesar cipher.
 :::
 
 ⟦lm2-04-002⟧Negar had promised Nima to help him with his studying and, whenever Nima ran into a problem, to share her own experience with him. Nima, for his part, had decided to go to the storeroom less and study more in his own room, so as to be near Negar's room. That way he could ask Negar whenever he had a question.⟦/⟧
@@ -685,7 +685,7 @@ Another of the famous problems in [[cryptography]] is the digital signature. The
 ⟦lm2-05-036⟧- Look, Nima. The idea that he's an enemy can't be right. He could have done other things to deal us a real blow. These things must be to teach us something. And I think that person wants to teach us something about maths.⟦/⟧
 
 ::: حاشیه-آزاد #m05-23
-Using the letter $x$ for an unknown or a [[variable]] has its roots in Islamic mathematics. In Islamic mathematics the word *shay'* (‘thing’) was used for the unknown. This word is very close to the Greek letter chi, which is written $\chi$, and this letter looks like the letter $x$.
+It is said that using the letter $x$ for an unknown or a [[variable]] has its roots in Islamic mathematics. In Islamic mathematics the word *shay'* (‘thing’) was used for the unknown. This word is very close to the Greek letter chi, which is written $\chi$, and this letter looks like the letter $x$.
 :::
 
 ⟦lm2-05-037⟧- Why do you think that, Negar?⟦/⟧
@@ -705,7 +705,7 @@ Using the letter $x$ for an unknown or a [[variable]] has its roots in Islamic m
 ⟦lm2-05-044⟧- Yes. This property says that when you add two numbers together or multiply them together, you can swap them round without it having any effect on the result.⟦/⟧
 
 ::: حاشیه-آزاد #m05-24
-**Peano** was the first person to axiomatise the system of [[natural number|natural numbers]]. These axioms are sometimes also called the Dedekind–Peano axioms.
+**Peano** axiomatised the system of [[natural number|natural numbers]] in 1889. Dedekind had published similar axioms a year earlier, in 1888. For this reason these axioms are called the Dedekind–Peano axioms.
 :::
 
 ⟦lm2-05-045⟧- Exactly. And here too two numbers are swapping places.⟦/⟧
@@ -800,7 +800,7 @@ An Italian mathematician, born in 1858; he died in 1932. He says: **Questions th
 
 ⟦lm2-06-021⟧- But the result of subtracting any two rational numbers is a rational number.⟦/⟧
 
-⟦lm2-06-022⟧The head got up from his seat, picked up a marker pen and wrote in big letters on the whiteboard fixed to the wall: ⟦ix-11⟧⟦/⟧*[[group]]*⟦fn⟧fa: گروه⟦/fn⟧. Then he said: The set of real numbers has 11 properties: 5 of them are about addition, 5 are about multiplication and one is about addition and multiplication together. The most important property is that the sum of two real numbers is always a real number. This property is called the ⟦ix-12⟧⟦/⟧*[[closure]] of addition*⟦fn⟧fa: بسته بودن عمل جمع⟦/fn⟧. The second property is that if we have three numbers, and we add the first to the second and then add the result to the third, the value we get is no different from what we get when we add the second to the third and then add the result to the first. For example, to work out $(3+6)+4$ you can work out $3+(6+4)$, and naturally the second way is easier. This property is called ⟦ix-13⟧⟦/⟧*[[associativity]]*⟦fn⟧fa: شرکت‌پذیری⟦/fn⟧. The third property is the existence of an ⟦ix-14⟧⟦/⟧*identity*⟦fn⟧fa: همانی⟦/fn⟧ element, which is zero itself. Adding this number to any number has no effect at all. The fourth property is ⟦ix-15⟧⟦/⟧*[[invertibility]]*⟦fn⟧fa: معکوس‌پذیری⟦/fn⟧, which means that for every number there is another number such that their sum is zero. These four properties are called the group properties, and since the set of real numbers also has the commutative property, it is a commutative group.⟦/⟧
+⟦lm2-06-022⟧The head got up from his seat, picked up a marker pen and wrote in big letters on the whiteboard fixed to the wall: ⟦ix-11⟧⟦/⟧*[[group]]*⟦fn⟧fa: گروه⟦/fn⟧. Then he said: The set of real numbers has 11 properties: 5 of them are about addition, 5 are about multiplication and one is about addition and multiplication together. The most important property is that the sum of two real numbers is always a real number. This property is called the ⟦ix-12⟧⟦/⟧*[[closure]] of addition*⟦fn⟧fa: بسته بودن عمل جمع⟦/fn⟧. The second property is that if we have three numbers, and we add the first to the second and then add the result to the third, the value we get is no different from what we get when we add the second to the third and then add the result to the first. For example, to work out $(3+6)+4$ you can work out $3+(6+4)$, and naturally the second way is easier. This property is called ⟦ix-13⟧⟦/⟧*[[associativity]]*⟦fn⟧fa: شرکت‌پذیری⟦/fn⟧. The third property is the existence of an ⟦ix-14⟧⟦/⟧*identity*⟦fn⟧fa: همانی⟦/fn⟧ element, which is zero itself. Adding this number to any number has no effect at all. The fourth property is ⟦ix-15⟧⟦/⟧*[[invertibility]]*⟦fn⟧fa: معکوس‌پذیری⟦/fn⟧, which means that for every number there is a number (its negative) such that their sum is zero. These four properties are called the group properties, and since the set of real numbers also has the commutative property, it is a commutative group.⟦/⟧
 
 ::: حاشیه-آزاد #m06-26
 There are three main branches of mathematics that led to the birth of group theory: number theory, the theory of algebraic equations, and geometry.
@@ -808,7 +808,7 @@ There are three main branches of mathematics that led to the birth of group theo
 
 ⟦lm2-06-023⟧Nima said: Multiplication has all these properties you mentioned, too.⟦/⟧
 
-⟦lm2-06-024⟧- Well done! What is the [[identity element]] for multiplication?⟦/⟧
+⟦lm2-06-024⟧- Well done! Only you must be careful: in multiplication zero has no inverse, and invertibility holds for the non-zero numbers. What is the [[identity element]] for multiplication?⟦/⟧
 
 ⟦lm2-06-025⟧- The number one.⟦/⟧
 
@@ -982,7 +982,7 @@ The ball fell from Dad’s hand and went straight to land beside one of the cock
 ::: حاشیه-شخص #m08-32
 نام: Bertrand Russell
 ⟦img:Russell-v1⟧
-A great English philosopher, logician, mathematician and historian, born in 1872; he died in 1970. He says: **Although this may seem a paradox, all exact science is dominated by the idea of approximation.**
+A great British philosopher, logician, mathematician and historian, born in 1872; he died in 1970. He says: **Although this may seem a paradox, all exact science is dominated by the idea of approximation.**
 :::
 
 ⟦lm2-08-002⟧That day he had set out a small table and a few plastic chairs and put them in a corner of the yard so that they could enjoy themselves in the yard in what he called the “nippy but nice” weather. Mum was unhappy about this and said that it was still cold and it was not a good idea to go out into the yard. Dad had thought about the cold too. He had made a small wood stove and thrown a few fruit crates into it. The fire that had been lit made the place very cosy.⟦/⟧
@@ -1043,12 +1043,12 @@ A statement from whose truth its falsehood follows, and from whose falsehood its
 
 ⟦lm2-08-026⟧- What does that mean?⟦/⟧
 
-⟦lm2-08-027⟧- If a number is not rational, that means the digits after its decimal point are not ⟦ix-19⟧⟦/⟧*[[periodic]]*⟦fn⟧fa: متناوب⟦/fn⟧. [[irrational numbers|Irrational numbers]] are like that. For example, the number $\pi$, which is an irrational number, does not have a periodic ⟦ix-20⟧⟦/⟧*[[decimal representation]]*⟦fn⟧fa: نمایش اعشاری⟦/fn⟧. So there is no pattern for finding the digits after its decimal point, and as a result approximation can be very useful for such a number.⟦/⟧
+⟦lm2-08-027⟧- If a number is not rational, that means the digits after its decimal point are not ⟦ix-19⟧⟦/⟧*[[periodic]]*⟦fn⟧fa: متناوب⟦/fn⟧. [[irrational numbers|Irrational numbers]] are like that. For example, the number $\pi$, which is an irrational number, does not have a periodic ⟦ix-20⟧⟦/⟧*[[decimal representation]]*⟦fn⟧fa: نمایش اعشاری⟦/fn⟧. So the digits after its decimal point never settle into a repeating block, and as a result approximation can be very useful for such a number.⟦/⟧
 
 ⟦lm2-08-028⟧Dad was still playing with his golf ball. Suddenly the ball fell from Dad’s hand and went straight to land beside one of the cockscomb flowers in the flowerbed. This was what made Negar notice something in the flowerbed. Negar quickly got up and, trying not to let the others notice, picked up a small wooden box that had been hidden under the mud beside the ball and slipped it into her pocket. Then she picked up the ball, went over to Dad and said: Be careful, Dad. You nearly ruined the flowers.⟦/⟧
 
 ::: حاشیه-آزاد #m08-35
-Does the number $0/1234567891011\ldots$ have a periodic decimal representation? (Hints and answer: @q08-1)
+Does the number $0.1234567891011\ldots$ have a periodic decimal representation? (Hints and answer: @q08-1)
 :::
 
 ⟦lm2-08-029⟧When Fithi had gone, Negar called Nima and, with a wink, let him know they should go to her room.⟦/⟧
@@ -1131,15 +1131,15 @@ Statistics is the science of making effective use of numerical information about
 
 ⟦lm2-09-011⟧And so Dad got ready to go on a two-day trip. He was to fly to Ahvaz. It was rare for him to go anywhere by plane. In fact, the last time he had travelled by air was about three years before.⟦/⟧
 
-⟦lm2-09-012⟧The company’s marketing man had explained to Dad that the statistics he brought back from Ahvaz did not need to be exact, but they did not want statistics that were completely off the mark either. When Dad had asked the marketing man what he meant, he had explained: When we collect statistics on something, sometimes a rough figure is enough for us. For example, if our goods had 17124 sales last year, we don’t need to know the number itself; it is enough to know that we had about 17000 sales. In some cases we have to cut numbers. ⟦ix-21⟧⟦/⟧*Cutting*⟦fn⟧fa: قطع کردن⟦/fn⟧ means that we put 0 in place of a few digits on the right. Of course, this depends on what we need. Sometimes we put 0 in place of one digit and sometimes in place of more. For example, if you want to measure the [[distance]] from here to the Moon and have this number in centimetres, even if you make the five digits on the right 0, you still haven’t lost anything. On the other hand, sometimes we have to round numbers. ⟦ix-22⟧⟦/⟧*[[rounding|Rounding]]*⟦fn⟧fa: گرد کردن⟦/fn⟧ means that we change the given number to the nearest number whose last few digits on the right are zero. For example, instead of 17973 we put 18000.⟦/⟧
+⟦lm2-09-012⟧The company’s marketing man had explained to Dad that the statistics he brought back from Ahvaz did not need to be exact, but they did not want statistics that were completely off the mark either. When Dad had asked the marketing man what he meant, he had explained: When we collect statistics on something, sometimes a rough figure is enough for us. For example, if our goods had 17124 sales last year, we don’t need to know the number itself; it is enough to know that we had about 17000 sales. In some cases we have to truncate numbers. ⟦ix-21⟧⟦/⟧*Truncating*⟦fn⟧fa: قطع کردن⟦/fn⟧ means that we put 0 in place of a few digits on the right. Of course, this depends on what we need. Sometimes we put 0 in place of one digit and sometimes in place of more. For example, if you want to measure the [[distance]] from here to the Moon and have this number in centimetres, even if you make the five digits on the right 0, you still haven’t lost anything. On the other hand, sometimes we have to round numbers. ⟦ix-22⟧⟦/⟧*[[rounding|Rounding]]*⟦fn⟧fa: گرد کردن⟦/fn⟧ means that we change the given number to the nearest number whose last few digits on the right are zero. For example, instead of 17973 we put 18000.⟦/⟧
 
 ::: حاشیه-آزاد #m09-37
-Are cutting and rounding the only methods of approximating? (Hints and answer: @q09-1)
+Are truncating and rounding the only methods of approximating? (Hints and answer: @q09-1)
 :::
 
-⟦lm2-09-013⟧Dad had understood approximating and the difference between cutting and rounding very well. Sitting in the airport and looking at the departures board, he went over what the marketing man had said so as not to forget anything.⟦/⟧
+⟦lm2-09-013⟧Dad had understood approximating and the difference between truncating and rounding very well. Sitting in the airport and looking at the departures board, he went over what the marketing man had said so as not to forget anything.⟦/⟧
 
-⟦lm2-09-014⟧He glanced at his ticket. Flight number 947 to Ahvaz at 21:25. He thought to himself that now that he knew how to approximate, things would be much easier for him. He had a flight at about 21:30 with a number of approximately 950. He muttered: “This [[approximation]] really makes life easier. I only treated one digit on the right as 0 because, as the marketing man said, the number of zeros depends on what we need. Here, if we wanted to treat three digits as 0, the number would be used up and nothing would be left.” For a moment he felt sorry for the number that was about to be used up. He said to himself: The poor number has so few digits that it gets used up just like that. When I was a child there was no talk of approximation and things like that. How hard life was in those days!⟦/⟧
+⟦lm2-09-014⟧He glanced at his ticket. Flight number 947 to Ahvaz at 21:25. He thought to himself that now that he knew how to approximate, things would be much easier for him. He had a flight at about 21:30 with a number of approximately 940. He muttered: “This [[approximation]] really makes life easier. I only treated one digit on the right as 0 because, as the marketing man said, the number of zeros depends on what we need. Here, if we wanted to treat three digits as 0, the number would be used up and nothing would be left.” For a moment he felt sorry for the number that was about to be used up. He said to himself: The poor number has so few digits that it gets used up just like that. When I was a child there was no talk of approximation and things like that. How hard life was in those days!⟦/⟧
 
 ⟦lm2-09-015⟧He was lost in these thoughts when suddenly a man ran up to him and said: Are you the passenger for Ahvaz, sir?⟦/⟧
 
@@ -1579,7 +1579,7 @@ Sometimes a straight line is not the shortest [[distance]] between two points. I
 ⟦lm2-13-017⟧Nima, Negar, Nahid Khanom and Mum were left open-mouthed in astonishment. Dad, paying no attention to this, got up from his seat and said: Manhattan is the city of orthogonal streets. That is, its streets are perpendicular to each other, and if you are not from there it is very hard to find the right address. Not a single street has been built crooked or winding. Allow me to give you an example. For example, if we take a [[right-angled triangle]] whose two sides at the right angle are 1 metre long, and we have to go from one of its non-right-angled vertices to the other, how far do we have to walk?⟦/⟧
 
 ::: حاشیه-آزاد #m13-52
-If on a grid you are only allowed to move along horizontal and vertical lines, then the idea of distance will change. In this way, for example, the distance between two vertices of a square of side 1 will no longer be root two; in fact the distance between these two points is 2. In mathematics this way of finding distances is called finding distances using the [[Manhattan metric]].
+If on a grid you are only allowed to move along horizontal and vertical lines, then the idea of distance will change. In this way, for example, the distance between two opposite vertices of a square of side 1 will no longer be root two; in fact the distance between these two points is 2. In mathematics this way of finding distances is called finding distances using the [[Manhattan metric]].
 :::
 
 ⟦lm2-13-018⟧Negar said: Root two. That's Mr Hippasus's problem.⟦/⟧
@@ -1690,7 +1690,7 @@ Do you know of a statement for which one can prove that no one can prove it? (Hi
 
 ⟦lm2-14-017⟧Nima went back and sat down in his place. That day the teacher wanted to talk about the [[perpendicular bisector]]. First he gave a short explanation of ⟦ix-29⟧⟦/⟧*geometric [[construction problems]]*⟦fn⟧fa: مسألهٔ ساختنی هندسی⟦/fn⟧.⟦/⟧
 
-⟦lm2-14-018⟧- Construction problems in geometry have interested many mathematicians since ancient times. In these problems the aim is to solve a geometry problem using a pair of compasses and a ruler with no markings. Some of them have been solved and some have remained unsolved. Three of them are much more famous. These three are trisecting an angle, [[squaring the circle]] and [[doubling the cube]]. What has been proved about these three problems is that they are not constructible, that is, they cannot be solved with ruler and compasses.⟦/⟧
+⟦lm2-14-018⟧- Construction problems in geometry have interested many mathematicians since ancient times. In these problems the aim is to solve a geometry problem using a pair of compasses and a ruler with no markings. Some of them can be solved with ruler and compasses, and for others it has been proved that no such solution exists. Three of them are much more famous. These three are trisecting an arbitrary angle, [[squaring the circle]] and [[doubling the cube]]. What has been proved about these three problems is that they are not constructible, that is, they cannot be solved with ruler and compasses.⟦/⟧
 
 ::: حاشیه-آزاد #m14-56
 These problems are also known as ruler-and-compass problems.
@@ -1850,7 +1850,7 @@ Five points are marked in the plane. How can we find a point in the plane such t
 
 ⟦lm2-15-040⟧- Yes. It's much better, because the place we chose is at the shortest distance from the toilets...⟦/⟧
 
-⟦lm2-15-041⟧Everyone laughed. The head of the centre said: Yes, yes. Distance. That is a geometric idea. In fact, the ⟦ix-30⟧⟦/⟧*distance*⟦fn⟧fa: فاصله⟦/fn⟧ between two points means the length of the shortest line joining those two points, and the distance from a point to a line is equal to the length of the line that can be drawn from that point so that it is perpendicular to the line.⟦/⟧
+⟦lm2-15-041⟧Everyone laughed. The head of the centre said: Yes, yes. Distance. That is a geometric idea. In fact, the ⟦ix-30⟧⟦/⟧*distance*⟦fn⟧fa: فاصله⟦/fn⟧ between two points means the length of the shortest line segment joining those two points, and the distance from a point to a line is equal to the length of the perpendicular segment drawn from that point to the line.⟦/⟧
 
 ::: حاشیه-آزاد #m15-59
 Is distance always this same idea? (Hints and answer: @q15-3)
@@ -2058,7 +2058,7 @@ If the distance between points is worked out by the [[Manhattan metric]], what s
 ⟦lm2-16-034⟧Fithi took a scroll out of his pocket and gave it to Nima. Nima read the scroll.⟦/⟧
 
 ::: جعبه-مهم
-In any triangle, the length of each side is less than the sum of the other two sides.
+In any triangle, the length of each side is less than the sum of the other two sides. And for any three points, the distance between two of them is never more than the sum of their distances from the third point.
 :::
 
 ⟦lm2-16-035⟧Negar said: I still can't understand the connection between these things.⟦/⟧
@@ -2443,7 +2443,7 @@ While they were digging the ground, Nima noticed something sticking out of the e
 ⟦lm2-19-009⟧- Yes. It means that in everything we do we must look at how it ends. Although in the Shahnameh Rostam goes through many hardships, and because of the trickery of others he even kills his own son, it has a pleasing ending.⟦/⟧
 
 ::: حاشیه-آزاد #m19-73
-**Sadako Sasaki** was only a baby when the atomic bomb exploded over Hiroshima. At the age of 12 she died of leukaemia, which had been caused by the effects of the radiation. She had heard the Japanese legend that if someone makes a thousand paper cranes, the gods will grant them a wish. Before she died, she made more than a thousand cranes by folding paper.
+**Sadako Sasaki** was a two-year-old child when the atomic bomb exploded over Hiroshima. At the age of 12 she died of leukaemia, which had been caused by the effects of the radiation. She had heard the Japanese legend that if someone makes a thousand paper cranes, the gods will grant them a wish. Before she died, she made more than a thousand cranes by folding paper.
 :::
 
 ⟦lm2-19-010⟧- Of course, that's the surface meaning of the proverb. You understand its real meaning when you read it correctly.⟦/⟧
@@ -2647,7 +2647,6 @@ Each entry links to the first place in the text where the term is used. The numb
 - **closure (of addition)**: [6](#ix-12)
 - **conclusion**: [20](#ix-39)
 - **counterexample**: [11](#ix-23)
-- **cutting (truncation)**: [9](#ix-21)
 ### D
 
 - **decimal representation**: [8](#ix-20)
@@ -2698,6 +2697,7 @@ Each entry links to the first place in the text where the term is used. The numb
 
 - **Thales**: [1](#ix-1)
 - **triangle inequality**: [16](#ix-34)
+- **truncation**: [9](#ix-21)
 ### V
 
 - **variable**: [2](#ix-8)

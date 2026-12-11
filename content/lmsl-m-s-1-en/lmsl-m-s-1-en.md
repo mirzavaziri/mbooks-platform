@@ -104,7 +104,7 @@ That leather necklace was something like an amulet, which Dad always wore round 
 ⟦lm3-01-001⟧After the memorable trip that Negar, Nima, Mum and Dad had made to Greece, it was now time to get ready for the start of the school year. Nima couldn't forget the ⟦ix-1⟧⟦/⟧*Acropolis*⟦fn⟧fa: آکروپولیس⟦/fn⟧ of ⟦ix-2⟧⟦/⟧*Athens*⟦fn⟧fa: آتن⟦/fn⟧, and he kept talking about what had happened in the Hall of Mirrors and the temple of the ⟦ix-3⟧⟦/⟧*Parthenon*⟦fn⟧fa: پارتنون⟦/fn⟧.⟦/⟧
 
 ::: حاشیه-آزاد #m01-05
-The Acropolis, to the north-east of the Parthenon in Athens, the capital of Greece, stands at the highest point of the plain, 150 metres above sea level. The historic site of the Acropolis is a national symbol for the people of Greece. Indeed, every city of ancient Greece had an acropolis, that is, a citadel or strong fortress. This site was built with great care and very precise geometrical and mathematical elegance.
+The Acropolis, on which the Parthenon was built, stands in Athens, the capital of Greece, at the highest point of the plain, 150 metres above sea level. The historic site of the Acropolis is a national symbol for the people of Greece. Indeed, every city of ancient Greece had an acropolis, that is, a citadel or strong fortress. This site was built with great care and very precise geometrical and mathematical elegance.
 :::
 
 ⟦lm3-01-002⟧Getting to know the mathematicians of ancient Greece, and all the new things they had learnt about mathematics, had made Nima and Negar much keener on maths, and they now looked at every problem through a mathematician's eyes. So when Dad read out an advertisement from the newspaper, Negar and Nima gave a shout of joy.⟦/⟧
@@ -352,7 +352,7 @@ To show a real number such as $x$ we can use the notation $x=y_1y_2\dots y_n.z_1
 ⟦lm3-03-037⟧- The neighbour said that sometimes they've heard the man, in the middle of his shouting, call Musa his father and say: Musa, my father, where are you?⟦/⟧
 
 ::: حاشیه-آزاد #m03-16
-[[algebra|Algebra]] is a branch of mathematics that studies the rules of operations and relations. This branch of mathematics is identified by the code 16.
+[[algebra|Algebra]] is a branch of mathematics that studies the rules of operations and relations. The code 16 is given to one part of this branch, associative rings and algebras.
 :::
 
 ⟦lm3-03-038⟧- Doesn't anybody know what the man's own name is?⟦/⟧
@@ -412,7 +412,7 @@ Is it possible for the hour hand, the minute hand and the second hand of a clock
 ::: حاشیه-شخص #m04-19
 نام: Abu Abdallah Muhammad ibn Musa al-Khwarizmi
 ⟦img:Kharazmi-v1⟧
-One of the great Iranian scientists of mathematics and astronomy. Not much reliable information about al-Khwarizmi's life is available, except that he was born around 780 AD in Khwarazm (present-day Uzbekistan), which at that time was part of the realm ruled by the Khwarazmshahs. He died around 850 AD.
+One of the great Iranian scientists of mathematics and astronomy. Not much reliable information about al-Khwarizmi's life is available, except that he was born around 780 AD in the land of Khwarazm (present-day Uzbekistan), which at that time was part of the Abbasid Caliphate. He died around 850 AD.
 :::
 
 ⟦lm3-04-016⟧- But that isn't reason enough.⟦/⟧
@@ -581,7 +581,7 @@ To solve a problem algorithmically is to use an efficient method for solving tha
 ⟦lm3-05-041⟧Nima, who hadn't understood a word of what al-Khwarizmi said, said: Negar, I think Mum will soon start worrying about us. Shall we teach Amu Kharazm how to use the internet? I think it would keep him busy. If he learns to search for his name on ⟦ix-15⟧⟦/⟧*Wikipedia*⟦fn⟧`en.wikipedia.org`⟦/fn⟧ like Euclid, he'll go crazy. He'll be playing on Wiki from morning till night.⟦/⟧
 
 ::: حاشیه-آزاد #m05-24
-Wikipedia, which now holds more than 16 million articles, went online in 2001. Today this electronic encyclopaedia is the largest and most visited reference on the internet.
+Wikipedia, which now holds more than 60 million articles in more than 300 languages, went online in 2001. Today this electronic encyclopaedia is the largest and most visited reference on the internet.
 :::
 
 ⟦lm3-05-042⟧- Nima, for heaven's sake, talk a bit more politely. He's a great mathematician, and after all you want him to help you with your lessons. At least show him a bit more respect.⟦/⟧
@@ -628,7 +628,7 @@ How many days do you think the old woman has been living in this flat? (Hints an
 
 ⟦lm3-06-012⟧- No. I meant this number really is interesting. Look carefully: it starts at 1 and goes up to 7. Don't you find that interesting?⟦/⟧
 
-⟦lm3-06-013⟧- I hadn't noticed. You know, dear, I haven't paid the instalment for 7 months. From the second year I said I'd pay the instalments myself. It was too much for my son. But the bank already owed us money. You see, I had won 7 million rials in a prize draw. Now I don't know, all in all, how much I owe the bank. The bank has said I can pay these instalments over 10 months. Then of course there are the main instalments for the coming months too. I'm all confused. I don't know how much I'm supposed to pay the bank each month in the end.⟦/⟧
+⟦lm3-06-013⟧- I hadn't noticed. You know, dear, I haven't paid the instalment for 7 months. From the second year I said I'd pay the instalments myself. It was too much for my son. But the bank already owed us money. You see, I had won 7,000,009 rials in a prize draw. Now I don't know, all in all, how much I owe the bank. The bank has said I can pay these instalments over 10 months. Then of course there are the main instalments for the coming months too. I'm all confused. I don't know how much I'm supposed to pay the bank each month in the end.⟦/⟧
 
 ::: حاشیه-آزاد #m06-27
 How much should the old woman pay the bank each month? (Hints and answer: @q06-2)
@@ -676,7 +676,7 @@ Total: $3+365+202=570$ days. So the old lady has lived in the flat for about 570
 :::
 
 ::: تمرین #q06-2
-The monthly instalment on the old lady's flat is 1,234,567 rials. She has not paid it for 7 months. On the other hand, the bank already owed her 7 million rials, because she had won that money in a prize draw. The bank has said she may pay off her overdue debt over 10 months. Of course, each month's ordinary instalment still has to be paid as well. How much must the old lady pay the bank in each of those 10 months?
+The monthly instalment on the old lady's flat is 1,234,567 rials. She has not paid it for 7 months. On the other hand, the bank already owed her 7,000,009 rials, because she had won that money in a prize draw. The bank has said she may pay off her overdue debt over 10 months. Of course, each month's ordinary instalment still has to be paid as well. How much must the old lady pay the bank in each of those 10 months?
 
 [Back to the story](#lm3-06-013)
 --- راهنمایی 1
@@ -687,16 +687,17 @@ Divide the debt that is left by 10 to find each month's share. Then add that mon
 The 7 missed instalments come to
 $7\times1234567=8641969$ rials.
 
-The bank owes the old lady 7 million rials, so what she really owes is
-$8641969-7000000=1641969$ rials.
+The bank owes the old lady 7,000,009 rials, so what she really owes is
+$8641969-7000009=1641960$ rials.
 
 This is paid over 10 months, so each month's share is
-$1641969\div10=164196.9$ rials, about 164,197 rials.
+$1641960\div10=164196$ rials.
 
 In each of these 10 months the ordinary instalment must also be paid. So the monthly payment is
-$1234567+164196.9=1398763.9$ rials.
+$1234567+164196=1398763$ rials.
 
-So the old lady must pay the bank about 1,398,764 rials in each of those 10 months. Since a rial cannot be split any further, the bank rounds the amount: for example it can take 1,398,764 rials for 9 months and 1,398,763 rials in the last month, so that the total comes out exactly right.
+So the old lady must pay the bank 1,398,763 rials in each of those 10 months. Look at the digits of this number, too.
+--- جواب عددی: 1398763 | کادر: «monthly payment in rials»
 :::
 
 # Chapter 7 · Theft on the Fourth Floor
@@ -1000,11 +1001,11 @@ Can you take a number straight from base 2 to base 8? (Hints and answer: @q08-2)
 
 ⟦lm3-08-051⟧Negar turned to Dr Hashemi and said: Can you tell me in what order the numbers were written next to the flat numbers?⟦/⟧
 
-⟦lm3-08-052⟧Dr Hashemi took the pen from Negar's hand and said: The flats started from the first floor, first flat, and went up to the fourth floor, fourth flat. And the numbers were like this: $$\begin{eqnarray*}&&0000,0100,1000,1100\\ &&0001,0101,1001,1101\\ &&0010,0110,1010,1110\\ &&0011,0111,1011,1111.\end{eqnarray*}$$ - Excellent. Now we must find out which Islamic or Iranian mathematician did some work on powers.⟦/⟧
+⟦lm3-08-052⟧Dr Hashemi took the pen from Negar's hand and said: The flats started from the first floor, first flat, and went up to the fourth floor, fourth flat. And the numbers were like this: $$\begin{eqnarray*}&&0000,0100,1000,1100\\ &&0001,0101,1001,1101\\ &&0010,0110,1010,1110\\ &&0011,0111,1011,1111.\end{eqnarray*}$$ Negar said: Excellent. Now we must find out which Islamic or Iranian mathematician did some work on powers.⟦/⟧
 
 ⟦lm3-08-053⟧- Why?⟦/⟧
 
-⟦lm3-08-054⟧- It's very clear. The original owners of this block of flats were trying, in this way, to teach something about mathematics to the people who would come to this building. I'm sure that this something was about powers, because there were 16 of them, and this number is a power of 2. They must surely have put their valuable object in the flat that [[belongs to]] an Islamic or Iranian mathematician who did some work on powers. I have two names in mind: Khayyam and al-Karaji. Khayyam did some work on his famous triangle, which is closely connected with the powers of algebraic expressions, and al-Karaji was the first person to prove a statement about this triangle using ⟦ix-20⟧⟦/⟧*mathematical induction*⟦fn⟧fa: استقراء ریاضی⟦/fn⟧.⟦/⟧
+⟦lm3-08-054⟧- It's very clear. The original owners of this block of flats were trying, in this way, to teach something about mathematics to the people who would come to this building. I'm sure that this something was about powers, because there were 16 of them, and this number is a power of 2. They must surely have put their valuable object in the flat that [[belongs to]] an Islamic or Iranian mathematician who did some work on powers. I have two names in mind: Khayyam and al-Karaji. Khayyam did some work on his famous triangle, which is closely connected with the powers of algebraic expressions, and al-Karaji was the first person to prove a statement about this triangle by a method similar to ⟦ix-20⟧⟦/⟧*mathematical induction*⟦fn⟧fa: استقراء ریاضی⟦/fn⟧.⟦/⟧
 
 ::: حاشیه-آزاد #m08-37
 Mathematical induction is used to prove statements about the [[natural numbers]].
@@ -1132,7 +1133,7 @@ The *[[abjad]]* letters are **«ا ب ج د ه و ز ح ط ی» «ک ل م ن س
   
 
 $$\begin{eqnarray*}&1&\\ 1   &2&   1\\1 \quad3&&3\quad 1\\1 \quad4\quad&6&\quad4 \quad1\end{eqnarray*}$$
-In this triangle each number is equal to the sum of the two numbers above it.
+In this triangle each number, except the 1s at the two ends of each row, is equal to the sum of the two numbers above it.
 :::
 
 ⟦lm3-09-021⟧Nima, who had found some Betadine and a dressing bandage for himself in the first-aid box, said: And Khayyam needs no introduction, of course.⟦/⟧
@@ -1210,7 +1211,7 @@ When Nima was about to switch off the computer, his eye fell on the calendar at 
 
 ⟦lm3-10-004⟧To find more information about powers, he typed the phrase «توان (ریاضی)» (“Power (mathematics)”) into the search box of the Persian Wikipedia. He knew that, apart from mathematics, the word *power* can have a meaning in other sciences too, and so he looked for the meaning of the word *power* in mathematics. Very detailed explanations about powers appeared on the screen. Nima was truly thrilled. He remembered al-Khwarizmi's expression. He had called the internet “the Thousand-Fold Scroll”. It really was a lovely name. On every page of the internet you go to, you find yourself facing thousands of other pages, and perhaps this is one of the reasons why people get addicted to the internet.⟦/⟧
 
-⟦lm3-10-005⟧He realised that powers were not as trivial a subject as he had thought. What he knew about powers was ⟦ix-21⟧⟦/⟧*positive [[integer]] exponents*⟦fn⟧fa: نمای صحیح مثبت⟦/fn⟧. When a number is raised to the power of a positive integer, it means you have to multiply it by itself that many times. For example, 2 to the power of 4 means $2\times2\times2\times2$. But powers are defined for other numbers too. For example, we may raise a number to the power of zero or of a ⟦ix-22⟧⟦/⟧*[[negative integer]]*⟦fn⟧fa: عدد صحیح منفی⟦/fn⟧. In that case the minus sign in the power shows that we must write our number in the denominator of a fraction. That is, for example, 2 to the power of $-4$ is equal to $\frac1{2\times2\times2\times2}$. He also found out that numbers can be raised to the power of a [[rational number]], or even of an irrational one. Of course, he did not understand much of what was written about this.⟦/⟧
+⟦lm3-10-005⟧He realised that powers were not as trivial a subject as he had thought. What he knew about powers was ⟦ix-21⟧⟦/⟧*positive [[integer]] exponents*⟦fn⟧fa: نمای صحیح مثبت⟦/fn⟧. When a number is raised to the power of a positive integer, it means the number is repeated that many times as a factor of a product. For example, 2 to the power of 4 means $2\times2\times2\times2$. But powers are defined for other numbers too. For example, we may raise a number to the power of zero or of a ⟦ix-22⟧⟦/⟧*[[negative integer]]*⟦fn⟧fa: عدد صحیح منفی⟦/fn⟧. In that case the minus sign in the power shows that we must write our number in the denominator of a fraction. That is, for example, 2 to the power of $-4$ is equal to $\frac1{2\times2\times2\times2}$. He also found out that numbers can be raised to the power of a [[rational number]], or even of an irrational one. Of course, he did not understand much of what was written about this.⟦/⟧
 
 ::: حاشیه-آزاد #m10-43
 Is it possible for the [[base]] to be negative? (Hints and answer: @q10-1)
@@ -1371,7 +1372,7 @@ A theologian, philosopher, mathematician and music theorist, he was born in Fran
 ⟦lm3-11-019⟧The sound of a glass breaking in the kitchen made Ammeh jump. In surprise she said: What are you doing, dear, my lovely daughter-in-law?⟦/⟧
 
 ::: حاشیه-آزاد #m11-47
-Until 1970 it was thought that [[prime number|prime numbers]] had very few uses outside pure mathematics, but with the invention of cryptographic [[algorithm|algorithms]] that use prime numbers as keys, this view changed.
+Until 1977 it was thought that [[prime number|prime numbers]] had very few uses outside pure mathematics, but with the invention of cryptographic [[algorithm|algorithms]] that use prime numbers as keys, this view changed.
 :::
 
 ⟦lm3-11-020⟧Negar answered: It was nothing, Ammeh dear. I wanted to bring you a cup of tea and the glass slipped out of my hand.⟦/⟧
@@ -1461,7 +1462,7 @@ Here is something interesting: many years later, mathematicians decided to creat
 ::: حاشیه-شخص #m12-50
 نام: Bertrand Russell
 ⟦img:Russell-v1⟧
-The great English philosopher, logician, mathematician and historian was born in 1872 and died in 1970. He says: **The method of “postulating” what we want has many advantages; they are the same as the advantages of theft over honest toil.**
+The great British philosopher, logician, mathematician and historian was born in 1872 and died in 1970. He says: **The method of “postulating” what we want has many advantages; they are the same as the advantages of theft over honest toil.**
 :::
 
 ⟦lm3-12-003⟧The old woman said in surprise: A suitor for your granddaughter? Why, how old is she?⟦/⟧
@@ -1571,7 +1572,7 @@ He is one of Iran's renowned mathematicians, astronomers and poets of the Seljuk
 
 ⟦lm3-12-048⟧- How many?⟦/⟧
 
-⟦lm3-12-049⟧- Upwards of 10 other mathematicians.⟦/⟧
+⟦lm3-12-049⟧- More than ten other mathematicians.⟦/⟧
 
 ⟦lm3-12-050⟧- For example?⟦/⟧
 
@@ -1621,7 +1622,7 @@ Trees have their roots in the soil, and numbers in the mind. Is there anyone who
 ⟦lm3-13-012⟧At noon the next day, at lunch, Dad told the children that he was still worried about his missing paper. Every time Dad talked about his paper, Nima's heart trembled. He knew that if Dad found the paper under his bandage he would be very upset. Nima had read the number on the paper once. The number written there was $2^{43112609}-1$. This number couldn't hold any important secret. Anyway, for now Nima thought it best to keep this number away from Dad.⟦/⟧
 
 ::: حاشیه-آزاد #m13-55
-This number was the largest [[Mersenne prime]] known in 2008. A Mersenne prime is a [[prime number]] of the form $2^p-1$, where $p$ is a prime number.
+This number was the largest [[Mersenne prime]] known in 2008. A Mersenne prime is a [[prime number]] of the form $2^p-1$. In that case $p$ is certainly a prime number too.
 :::
 
 ⟦lm3-13-013⟧Midnight came, and Nima was looking for a chance to slip out of the flat. Everyone was asleep except Ammeh dear. Nima brought Ammeh Aghdas an old album that had belonged to Aghajan, to keep her busy, but he knew she wouldn't be fooled that easily. At first Ammeh Aghdas thought the album was a wedding album, but when she realised she had made a mistake she tossed it into a corner and told Nima she was bored and wanted to go out and get some air. In the end Nima had to take Ammeh Aghdas with him to al-Khwarizmi's flat as well.⟦/⟧
@@ -1657,7 +1658,7 @@ The *Canon* (*Qanun*) and *The Healing* (*Shifa*) were among Abu Ali Sina's most
 ⟦lm3-13-026⟧The sound of a few knocks on the door plunged the gathering into a bitter silence. Nima knew that whoever it was had come from their flat, and that he had to open the door. He got up from his seat and, trembling with fear, opened the door. It was Dad. He came in very calmly and said to Nima: Haven't you seen Aghajan? He came to me in a dream and said he was here.⟦/⟧
 
 ::: حاشیه-آزاد #m13-57
-Ghiyath al-Din Jamshid al-Kashi managed to calculate the number $\pi$ to 16 [[decimal]] places, and for 150 years afterwards nobody was able to go further.
+Ghiyath al-Din Jamshid al-Kashi managed to calculate the number $\pi$ to 16 [[decimal]] places, and for about 170 years afterwards, until 1596, nobody was able to go further.
 :::
 
 ⟦lm3-13-027⟧- Yes, Dad... he's right here... he's talking to Ammeh dear.⟦/⟧
@@ -1947,13 +1948,13 @@ Those who educate children well are more to be honoured than the parents of thos
 
 ⟦lm3-15-011⟧Negar asked: Nima, do you remember what that question was?⟦/⟧
 
-⟦lm3-15-012⟧- Yes. Perfectly. He asked us to answer whether or not there is a triangle with three right-angled vertices.⟦/⟧
+⟦lm3-15-012⟧- Yes. Perfectly. He asked us to answer whether or not there is a triangle with three right [[angle|angles]].⟦/⟧
 
 ⟦lm3-15-013⟧- You've got a really good memory, Nima. Then we'll go there today.⟦/⟧
 
 ⟦lm3-15-014⟧- But we don't know the answer to the question.⟦/⟧
 
-⟦lm3-15-015⟧- The answer is very simple. Obviously not. The [[angle|angles]] of any triangle must add up to $180^\circ$. So it's impossible to have three [[right angle|right angles]] in one triangle.⟦/⟧
+⟦lm3-15-015⟧- The answer is very simple. Obviously not. The angles of any triangle must add up to $180^\circ$. So it's impossible to have three [[right angle|right angles]] in one triangle.⟦/⟧
 
 ::: حاشیه-آزاد #m15-64
 Is it possible to have two right angles in one triangle? (Hints and answer: @q15-1)
@@ -1987,7 +1988,7 @@ Is it possible to have two right angles in one triangle? (Hints and answer: @q15
 
 ⟦lm3-15-029⟧Negar and Nima looked at each other in surprise. The stranger said: You can ask your question. I'm at your service.⟦/⟧
 
-⟦lm3-15-030⟧Nima asked: So you've become the head? But we'd made friends with the previous head. - The head here changes every year. We've agreed that each of us should be here for a while and answer the questions of the people who come. After all, it's everyone's duty to help keep this centre going.⟦/⟧
+⟦lm3-15-030⟧Nima asked: So you've become the head? But we'd made friends with the previous head. The man replied: The head here changes every year. We've agreed that each of us should be here for a while and answer the questions of the people who come. After all, it's everyone's duty to help keep this centre going.⟦/⟧
 
 ⟦lm3-15-031⟧- How interesting. So being head is more of a nuisance.⟦/⟧
 
@@ -2107,7 +2108,7 @@ One of the famous unsolved problems in number theory is the **Goldbach conjectur
 ⟦lm3-16-021⟧- I don't know. It's really scary. I never thought finding the thief of the flat's title deed would cost us our lives. I say we'd better pull out of this affair. It doesn't look as if the person who wrote the letter is joking.⟦/⟧
 
 ::: حاشیه-آزاد #m16-69
-The [[Goldbach conjecture]], which was first put forward in 1742 in a letter from Goldbach to Euler, has so far been checked for even numbers smaller than $10^{17}$, but no one has yet found a [[proof]] of this conjecture.
+The [[Goldbach conjecture]], which was first put forward in 1742 in a letter from Goldbach to Euler, has so far been checked for even numbers smaller than $4\times10^{18}$, but no one has yet found a [[proof]] of this conjecture.
 :::
 
 ⟦lm3-16-022⟧Negar asked the guard: Didn't the person who gave you the letter introduce themselves?⟦/⟧
@@ -2166,7 +2167,7 @@ Is this sentence *true*: through a point outside a line, only one line can be dr
 ⟦lm3-17-012⟧Mum said, very excited: Children, get ready quickly. Nima dear, go and have a bath, my boy. Honestly, you're filthy. Cut your nails too. Have you looked at your face in the mirror? A hundred cats could lick you and a hundred-and-first would still come along for more. For heaven's sake, we have a reputation to keep with the neighbours. Husband, get up and iron your suit. Negar dear. My girl. Have you seen my crimson shawl, love? Quickly, give these party shoes of mine a wipe with a cloth...⟦/⟧
 
 ::: حاشیه-آزاد #m17-71
-If we are on a sphere and take the [[meridians]] as lines, then is it true that through a point outside a line we can always draw a line parallel to it? (Hints and answer: @q17-2)
+If we are on a sphere and take the great circles (the circles whose centre is the centre of the sphere, such as the [[meridians]] and the [[equator]]) as lines, then is it true that through a point outside a line we can always draw a line parallel to it? (Hints and answer: @q17-2)
 :::
 
 ⟦lm3-17-013⟧Nima and Negar, who were in no mood at all for a wedding, went off to their rooms half-heartedly to get ready. Not even half an hour had passed when the doorbell rang. Dad picked up the entryphone and said: Nima? Please. Do come up. Yes. Yes. No. What trouble?⟦/⟧
@@ -2206,7 +2207,7 @@ If we are inside a circle and take the [[chords]] as lines, then is it true that
 ⟦lm3-17-028⟧It was about eleven o'clock at night. The air had become unbearably cold. There was no sign of the bride and groom, nor of Dr Hashemi's brother. Mum, who in situations like this usually takes action before anyone else, found Dr Hashemi's wife and said: Doesn't this celebration have a bride and groom?⟦/⟧
 
 ::: حاشیه-آزاد #m17-73
-The geometry on a sphere, where the lines are the meridians, is called [[elliptic geometry]], and the geometry inside a circle, where the lines are the chords, is called [[hyperbolic geometry]]. Ordinary geometry in the plane is called [[Euclidean geometry]].
+The geometry on a sphere, where the lines are the great circles (the circles whose centre is the centre of the sphere, such as the meridians and the equator), is called [[elliptic geometry]], and the geometry inside a circle, where the lines are the chords, is called [[hyperbolic geometry]]. Ordinary geometry in the plane is called [[Euclidean geometry]].
 :::
 
 ⟦lm3-17-029⟧- Honestly, we don't know what's happened ourselves. All their mobile phones are switched off, too. The doctor has called them several times. We've sent them text messages.⟦/⟧
@@ -2258,21 +2259,21 @@ But for more than a thousand years mathematicians tried to prove this postulate 
 :::
 
 ::: تمرین #q17-2
-Suppose we live on the surface of a sphere, such as a ball or the Earth, and we call the meridians "lines". A meridian is a half-circle on the sphere running from the North Pole to the South Pole. Two lines are called parallel if they do not meet. Is it true that through a point outside a line we can always draw a line parallel to it?
+Suppose we live on the surface of a sphere, such as a ball or the Earth, and we call the great circles "lines". A great circle is a circle on the sphere whose centre is the centre of the sphere, such as the equator or the circle made by two opposite meridians. Two lines are called parallel if they do not meet. Is it true that through a point outside a line we can always draw a line parallel to it?
 
 [Back to the story](#lm3-17-012)
 --- راهنمایی 1
 Draw a few meridians on a ball or an orange. Where do they all pass?
 --- راهنمایی 2
-Take a point that is not on the given meridian (and is not a pole). Which meridian passes through this point? Does it have any point in common with the first meridian?
+First take the case where the given line is made of meridians. Take a point that is not on it (and is not a pole). Which meridian passes through this point? Does it have any point in common with the first line? Then think about why any two great circles always meet.
 --- پاسخ
 No. On the sphere, with this meaning of "line", no line is parallel to another.
 
-Reason: every meridian passes through the North Pole and the South Pole. So any two meridians meet, at least at the two poles. If a point $P$ is not on the given meridian, the line through $P$ is $P$'s own meridian, and this meridian meets the first line at the poles. So no line through $P$ is parallel to the first line.
+First the case where the lines are made of meridians: every meridian passes through the North Pole and the South Pole. So any two meridians meet, at least at the two poles. If a point $P$ is not on the given meridian, the line through $P$ is $P$'s own meridian, and this meridian meets the first line at the poles. So no line through $P$ is parallel to the first line.
 
 So the axiom "through a point outside a line exactly one parallel can be drawn" is not true on the sphere, because here there are no parallel lines at all.
 
-A further remark: in geometry on the sphere, mathematicians usually call all "great circles" lines. A great circle is a circle on the sphere whose centre is the centre of the sphere, such as the equator or a complete meridian circle. Any two great circles also always meet, in two points. So with this definition the conclusion is the same: on the sphere there are no parallel lines.
+The general case gives the same conclusion. Every great circle lies in a plane through the centre of the sphere. Two different planes through the centre meet in a straight line through the centre, and this straight line meets the surface of the sphere in two opposite points. So any two great circles always meet, in two points, and on the sphere there are no parallel lines at all.
 :::
 
 ::: تمرین #q17-3
@@ -2367,7 +2368,7 @@ Elliptic and hyperbolic geometries are examples of non-[[Euclidean geometry]].
 
 ⟦lm3-18-027⟧Nima paused and went on: Now I feel much better. When everyone has gone, I'll go and see what's hidden there. By the way... I've become really interested in this geometry you mentioned. What principle is this geometry based on?⟦/⟧
 
-⟦lm3-18-028⟧- The principles of this geometry are almost the same as those of ⟦ix-33⟧⟦/⟧*Euclidean geometry*⟦fn⟧fa: هندسهٔ اقلیدسی⟦/fn⟧, and its basic definitions are the same. The only difference is in the fifth principle. You surely know that the fifth principle of Euclidean geometry says that through every point outside a line, only one line can be drawn [[parallel]] to it. Now, what happens if we refuse to accept this principle?⟦/⟧
+⟦lm3-18-028⟧- The principles of this geometry are almost the same as those of ⟦ix-33⟧⟦/⟧*Euclidean geometry*⟦fn⟧fa: هندسهٔ اقلیدسی⟦/fn⟧, and its basic definitions are the same. The most important difference is in the fifth principle. You surely know that an equivalent form of the fifth principle of Euclidean geometry says that through every point outside a line, only one line can be drawn [[parallel]] to it. Now, what happens if we refuse to accept this principle?⟦/⟧
 
 ::: حاشیه-آزاد #m18-76
 Is it possible for the sum of the angles of a triangle to be less or more than $180^\circ$? (Hints and answer: @q18-1)
@@ -2477,9 +2478,9 @@ Can every number written in base 10 be read in base 2? (Hints and answer: @q19-2
 
 ⟦lm3-19-019⟧He put the chair under his feet and took the panel down from the wall. He turned it over a little, and while he was looking at its back, he caught sight of a grain of rice stuck in a crack in the frame. He gently pulled it out and put it on the dining table. Then he looked at it very carefully with the magnifying glass. He was very glad that he had been lucky and found the magnifying glass under the willow tree. He noticed that something was written on the grain of rice.⟦/⟧
 
-⟦lm3-19-020⟧**He who is in search of the truth seeks a number. When you square that number and multiply it by the count of the learned of this abode, and add it to seven times the lifespan of the master of this house, a number will result that is the year of birth of a wise man who was born in Russia and was most non-Euclidean. I speak to you of the secret that you hold in your own abode. Go not in vain to the right and to the left, below and beyond. That precious thing is with you yourself. Value what you have in your treasury, for it will serve you on a journey and keep enemies away from you; in a land where you see four times three upon three magnitudes, and a body of a fierce lion with a head of womankind.**⟦/⟧
+⟦lm3-19-020⟧**He who is in search of the truth seeks a number. When you square that number and multiply it by the count of the learned of this abode, and add it to seven times the lifespan of the master of this house, a number will result that is one year after the year of birth of a wise man who was born in Russia and was most non-Euclidean. I speak to you of the secret that you hold in your own abode. Go not in vain to the right and to the left, below and beyond. That precious thing is with you yourself. Value what you have in your treasury, for it will serve you on a journey and keep enemies away from you; in a land where you see four times three upon three magnitudes, and a body of a fierce lion with the head of a man.**⟦/⟧
 
-⟦lm3-19-021⟧Before solving this riddle, Nima needed to know a few things. First he went to his maths book to see who had been the first to study non-[[Euclidean geometry]] and in what year he was born. He found out that the year of that person's birth was 1793. Then he asked al-Khwarizmi how many years he had lived. This question is funny if you ask it of someone who is still alive, but al-Khwarizmi, without being at all surprised by the question, replied that he had lived for 71 years. So, going by what was written on that grain of rice, Nima had to solve the [[equation]] $16x^2+497=1793$, because seven times al-Khwarizmi's lifespan was 497 and the number of mathematicians in that building was 16. He easily found that the answer to this equation is 9. But what did this number mean? He wrote the number 9 in base 2 and got the number 1001. He realised that, according to the explanation written on the grain of rice, he had to go to flat $B_3$; that is, their own home!⟦/⟧
+⟦lm3-19-021⟧Before solving this riddle, Nima needed to know a few things. First he went to his maths book to see who had been the first to study non-[[Euclidean geometry]] and in what year he was born. He found out that the year of that person's birth was 1792, so the number the riddle spoke of was one year after it, 1793. Then he asked al-Khwarizmi how many years he had lived. This question is funny if you ask it of someone who is still alive, but al-Khwarizmi, without being at all surprised by the question, replied that he had lived for 71 years. So, going by what was written on that grain of rice, Nima had to solve the [[equation]] $16x^2+497=1793$, because seven times al-Khwarizmi's lifespan was 497 and the number of mathematicians in that building was 16. He easily found that the positive solution of this equation is 9. But what did this number mean? He wrote the number 9 in base 2 and got the number 1001. He realised that, according to the explanation written on the grain of rice, he had to go to flat $B_3$; that is, their own home!⟦/⟧
 
 ::: حاشیه-آزاد #m19-81
 Doesn't this equation look familiar to you? You must have solved it before!
@@ -2548,7 +2549,7 @@ Everyone was there that day: the old lady next door, Ammeh Aghdas, Dr Hashemi an
 ::: حاشیه-شخص #m20-82
 نام: Nikolai Ivanovich Lobachevsky
 ⟦img:lobachevsky-v1⟧
-A Russian mathematician, he was born in 1793 and died in 1856. He did valuable work in hyperbolic geometry, which is why this geometry is also called Lobachevskian geometry.
+A Russian mathematician, he was born in 1792 and died in 1856. He did valuable work in hyperbolic geometry, which is why this geometry is also called Lobachevskian geometry.
 :::
 
 ⟦lm3-20-003⟧While everyone was looking at Nima, he began to speak: The theft of the important deed can't have been the work of a stranger. That was something nearly all of us agreed on from the start. But the important question is when the original owners of this flat decided to hide a valuable object somewhere in this flat. This question can't be unconnected with Greece.⟦/⟧
@@ -2602,7 +2603,7 @@ For at least a thousand years, geometers believed that they could prove the fift
 
 ⟦lm3-20-023⟧- No, Mum. Don't say no. I know that Negar was behind all of this. You didn't know anything about it, so you don't need to defend her. She was the one who made friends with the daughter of the head of the research centre in Greece and found out about this building. She told Dr Hashemi so herself. She stole the paper from Dad's leather necklace at night and hid it under my dressing to make me understand that that number must not be factorised and so is prime.⟦/⟧
 
-⟦lm3-20-024⟧Nima turned to Negar and said: It was you who stole the deed, because you had already got the key to the safe from your friend's father. The old lady next door had seen you and thought you were taking chocolates out of the safe. The old lady had even seen that Dr Hashemi had seen you too. The reason Dr Hashemi didn't say he knew you had stolen the deed is the same reason I mentioned. He was waiting to see what secret there had been in that deed. Of course, I know perfectly well that his silence came from curiosity and probably from his fondness for our family. We can't say the old lady is mistaken, because when she said she had seen us going into flat $C_3$, she was right. You took advantage of the poor memory of the old lady and Ammeh Aghdas and gave them the letter to give to the university guard. And at last I've unlocked this secret, Negar. I went to my room and saw that the valuable object is a protractor, which was in the built-in wardrobe in my own room. I had been going in vain to the right and to the left, below and beyond. And my reward is a journey to Egypt. A body of a fierce lion with a head of womankind is the Sphinx. We'll all go there together in the summer, Negar. Thank you for letting me think about my problem separately from you and solve it from my own point of view. Thanks for the magnifying glass too. Thank you so much, Negar. You gave me some good clues.⟦/⟧
+⟦lm3-20-024⟧Nima turned to Negar and said: It was you who stole the deed, because you had already got the key to the safe from your friend's father. The old lady next door had seen you and thought you were taking chocolates out of the safe. The old lady had even seen that Dr Hashemi had seen you too. The reason Dr Hashemi didn't say he knew you had stolen the deed is the same reason I mentioned. He was waiting to see what secret there had been in that deed. Of course, I know perfectly well that his silence came from curiosity and probably from his fondness for our family. We can't say the old lady is mistaken, because when she said she had seen us going into flat $C_3$, she was right. You took advantage of the poor memory of the old lady and Ammeh Aghdas and gave them the letter to give to the university guard. And at last I've unlocked this secret, Negar. I went to my room and saw that the valuable object is a protractor, which was in the built-in wardrobe in my own room. I had been going in vain to the right and to the left, below and beyond. And my reward is a journey to Egypt. A body of a fierce lion with the head of a man is the Sphinx. We'll all go there together in the summer, Negar. Thank you for letting me think about my problem separately from you and solve it from my own point of view. Thanks for the magnifying glass too. Thank you so much, Negar. You gave me some good clues.⟦/⟧
 
 ::: حاشیه-تاریخی #m20-85
 ⟦img:Abol-v1⟧
