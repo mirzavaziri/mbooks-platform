@@ -133,6 +133,11 @@ function renderPlainInline(text: string, ctx: InlineContext): string {
     return `<a href="#${entry.anchorId}">${entry.display}</a>`;
   });
 
+  // [text](#id) - a link inside the same page (an index or a list of
+  // symbols pointing at a ⟦id⟧ anchor); the text may hold one [..] pair.
+  out = out.replace(/\[((?:[^\[\]]|\[[^\]]*\])+)\]\(#([a-z0-9][a-z0-9-]*)\)/g, (_m, t: string, id: string) =>
+    `<a href="#${id}">${t}</a>`);
+
   // [text](https://...) - an external link (a book written from LaTeX
   // keeps its \\href links).
   out = out.replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+)\)/g, (_m, t: string, u: string) =>

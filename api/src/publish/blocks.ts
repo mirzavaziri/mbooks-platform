@@ -98,7 +98,11 @@ export function renderBlock(block: { id: string; type: string; fields: any }, de
         ? `<em>${f.heading ? word : PROOF_OF_WORD[lang]} <a href="#${target.anchorId}">${target.display}</a>.</em> `
         : `<em>${word}.</em> `;
       const paragraphs = renderBody(f.body ?? '', ctx);
-      return `<div class="proofblock">\n${withEndMark(leadParagraphWith(paragraphs, lead), '■')}\n</div>`;
+      // fields.cont: the rest of a proof that an inner lemma interrupted (no
+      // lead word); fields.noend: the proof goes on after an inner lemma, so
+      // no end mark yet.
+      const led = f.cont ? paragraphs : leadParagraphWith(paragraphs, lead);
+      return `<div class="proofblock">\n${f.noend ? led : withEndMark(led, '■')}\n</div>`;
     }
 
     case 'exercise':
