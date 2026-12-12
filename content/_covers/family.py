@@ -132,6 +132,7 @@ BOOKS = {
     'tabiee-bash': ('fa', '#eaf4f4', '#264653', '#e9c46a', 'طبیعی باش!', 'نظریه‌ی مقدماتی اعداد؛ المپیادی و دانشگاهی', 'مجید میرزاوزیری', m_sieve),
     'behtar-biamooz': ('fa', '#fff4e6', '#5c3d2e', '#2a9d8f', 'بهتر بیاموز!', 'مجموعه کارگاه‌های ده‌گانه آموزش اثربخش', 'مجید میرزاوزیری', m_steps),
     'girihbench': ('fa', '#eef2f7', '#1d3557', '#e76f51', 'مجموعه سؤالات گره', 'مسئله‌هایی تازه برای سنجش استدلال هوش مصنوعی', 'مجید میرزاوزیری', m_girih),
+    'girihbench-en': ('en', '#eef2f7', '#1d3557', '#e76f51', 'The GirihBench Problems', 'New problems for evaluating reasoning in AI', 'Madjid Mirzavaziri', m_girih),
     'logic-root-en': ('en', '#ece7dc', '#2b2d42', '#d4a017', 'Logic', 'The Root Series · Volume 1', 'Madjid Mirzavaziri', lambda d, *a: m_truth(d, *a, 'en')),
 }
 
