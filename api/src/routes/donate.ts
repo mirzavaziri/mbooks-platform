@@ -25,7 +25,7 @@ export default async function donateRoutes(app: FastifyInstance) {
 
     let authority: string;
     try {
-      authority = await requestPayment(amount, 'حمایت مالی از ام‌بوک', callbackUrl);
+      authority = await requestPayment(amount, 'حمایت مالی از کتابخانه‌ی آریث‌لند', callbackUrl);
     } catch (err) {
       app.log.error(err);
       return reply.code(502).send({ error: 'zarinpal_unavailable' });
