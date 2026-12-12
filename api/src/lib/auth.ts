@@ -14,6 +14,9 @@ export type SessionUser = {
   avatarUrl: string | null;
   color: string;
   isAdmin: boolean;
+  // the reader's bazaar account (null for authors' email accounts and for
+  // readers who have not signed in through bazaar since 2026-12-10)
+  arithUserId: number | null;
 };
 
 export function newOpaqueToken(): string {
@@ -56,7 +59,7 @@ export async function currentUser(request: FastifyRequest): Promise<SessionUser 
   if (!token) return null;
 
   const { rows } = await pool.query(
-    `select u.id, u.email, u.phone, u.name, u.username, u.avatar_url, u.color, u.is_admin
+    `select u.id, u.email, u.phone, u.name, u.username, u.avatar_url, u.color, u.is_admin, u.arith_user_id
        from sessions s
        join users u on u.id = s.user_id
       where s.token_hash = $1 and s.expires_at > now()`,
@@ -73,6 +76,7 @@ export async function currentUser(request: FastifyRequest): Promise<SessionUser 
     avatarUrl: row.avatar_url,
     color: row.color,
     isAdmin: row.is_admin,
+    arithUserId: row.arith_user_id == null ? null : Number(row.arith_user_id),
   };
 }
 

@@ -16,6 +16,7 @@ import adminRoutes from './routes/admin.js';
 import publishRoutes from './routes/publish.js';
 import donateRoutes from './routes/donate.js';
 import { currentUser, roleInBook } from './lib/auth.js';
+import { decidePublic, getRules } from './lib/rules.js';
 import { pool } from './db/pool.js';
 import { FA_FONTS_CSS } from './publish/page.js';
 
@@ -80,7 +81,7 @@ app.get('/_access', async (request, reply) => {
   const slug = decodeURIComponent(uri.split('?')[0].split('/')[1] ?? '');
   if (!slug) return reply.code(204).send();
   const { rows } = await pool.query(
-    `select b.id, b.visibility, bs.data->>'open' as open from books b left join book_settings bs on bs.book_id = b.id
+    `select b.id, b.visibility, b.type, bs.data->>'open' as open from books b left join book_settings bs on bs.book_id = b.id
       where b.slug = $1 and b.deleted_at is null`,
     [slug],
   );
@@ -90,13 +91,32 @@ app.get('/_access', async (request, reply) => {
   // signing in (the English novel, meant for readers outside Iran too).
   if (book.visibility === 'public' && book.open === 'true') return reply.code(204).send();
   const user = await currentUser(request);
-  if (!user) {
-    reply.header('x-login-path', book.visibility === 'private' ? '/author/login' : '/login');
-    return reply.code(401).send();
+  if (book.visibility === 'private') {
+    if (!user) {
+      reply.header('x-login-path', '/author/login');
+      return reply.code(401).send();
+    }
+    const role = await roleInBook(user.id, book.id);
+    return reply.code(role ? 204 : 403).send();
   }
-  if (book.visibility !== 'private') return reply.code(204).send();
-  const role = await roleInBook(user.id, book.id);
-  return reply.code(role ? 204 : 403).send();
+  // From 1 Dey 1405 (access rules, plan section 3): guests in Iran read
+  // three books, then sign in; signed-in readers in Iran need the trial or a
+  // subscription for Persian books; outside Iran books are free. nginx
+  // sets X-Arith-IR from its geo table (a visitor cannot send it). Before
+  // the switch this is exactly the old rule: every book needs a sign-in.
+  const result = await decidePublic({
+    book: { slug, type: String(book.type), open: false },
+    user: user ? { arithUserId: user.arithUserId } : null,
+    uri,
+    ir: request.headers['x-arith-ir'] === '1',
+    userAgent: request.headers['user-agent'],
+    cookies: request.cookies,
+    hostname: request.hostname,
+    rules: await getRules(),
+  });
+  if (result.setCookie) reply.header('x-guest-cookie', result.setCookie);
+  if (result.loginPath) reply.header('x-login-path', result.loginPath);
+  return reply.code(result.code).send();
 });
 
 // There is one library, arith.land/library (owner, 2026-12-10): it lists

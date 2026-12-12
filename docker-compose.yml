@@ -37,6 +37,13 @@ services:
       # there was no reason to register a second merchant for it.
       ZARINPAL_MERCHANT_ID: ${ZARINPAL_MERCHANT_ID}
       ZARINPAL_SANDBOX: "false"
+      # Access rules of 1 Dey 1405 (api/src/lib/rules.ts): the bazaar
+      # backend's internal API (nginx listen 8090 on bazar_network only) and
+      # its shared key, the same value as INTERNAL_API_KEY in bazaar's
+      # backend/.env. Without the key mbooks uses the built-in date and never
+      # asks about subscriptions (fails toward free).
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:-}
+      ARITH_INTERNAL_URL: ${ARITH_INTERNAL_URL:-http://bazar_nginx:8090}
     volumes:
       - mbooks_data:/data
       - ./studio:/studio:ro
