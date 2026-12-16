@@ -1,0 +1,344 @@
+## c3-02 | No Head Is Left Without a Hat
+
+= c3-02-000
++++ text
+As a first example of the use of the principle of inclusion and exclusion, we take up once again the problem of finding the number of derangements, and this time we find an explicit answer to it. You will remember that in the last chapter (@thm-derangement) we found an inductive answer to this problem, which gave each new value of $D_n$ by means of the previous ones.
+
+= c3-02-001
++++ body
+The problem of determining the number of derangements was first posed in 1708 by Pierre Rémond de Montmort, and it was solved in 1713 by him and, at about the same time, by Nicolaus Bernoulli.
+
+= c3-02-002
++++ body
+Let $D_n$ be the number of derangements of $n$ letters. Then
+{{D1}}
++++ voice
+Derangements, this time by inclusion and exclusion
+
+= c3-02-003
++++ body
+Instead of counting the derangements, we count the permutations that are not derangements and subtract their number from the number of all permutations, which is $n!$.
+
+Suppose that we have $n$ people numbered from $1$ to $n$, and $n$ chairs that have been numbered from $1$ to $n$. We want to count the permutations of these people in which at least one person is sitting in their own place. To this end, let $A_i$ be the set of all the permutations in which person number $i$ is sitting in their own place, that is, on chair number $i$. Clearly $\bigcup_{i=1}^nA_i$ is the set of all the permutations that are not derangements.
+
+To count the elements of $\bigcup_{i=1}^nA_i$ we use the principle of inclusion and exclusion. So we must find the number of elements of $A_{i_1}\cap\cdots\cap A_{i_k}$ for an arbitrary choice of $1\leqslant i_1<\cdots<i_k\leqslant n$.
+
+If a permutation belongs to $A_{i_1}\cap\cdots\cap A_{i_k}$, this means that each of the people with numbers $i_1$, $\ldots$, $i_k$ is sitting in their own place. (Note carefully that we know nothing about where the other people have been placed, and there is no condition that these people must *not* be sitting in their own places. In fact the whole value of using the principle of inclusion and exclusion lies in this very subtle point.) As a result, these $k$ people sit on their own chairs in one way (since they have no right to choose) **and** the rest of the people, whose number is $n-k$, will sit as they please on the $n-k$ other chairs (in $(n-k)!$ ways). Hence $|A_{i_1}\cap\cdots\cap A_{i_k}|=(n-k)!$.
+
+We see that this number is independent of the choice of $i_1,\ldots,i_k$ and depends only on $k$ (and on $n$, which has a fixed value). So, putting $\alpha_k=(n-k)!$, we can use the special case of the principle of inclusion and exclusion (@thm-pie-sym):
+{{D1}}
+Therefore
+{{D2}}
+
+= c3-02-004
++++ body
+Once again we ask this question: in a horse race the prize is to go to the horse that reaches the finishing line last of all. What can we do to get the race run?
++++ more_label
+Answer
++++ more
+It is enough to take a derangement of the horses and riders. Then, since rider number $i$ is riding horse $j$ with $i\neq j$, he tries to bring that horse to the finishing line at full speed, so that his own horse will come last!
+
+= c3-02-005
++++ text
+This shows that $\frac{D_n}{n!}=\sum_{k=0}^n\frac{(-1)^k}{k!}$. So when $n$ tends to infinity, the value of $\frac{D_n}{n!}$ will tend to $\sum_{k=0}^\infty\frac{(-1)^k}{k!}$. It is a well-known result that this last value is equal to $\frac1e$, and hence one can say that for sufficiently large $n$ the probability that a permutation is a derangement is approximately $\frac1e\approx0.3679$. (The convergence is very fast: the error of this approximation is less than $\frac1{(n+1)!}$, and for this very reason $D_n$ is the integer nearest to $n!/e$.)
+
+= c3-02-006
++++ body
+We have $n$ people with the numbers $1$ to $n$, and also $n$ hats with the numbers $1$ to $n$. How probable is it that nobody puts their own hat on their head? Don't worry! For $n\geqslant2$ no head is left without a hat. 🎩
+
+= c3-02-007
++++ text
+Let $X=\{1,2,\ldots,m\}$ and $Y=\{1,2,\ldots,n\}$. It is easily seen that the number of functions $f:X\to Y$ is $n^m$, because to define a function from $X$ to $Y$ we must define $f(1)$ **and** $f(2)$ **and** $\ldots$ **and** $f(m)$. But the number of choices for defining $f(i)$ is $n$, because we can choose any one of the elements of $Y$ as $f(i)$. So, by the rule of product, the number of such functions is $n\times n\times\cdots\times n$, where $n$ is written $m$ times.
+
+= c3-02-008
++++ text
+In view of these remarks, it is reasonable to denote the set of all functions $f:X\to Y$ by the symbol $Y^X$. In fact, just as the equality $|X\times Y|=|X|\,|Y|$ holds by the rule of product, with this notation of ours the equality $|Y^X|=|Y|^{|X|}$ will hold as well. We accept this definition even when $X$ and $Y$ are not finite.
+
+= c3-02-009
++++ body
+Let $X$ and $Y$ be two sets. The set of all functions $f:X\to Y$ is called $Y$ *to the power* $X$ and is denoted by $Y^X$.
+
+= c3-02-010
++++ text
+As we have just seen (and in a certain sense this result is true for infinite sets too, but that is outside our discussion):
+
+= c3-02-011
++++ body
+If $X$ and $Y$ are finite, then $|Y^X|=|Y|^{|X|}$.
+
+= c3-02-012
++++ text
+Now that the number of functions from one set to another has been settled, the question arises how many *one-to-one* functions and how many *onto* functions there are. Fortunately, one of these two is easily computed.
+
+= c3-02-013
++++ body
+The number of one-to-one functions from the set $X=\{1,2,\ldots,m\}$ to the set $Y=\{1,2,\ldots,n\}$ is $P(n,m)$.
+
+= c3-02-014
++++ body
+Let $f:X\to Y$ be a one-to-one function. Then $(f(1),\ldots,f(m))$ is an ordered $m$-tuple of elements of $Y$, and these $m$ elements are distinct. So defining a one-to-one function from $X$ to $Y$ amounts to specifying an ordered team of $m$ people from among the elements of $Y$. As we saw in the last chapter, the number of such teams is $P(n,m)$. (We note that if $n<m$, then this number is $0$.)
+
+= c3-02-015
++++ text
+But finding the number of onto functions is a little harder.
+
+= c3-02-016
++++ body
+Still, if $n=m$, then being one-to-one and being onto are equivalent. Why?
+
+= c3-02-017
++++ title
+[Onto functions]{.gls key=surjection}
++++ body
+The number of onto functions from $X=\{1,2,\ldots,m\}$ to $Y=\{1,2,\ldots,n\}$ is
+{{D1}}
+
+= c3-02-018
++++ body
+Instead, we count the functions that are not onto and subtract their number from the number of all functions, which is $n^m$.
+
+Let $A_i$ be the set of all the functions from $X$ to $Y$ that do not have $i$ in their range. In other words, let $A_i=(Y\setminus\{i\})^X$. So $\bigcup_{i=1}^nA_i$ is the set of all the functions that are not onto.
+
+If a function $f$ belongs to $A_{i_1}\cap\cdots\cap A_{i_k}$, this means that $i_1,\ldots,i_k$ do not occur in the range of $f$, and hence $A_{i_1}\cap\cdots\cap A_{i_k}=(Y\setminus\{i_1,\ldots,i_k\})^X$. But by @thm-functions this number is $(n-k)^m$, which is independent of the choice of $i_1,\ldots,i_k$. So, putting $\alpha_k=(n-k)^m$, we use the special case of the principle of inclusion and exclusion:
+$$\text{number of onto functions}=n^m-\sum_{k=1}^n(-1)^{k+1}\binom nk(n-k)^m=\sum_{k=0}^n(-1)^k\binom nk(n-k)^m.$$
+
+= c3-02-019
++++ body
+How many functions are there with exactly one element of $Y$ missing from their range? And with exactly $k$ elements missing?
+
+= c3-02-020
++++ body
+Let $n$ be a natural number. Then
+{{D1}}
+
+= c3-02-021
++++ body
+Let $X=Y=\{1,2,\ldots,n\}$. Then a function $f:X\to Y$ is one-to-one if and only if it is onto. So the number of onto functions is equal to the number of one-to-one functions, that is, $P(n,n)=n!$.
+
+= c3-02-022
++++ body
+Let $n$ and $m$ be natural numbers with $m<n$. Then
+{{D1}}
+
+= c3-02-023
++++ body
+Let $X=\{1,2,\ldots,m\}$ and $Y=\{1,2,\ldots,n\}$. Then there is no onto function from $X$ to $Y$ at all, and hence the number of onto functions is zero.
+
+= c3-02-024
++++ body
+Prove the same result by induction on $n$. (Which proof do you find more natural?)
+
+= c3-02-025
++++ text
+If we use the trick of double counting, and compute the number of elements of a set both directly and by the principle of inclusion and exclusion, interesting identities come out.
+
+= c3-02-026
++++ body
+Let $n$, $m$ and $r$ be natural numbers. Then
+{{D1}}
+(In particular, if $m<r$, then this sum will be zero.)
+
+= c3-02-027
++++ body
+Suppose that we have $n$ boys and $m$ girls, and we want to choose a subset of $r$ people from among the girls. Trivially, this can be done in $\binom mr$ ways.
+
+On the other hand, we can find this number by means of the principle of inclusion and exclusion. Instead, we find the number of cases in which there is at least one boy in the chosen subset of $r$ people (out of all the $m+n$ people) and subtract it from the total number, which is $\binom{m+n}r$.
+
+Let $A_i$ be the set of all the subsets of the people with $r$ elements in which the $i$th boy occurs. If a subset $E$ belongs to $A_{i_1}\cap\cdots\cap A_{i_k}$, this means that the boys $i_1,\ldots,i_k$ are in $E$. So we must choose the remaining elements of $E$, whose number is $r-k$, from among the remaining people, whose number is $m+n-k$, and since the order does not matter, this number is $\binom{m+n-k}{r-k}$. This number depends only on $k$, and hence, putting $\alpha_k=\binom{m+n-k}{r-k}$, we have
+{{D1}}
+
+= c3-02-028
++++ body
+What happens if we want to choose a subset of $r$ people from among the girls and a subset of $s$ people from among the boys? State and prove the identity that you will obtain.
+
+= c3-02-029
++++ text
+The following program tests the main results of this section up to this point by really building the permutations, the functions and the subsets.
+
+= c3-02-030
++++ code
+%% «# n را عوض کنید» => # change n
+%% «# توابع از m عضو به n عضو» => # functions from m elements to n elements
+%% «# n پسر، m دختر، تیم r نفری» => # n boys, m girls, a team of r people
+
+= c3-02-031
++++ text
+Now we can turn to the solution of the problem of the married couples. Before that, it would not be a bad idea to solve a few simple problems.
+
+= c3-02-032
++++ body
+$n$ boys and $n$ girls want to stand in a queue in such a way that boys and girls alternate. In how many ways can this be done?
++++ sol
+First we put the $n$ boys in a queue (in $n!$ ways) **and** then we put the $n$ girls in a queue (in $n!$ ways). Now we slip these two queues into each other, taking one from each in turn. **Either** the queue begins with a boy (in $n!\times n!$ ways) **or** it begins with a girl (in $n!\times n!$ ways). So the answer to the problem is $(n!)^2+(n!)^2=2(n!)^2$.
+
+= c3-02-033
++++ body
+In how many ways can $n$ people be placed round a circle? (We regard two seatings as the same when one is turned into the other by a rotation.)
++++ sol
+Let us first examine the problem for $n=4$. With the four people $1$, $2$, $3$ and $4$ we can make $24$ queues. If we turn the queue $1234$ into a circle, the cycle $(1~2~3~4)$ arises. But we have
+{{D1}}
+that is, there are four different queues that turn into one and the same circle. In the same way, the other queues too make one circle for every four of them, and hence we have $24/4=6$ different circles:
+{{D2}}
+In general we can say that if we have $n$ people, then $n$ different queues turn into one circle, and hence the number of queues is $n$ times the number of circles. As a result, the number of circles will be $\frac{n!}n=(n-1)!$. (Another way: it makes no difference where we seat person $1$; the others sit on the chairs that follow in $(n-1)!$ ways.)
+
+= c3-02-034
++++ body
+If these girls and boys are married to one another in pairs, and each husband and wife are to be next to each other, how many cases are there?
+
+= c3-02-035
++++ body
+In how many ways can $n$ boys and $n$ girls be placed round a circle in such a way that boys and girls alternate?
++++ sol
+As we have seen, the number of queues is $2(n!)^2$. But $2n$ different queues form the same circle. So the number of circles is $\frac{2(n!)^2}{2n}=n!\,(n-1)!$.
+
+= c3-02-036
++++ title
+The [problem of the married couples]{.gls key=menage}
++++ body
+The number of ways in which $n\geqslant2$ married couples can be placed on $2n$ chairs round a circular table so that women and men alternate but no woman is sitting next to her own husband (two seatings that are turned into each other by rotating the table being regarded as the same) is
+{{D1}}
++++ voice
+Adam and Eve at the table: solving the problem of the couples
+
+= c3-02-037
++++ text
+Leibniz never married; he had considered it at the age of fifty; but the person he had in mind asked for time to reflect. This gave Leibniz time to reflect, too, and so he never married.
+
+= c3-02-038
++++ body
+We count the cases in which women and men alternate and at least one woman is sitting next to her own husband, and then we subtract this number from the total number, which by @exm-alt-circle is $n!(n-1)!$.
+
+Let $A_i$ be the set of all the cases in which the people are sitting round the table alternately and the $i$th husband and wife are next to each other. To compute the number of elements of $\bigcup_{i=1}^nA_i$ we use the principle of inclusion and exclusion. For this purpose we must compute the number of elements of $A_{i_1}\cap\cdots\cap A_{i_k}$ for any $k$ with $1\leqslant k\leqslant n$.
+
+Suppose that the $i_1$th wife and husband are *Eve* and *Adam*. Since we regard seatings as the same up to rotation, we put Adam and Eve next to each other in any place we like. This can be done in $2$ ways (going clockwise, first Adam sits and then Eve, **or** first Eve and then Adam). Now there remain the $k-1$ couples $i_2$, $\ldots$, $i_k$, and $n-k$ other men and $n-k$ other women.
+
+We put the $n-k$ men in a queue (in $(n-k)!$ ways) **and** we put the $n-k$ women in a queue too (in $(n-k)!$ ways) **and** we seat these two queues alternately round the table after Adam and Eve (clockwise; if Adam was sitting first and then Eve, we must first place a man and then a woman). Now Adam and Eve and $n-k$ men and $n-k$ women have been placed round the table, and there remain $k-1$ other couples, and the two members of each of these couples must sit next to each other. So we can count each of the couples $i_2$, $\ldots$, $i_k$ as one block, which must be placed in one of the gaps between the people who are seated; once the place of a block is known, the order of the woman and the man in it is determined automatically (so that the alternation is preserved).
+
+Since Adam and Eve too count as one block, and no gap must come between them, we can say that $2(n-k)+1$ "people" are sitting round the table, and the blocks sit only in the $2(n-k)+1$ gaps after them (until we reach Adam again). We think of these $2(n-k)+1$ people as identical balls, after which $k-1$ walls (belonging to the $k-1$ other couples) are to be placed (for the moment we suppose that the $k-1$ couples are identical and play the part of identical walls). The walls may stand next to one another, and all of them must come after Eve and before the return to Adam. So we have $(2(n-k)+1)+(k-1)-1=2n-k-1$ positions in all, from among which we want to choose $k-1$ positions for the walls. This can be done in $\binom{2n-k-1}{k-1}$ ways.
+
+But we had supposed that the $k-1$ other couples were identical, whereas they are not. So, since the $k-1$ couples are different, we must multiply the number obtained by $(k-1)!$. In short,
+{{D1}}
+which is independent of the choice of $i_1,\ldots,i_k$. By the special case of the principle of inclusion and exclusion we have
+{{D2}}
+Therefore the number of cases we want is
+{{D3}}
+where in the last equality we have used $\frac{(2n-k-1)!}{k!\,(2n-2k)!}=\frac1{2n-k}\binom{2n-k}k$ and, for $k=0$, $2\cdot n!\cdot\frac{n!}{2n}=n!(n-1)!$.
+
+= c3-02-039
++++ caption
+One of the two possible seatings for $n=3$ couples ($A$ and $a$ are husband and wife, and so are $B,b$ and $C,c$). No woman is next to her own husband; the other seating is the mirror image of this one.
++++ alt
+A round table with six chairs and three couples
+
+= c3-02-040
++++ body
+In the problem of the married couples, if the chairs are numbered (that is, if we regard seatings that are turned into each other by rotating the table as different), the answer becomes $2n$ times as large; for example, for $5$ couples there are $3120$ cases.
+
+= c3-02-041
++++ body
+This problem was posed in 1891 by Édouard Lucas (the same man who made the Tower of Hanoi; Section 1.2). Peter Guthrie Tait had earlier asked a version of it in connection with knots, and in 1934 Jacques Touchard gave the explicit formula that we saw above.
+
+= c3-02-042
++++ body
+How many permutations of the numbers $1$ to $n$ do we have in which $1$ is not in the first or the second place, $2$ is not in the second or the third place, $\ldots$ and $n$ is not in the $n$th or the first place? (This is just the problem of the couples, after we have seated the women!)
+
+= c3-02-043
++++ code
+%% «# مرد ۰ روی صندلی ۰ (چرخش‌ها یکی‌اند)؛ مردها در صندلی‌های زوج، زن‌ها در صندلی‌های فرد» => # man 0 on chair 0 (rotations are the same); men on the even chairs, women on the odd chairs
+%% «# زن i بین مرد i و مرد i+1 می‌نشیند» => # women[i] sits between men[i] and men[i+1]
+
+= c3-02-044
++++ text
+In all the examples we have seen so far, we used the special case of the principle of inclusion and exclusion. In other words, the good thing that happened in the above results was that the value of $|A_{i_1}\cap\cdots\cap A_{i_k}|$ always turned out to be independent of the choice of $i_1,\ldots,i_k$ and to depend only on $k$ (and possibly on some constants). Now we want to examine an example in which nothing of the kind happens. Before that we must solve a few simple problems.
+
+= c3-02-045
++++ body
+Let $m$ and $r$ be natural numbers. How many multiples of $r$ are there that are less than or equal to $m$?
++++ sol
+If $\ell r$ is the largest multiple of $r$ that is less than or equal to $m$, then $m<(\ell+1)r$. So $\ell r\leqslant m<(\ell+1)r$, and hence $\ell\leqslant\frac mr<\ell+1$. As a result, $\ell$ is the largest integer less than or equal to $\frac mr$, and hence the number of multiples of $r$ that are less than or equal to $m$ is $\lfloor\frac mr\rfloor$.
+
+(The largest integer less than or equal to $x$ is denoted by $\lfloor x\rfloor$ and is called the *integer part* or the *floor* of $x$. Similarly, the smallest integer greater than or equal to $x$ is denoted by $\lceil x\rceil$ and is called the *ceiling* of $x$.)
+
+= c3-02-046
++++ body
+How many multiples of $r$ are there between $n$ and $m$?
++++ more_label
+Answer
++++ more
+$\lfloor\frac mr\rfloor-\lfloor\frac{n-1}r\rfloor$ (if we count $n$ and $m$ themselves as part of the interval).
+
+= c3-02-047
++++ body
+Let $b_1$, $\ldots$, $b_n$ be any numbers. Prove that
+{{D1}}
+where $B_k$ is the sum of all the products of $k$ members, with different indices, of the family $\{b_1,b_2,\ldots,b_n\}$. Deduce that if $c_1$, $\ldots$, $c_n$ are any numbers and $C_k$ is the sum of all the products of $k$ of the $c_i$ in the same sense, then
+{{D2}}
+where $C_0=1$ (the empty product).
++++ sol
+To multiply the $n$ brackets $(x+b_1)$, $\ldots$, $(x+b_n)$ we must take one term from each bracket. If we choose the term $x$ from $n-k$ of the brackets, so that the expression $x^{n-k}$ results, then we must choose the constant terms from the $k$ other brackets. So the coefficient of $x^{n-k}$ (that is, $B_k$) is obtained by multiplying together the constant terms of $k$ different brackets and adding up these products. Now if we put $-c_i$ in place of $b_i$, the coefficient of $x^{n-k}$ becomes $(-1)^kC_k$, and finally, if we put $x$ equal to $1$, the last claim follows.
+
+= c3-02-048
++++ body
+If $b_i=i$, then what is $B_k$ equal to? (You will see the answer in Section 3.5: the Stirling numbers of the first kind!)
+
+= c3-02-049
++++ text
+The result that we want to prove by means of the principle of inclusion and exclusion is about a well-known *arithmetic function*. Allow us first to see what an arithmetic function is and to get to know a few examples.
+
+= c3-02-050
++++ body
+We call any function $f:\mathbb{N}\to\mathbb{Z}$ an *arithmetic function*. The arithmetic function $f$ is called [multiplicative]{.gls key=multiplicative} if $f(nm)=f(n)f(m)$ for any two coprime numbers $n$ and $m$. We call this function *completely multiplicative* if $f(nm)=f(n)f(m)$ holds for all natural numbers $n$ and $m$.
+
+= c3-02-051
++++ text
+Among the well-known arithmetic functions we may name $\tau$, $\sigma$, $\sigma_k$, $\varphi$ and $\mu$, which we define below.
+
+= c3-02-052
++++ body
+Let $m$ be a natural number. We denote the number of divisors of $m$ by $\tau(m)$, the sum of its divisors by $\sigma(m)$ and the sum of the $k$th powers of its divisors by $\sigma_k(m)$. We also define $\varphi(m)$ to be the number of natural numbers less than or equal to $m$ that are coprime to $m$, and we call this function [Euler's function]{.gls key=euler-phi} $\varphi$. The [Möbius function]{.gls key=mobius} is defined by
+$$\mu(m)=\begin{cases}1 & m=1,\\ 0 & \text{if } m \text{ is divisible by the square of a prime},\\ (-1)^r & \text{if } m=p_1\cdots p_r \text{ where the } p_i\text{ are distinct primes.}\end{cases}$$
+
+= c3-02-053
++++ body
+Euler's famous theorem states that if $a$ and $m$ are coprime, then $a^{\varphi(m)}\equiv1\pmod m$.
+
+= c3-02-054
++++ text
+What we intend to present is the proof of a formula for $\varphi(m)$ with the help of the principle of inclusion and exclusion.
+
+= c3-02-055
++++ body
+Let $m=p_1^{t_1}\cdots p_n^{t_n}$ be the factorisation of $m$ into distinct primes. Then
+{{D1}}
+
+= c3-02-056
++++ text
+Mathematicians have tried in vain to this day to discover some order in the sequence of prime numbers, and we have reason to believe that it is a mystery into which the human mind will never penetrate.
+
+= c3-02-057
++++ body
+To compute $\varphi(m)$, we count the numbers less than or equal to $m$ that are *not* coprime to $m$ and subtract their number from the number of all the numbers, which is $m$.
+
+Let $A_i$ be the set of all the numbers less than or equal to $m$ that are divisible by $p_i$. A number that is not coprime to $m$ has a prime factor in common with $m$, which must be one of the $p_i$; so $\bigcup_{i=1}^nA_i$ is the set of all the numbers less than or equal to $m$ that are not coprime to $m$.
+
+The number $s$ is an element of $A_{i_1}\cap\cdots\cap A_{i_k}$ if and only if it is divisible by $p_{i_1}$, by $p_{i_2}$, $\ldots$ and by $p_{i_k}$. Since the $p_i$ are prime and distinct, this means that $s$ is a multiple of $p_{i_1}p_{i_2}\cdots p_{i_k}$. By @exm-multiples the number of these multiples is $\lfloor\frac m{p_{i_1}\cdots p_{i_k}}\rfloor$, which is equal to $\frac m{p_{i_1}\cdots p_{i_k}}$ itself, since $p_{i_1}\cdots p_{i_k}$ is a divisor of $m$. Therefore
+{{D1}}
+We note that here the number of elements of $A_{i_1}\cap\cdots\cap A_{i_k}$ depends on the choice of $i_1,\ldots,i_k$, and hence we *cannot* use the special case of the principle of inclusion and exclusion. Now by @thm-pie we have
+{{D2}}
+where $C_k$ is the sum of all the products of $k$ distinct elements of the set $\{\frac1{p_1},\ldots,\frac1{p_n}\}$. So, in view of what was proved in @exm-elementary, we have
+{{D3}}
+
+= c3-02-058
++++ body
+It is not a bad idea to write out this theorem for yourself for a number such as $60$. ($\varphi(60)=60\cdot\frac12\cdot\frac23\cdot\frac45=16$.) The lab "Inclusion and Exclusion" in Section 3.1 shows this same calculation with $N=60$ and $a,b,c=2,3,5$.
+
+= c3-02-059
++++ text
+The formula proved in the above theorem for Euler's function $\varphi$ shows that this function is multiplicative. Although the discussion of multiplicative arithmetic functions lies apart from the topics of this chapter, multiplicative functions are a suitable tool for solving some counting problems, and so in the next, short section we shall take a brief look at this subject. The following program computes $\varphi$ by two methods and counts the primes up to $1000$ by means of the principle of inclusion and exclusion.
+
+= c3-02-060
++++ code
+%% «# تعریف: شمردن مستقیم» => # the definition: direct counting
+%% «# اصل شمول و طرد» => # the principle of inclusion and exclusion
+%% «# m را عوض کنید» => # change m
+%% «# غربال لژاندر» => # the sieve of Legendre

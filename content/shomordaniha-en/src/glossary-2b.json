@@ -1,0 +1,5 @@
+[
+{"key":"cassini","term":"Cassini's identity","def":"For three consecutive Fibonacci numbers, the product of the first and the third differs from the square of the middle one by exactly 1.","wiki":"https://en.wikipedia.org/wiki/Cassini_and_Catalan_identities"},
+{"key":"derangement","term":"derangement","def":"A permutation in which nobody sits in their own place, that is, one that leaves no element fixed.","wiki":"https://en.wikipedia.org/wiki/Derangement"},
+{"key":"composition","term":"composition","def":"A way of writing a natural number as a sum of natural numbers in which the order of the terms matters: 1 + 2 and 2 + 1 are two different compositions of 3.","wiki":"https://en.wikipedia.org/wiki/Composition_(combinatorics)"}
+]

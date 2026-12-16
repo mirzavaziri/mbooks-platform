@@ -1,0 +1,492 @@
+## c3-04 | Balls and Boxes
+
+= c3-04-000
++++ years
+c. 1219–1292
++++ text
+Half of science is asking the right questions.
++++ source
+attributed
+
+= c3-04-001
++++ text
+In this section we examine eight important questions in combinatorics. These eight questions are stated in much the same way, and many very important problems of combinatorics turn into one of them. So perhaps one can say that these eight questions have a special importance among counting problems.
++++ voice
+Eight questions about balls and boxes, and why they matter so much
+
+= c3-04-002
++++ text
+All eight questions are stated in terms of putting a number of balls into a number of boxes. One of these problems gives rise to a new problem, and so one can say that our main aim, in this section and the next, is to answer these *nine* important counting problems.
+
+= c3-04-003
++++ text
+Suppose that we have $r$ balls and $n$ boxes, and that we want to put these balls into the boxes. The balls and the boxes may be distinct or identical. Then the following four cases arise:
+
+- we have $r$ distinct balls and $n$ distinct boxes;
+- we have $r$ distinct balls and $n$ identical boxes;
+- we have $r$ identical balls and $n$ distinct boxes;
+- we have $r$ identical balls and $n$ identical boxes.
+
+Now two groups of problems can be posed. In the first four problems we add the condition that the boxes must not be left empty, and in the second four we may have empty boxes as well.
+
+= c3-04-004
++++ text
+To make these eight problems clear, allow us to examine them for $r=8$ and $n=4$. For each case we give three arrangements as examples (in all four cases, the boxes must not be empty).
+
+- **Distinct balls, distinct boxes.** We denote the balls by the numbers $1$ to $8$ and the boxes by $B_1$ to $B_4$. Three examples:
+{{D1}}
+Note that the second and the third examples are regarded as *different*.
+- **Distinct balls, identical boxes.** Three examples:
+{{D2}}
+We have not numbered the boxes, and so the order in which the sets are written does not matter.
+- **Identical balls, distinct boxes.** Only the number of balls in each box matters: $8=3+2+1+2$, $8=2+3+1+2$ and $8=2+2+2+2$. The order in which the numbers are written matters, because the boxes have been numbered; so the first two examples are *different*.
+- **Identical balls, identical boxes.** Three examples: $8=3+2+2+1$, $8=3+3+1+1$ and $8=2+2+2+2$. This time the order in which the numbers are written does not matter.
+
+= c3-04-005
++++ body
+For each of the questions, find out what the possible examples look like if we are to put at least two balls in each box.
+
+= c3-04-006
++++ text
+With these explanations we can settle the answers to the first four questions, in the form that will come in the next four theorems.
+
+= c3-04-007
++++ body
+Suppose that we have $r$ distinct balls and $n$ distinct boxes. The number of ways in which these balls can be put into the boxes so that no box is empty is
+{{D1}}
+which is the number of onto functions from a set with $r$ elements to a set with $n$ elements.
+
+= c3-04-008
++++ body
+Each way of putting the balls into the boxes corresponds to a function from the set of balls to the set of boxes, because in putting the balls into the boxes we are really settling into which box ball number $i$ must go. Of course such a function will not necessarily be one-to-one, since several balls may go into one box. On the other hand, since no box is to be left empty, the function in question must be onto. Now the result follows from @thm-surjections.
+
+= c3-04-009
++++ body
+We saw earlier that for the number of derangements there is both a recurrence relation and an explicit one. Can you find a recurrence relation for the number of onto functions?
+
+= c3-04-010
++++ body
+Suppose that we have $r$ distinct balls and $n$ identical boxes. The number of ways in which these balls can be put into the boxes so that no box is empty is
+{{D1}}
+
+= c3-04-011
++++ body
+Since the boxes are regarded as identical and no box is empty, the boxes are told apart by their contents, and each arrangement in the case of identical boxes results from exactly $n!$ arrangements in the case of distinct boxes (as many as there are ways of labelling the boxes). So the number we want is $\frac1{n!}$ times the previous number.
+
+= c3-04-012
++++ text
+Putting $r$ distinct balls into $n$ identical boxes can be seen as the same problem as *partitioning* a set with $r$ elements into a union of $n$ sets, and since the boxes must not be empty, one can say that the number we want is the number of partitions of a set with $r$ elements into a union of $n$ *nonempty* sets. This may be some justification for the following definition.
+
+= c3-04-013
++++ body
+Let $r$ and $n$ be natural numbers. We denote the number of partitions of a set with $r$ elements into a union of $n$ nonempty sets by ${r\brace n}$, and we read it "$r$ subset $n$". We call these numbers the [Stirling numbers of the second kind]{.gls key=stirling2}.
+
+= c3-04-014
++++ body
+Don't be in such a hurry! We shall soon define the Stirling numbers of the first kind too.
+
+= c3-04-015
++++ text
+By what we proved in the above theorem, we have
+{{D1}}
+Later on we shall give a recurrence relation for determining the Stirling numbers of the second kind.
+
+= c3-04-016
++++ body
+Suppose that we have $r$ identical balls and $n$ distinct boxes. The number of ways in which these balls can be put into the boxes so that no box is empty is $\binom{r-1}{n-1}$.
+
+= c3-04-017
++++ body
+If we denote the boxes by $B_1$ to $B_n$, and the number of balls in box $B_j$ is $x_j$, then the number we want is the number of solutions of the equation $r=x_1+\cdots+x_n$ in natural numbers. But by @thm-natural this number is $\binom{r-1}{n-1}$.
+
+= c3-04-018
++++ body
+If the number of boxes may be anything from one to $n$, how many cases are there? Doesn't this problem look familiar to you? (See @thm-compositions.)
+
+= c3-04-019
++++ text
+Before we set about solving the fourth question, allow us to examine it with a numerical example. This time, for $r=8$ and $n=4$, we find *all* the possible arrangements.
+
+= c3-04-020
++++ body
+We want to put $8$ identical balls into $4$ identical boxes so that no box is empty. List all the possible cases.
++++ sol
+To be sure that no box is left empty, we first put one ball into each box. Now we must put the four remaining balls into *at most* four boxes. We note that after one ball has been put into each box, the boxes are still identical. These four remaining balls can be put into *exactly* $1$ box **or** $2$ boxes **or** $3$ boxes **or** $4$ boxes.
+
+- If we put all $4$ balls into $1$ box, we arrive at the case $8=5+1+1+1$. It makes no difference which of the boxes has the $5$ balls.
+- If we put the $4$ balls into exactly $2$ boxes: $8=4+2+1+1$ and $8=3+3+1+1$.
+- If we put the $4$ balls into exactly $3$ boxes, we must first put one ball into each of the $3$ boxes and then put the fourth ball into one of those three boxes: $8=3+2+2+1$.
+- And finally, if we put the $4$ balls into $4$ boxes: $8=2+2+2+2$.
+
+So there are $5$ possible ways of putting the balls into the boxes.
+
+= c3-04-021
++++ body
+And what if, for $r$ balls and $n$ boxes, we are to put *at most* $k$ balls into each box?
+
+= c3-04-022
++++ text
+If we denote the number of ways of putting $r$ identical balls into $n$ identical boxes (with no box empty) by $\Pi(r,n)$, then from what was said in the above example we see that
+{{D1}}
+because at first we must put one ball into each box, and after that we must put the $4$ remaining balls into $1$ **or** $2$ **or** $3$ **or** $4$ boxes. So the following general result can be proved.
+
+= c3-04-023
++++ body
+Suppose that we have $r$ identical balls and $n$ identical boxes, and let $\Pi(r,n)$ be the number of possible ways of putting these balls into the boxes so that no box is empty. Then for $r\geqslant n\geqslant1$
+{{D1}}
+where $\Pi(r,n)=0$ for $n>r$, $\Pi(0,0)=1$ and $\Pi(r,0)=0$ for $r\geqslant1$.
+
+= c3-04-024
++++ body
+To see why we have let $k=0$ into this sum as well, examine the case $r=n$.
+
+= c3-04-025
++++ body
+First we put one ball into each box, and then we put the $r-n$ remaining balls into exactly $0$ **or** $1$ **or** $\ldots$ **or** $n$ boxes (the other boxes have just that one ball). We note that if $r=n$, then after one ball has been put into each box no ball remains, and the $0$ remaining balls can be put into $0$ boxes in $1$ way.
+
+= c3-04-026
++++ body
+Find the value of $\Pi(10,3)$.
++++ sol
+We have
+{{D1}}
+These eight cases are $8+1+1$, $7+2+1$, $6+3+1$, $6+2+2$, $5+4+1$, $5+3+2$, $4+4+2$ and $4+3+3$.
+
+= c3-04-027
++++ text
+Since $\Pi(r,n)$ is the number of different ways of writing $r$ as a sum of exactly $n$ natural numbers, where the order of writing does not matter, we have the following definition.
+
+= c3-04-028
++++ body
+Let $r$ and $n$ be natural numbers. Then we call $\Pi(r,n)$ the number of [unordered partitions]{.gls key=integer-partition} of the number $r$ into $n$ numbers.
+
+= c3-04-029
++++ text
+Now that we have found the answers to the first four questions, we can easily obtain the answers to the second four as well. This time the boxes may be empty.
+
+= c3-04-030
++++ body
+Suppose that we have $r$ distinct balls and $n$ distinct boxes. The number of ways in which these balls can be put into the boxes is $n^r$, which is the number of functions from a set with $r$ elements to a set with $n$ elements.
+
+= c3-04-031
++++ body
+Each way of putting the balls into the boxes corresponds to a function from the set of balls to the set of boxes. By @thm-functions we know that this number is $n^r$.
+
+= c3-04-032
++++ body
+Suppose that we have $r$ distinct balls and $n$ identical boxes. The number of ways in which these balls can be put into the boxes is
+{{D1}}
+
+= c3-04-033
++++ body
+Since the boxes may be empty, the number we want is the number of ways in which $r$ distinct balls can be put into *exactly* $1$ **or** $2$ **or** $\ldots$ **or** $n$ identical nonempty boxes. By @thm-bb2 the number of ways of putting $r$ distinct balls into $k$ identical nonempty boxes is ${r\brace k}$, and so the result holds by the rule of sum.
+
+= c3-04-034
++++ body
+Suppose that we have $r$ identical balls and $n$ distinct boxes. The number of ways in which these balls can be put into the boxes is $\binom{r+n-1}r$.
+
+= c3-04-035
++++ body
+And what if we have set an upper bound on the number of balls in each box? (By the principle of inclusion and exclusion! See the exercises.)
+
+= c3-04-036
++++ body
+If the number of balls in box $B_j$ is $x_j$, then the number we want is the number of solutions of the equation $r=x_1+\cdots+x_n$ in whole numbers. But by @thm-arith this number is $\binom{r+n-1}r$.
+
+= c3-04-037
++++ body
+Suppose that we have $r$ identical balls and $n$ identical boxes. The number of possible ways of putting these balls into the boxes is $\Pi(r+n,n)$.
+
+= c3-04-038
++++ body
+For the time being we add $n$ new balls to the balls, and we put the $r+n$ balls into the boxes so that no box is left empty. Now if we take one ball out of each box, we have in effect set aside the $n$ new balls that we had added for the time being, and in this way an empty box, or several, may come about. This makes a one-to-one correspondence between the two kinds of arrangement (to go back, put one ball into each box). But the number of ways in which $r+n$ balls can be put into $n$ identical boxes so that no box is empty is $\Pi(r+n,n)$.
+
+= c3-04-039
++++ body
+Go through this proof for $r=8$ and $n=3$.
+
+= c3-04-040
++++ text
+The above results on these eight questions can be summed up in the following table. (The numbers in square brackets are the answers for $r=8$ balls and $n=4$ boxes.)
+
+| | no box is empty | boxes may be empty |
+|:--|:--:|:--:|
+| distinct balls, distinct boxes | $n!{r\brace n}$<br>[$40824$] | $n^r$<br>[$65536$] |
+| distinct balls, identical boxes | ${r\brace n}$<br>[$1701$] | $\sum_{k=1}^n{r\brace k}$<br>[$2795$] |
+| identical balls, distinct boxes | $\binom{r-1}{n-1}$<br>[$35$] | $\binom{r+n-1}r$<br>[$165$] |
+| identical balls, identical boxes | $\Pi(r,n)$<br>[$5$] | $\Pi(r+n,n)$<br>[$15$] |
+
+Don't forget that we have not yet defined the Stirling numbers of the first kind. We turn to this matter in the next section.
+
+= c3-04-041
++++ code
+%% «# r توپ و n جعبه» => # r balls and n boxes
+%% «# شکلِ «یکسان‌سازی‌شده» یک وضعیت» => # an arrangement with whatever is identical made to look the same
+
+= c3-04-042
++++ title
+The Eight Questions
++++ body
+Choose $r$ and $n$. The lab fills in the above table for your numbers, and for small numbers it also counts every cell by really building all the arrangements. Below the table, a few of the partitions of $r$ into $n$ numbers are written out.
+
+## c3-05 | The Ninth Problem
+
+= c3-05-000
++++ text
+Now the time has come to introduce the ninth problem. This problem is like the second of the eight questions above:
+
+*In how many ways can* $r$ *distinct balls be put into* $n$ *identical boxes so that no box is empty and the balls inside each box are arranged round a circle?*
+
+= c3-05-001
++++ name
+James Stirling
++++ bio
+A Scottish mathematician. Stirling is famous not only for the Stirling numbers of the first and second kinds but also for *his formula*. This formula says that for large $n$ the value of $\bigl(\frac ne\bigr)^n\sqrt{2\pi n}$ is an approximation to $n!$; for example, for $n=10$ its error is less than one per cent.
+
+= c3-05-002
++++ text
+Allow us to examine a special case as an example.
+
+= c3-05-003
++++ body
+Write down all the possible ways of putting $4$ distinct balls into $2$ identical boxes so that no box is empty and the balls in each box are arranged round a circle.
++++ sol
+We denote the balls by $1$ to $4$, and to show the balls inside a box round a circle we use the notation with brackets that was explained for permutations in Chapter 2. For example, $(1~2~4)$ means that the three balls with numbers $1$, $2$ and $4$ are arranged round a circle in this order, clockwise. In this way the possible cases are:
+{{D1}}
+So we have $11$ cases. You may have noticed that these are just the permutations of $\{1,2,3,4\}$ which have exactly two cycles in their cycle notation (counting the one-element cycles too)!
+
+= c3-05-004
++++ text
+First of all, allow us to settle on a notation for the answer to this question.
+
+= c3-05-005
++++ body
+Let $r$ and $n$ be natural numbers. We denote the number of partitions of a set with $r$ elements into a union of $n$ nonempty cycles by ${r\brack n}$, and we read it "$r$ cycle $n$". We call these numbers the [Stirling numbers of the first kind]{.gls key=stirling1}. In other words, ${r\brack n}$ is the number of permutations of $r$ numbers that have exactly $n$ cycles.
+
+= c3-05-006
++++ text
+To determine the value of ${r\brack n}$ we use a recurrence. As we saw earlier, the following two identities can be proved by a simple combinatorial argument:
+{{D1}}
+In a similar way, recurrence relations can be proved that determine ${r\brace n}$ and ${r\brack n}$.
+
+= c3-05-007
++++ body
+Let $r$ and $n$ be natural numbers greater than or equal to $2$. Then
+{{D1}}
+
+= c3-05-008
++++ body
+We want to put $r$ distinct balls into $n$ identical boxes so that no box is empty. This can be done in ${r\brace n}$ ways. Consider ball number $1$. **Either** this ball has come into a box all alone **or** there is another ball, too, in the box that contains this one. If this ball has come into a box all alone, we must put the rest of the balls into the rest of the boxes so that no box is empty. This can be done in ${r-1\brace n-1}$ ways. And if this ball is not alone in a box, then we must put the rest of the balls into all the boxes (in ${r-1\brace n}$ ways) **and** then put this ball into one of the boxes (in $n$ ways, since by now the boxes are told apart by their contents).
+
+= c3-05-009
++++ body
+If, of these $r$ balls, $s$ are distinct and $t$ are identical, how many cases arise?
+
+= c3-05-010
++++ body
+Let $r$ and $n$ be natural numbers greater than or equal to $2$. Then
+{{D1}}
+
+= c3-05-011
++++ body
+We want to put $r$ distinct balls into $n$ identical boxes so that no box is empty and the balls inside each box are arranged round a circle. This can be done in ${r\brack n}$ ways. Consider ball number $1$. **Either** this ball has come into a box all alone (in ${r-1\brack n-1}$ ways for the rest) **or** there is another ball, too, in the box that contains this one. In the second case we must arrange the rest of the balls round circles in all the boxes (in ${r-1\brack n}$ ways) **and** then place this ball immediately after one of the balls $2$ to $r$, going clockwise (in $r-1$ ways).
+
+= c3-05-012
++++ body
+If we are to have at least two balls in each box, how many cases are there? (For arbitrary $n$, this is just the question of the derangements with $n$ cycles; see the exercises of Section 2.5.)
+
+= c3-05-013
++++ text
+As we saw earlier, the recurrence relation for the $\binom rn$ gives rise to Khayyam's triangle. If we use this same process to build similar triangles by means of other recurrence relations, we can obtain the $P(r,n)$, the ${r\brace n}$ and the ${r\brack n}$. Rows $r=1$ to $6$ of the last two triangles are as follows (the $n$th number of the $r$th row, $1\leqslant n\leqslant r$):
+
+{{T1}}
+
+To obtain the $n$th number in the $r$th row of the first triangle, we must add the $(n-1)$th number in the $(r-1)$th row to $n$ times the $n$th number in the $(r-1)$th row, and in the second triangle to $r-1$ times it.
+
+= c3-05-014
++++ text
+With these numbers before us, we can guess some of the values of the ${r\brace n}$. For example, look at the second column: $1, 3, 7, 15, 31$.
+
+= c3-05-015
++++ body
+For every natural number $r\geqslant2$,
+{{D1}}
+
+= c3-05-016
++++ body
+We prove the claim by induction on $r$. For $r=2$ the claim holds trivially. Suppose that the claim holds for $r-1$. By @thm-stirling2-rec we have
+{{D1}}
+
+= c3-05-017
++++ body
+Can you determine the value of ${r\brace 3}$ explicitly?
+
+= c3-05-018
++++ text
+But there is another way, too, of proving this result.
+
+= c3-05-019
++++ heading
+Second proof
++++ body
+We want to partition the set $X=\{1,\ldots,r\}$ into two nonempty sets. First we choose a nonempty proper subset $A$ (in $2^r-2$ ways, since $A$ must be neither empty nor $X$ itself), and then we partition $X$ as $A\cup A^c$, where $A^c$ is the complement of $A$. Now since the order in which the subsets are written in a partition does not matter (in other words, since the boxes are identical), each partition has been counted twice ($A$ and $A^c$); that is, the number we want is $\frac{2^r-2}2=2^{r-1}-1$.
+
+= c3-05-020
++++ body
+Let $r$ be a natural number greater than $1$. Then
+{{D1}}
+
+= c3-05-021
++++ body
+We prove the claim by induction on $r$. For $r=2$ the claim holds trivially. Suppose that the claim holds for $r-1$. By @thm-stirling2-rec we have
+{{D1}}
+
+= c3-05-022
++++ heading
+Second proof
++++ body
+We want to put $r$ distinct balls into $r-1$ identical boxes so that no box is empty. So one of the boxes has two balls and each of the other boxes has one ball. Therefore it is enough to choose the two balls that are together in one box (in $\binom r2$ ways) and to put each of the remaining balls into a box of its own.
+
+= c3-05-023
++++ body
+What is ${r\brace r-2}$ equal to? (The answer is in the exercises.)
+
+= c3-05-024
++++ text
+From the numbers of the second triangle the following three results can be guessed.
+
+= c3-05-025
++++ body
+Let $r$ be a natural number. Then ${r\brack r}=1$.
+
+= c3-05-026
++++ body
+We want to put $r$ balls into $r$ boxes so that no box is empty. So one ball goes into each box, and as a result it makes no difference whether or not the balls inside a box are arranged round a circle. Hence ${r\brack r}={r\brace r}=1$.
+
+= c3-05-027
++++ body
+Let $r$ be a natural number. Then ${r\brack 1}=(r-1)!$.
+
+= c3-05-028
++++ body
+We want to arrange $r$ distinct balls round a circle in one box. By @exm-circle this can be done in $(r-1)!$ ways.
+
+= c3-05-029
++++ body
+Determine the value of ${r\brack 2}$ explicitly.
+
+= c3-05-030
++++ body
+Let $r\geqslant2$ be a natural number. Then
+{{D1}}
+
+= c3-05-031
++++ body
+We want to put $r$ distinct balls into $r-1$ identical boxes. So one of the boxes contains $2$ balls and each of the others has one ball. In the boxes that contain one ball it makes no difference whether or not the ball inside the box is placed round a circle. On the other hand, by the previous theorem, $2$ balls can be put round a circle in only ${2\brack 1}=1$ way. Therefore ${r\brack r-1}$ is just ${r\brace r-1}$, whose value, as we saw earlier, is $\binom r2$.
+
+= c3-05-032
++++ body
+Prove this result by induction.
+
+= c3-05-033
++++ text
+The Stirling numbers turn up in many counting problems, and, just as with the binomial coefficients, a variety of identities can be proved about them. Here we mention a few of them. Before that, allow us to look at a simple definition together.
+
+= c3-05-034
++++ body
+Let $r$ be a natural number. We call the polynomial $x(x-1)\cdots(x-(r-1))$ the [falling factorial power]{.gls key=falling-factorial} of the variable $x$ and denote it by $x^{\underline r}$. We also call $x(x+1)\cdots(x+(r-1))$ the *rising factorial power* of the variable $x$ and denote it by $x^{\overline r}$.
+
+= c3-05-035
++++ text
+Note that for a natural number $x=n$ we have $n^{\underline r}=P(n,r)$. The notation $x^{\underline r}$ was made popular by Donald Knuth; in other books the notations $(x)_r$ and $x^{(r)}$ are also seen.
+
+= c3-05-036
++++ body
+Write down the first six falling and rising factorial powers of the variable $x$.
++++ sol
+For the falling factorial powers we have
+{{D1}}
+Likewise, for the rising factorial powers we have
+{{D2}}
+
+= c3-05-037
++++ body
+Before you read on, try to guess a result! (Compare the coefficients with the second triangle.)
+
+= c3-05-038
++++ text
+The results you have guessed are perfectly right! We prove them this very moment.
+
+= c3-05-039
++++ body
+Let $r$ be a natural number. Then
+{{D1}}
+
+= c3-05-040
++++ body
+We have
+{{D1}}
+The second equality is obtained in just the same way (or by putting $-x$ in place of $x$ in the first equality).
+
+= c3-05-041
++++ body
+Let $r$ be a natural number. Then
+{{D1}}
+
+= c3-05-042
++++ body
+It is enough to prove the first claim; the second follows on putting $-x$ in place of $x$ and using the previous theorem. We proceed by induction on $r$. Clearly the claim holds for $r=1$. Suppose that the claim holds for $r-1$. We have
+{{D1}}
+where we have agreed that ${r-1\brack 0}={r-1\brack r}=0$, and in the last equality we have used @thm-stirling1-rec (for $k=1$ and $k=r$ the two sides are $(r-1)!$ and $1$ respectively).
+
+= c3-05-043
++++ body
+There must be another way, so that one can escape from this long proof. Do you know a combinatorial trick for proving this result?
++++ more_label
+A combinatorial proof
++++ more
+For a natural number $x=n$, consider the permutations of $\{1,\ldots,r\}$ in which each cycle has been painted in one of $n$ colours. Their number is $\sum_k{r\brack k}n^k$. On the other hand, such a permutation can be built by adding the numbers $1$, $2$, $\ldots$, $r$ one at a time: the number $i$ **either** starts a new cycle in one of the $n$ colours **or** sits immediately after one of the $i-1$ earlier numbers in its cycle; so it has $n+i-1$ choices, and the total number is $n(n+1)\cdots(n+r-1)=n^{\overline r}$. Two polynomials that are equal at infinitely many points are equal.
+
+= c3-05-044
++++ text
+The question arises what part the Stirling numbers of the second kind play in all this. See the following example.
+
+= c3-05-045
++++ body
+Write the first six ordinary powers of the variable $x$ in terms of its falling factorial powers.
++++ sol
+We have $x=x^{\underline 1}$, $x^2=x^{\underline 2}+x=x^{\underline 2}+x^{\underline 1}$ and
+{{D1}}
+(In each line we have replaced the lower powers from the previous lines.)
+
+= c3-05-046
++++ body
+The examples we give are there so that you can guess the results that come after them. Be sure to do so.
+
+= c3-05-047
++++ text
+Right again! See the next result.
+
+= c3-05-048
++++ body
+Let $r$ be a natural number. Then
+{{D1}}
+
+= c3-05-049
++++ body
+We proceed by induction on $r$. Clearly the claim holds for $r=1$. Suppose that the claim holds for $r-1$. We have $x^{\underline k}(x-k)=x^{\underline{k+1}}$, and therefore $x^{\underline k}\,x=x^{\underline{k+1}}+kx^{\underline k}$. Hence
+{{D1}}
+where ${r-1\brace 0}={r-1\brace r}=0$, and in the last equality we have used @thm-stirling2-rec.
+
+= c3-05-050
++++ body
+Hands up, everyone who knows the combinatorial proof of this theorem! ✋ (Hint: for a natural number $x=n$, $n^r$ is the number of functions from a set with $r$ elements to a set with $n$ elements. Sort the functions by the size of their range; the last exercise but one of this chapter is just this.)
+
+= c3-05-051
++++ text
+Other identities, too, can be obtained in which the Stirling numbers appear. We have left you a few things in the exercises. The following program builds both triangles and tests the theorem on the rising factorial powers by really multiplying polynomials.
+
+= c3-05-052
++++ code
+%% «# ضرب دو چندجمله‌ای (فهرست ضرایب از توان ۰)» => # the product of two polynomials (lists of coefficients from the power 0 up)
+%% «# ضرب در (x + r - 1)» => # multiply by (x + r - 1)

@@ -1,0 +1,487 @@
+## c2-05 | Exercises
+
+= c2-05-000
++++ text
+If there is a problem you can't solve, then there is an easier problem you can solve: find it.
+
+= c2-05-001
++++ text
+You may be able to find a way of answering the questions below. That is not enough. What matters is that you should be able to generalise the results. Always ask yourself whether a more general result can be stated and proved. On the other hand, you may not be able to answer some of the questions. This should not worry you. Although you have learnt good tricks for facing problems, they may not be enough for answering every question in this field. It is no bad idea to look into other books, and after a while to come back to these exercises with your hands full, so that you can get the better of them.
+
+= c2-05-002
++++ text
+For the exercises that have a numerical answer we have asked for a numerical instance, so that you can test your answer; but find the general answer too! The exercises that carry the label *code* you should also try out with a short program; the programs in the text of this chapter are a good starting point.
+
+= c2-05-003
++++ title
+Subsets and codes
+
+= c2-05-004
++++ body
+Let $B$ be a fixed subset of $X=\{1,\ldots,n\}$. How many $A$ are there with $A\subseteq B$? Use this to find the number of pairs $(A,B)$ with $A\subseteq B\subseteq X$. Can you find in the same way the number of $(A_1,\ldots,A_k)$ with $A_1\subseteq\cdots\subseteq A_k\subseteq X$?
++++ hints
+If $|B|=j$, then we have $2^j$ choices for $A$. Now $B$ has **either** $0$ elements **or** $1$ element **or** $\ldots$; compute the sum $\sum_j\binom nj2^j$ by the binomial expansion.
++++ prompt
+The number of pairs $(A,B)$ for $n=5$:
+
+= c2-05-005
++++ body
+Let $X=\{1,2,\ldots,n\}$. How many $k$-element subsets of $X$ are there in which the difference of any two elements is at least $2$? We call such sets $2$-*separated*.
++++ hints
+If $a_1<a_2<\cdots<a_k$ are the elements of the set, consider $b_i=a_i-(i-1)$.
+---
+The answer is $\binom{n-k+1}k$. This is the same as counting the coins of @exm-no-two-heads when the number of heads is $k$.
++++ prompt
+The number of $2$-separated subsets with $4$ elements for $n=10$:
+
+= c2-05-006
++++ body
+Let $X=\{1,2,\ldots,n\}$. How many $k$-element subsets of $X$ are there in which the difference of any two elements is at least $m$? We call such sets $m$-*separated*.
++++ hints
+This time consider $b_i=a_i-(m-1)(i-1)$. The answer is $\binom{n-(m-1)(k-1)}k$.
++++ prompt
+For $n=20$, $k=4$ and $m=3$:
+
+= c2-05-007
++++ body
+Let $X=\{1,2,\ldots,n\}$. Prove that the number of subsets of $X$ that contain $k$ is equal to the number of those that do not contain $k$.
++++ hints
+Find a function that takes each subset containing $k$ to a subset without $k$ and is one-to-one and onto.
+
+= c2-05-008
++++ body
+Prove that the number of subsets of $X=\{1,\ldots,n\}$ whose greatest element is $k$ is $2^{k-1}$, and conclude that $\sum_{k=0}^{n-1}2^k=2^n-1$.
+
+= c2-05-009
++++ body
+Find the number of triples $(i,j,k)$ with $1\leqslant i\leqslant j\leqslant k\leqslant n$.
++++ hints
+$i-1$, $j-i$, $k-j$ and $n-k$ are whole numbers whose sum is $n-1$. Or: $(i,j+1,k+2)$ are three distinct numbers from $\{1,\ldots,n+2\}$.
++++ prompt
+For $n=10$:
+
+= c2-05-010
++++ body
+We have $5$ books on combinatorics, $13$ books on number theory and $10$ books on graph theory, all of them different. In how many ways can we choose $2$ books from among them that are not on the same subject?
+
+= c2-05-011
++++ body
+$n$ people are sitting round a table. In how many ways can $k$ of them be chosen so that no two people sitting side by side are chosen?
++++ hints
+Either person $1$ is chosen or not. In each case "open up" the table so that it turns into a queue, and use the exercise on $2$-separated sets.
+---
+The answer is $\binom{n-k-1}{k-1}+\binom{n-k}k=\frac n{n-k}\binom{n-k}k$.
++++ prompt
+For $n=10$ and $k=3$:
+
+= c2-05-012
++++ body
+Show that the number of pairs $(A,B)$ with $A,B\subseteq\{1,\ldots,n\}$ and $A\cap B=\varnothing$ is $3^n$. Then find the number of pairs $(A,B)$ with $|A\cap B|=1$. (In programming, subsets are represented by binary numbers, and $A\cap B=\varnothing$ means `A & B == 0`. This count turns up in the analysis of algorithms that loop over all the subsets of subsets.)
++++ hints
+For the second case: choose the common element **and** distribute the other elements as in the first case: $n\cdot3^{n-1}$.
++++ prompt
+The number of pairs $(A,B)$ with $|A\cap B|=1$ for $n=6$:
+
+= c2-05-013
++++ body
+How many four-digit numbers are there whose digits are strictly increasing from left to right (like $1358$)? What if we change "strictly increasing" to "decreasing" (not necessarily strictly)?
++++ hints
+A strictly increasing number is determined by the *set* of its digits, and zero cannot be in it.
+---
+In the decreasing case, the digits are chosen from $\{0,\ldots,9\}$ with repetition, and only the number $0000$ has to be thrown out: $\binom{13}4-1=714$.
++++ prompt
+The number of four-digit numbers with strictly increasing digits:
+
+= c2-05-014
++++ body
+We arrange the $k$-element subsets of $\{1,\ldots,n\}$ in *lexicographic* order, the order of a dictionary (for example, for $n=4$ and $k=2$: $12,13,14,23,24,34$). Write an algorithm that finds the rank of a given subset without building the list, and an algorithm that, conversely, builds the subset from its rank.
++++ hints
+The subsets that come before $\{a_1<\cdots<a_k\}$ are: those whose first element is less than $a_1$, plus those that begin with $a_1$ and whose second element is less than $a_2$, and so on. The size of each group is given by binomial coefficients.
++++ prompt
+The rank of $\{2,5,7,9\}$ among the $4$-element subsets of $\{1,\ldots,10\}$ (the first one has rank $1$):
+
+= c2-05-015
++++ title
+Permutations
+
+= c2-05-016
++++ body
+We call an $n\times n$ matrix with entries $0$ and $1$ a *permutation matrix* if the number $1$ appears only once in each of its rows and each of its columns. Find the number of permutation matrices. How many $n\times n$ matrices with entries $0$ and $1$ are there in which the number $1$ appears exactly twice in each row and each column?
++++ hints
+A permutation matrix is just a permutation: row $i$ says on which chair person $i$ sits.
+---
+For the second case, find a recurrence relation. The first values are $0,1,6,90,2040,\ldots$.
++++ prompt
+The number of $4\times4$ matrices with two $1$s in each row and column:
+
+= c2-05-017
++++ body
+Prove that the number of $n\times n$ matrices with entries $0$ and $1$ in which the number $1$ appears $3$ times in each row and each column is
+{{D1}}
+Can you find a recurrence relation that determines this number?
++++ hints
+Before trying to prove it, test the formula for $n\leqslant6$ with a program that counts all the matrices (row by row, keeping the number of $1$s in each column). Why is the answer for $n=5$ equal to the answer of the previous exercise?
+---
+(2026 edition) In the earlier editions this formula appeared with a misprint: instead of $(n!)^2$ we had written $n!$. A program gives away such mistakes at once.
++++ prompt
+The value for $n=6$:
+
+= c2-05-018
++++ body
+How many permutations of $n$ numbers are there that consist of exactly $k$ cycles? (We recall that we do not write the brackets that contain only one number, and so we want to find the number of permutations that consist of exactly $k$ cycles with at least two elements.)
++++ hints
+First choose the numbers that sit in their own places; the others form a derangement with $k$ cycles. Find a recurrence relation like @thm-derangement for the derangements with $k$ cycles.
++++ prompt
+For $n=6$ and $k=2$:
+
+= c2-05-019
++++ body
+Find the number of permutations of the numbers $1$, $\ldots$, $n$ that consist of one cycle with $k$ elements (the other numbers sitting in their own places).
++++ hints
+Choose the $k$ elements of the cycle **and** seat them round a circle. How many seatings round the circle are the same?
++++ prompt
+For $n=7$ and $k=4$:
+
+= c2-05-020
++++ body
+We have arranged the permutations of the numbers $1$, $\ldots$, $n$ in lexicographic order ($12\ldots n$ is the first and $n\ldots21$ the last). Find the $k$th permutation among these $n!$ permutations.
++++ hints
+The first $(n-1)!$ permutations begin with $1$, the next $(n-1)!$ with $2$, and so on. So the first digit is obtained by dividing $k-1$ by $(n-1)!$.
++++ prompt
+The $1000$th permutation of $1,\ldots,7$ (write the digits one after another):
+
+= c2-05-021
++++ body
+Let $a_1\ldots a_m$ be a permutation whose terms $a_i$ have been chosen from the numbers $1$ to $n$. How many permutations of the numbers $1$, $\ldots$, $n$ are there in which the permutation $a_1\ldots a_m$ appears in this same order (but not necessarily consecutively)? For example, if $n=8$ and $a_1a_2a_3=274$, then $12367458$ is a permutation in which $274$ has appeared, although these numbers do not come one right after another.
++++ prompt
+For $n=8$ and $m=3$:
+
+= c2-05-022
++++ body
+Let $a_1\ldots a_m$ be a permutation whose terms $a_i$ have been chosen from the numbers $1$ to $n$. Among the permutations of the numbers $1$, $\ldots$, $n$ in which the permutation $a_1\ldots a_m$ appears in this same order (but not necessarily consecutively), which is the $k$th permutation (in lexicographic order)?
+
+= c2-05-023
++++ body
+$5$ horses are running in a horse race. In how many ways can these horses reach the finishing line? (Note that several horses may arrive together.)
++++ hints
+If $h_n$ is the answer for $n$ horses, think of the group of horses that come *first* together: $h_n=\sum_{k=1}^n\binom nkh_{n-k}$ with $h_0=1$.
+
+= c2-05-024
++++ body
+Let $a_1\ldots a_n$ be a permutation of $X=\{1,\ldots,n\}$ and $A\subseteq X$. We say that the permutation $a_1\ldots a_n$ *splits* the set $A$ if we can find $a_i$, $a_j$ and $a_k$ such that $1\leqslant i<j<k\leqslant n$ and $a_i,a_k\in A$ but $a_j\notin A$. (For example, the permutation $13542$ splits the set $\{1,2,3\}$ but does not split the set $\{3,4,5\}$.) For a given set $A$, how many permutations are there that split $A$? For a given permutation $a_1\ldots a_n$, how many sets are there that are split by this permutation?
++++ hints
+Count the permutations that do *not* split $A$: the elements of $A$ are side by side. If $|A|=a$, glue the elements of $A$ together.
+---
+For the second question: the sets that are not split are exactly the empty set and the "intervals" $\{a_i,a_{i+1},\ldots,a_j\}$.
++++ prompt
+The number of sets that a permutation of $\{1,\ldots,5\}$ splits:
+
+= c2-05-025
++++ body
+Let $A_1$, $\ldots$, $A_{n-2}$ be subsets of $X=\{1,\ldots,n\}$ that have at least $2$ elements and at most $n-1$ elements. Prove that there is a permutation of $X$ that splits all the $A_i$.
++++ hints
+By induction on $n$. Find an element of $X$ that appears in "few" of the sets, and put it at the end of the permutation.
+
+= c2-05-026
++++ body
+$2n$ people want to put their valuables in a chest, to fit locks to this chest, and to give some of the people the keys of some of the locks, in such a way that any $n$ of them can open the chest but no $n-1$ of them can do so. What is the least number of locks that we must fit to the chest, and to which person or persons must we give the key of each lock?
++++ hints
+First solve the problem for $4$ people.
+---
+For each group of $n-1$ people there must be a lock whose key none of them has but *all* the others have. Show that two different groups cannot share a lock. The answer is $\binom{2n}{n-1}$.
++++ prompt
+The least number of locks for $6$ people:
+
+= c2-05-027
++++ body
+Prove that every permutation can be written as a product of cycles of two elements.
++++ hints
+$(a_1~a_2~\cdots~a_k)=(a_1~a_k)(a_1~a_{k-1})\cdots(a_1~a_2)$ (composing from right to left).
+
+= c2-05-028
++++ body
+Consider a permutation $a_1\ldots a_n$ of $X=\{1,\ldots,n\}$. We know that we can regard this permutation as a one-to-one and onto function $\sigma$ from $X$ to itself. If $\sigma(\sigma(i))=i$ for every $1\leqslant i\leqslant n$, then we say that the permutation $\sigma$ is *self-inverse* (an involution). Let $t_n$ be the number of self-inverse permutations of $X$. Prove that $t_{n+1}=t_n+nt_{n-1}$. Show that $t_n$ can also be obtained from the explicit formula
+{{D1}}
++++ hints
+The cycle notation of a self-inverse permutation has only cycles of two elements. The number $n+1$ is either in its own place or has swapped places with one of the $n$ other numbers.
++++ prompt
+The value of $t_6$:
+
+= c2-05-029
++++ body
+Let $p_n(k)$ be the number of permutations of $n$ people in which exactly $k$ of them are sitting in their own places.
+
+1. Prove that $p_n(k)=\binom nkD_{n-k}$, where $D_{n-k}$ is the number of derangements of $n-k$ numbers.
+2. Conclude that $p_n(n-1)=0$.
+3. Prove that $\sum_{k=0}^np_n(k)=n!$.
+4. Prove that $\sum_{k=1}^nk\cdot p_n(k)=n!$.
+5. Conclude that $D_n=\sum_{k=2}^n(k-1)\cdot p_n(k)$.
++++ hints
+For part 4, count the pairs (a permutation, one of its fixed points) twice: first choose the fixed point.
+
+= c2-05-030
++++ body
+The ratio $D_n/n!$ is the probability that a random permutation is a derangement. Using @cor-derangement2, show that
+{{D1}}
+and conclude that this ratio tends to $1/e$. (In the next chapter you will obtain this same formula again by the principle of inclusion and exclusion.) Run the lab "Deranged Chairs" a hundred times and compare the result with this number.
++++ hints
+Divide the relation $D_n=nD_{n-1}+(-1)^n$ by $n!$: $\frac{D_n}{n!}-\frac{D_{n-1}}{(n-1)!}=\frac{(-1)^n}{n!}$.
++++ prompt
+The value of $D_{10}/10!$ to six decimal places:
+
+= c2-05-031
++++ body
+In how many ways can $2n$ people be divided into $n$ groups of $2$? If we want to divide $kn$ people into $n$ groups of $k$, how many ways are there?
++++ hints
+Line the people up in a queue and take every two consecutive people as a group. How many times is each division counted?
+---
+The answers are $\frac{(2n)!}{2^nn!}$ and $\frac{(kn)!}{(k!)^nn!}$.
++++ prompt
+The number of ways of dividing $10$ people into $5$ groups of two:
+
+= c2-05-032
++++ body
+We have $n$ couples (husband and wife) whom we want to seat round a circular table so that each wife is next to her husband. In how many ways can this be done? (Two seatings that can be turned into each other by rotating the table are considered the same.)
++++ hints
+Take each couple as a "block": $n$ blocks round the table **and** $2$ cases for each block.
++++ prompt
+For $5$ couples:
+
+= c2-05-033
++++ title
+Combinatorial identities
+
+= c2-05-034
++++ body
+From the equalities
+{{D1}}
+by adding the two sides, conclude that
+{{D2}}
+Can $n$ be equal to $0$ in this argument?
+
+= c2-05-035
++++ body
+Prove that $\sum_{k=0}^n\binom nk^2=\binom{2n}n$ (a) by using @thm-vandermonde and (b) by a direct combinatorial argument: from a company of $n$ girls and $n$ boys choose a team of $n$ people.
++++ hints
+$\binom nk^2=\binom nk\binom n{n-k}$: $k$ girls **and** $n-k$ boys.
++++ prompt
+The value for $n=10$:
+
+= c2-05-036
++++ body
+Prove that
+{{D1}}
+and conclude that $\sum_{k=0}^n\binom{n+k}k2^{-k}=2^n$.
++++ hints
+The left-hand side is half of $2^{2n+1}$ (why?). For the right-hand side, sort the subsets of $\{1,\ldots,2n+1\}$ with at most $n$ elements according to "the $(n+1)$th element that has *not* been chosen".
+
+= c2-05-037
++++ body
+Prove that for all integers $\ell,m,n\geqslant0$
+{{D1}}
+Prove also that the identity
+{{D2}}
+holds for all $n\geqslant q\geqslant0$.
++++ hints
+(2026 edition) In the earlier editions the right-hand side of the first identity appeared as $\binom{s-m-\ell}{\ell-m-n}$, which is wrong. Before proving any identity, test it for small values with the program at the end of Section 2.3.
+---
+Prove the second identity by a combinatorial proof like the one-line proof of @thm-hockey: sort the $(m+n+1)$-element subsets of $\{0,1,\ldots,\ell+q\}$ according to their $(n+1)$th element in increasing order.
+
+= c2-05-038
++++ body
+Prove that
+{{D1}}
+holds for all whole numbers $a$, $b$ and $c$, where the sum is taken over all integers $k$ (that is, from $-\min\{a,b,c\}$ to $\min\{a,b,c\}$). (This identity is known as *Dixon's identity*.)
++++ hints
+(2026 edition) In the earlier editions the sum was written from $k=0$, which is not right; for example, for $a=b=c=1$ the sum from $0$ is $8-1=7$, while the right-hand side is $6$. With negative $k$, another term $-1$ is added.
++++ prompt
+The value of the two sides for $a=b=c=2$:
+
+= c2-05-039
++++ body
+Prove that
+{{D1}}
+holds for every $1\leqslant k\leqslant n$. Find these six numbers in Khayyam's triangle; they are the vertices of a hexagon round $\binom nk$.
+
+= c2-05-040
++++ body
+Using the fact that $\binom{\binom k2}2=3\binom{k+1}4$, prove that
+{{D1}}
+holds for every $n$.
++++ hints
+Use the second identity of three exercises ago.
++++ prompt
+The value for $n=6$:
+
+= c2-05-041
++++ body
+Build a triangle like Khayyam's triangle whose two outer sides are the numbers $1$, $2$, $3$, $4$, $\ldots$ and in which each number is equal to the sum of the two numbers above it. So in the first row we have $1$, in the second row $2~~2$, in the third row $3~~4~~3$ and in the fourth row $4~~7~~7~~4$. If we denote the $k$th number in the $n$th row by $\left(\!\binom nk\!\right)$, we have
+{{D1}}
+Prove that $\left(\!\binom nk\!\right)=\binom{n+1}k-\binom{n-1}{k-1}$.
+
+= c2-05-042
++++ body
+What is the greatest common divisor of the numbers $\binom{2n}1$, $\binom{2n}3$, $\ldots$, $\binom{2n}{2n-1}$?
++++ hints
+Consider the sum of these numbers.
+---
+The sum is $2^{2n-1}$, so the answer is a power of $2$. Which power? Look at $\binom{2n}1=2n$ too.
++++ prompt
+For $n=12$:
+
+= c2-05-043
++++ body
+Prove that
+{{D1}}
+where $\gcd$ means the greatest common divisor. (This result, together with the equality of the products a few exercises ago, is called the *Star of David theorem*: the six numbers round $\binom nk$ form two interlocked triangles.)
+
+= c2-05-044
++++ body
+We toss a coin $n$ times. Prove that the probability of getting heads $k$ times is $\binom nk/2^n$. Conclude that $\sum_{k=0}^n\binom nk\frac1{2^n}=1$. By an argument of this kind show that $\sum_{k=0}^n\binom{n+k}k\frac1{2^k}=2^n$.
++++ hints
+For the last part: two people are tossing a coin; heads is a point for the first, and tails a point for the second. Whoever gets to $n+1$ points sooner is the winner. What is the probability that the first person wins while his opponent has $k$ points?
+
+= c2-05-045
++++ title
+Balls and walls
+
+= c2-05-046
++++ body
+We have $6n$ objects of $3$ different kinds ($2n$ of each kind, where objects of the same kind are identical), which we have divided equally between two people. In how many ways can this be done?
++++ hints
+It is enough to know the share of the first person: $(a,b,c)$ with $a+b+c=3n$ and $0\leqslant a,b,c\leqslant2n$. Count all the solutions in whole numbers, and subtract those in which one of the components is greater than $2n$ (why can't two components be so at the same time?).
+---
+The answer is $3n^2+3n+1$.
++++ prompt
+For $n=5$:
+
+= c2-05-047
++++ body
+We have $3n+1$ objects, of which $n$ are identical and the rest are distinct. Show that the number of ways in which $n$ objects can be chosen from among them is $2^{2n}$.
++++ hints
+If we take $j$ of the identical objects, we take $n-j$ objects from the $2n+1$ distinct ones. Compute $\sum_{i=0}^n\binom{2n+1}i$ with @thm-sym.
+
+= c2-05-048
++++ body
+In how many ways can $10$ identical balls be put into $4$ distinct boxes so that there is an *odd* number of balls in each box?
++++ hints
+Put $x_i=2y_i+1$.
+
+= c2-05-049
++++ body
+How many *nondecreasing* functions $f:\{1,\ldots,n\}\to\{1,\ldots,k\}$ are there (that is, with $f(1)\leqslant f(2)\leqslant\cdots\leqslant f(n)$)?
++++ hints
+A nondecreasing function is determined by the number of times each value is taken: $x_1+\cdots+x_k=n$ with $x_i\geqslant0$.
++++ prompt
+For $n=5$ and $k=4$:
+
+= c2-05-050
++++ body
+In space, we want to get from the point $(0,0,0)$ to the point $(a,b,c)$ by unit steps in the positive directions of the axes. How many paths are there?
++++ hints
+Every path is a word with $a$ letters $X$, $b$ letters $Y$ and $c$ letters $Z$. See the multinomial coefficient (@thm-multinomial).
++++ prompt
+For $(a,b,c)=(2,3,4)$:
+
+= c2-05-051
++++ body
+What is the coefficient of $x^{19}$ in $(1+x^3+x^7+x^9)^{100}$?
++++ hints
+From each of the $100$ brackets we take one of the powers $0$, $3$, $7$ or $9$, and the sum must come to $19$. In how many ways can $19$ be written as a sum of several numbers from $\{3,7,9\}$ (without regard to order)?
+---
+The equation $3a+7b+9c=19$ has only two solutions in whole numbers: $(a,b,c)=(4,1,0)$ and $(1,1,1)$. For each solution write down the multinomial coefficient $\frac{100!}{a!\,b!\,c!\,(100-a-b-c)!}$, and add them up.
+
+= c2-05-052
++++ title
+Fibonacci and recurrence relations
+
+= c2-05-053
++++ body
+Find the number of $n$-digit codes with the digits $0$ and $1$ in which $01$ appears exactly $m$ times.
++++ hints
+Look at a code as consecutive blocks of $0$s and $1$s. If $01$ has appeared exactly $m$ times, the number of boundaries between the blocks is $2m$ or $2m\pm1$.
+---
+The answer is $\binom{n+1}{2m+1}$: add a $1$ at the beginning and a $0$ at the end of the code, and choose the places of the $2m+1$ "changes of digit".
++++ prompt
+For $n=10$ and $m=3$:
+
+= c2-05-054
++++ body
+Let $a_n$ be the number of sequences of $n$ digits, with the digits $0$, $1$ and $2$, in which $00$ does not appear. Find a recurrence relation for $a_n$.
++++ hints
+The last digit is either $0$ or not. If it is $0$, what can the digit before it be? Answer: $a_n=2a_{n-1}+2a_{n-2}$ with $a_1=3$ and $a_2=8$.
++++ prompt
+The value of $a_8$:
+
+= c2-05-055
++++ body
+In how many ways can a $2\times n$ board be covered with $1\times2$ dominoes? Relate the answer to @exm-no-two-heads. Then write a program that computes the answer for $n=10^{18}$ modulo $10^9+7$. (Problems of this kind are very common in programming contests.)
++++ hints
+Either the first column is covered by a vertical domino, or two horizontal dominoes cover the first two columns. The answer is $F_n$.
+---
+For large $n$ use fast powers of the matrix $F$ (the program of Section 2.4), taking the remainder of the division every time.
++++ prompt
+The number of coverings of the $2\times10$ board:
+
+= c2-05-056
++++ body
+In @thm-zeckendorf we saw that every natural number can be written as a sum of distinct terms of the Fibonacci sequence. Prove that if we consider the sequence $\{F_n\}$ from $n=1$ onwards, then this way of writing is unique, provided that no two consecutive Fibonacci numbers appear in the representation of $n$. Thus we can say that every natural number $n$ has a representation in the *Fibonacci base* of the form $b_r\ldots b_1b_0$, in which the values of the digits from right to left are $1$, $2$, $3$, $5$, $8$, $\ldots$ in order, the $b_i$ are $0$ or $1$, and no two of them that are side by side are both $1$. For example, the representation of the number $28$ in the Fibonacci base is $1001010$, because $28=21+5+2$.
++++ hints
+If $b_r\ldots b_0$ is the representation of $n$ in the Fibonacci base, define $f(n)$ to be the number whose representation in the Fibonacci base is $b_r\ldots b_00$. (This hint is for the next exercise!)
+---
+For uniqueness: the sum of any set of nonconsecutive terms the greatest of which is $F_k$ is less than $F_{k+1}$. (See the number of codes in @exm-no-two-heads.)
++++ prompt
+The representation of $100$ in the Fibonacci base:
+
+= c2-05-057
++++ body
+Is there a function $f:\mathbb{N}\to\mathbb{N}$ such that $f(1)=2$ and, for every $n\in\mathbb{N}$, $f(f(n))=f(n)+n$ and $f(n)<f(n+1)$? (International Mathematical Olympiad, 1993)
++++ hints
+See the hint of the previous exercise: "add a zero at the end of the Fibonacci representation".
+---
+Yes. One explicit answer is $f(n)=\lfloor\varphi n+\tfrac12\rfloor$, where $\varphi=\frac{1+\sqrt5}2$.
+
+= c2-05-058
++++ title
+Catalan
+
+= c2-05-059
++++ body
+$2n$ points lie on the circumference of a circle. In how many ways can these points be joined to each other in pairs so that no two lines cross?
++++ hints
+To which point is point $1$ joined? The resulting chord divides the other points into two groups, each of which must have an even number of points.
++++ prompt
+For $12$ points ($n=6$):
+
+= c2-05-060
++++ body
+In the coordinate plane, we want to get from the point $(0,0)$ to the point $(n,n)$ along a path that goes through points with integer coordinates, always moving to the right or upwards, and never going above the bisector of the first quadrant. In how many ways can we do this? Is this number related to the Catalan numbers? Can you give a combinatorial proof that makes this relation clear?
++++ hints
+Subtract the "bad" paths from $\binom{2n}n$. Find the first point at which a bad path reaches the line $y=x+1$, and reflect the rest of the path in this line. The resulting path arrives at $(n-1,n+1)$.
+---
+So the answer is $\binom{2n}n-\binom{2n}{n-1}=C_n$, the very thing we asked for in the margin of @exm-catalan-number.
++++ prompt
+For $n=5$:
+
+= c2-05-061
++++ caption
+The fourteen paths from $(0,0)$ to $(4,4)$ that never go above the diagonal: $C_4=14$.
++++ alt
+Fourteen staircase paths below the diagonal in four by four grids
+
+= c2-05-062
++++ body
+Show that the number of "well-formed" strings of brackets with $n$ pairs of brackets (such as $(()())()$ for $n=4$) is $C_n$, and construct a one-to-one correspondence between these strings and the paths of the previous exercise. Then prove that
+{{D1}}
++++ hints
+An opening bracket = a step to the right, a closing bracket = a step upwards. For the recurrence relation: which bracket closes the first bracket?
++++ prompt
+The value of $C_8$:
+
+= c2-05-063
++++ body
+How many rectangles does an $8\times8$ chessboard have? How many of them are not squares?
++++ hints
+See @exm-rectangles and @exm-squares.
++++ prompt
+The number of all rectangles:

@@ -1,0 +1,75 @@
+<div class="lab" id="lab-c2-03-015">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>مثلث خیام</h3></div>
+<style>
+#lab-c2-03-015 [hidden]{display:none!important}
+#lab-c2-03-015 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-c2-03-015 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-c2-03-015 button:disabled{opacity:.45;cursor:default}
+#lab-c2-03-015 input,#lab-c2-03-015 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-c2-03-015 input.num{width:4.5em;direction:ltr}
+#lab-c2-03-015 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-c2-03-015 svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-c2-03-015 .out{margin:.4rem 0}
+#lab-c2-03-015 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+</style>
+<p>تعداد سطرها را انتخاب کنید و روی هر خانه بزنید تا دو عددی که آن را می‌سازند برجسته شوند. با انتخاب «رنگ بر حسب باقیماندهٔ تقسیم بر \(m\)» الگوهای شگفت‌انگیزی ظاهر می‌شوند؛ برای \(m=2\) مثلث سرپینسکی را خواهید دید.</p>
+<div data-lab-body>
+<div class="row"><label>تعداد سطرها: <input type="text" inputmode="numeric" autocomplete="off" class="num" value="۸" data-k="n"></label>
+<label><select data-k="how" style="max-width:100%"><option value="no">بدون رنگ</option><option value="mod">رنگ بر حسب باقیماندهٔ تقسیم بر m</option></select></label>
+<label><i>m</i>: <input type="text" inputmode="numeric" autocomplete="off" class="num" value="۲" data-k="m"></label></div>
+<div class="out" data-k="msg" aria-live="polite"></div>
+<svg data-k="pic" role="img" aria-label="مثلث خیام"></svg>
+<div class="out" data-k="key"></div>
+<script>
+(function(){
+var root=document.getElementById("lab-c2-03-015"); if(!root) return;
+var $=function(k){return root.querySelector("[data-k=\""+k+"\"]");};
+var FAD="۰۱۲۳۴۵۶۷۸۹";
+function fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}
+function lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,"-");}
+function ltr(s){return "\u2066"+s+"\u2069";}
+function dec(x){return x.toFixed(4).replace(".","٫");}
+var num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt(lat($(k).value),10)||a)); $(k).value=fa(v); return v;};
+/* the rows are made by addition only, as in the book; BigInt, because row 63 passes 2^53 */
+var T=[[BigInt(1)]],sel=null,last="";
+for(var i=1;i<64;i++){T.push([]);for(var j=0;j<=i;j++)T[i].push(j===0||j===i?BigInt(1):T[i-1][j-1]+T[i-1][j]);}
+var col=function(r,m){return r===0?"var(--paper,#fff)":"hsl("+Math.round(18+(r-1)*360/(m-1))+",52%,42%)";};
+function tell(n,m){
+ if(!sel)return "روی یک خانه بزنید تا دو عددی را که آن را می‌سازند ببینید.";
+ var a=sel[0],b=sel[1],s="عدد شمارهٔ "+b+" در سطر "+a+" برابر <b>"+T[a][b]+"</b> است";
+ if(b>0&&b<a)s+=" و از جمع دو عدد بالای آن به دست می‌آید: <bdi dir='ltr'>"+T[a-1][b-1]+" + "+T[a-1][b]+" = "+T[a][b]+"</bdi>.";
+ else s+=a===0?" و مثلث با آن آغاز می‌شود.":". دو سر هر سطر برابر ۱ است.";
+ if(m)s+=" باقیماندهٔ تقسیم آن بر "+m+" برابر "+T[a][b]%BigInt(m)+" است.";
+ return s;}
+function draw(){var n=num("n",1,64),mod=$("how").value==="mod",m=mod?num("m",2,12):0,u=40,h=u*.87,W=n*u+4,s="",top="",zero=0,a,b;
+ if(sel&&sel[0]>=n)sel=null;
+ /* leaving a number box fires "change" in the middle of a tap; a needless redraw would lose that tap */
+ var now=[n,m,sel].join();if(now===last)return;last=now;
+ for(a=0;a<n;a++)for(b=0;b<=a;b++){
+  var x=2+(n-1-a)*u/2+b*u,y=2+a*h,r=m?Number(T[a][b]%BigInt(m)):0,on=sel&&sel[0]===a&&sel[1]===b,up=sel&&sel[1]>0&&sel[1]<sel[0]&&a===sel[0]-1&&(b===sel[1]||b===sel[1]-1);
+  if(m&&!r)zero++;
+  var fill=m?col(r,m):on?"#c0792b":up?"#2f6f5e":"var(--paper,#fff)",white=m?r:on||up;
+  var c='<g data-i="'+a+','+b+'" style="cursor:pointer"'+(on?' class="on"':up?' class="up"':'')+'><rect x="'+x+'" y="'+y+'" width="'+u+'" height="'+h+'" style="fill:'+fill+';stroke:'+(on||up?"var(--ink,#222)":"var(--rule,#ccc)")+';stroke-width:'+(on?Math.max(4,n/5):up?Math.max(3,n/7):1)+'"/>'+(n<=14?'<text x="'+(x+u/2)+'" y="'+(y+h/2+5)+'" text-anchor="middle" style="font-size:'+(T[a][b]>999?13:15)+'px'+(white?';fill:#fff':'')+'">'+T[a][b]+'</text>':'')+'</g>';
+  if(on||up)top+=c;else s+=c;}
+ $("pic").setAttribute("viewBox","0 0 "+W+" "+(n*h+4));$("pic").innerHTML=s+top;
+ $("msg").innerHTML=tell(n,m);
+ var k="";if(m){for(b=0;b<m;b++)k+='<span style="white-space:nowrap;margin-left:.7em"><span style="display:inline-block;width:.8em;height:.8em;border:1px solid var(--rule,#ccc);background:'+col(b,m)+'"></span> '+b+'</span>';k="باقیمانده‌ها: "+k+"<br>از این "+n*(n+1)/2+" عدد، "+zero+" عدد مضرب "+m+" است.";}
+ $("key").innerHTML=k;}
+$("pic").addEventListener("click",function(e){var g=e.target.closest("g[data-i]");if(!g)return;var t=g.getAttribute("data-i").split(",").map(Number);sel=sel&&sel[0]===t[0]&&sel[1]===t[1]?null:t;draw();});
+/* the patterns need more rows than the eight of the opening picture; choosing m also turns the colours on */
+function colours(){if($("how").value!=="mod"){$("how").value="mod";}if(parseInt(lat($("n").value),10)<16)$("n").value=32;draw();}
+$("n").onchange=draw;$("n").oninput=function(){if(+lat($("n").value)>=1)draw();};
+$("m").onchange=colours;$("m").oninput=function(){if(+lat($("m").value)>=2)colours();};
+$("how").onchange=function(){if($("how").value==="mod")colours();else draw();};
+draw();
+})();
+</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-c2-03-015 [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>

@@ -1,0 +1,256 @@
+# Chapter 2 · Or, And
+
+## c2-00 | What You Will Read in This Chapter
+
+= c2-00-000
++++ text
+A good stack of examples, as large as possible, is indispensable for a thorough understanding of any concept, and when I want to learn something new, I make it my first job to build one.
+
+= c2-00-001
++++ text
+In this chapter we meet two more simple principles and use them to solve problems. These two principles are easily stated, and understanding the principles themselves is not hard at all; but to learn properly how problems are solved by means of them, you will certainly need to see them at work in various results and to put them to work yourself on different examples.
++++ voice
+Two simple principles, and the art of using them
+
+= c2-00-002
++++ text
+One may say that every principle has this property: it is easily stated and easily understood, because first principles are usually statements for which no reason can be given. No doubt it is the very simplicity of these statements that makes it difficult to give reasons for them; for if we could produce a proof of the truth of some statement $P$, it would not be logical to accept it as a principle.
+
+= c2-00-003
++++ body
+To accept a statement as a principle, we must *prove* that *it cannot be proved*, and *prove* that *it cannot be refuted*. Really, how can one prove that a sentence can be neither proved nor refuted?
+
+= c2-00-004
++++ text
+On the other hand, although first principles are easily stated, using them to solve problems usually rests on some special trick or stroke of ingenuity. Problems of this kind are rather like riddles: once solved, they become easy. At the opposite pole there are problems for which understanding them, and even grasping what the question says, calls for acquaintance with complicated definitions and famous theorems. So until you know about those definitions and theorems, it is unlikely that you will be able to solve such problems. But once your knowledge has become wide enough, solving problems of this second kind usually needs no trick and no ingenuity.
+
+= c2-00-005
++++ text
+The two principles that we shall deal with in this chapter are among those that are useful in solving counting problems. At first we shall get to know these two principles and various examples of their use, and then, by mixing them with the trick of proof by contradiction and with proof by induction, we shall try to solve problems that are twice as complicated. Without doubt, the more advanced our tools for solving problems are, the stronger the results we can prove; but what makes the work hard is that, after learning all these different tools, we do not know which of them to use in facing which problem.
+
+= c2-00-006
++++ text
+For example, when a problem is set immediately after we have got to know the principle of mathematical induction, we can guess that induction may be useful in solving it; and if we are in the middle of a discussion of proof by contradiction and raise a question, then no doubt that method can be effective in answering it. But imagine that you have learnt everything in this book and at the end you see a simple problem that can be solved by contradiction. To choose proof by contradiction in such a situation certainly takes a great deal of experience and practice. So it is obvious that the further we go, the more we shall know, the harder our problems will be, and the more difficult even the easy solutions will look!
+
+= c2-00-007
++++ text
+In this edition, every count is accompanied by a short program that really builds all the cases and counts them. Three labs have also been added to this chapter: *Khayyam's Triangle*, in which you build the rows and colour the hidden patterns of the triangle; *Balls and Walls*, which shows one by one all the ways of writing a number as a sum; and *Deranged Chairs*, which builds permutations together with their cycle notation and counts the derangements.
+
+## c2-01 | Hollow Squares
+
+= c2-01-000
++++ text
+There are many questions which fools can ask that wise men cannot answer.
+
+= c2-01-001
++++ text
+Consider two different tasks that have nothing to do with each other; studying and playing, for example. We call these two tasks $A$ and $B$. Suppose that the task $A$ can be done in $n$ ways and the task $B$ in $m$ ways. For instance, you can go about studying in two ways: either you study by yourself, or a teacher teaches you. Suppose also that there are, say, three ways of playing: playing with a ball, solving a mathematical problem (!) and sending a text message to a friend.
++++ voice
+"Or" means addition, "and" means multiplication
+
+= c2-01-002
++++ body
+*We pour half the water of a full glass into another glass. If we show this glass to a pessimist, he says that half of it is empty; if we show it to an optimist, he says that half of it is full; but if we show it to a mathematician who specialises in combinatorics, he nods and says: "Now, if we want to choose one molecule of water, there are two cases; we choose it **either** from this glass **or** from the other."* 😄
+
+= c2-01-003
++++ text
+If you want to do the task $A$ **or** the task $B$, you can act in $n+m$ ways. For example, you can study by yourself, **or** have a teacher teach you, **or** play with a ball, **or** solve a mathematical problem, **or** send a text message to one of your friends.
+
+= c2-01-004
++++ text
+But if you want to do the task $A$ **and** the task $B$, you can act in $nm$ ways. For example, you can study by yourself **and** play with a ball, study by yourself **and** solve a mathematical problem, study by yourself **and** send a text message to one of your friends, have a teacher teach you **and** play with a ball, have a teacher teach you **and** solve a mathematical problem, or have a teacher teach you **and** send a text message to one of your friends.
+
+= c2-01-005
++++ text
+What we have just said amounts to the two new principles that we mean to deal with in this chapter. Let us put it more precisely.
+
+= c2-01-006
++++ title
+The [rule of sum]{.gls key=rule-of-sum}
++++ body
+If $A$ and $B$ are two disjoint sets, then the number of elements of $A\cup B$ is equal to the number of elements of $A$ plus the number of elements of $B$. In other words, assuming $A\cap B=\varnothing$ we have $|A\cup B|=|A|+|B|$.
+
+= c2-01-007
++++ title
+The [rule of product]{.gls key=rule-of-product}
++++ body
+If $A$ and $B$ are any two sets, then the number of elements of $A\times B$ is equal to the number of elements of $A$ multiplied by the number of elements of $B$. In other words, $|A\times B|=|A|\cdot|B|$.
+
+= c2-01-008
++++ text
+To count the ways of doing a task that is a combination of several other tasks, it is enough to say a simple sentence about how the task is done, write the numbers of ways of doing the tasks mentioned in a few *hollow squares*, pay attention to the conjunctions **and** and **or** in the sentence we have said, and put a multiplication sign wherever there is an **and** and an addition sign wherever there is an **or**. Let us make this clear with a few examples.
+
+= c2-01-009
++++ body
+How many $n$-digit codes are there with the digits $0$ and $1$?
++++ sol
+To write an $n$-digit code we proceed as follows. To write the first digit of the code (say from the left) we can act in $2$ ways, **and** to write the second digit also in $2$ ways, **and** $\ldots$ **and** to write the $n$th digit also in $2$ ways. So we have
+{{D1}}
+where the number of these $2$s is $n$. The multiplication between the squares is there because we want to write the first digit **and** the second digit **and** $\ldots$ **and** the $n$th digit. So the answer is $2^n$.
+
+= c2-01-010
++++ body
+How many subsets does a set $X=\{1,2,\ldots,n\}$ with $n$ elements have?
++++ sol
+To specify a subset $A$ of $X$, we write it in the form
+{{D1}}
+where the number of hollow squares is $n$. The first square is reserved for writing $1$, the second for writing $2$, $\ldots$ and the $n$th for writing $n$.
+
+Now, to specify an arbitrary subset $A$, in the first square we put $1$ **or** we don't ($2$ cases), **and** in the second square we put $2$ **or** we don't ($2$ cases), **and** $\ldots$ **and** in the $n$th square we put $n$ **or** we don't. So the number of subsets is
+{{D2}}
+where the number of squares is $n$, and hence the number of subsets of $X$ is $2^n$.
+
+= c2-01-011
++++ body
+How many ways of answering this question do you know? You saw one of them in the last chapter: induction. (See the margin of Section 1.2.) If you represent subsets by codes of zeros and ones, @exm-subsets is just @exm-codes!
+
+= c2-01-012
++++ caption
+The eight subsets of $\{1,2,3\}$. Each subset is a three-digit code, and two subsets are joined when they differ in just one element; this is the same cube $Q_3$ as in @fig-cube.
++++ alt
+A diagram of the eight subsets of a three-element set in the shape of a cube
+
+= c2-01-013
++++ body
+In how many ways can $n$ people be placed next to one another in a queue?
++++ sol
+There are $n$ choices for the first person in the queue; but once the first person has been chosen, there will be $n-1$ choices for the second person, and $n-2$ choices for the next one. In the same way, for the last person we have $1$ choice. So the number of different queues is
+{{D1}}
+The numbers are multiplied because we choose the first person **and** then the second person **and** $\ldots$ **and** finally the last person. We know that the above number is denoted by $n!$ (@def-factorial). So the number of different ways of placing $n$ people next to one another is $n!$.
+
+= c2-01-014
++++ body
+If $0$ people want to stand in a queue, there is one way of doing it! That way is that there is nobody in the queue. This justifies the definition $0!=1$.
+
+= c2-01-015
++++ text
+The above example is important because in it the tasks affect one another; when the first person has been chosen, the number of choices for the second person is $n-1$, because there is one person fewer. All the same, we were right to use the rule of product in this example, for no matter *who* the first person is, the *number* of choices for the second person is always $n-1$. But sometimes we come across problems in which the rule of product cannot be used so simply. Little by little we shall see examples of this kind too.
+
+= c2-01-016
++++ body
+We have $n$ leather gloves in $n$ different colours. From among them we want to choose a pair of gloves in such a way that the two gloves chosen are not of the same colour. In how many ways can this be done? (By each "glove" we mean a pair, left and right, and we want to take the right-hand glove from one pair and the left-hand glove from another.)
++++ sol
+For the right hand we choose one of the $n$ gloves, **and** for the left hand we have $n-1$ choices, because we do not want the glove we choose to be of the same colour as the right-hand one. So the number of possible cases is $n(n-1)$.
+
+= c2-01-017
++++ body
+We have $n$ pairs of socks in $n$ different colours, on which the numbers $1$ to $2n$ have been written (so we have $2n$ *different* single socks). In how many ways can we choose from among these socks a pair that do not match in colour?
++++ sol
+We note that the difference between a sock and a leather glove is that a right-hand leather glove cannot be put on the left hand, whereas with socks there is no such difficulty.
+
+From among the $2n$ single socks we choose one for the right foot, **and** for the left foot we have $2n-2$ choices, because from among the $2n-1$ remaining socks we want to choose one that is not of the same colour as the sock chosen for the right foot. So there are $2n(2n-2)$ possible cases, provided that we put them on! If we only want to *pick up* two socks and do not care which of them goes on which foot, each choice has been counted twice, and the answer is $\frac{2n(2n-2)}2=2n(n-1)$.
+
+= c2-01-018
++++ body
+We have $10$ books, which we have numbered from $1$ to $10$. In how many ways can these books be put next to one another so that book $1$ comes immediately after book $3$, book $2$ immediately after book $6$, and book $6$ immediately after book $7$?
++++ more_label
+Answer
++++ more
+Glue the books $3$ and $1$ together to make one book "$31$"; do the same with $7$, $6$ and $2$ to make the book "$762$". Now we have $10-1-2=7$ books, which can be put next to one another in $7!=5040$ ways.
+
+= c2-01-019
++++ text
+But hollow squares are not always useful. Sometimes we are forced to use hollow *rectangles*! See the next example.
+
+= c2-01-020
++++ body
+Let $X=\{1,2,\ldots,n\}$. Find the number of pairs $(A,B)$ in which $A$ and $B$ are subsets of $X$. How many pairs $(A,B)$ are there with $A\subseteq B\subseteq X$?
++++ sol
+The first part of this question is not hard at all. It is enough to consider two hollow squares in the form $(\square,\square)$. Each of these two squares can be filled in $2^n$ ways, because the number of subsets of $X$ is $2^n$. So the answer to the first part is $2^n\times 2^n=4^n$.
+
+But the second part is not solved so simply, because once we have filled the square belonging to $A$, the number of ways of filling the square belonging to $B$ is determined by it; this time not only *which* choices there are for $B$ but also the *number* of them depends on $A$. Here we are forced to proceed in another way.
+
+We write the numbers $1$ to $n$ and put a $2\times1$ rectangle under each number. In the row of $A$ we write $1$ under the numbers that belong to $A$ and $0$ under the others, and in the row of $B$ we do the same for $B$. For example, the table
+
+{{T1}}
+
+tells us that $X=\{1,2,3,4,5\}$, $A=\{1,3,4\}$ and $B=\{4,5\}$.
+
+Each rectangle can be filled with $\binom00$, $\binom01$, $\binom10$ or $\binom11$ (from top to bottom). But if we fill the rectangle under a number $i$ with $\binom10$, this means that $i$ belongs to $A$ but not to $B$. So when $A\subseteq B$, no rectangle can be filled with $\binom10$, and hence each rectangle can be filled in $3$ ways. (In the table above, the columns $1$ and $3$ are of this kind; so in that example $A\not\subseteq B$.)
+
+Now we fill the first rectangle **and** the second rectangle **and** $\ldots$ **and** the $n$th rectangle, each in $3$ ways, and hence the answer to this part is $3^n$.
+
+= c2-01-021
++++ text
+This example can be generalised as follows.
+
+= c2-01-022
++++ body
+Let $X=\{1,2,\ldots,n\}$. Then the number of $(A_1,A_2,\ldots,A_k)$ with $A_1\subseteq A_2\subseteq\cdots\subseteq A_k\subseteq X$ is
+{{D1}}
+
+= c2-01-023
++++ body
+If we follow the method of the above example, we must fill the $k\times1$ rectangles in such a way that the $1$s appearing in each of them lie below its $0$s (if $i$ is in $A_j$, then it is also in $A_{j+1}$ and in all the later sets). These rectangles **either** have no $1$ at all, **or** the number $1$ occurs in them only once (and it must then occur in the lowest square), **or** the number $1$ occurs twice (and the two must then occupy the two lowest squares), **or** $\ldots$ **or** the number $1$ occurs $k$ times (and all the squares contain $1$). So each rectangle can be filled in $k+1$ ways, and hence the number of ways of filling all the rectangles is $(k+1)\times(k+1)\times\cdots\times(k+1)$, where $k+1$ is written $n$ times; for we must fill the first rectangle **and** fill the second rectangle **and** $\ldots$ **and** fill the $n$th rectangle.
+
+= c2-01-024
++++ body
+Can you prove the same result by induction? Would you use induction on $n$ or on $k$?
+
+= c2-01-025
++++ text
+The point to be noticed here is that if our tasks affect one another, we should not give up hope. There is bound to be some way of getting the better of the problem. What matters is that we should turn our problem into a familiar one, so that it can be solved. And the more familiar problems we have, the more problems we can solve.
+
+= c2-01-026
++++ text
+Now that we have learnt the above way of proving the result, the proof of the following theorem should not be hard. When you read the proof of a result, there are two things you should learn: first, the proof of the result itself, and second (and this is far more important than the first), the trick of the proof, which you should keep in mind for getting the better of other, similar problems.
+
+= c2-01-027
++++ body
+Let $X=\{1,2,\ldots,n\}$. Then the number of $(A_1,A_2,\ldots,A_k)$ with $A_1\cup A_2\cup\cdots\cup A_k=X$ is
+{{D1}}
+
+= c2-01-028
++++ body
+This time the rectangles must be filled in such a way that the number $1$ occurs at least once in each rectangle; for if, say, the rectangle under the number $i$ is filled with $00\ldots0$, this means that $i$ belongs to none of $A_1$, $A_2$, $\ldots$, $A_k$, so it cannot belong to their union, and as a result the union of the $A_j$ will not be equal to $X$.
+
+But in how many ways can a rectangle be filled so that the number $1$ occurs in it at least once? We know that each rectangle consists of $k$ squares, and that each square can be filled in $2$ ways ($0$ **or** $1$). So filling the first square of the rectangle **and** its second square **and** $\ldots$ **and** its $k$th square is possible in $2^k$ ways. But one of these ways of filling the rectangle corresponds to $00\ldots0$. So if we want to fill a rectangle in such a way that the number $1$ occurs in it at least once, there are $2^k-1$ possible cases. Hence the required number is $(2^k-1)\times(2^k-1)\times\cdots\times(2^k-1)$, where $2^k-1$ is written $n$ times.
+
+= c2-01-029
++++ body
+Let $X=\{1,2,\ldots,n\}$. Then the number of $(A_1,A_2,\ldots,A_k)$ for which $A_1\cup A_2\cup\cdots\cup A_k=X$ and the $A_j$ are pairwise disjoint is $k^n$.
+
+= c2-01-030
++++ body
+This time, besides the fact that the rectangles must have *at least* one $1$ (since the union of the sets is to be equal to $X$), we must have *at most* one $1$ in each rectangle (since the sets are to be pairwise disjoint). So the number $1$ must occur in each rectangle *exactly* once. This $1$ may be in the first square **or** in the second square **or** $\ldots$ **or** in the $k$th square. So each rectangle can be filled in $k$ ways. Now, since we have $n$ rectangles, the required number is $k^n$.
+
+= c2-01-031
++++ body
+If we add the extra condition that the $A_j$ must be *nonempty*, what answer do you have for this problem? (We shall answer this question in the next chapter with a new principle.)
+
+= c2-01-032
++++ text
+It would not be a bad idea to try a harder result.
+
+= c2-01-033
++++ body
+Let $X=\{1,2,\ldots,n\}$ and
+{{D1}}
+Put
+{{D2}}
+Then
+{{D3}}
+
+= c2-01-034
++++ body
+Below all the rows we add a new row, whose name is $A_1\cup A_2\cup\cdots\cup A_k$. A square in the last row is filled with $1$ if and only if the number $1$ has appeared at least once in the rectangle above it. The value of $\alpha$ is the total of the $1$s produced in the last row over all the different ways of filling the rectangles.
+
+To find the value of $\alpha$ we proceed as follows. First we choose one of the rectangles, **and** then we fill that rectangle in such a way that the number $1$ is produced in its square in the last row, **and** after that we fill the rest of the rectangles in any way we please. Since we do this with every rectangle, we obtain the total of all the possible $1$s in all the possible cases.
+
+Now, a rectangle can be chosen in $n$ ways, **and** for the number $1$ to appear in the last-row square of this rectangle we can fill the rectangle in $2^k-1$ ways (because each rectangle can be filled in $2^k$ ways, and we must leave out the case in which all the squares are filled with $0$), **and** the rest of the rectangles, of which there are $n-1$, can each be filled in $2^k$ ways.
+
+So the required number is $n$ **multiplied by** $2^k-1$ **multiplied by** $n-1$ copies of $2^k$. This number is equal to $n\cdot(2^k-1)\cdot 2^{k(n-1)}$.
+
+= c2-01-035
++++ body
+Proving this by induction is a really troublesome business. But it would do no harm to try it once. Do you know of any other way, too, in which this problem could be turned into another problem and then solved?
+
+= c2-01-036
++++ text
+The trick used in this proof has a great many uses: instead of computing the size of the union for each $(A_1,\ldots,A_k)$ and adding up, *we changed the order of the summations* and counted, for each element $i$, in how many cases it belongs to the union. This is the idea of *double counting*, whose name we shall mention in the next section. The following program checks all four theorems of this section by building all the $k$-tuples.
+
+= c2-01-037
++++ code
+%% «# n و k را عوض کنید» => # change n and k
+%% «# همهٔ k‌تایی‌های (A1,...,Ak)» => # all the k-tuples (A1,...,Ak)
+

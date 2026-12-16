@@ -1,0 +1,368 @@
+## c3-06 | Exercises
+
+= c3-06-000
++++ text
+The exercises of this chapter come in five groups. The exercises that carry the label *new* were added in the 2026 edition, and wherever the statement of an exercise was wrong in the earlier editions, we have mentioned its correction in the hints to that exercise. For the exercises that have a numerical answer we have asked for a numerical instance, so that you can test your answer; but find the general formula too!
+
+= c3-06-001
++++ title
+The principle of inclusion and exclusion
+
+= c3-06-002
++++ body
+Prove the principle of inclusion and exclusion by using induction.
++++ hints
+Assuming that the claim is true for $n-1$ sets, write $\bigcup_{i=1}^nA_i=\bigl(\bigcup_{i=1}^{n-1}A_i\bigr)\cup A_n$ by means of the case of two sets, and note that $\bigl(\bigcup_{i=1}^{n-1}A_i\bigr)\cap A_n=\bigcup_{i=1}^{n-1}(A_i\cap A_n)$.
+
+= c3-06-003
++++ body
+Let $A_1$, $\ldots$, $A_n$ be arbitrary finite sets and $S_k=\sum_{i_1<\cdots<i_k}|A_{i_1}\cap\cdots\cap A_{i_k}|$. Using the principle of inclusion and exclusion, prove that the number of elements of $\bigcup_{i=1}^nA_i$ that belong to *exactly* $m$ of the sets $A_1$, $\ldots$, $A_n$ is
+{{D1}}
++++ hints
+As in the proof of @thm-pie: how many times is an element that lies in exactly $r$ of the sets counted on the right-hand side? Show that $\sum_{k=m}^r(-1)^{k-m}\binom km\binom rk$ is $1$ for $r=m$ and $0$ for $r>m$ (use @thm-trinomial).
+
+= c3-06-004
++++ body
+Let $n$ and $k$ be natural numbers. How many solutions does the equation $n=x_1+\cdots+x_k$ have in natural numbers with $x_1\leqslant6$, $x_2\leqslant7$ and $x_3\geqslant4$? What about the solutions in whole numbers?
++++ hints
+First get rid of the condition $x_3\geqslant4$ by putting $y_3=x_3-3$. Then let $A_1$ be the set of the solutions with $x_1\geqslant7$, and $A_2$ the set of those with $x_2\geqslant8$.
++++ prompt
+The number of solutions in natural numbers for $n=20$ and $k=5$:
+
+= c3-06-005
++++ body
+We have an $n\times m$ rectangle made up of $nm$ squares, and we have placed it in the coordinate plane so that its bottom left corner is at the origin. We call this point $A$, and the point at the top right corner of the rectangle $B$. Suppose that, of the line segments joining the points with integer coordinates, three have been rubbed out: the one that joins $(1,1)$ to $(1,2)$, the one that joins $(1,4)$ to $(2,4)$ and the one that joins $(2,5)$ to $(2,6)$. How many paths are there now from $A$ to $B$ that have the shortest possible length?
++++ hints
+Let $A_i$ be the set of the shortest paths that pass along the $i$th segment. A path that passes along the segment $(1,1)\to(1,2)$ is made of two parts: a path from $(0,0)$ to $(1,1)$ **and** a path from $(1,2)$ to $B$. Which two or three of the segments can one path run along?
+---
+For a $6\times6$ rectangle (that is, $B=(6,6)$) the total number of paths is $\binom{12}6=924$.
++++ prompt
+The number of paths when $B=(6,6)$:
+
+= c3-06-006
++++ body
+If we remove a few points instead of removing segments, what is the number we want?
+
+= c3-06-007
++++ body
+How many natural numbers less than or equal to $10^6$ are divisible by none of the numbers $2$, $3$, $5$ and $7$? Compare the answer with $10^6\cdot\frac12\cdot\frac23\cdot\frac45\cdot\frac67$, and explain why these two are nearly equal but not exactly equal.
+
+= c3-06-008
++++ body
+In how many ways can $7$ different presents be shared out among $3$ children so that each child gets at least one present?
++++ hints
+See @thm-surjections.
+
+= c3-06-009
++++ body
+How many strings of $6$ digits are there (with the digits $0$ to $9$, zero being allowed at the beginning) in which each of the digits $1$, $2$ and $3$ appears at least once? (Questions of this sort come up in counting the passwords that "must contain a capital letter, a digit and a symbol".)
++++ hints
+$A_i$: the strings that do not have the digit $i$. $|A_i|=9^6$, $|A_i\cap A_j|=8^6$ and $|A_1\cap A_2\cap A_3|=7^6$.
+
+= c3-06-010
++++ title
+Permutations and couples
+
+= c3-06-011
++++ body
+Let $n\geqslant r\geqslant k\geqslant0$ and $r\geqslant1$. An $r$-*permutation* of $\{1,\ldots,n\}$ is a sequence $a_1a_2\ldots a_r$ of distinct numbers from this set, and we say that the number $a_i$ is in its own place if $a_i=i$. We denote the number of $r$-permutations in which exactly $k$ numbers are in their own places by $D(n,r,k)$. Prove that
+{{D1}}
+Find the value of $D(5,3,k)$ for $k=0,1,2,3$.
++++ hints
+First choose the $k$ numbers that are in their own places. Then, by the principle of inclusion and exclusion, count the $(r-k)$-permutations of the rest in which no number is in its own place; the number of $(r-k)$-permutations of $n-k$ numbers in which $i$ given places are fixed is $\frac{(n-k-i)!}{(n-r)!}$.
+---
+For $k=0,1,2,3$ the value of $D(5,3,k)$ is $32$, $21$, $6$ and $1$. (Their sum is $60=P(5,3)$.)
++++ prompt
+The value of $D(5,3,0)$:
+
+= c3-06-012
++++ body
+If $D(n,r,k)$ is as defined in the previous exercise, prove that
+{{D1}}
+where we define $D(n,r,-1)$ to be $0$.
+
+= c3-06-013
++++ body
+With the same assumptions, prove that
+{{D1}}
+where $t\geqslant0$. Show also that if $r<n$, then $D(n,r,k)=rD(n-1,r-1,k)+D(n-1,r,k)$. Prove, moreover, that
+{{D2}}
+where $D_m=D(m,m,0)$ is the number of derangements and $D_0=1$.
++++ hints
+(2026 edition) In the earlier editions the last identity appeared without the coefficient $\frac1{r!}$. For $n=3$ and $r=2$ the left-hand side is $D(3,1,0)=2$, whereas $\sum_i\binom2iD_{3-i}=2+2+0=4$.
+---
+For the last identity: turn an $(n-r)$-permutation without fixed points into a full permutation by arranging the $r$ remaining numbers in the $r$ empty places ($r!$ ways), and count the resulting permutations by the number of their fixed points in those last $r$ places.
+
+= c3-06-014
++++ body
+We write the numbers $1$, $\ldots$, $m$ in order round a circle, clockwise. For $0<k\leqslant\lfloor\frac m2\rfloor$ let $\alpha(k)$ be the number of $k$-element subsets of $\{1,\ldots,m\}$ no two elements of which stand next to each other round the circle. For example, if $m=10$ and $k=4$, then $\{1,3,6,9\}$ and $\{3,5,8,10\}$ are taken into account in our counting, whereas $\{1,6,8,10\}$ and $\{2,6,7,9\}$ must not be counted. Prove that
+{{D1}}
+(We saw this same question in the exercises of Chapter 2, for the case in which the numbers stand in a row.)
++++ hints
+Count the pairs (a subset, one of its elements) twice. If the marked element is $j$, "open up" the circle at $j$.
++++ prompt
+The value of $\alpha(4)$ for $m=10$:
+
+= c3-06-015
++++ body
+In how many ways can $n$ married couples be put in a queue so that no husband and wife are next to each other? (This time we do not have the condition that women and men alternate.)
++++ hints
+$A_i$: the queues in which the $i$th couple are side by side. If $k$ given couples are side by side, each of them is a block that can be arranged in $2$ ways: $|A_{i_1}\cap\cdots\cap A_{i_k}|=2^k(2n-k)!$.
++++ prompt
+For $3$ couples:
+
+= c3-06-016
++++ body
+In how many ways can $n$ married couples be put in a queue so that *exactly* $k$ husbands and wives are next to each other?
++++ hints
+Use the previous exercise and the exercise about "exactly $m$ sets": the answer is $\sum_{j=k}^n(-1)^{j-k}\binom jk\binom nj2^j(2n-j)!$.
++++ prompt
+For $4$ couples and $k=1$:
+
+= c3-06-017
++++ body
+In how many ways can $n\geqslant2$ married couples be seated round a circular table (without the condition of alternating) so that exactly $k$ husbands and wives are next to each other? (Regard seatings that are turned into each other by rotating the table as the same.)
++++ hints
+As in the case of the queue, with the difference that $2n-j$ "people" have $(2n-j-1)!$ arrangements round the table.
++++ prompt
+For $4$ couples and $k=1$:
+
+= c3-06-018
++++ body
+$n$ boys and their fathers and mothers are present in a company. In how many ways can these $3n$ people be divided into $n$ groups of $3$ so that in each group we have one boy, one man and one woman, but no boy is in the same group as his own father or his own mother?
++++ hints
+Each group is determined by its boy. To each boy assign a man and a woman: two permutations, neither of which has a fixed point.
++++ prompt
+For $n=4$:
+
+= c3-06-019
++++ body
+We have three black balls, four red balls and five white balls (balls of the same colour are identical). In how many ways can they be put side by side in a row so that there is no colour whose balls all come one after another? (So, for example, we may have two or three red balls next to one another, but all four must not be consecutive.)
++++ hints
+$A_B$: the rows in which the black balls all come one after another; take them as one "big ball": $|A_B|=\frac{10!}{1!\,4!\,5!}$.
+
+= c3-06-020
++++ body
+Generalise this problem.
+
+= c3-06-021
++++ body
+Let $T_n$ be the number of permutations of the numbers $1$, $\ldots$, $n$ in which, for no $k=1,\ldots,n-1$, the number $k+1$ comes immediately after $k$. Prove that $T_n=D_n+D_{n-1}$.
++++ hints
+By the principle of inclusion and exclusion: if $j$ given pairs "$k$ and immediately $k+1$" are respected, the numbers are divided into $n-j$ blocks; so $T_n=\sum_j(-1)^j\binom{n-1}j(n-j)!$. Compare this with @thm-derange-explicit.
++++ prompt
+The value of $T_7$:
+
+= c3-06-022
++++ body
+Let $n$ and $m$ be natural numbers with $m<n$. Find the number of permutations $a_1\ldots a_n$ of the numbers $1$, $\ldots$, $n$ with $\{a_1,\ldots,a_m\}=\{1,\ldots,m\}$. Find also the number of permutations in which $a_i\neq i$ for all $i\leqslant m$.
++++ hints
+(2026 edition) The first part is simple: $m!\,(n-m)!$. In the earlier editions this exercise appeared with the hint "use the number of derangements", which belongs to the second part, and we have added that part: $\sum_{i=0}^m(-1)^i\binom mi(n-i)!$.
++++ prompt
+The answer to the second part for $n=6$ and $m=3$:
+
+= c3-06-023
++++ body
+We call a permutation $a_1\ldots a_{2n}$ of the numbers $1$, $\ldots$, $2n$ *good* if for at least one $i\in\{1,2,\ldots,2n-1\}$ we have $|a_i-a_{i+1}|=n$. Show that for every $n$ there are more good permutations than permutations that are not good. (International Mathematical Olympiad, 1989)
++++ hints
+Take the numbers $k$ and $k+n$ as a "couple". $A_k$: the permutations in which the $k$th couple are side by side. Show that $|\bigcup A_k|\geqslant\sum|A_k|-\sum|A_k\cap A_j|$ (Bonferroni's inequality) and that this number is greater than $\frac{(2n)!}2$.
+
+= c3-06-024
++++ body
+We put $6$ letters at random into $6$ addressed envelopes. In how many ways can it happen that *exactly* $2$ letters go into the right envelopes?
++++ hints
+Choose the two letters that are right **and** arrange the rest in a derangement.
+
+= c3-06-025
++++ title
+Arithmetic functions
+
+= c3-06-026
++++ body
+Let $T_n$ be the number of $n\times n$ matrices with entries $0$ and $1$ in which $1$ appears at least once in each row and each column. Prove that
+{{D1}}
++++ hints
+First satisfy only the condition on the rows: each row has $2^n-1$ cases. Then apply the principle of inclusion and exclusion with $A_j$: "column $j$ is all zero".
++++ prompt
+The value of $T_3$:
+
+= c3-06-027
++++ body
+Let $m$ and $n$ be natural numbers and $d=\gcd(m,n)$. Prove that $\varphi(mn)\varphi(d)=\varphi(m)\varphi(n)d$.
++++ hints
+Use @thm-phi: the prime factors of $mn$ are exactly the prime factors of $m$ or of $n$, and those that belong to both are just the prime factors of $d$.
+
+= c3-06-028
++++ body
+Prove that $\varphi(m)$ is even for every $m\geqslant3$.
++++ hints
+Pair off the numbers coprime to $m$: $k\leftrightarrow m-k$. Is it possible that $k=m-k$?
+
+= c3-06-029
++++ body
+Show that there is no number $m$ with $\varphi(m)=14$. Find all the solutions of the equation $\varphi(x)=12$.
++++ hints
+(2026 edition) In the earlier editions we had asked for "a necessary and sufficient condition for the equation $\varphi(x)=k$ to have a solution" to be stated and proved. No such simple condition is known, and in its place we have put the above question.
+---
+If $p$ is a prime number and $p|x$, then $(p-1)|\varphi(x)$. So if $\varphi(x)=14$, then $p-1\in\{1,2,7,14\}$, that is, $p\in\{2,3\}$ (since $8$ and $15$ are not prime). But $\varphi(2^a3^b)$ is not divisible by $7$. For $12$, the solutions are six numbers.
++++ prompt
+The number of solutions of $\varphi(x)=12$:
+
+= c3-06-030
++++ body
+Let the sequence $\{a_n\}$ be determined by the relation $\sum_{d|n}a_d=2^n$. Prove that $n|a_n$.
++++ hints
+By the Möbius inversion formula $a_n=\sum_{d|n}\mu(\frac nd)2^d$. In @exm-necklace we saw that this number is equal to $nM(n)$.
++++ prompt
+The value of $a_{12}$ (the number of aperiodic binary strings of 12 digits):
+
+= c3-06-031
++++ body
+How many natural numbers less than or equal to $1000$ are coprime to $1000$?
+
+= c3-06-032
++++ body
+Compute the value of $\Phi(N)=\sum_{k=1}^N\varphi(k)$ for $N=100$. Prove that $2\Phi(N)-1$ is the number of pairs $(a,b)$ with $1\leqslant a,b\leqslant N$ and $\gcd(a,b)=1$, and show by the Möbius inversion formula that this number is equal to $\sum_{d=1}^N\mu(d)\lfloor\frac Nd\rfloor^2$. Conclude that the probability that two random numbers are coprime tends to $\frac6{\pi^2}\approx0.608$. (For the last part you need Euler's result that $\sum_{d\geqslant1}\frac1{d^2}=\frac{\pi^2}6$.)
++++ prompt
+The value of $\Phi(100)$:
+
+= c3-06-033
++++ body
+By the argument of @exm-necklace, prove that the number of necklaces of $m$ beads with $k$ colours (up to rotation) is $\frac1m\sum_{d|m}\varphi(\frac md)k^d$.
++++ prompt
+The number of necklaces of 6 beads with 3 colours:
+
+= c3-06-034
++++ title
+Balls, boxes and bounds
+
+= c3-06-035
++++ body
+Let $k$, $n$ and $r$ be natural numbers. Prove that the number of solutions of the equation $x_1+\cdots+x_n=r$ in whole numbers in which the $x_i$ are at most $k$ is
+{{D1}}
+Prove also that the number of solutions in natural numbers with the same condition is $\sum_{i\geqslant0}(-1)^i\binom ni\binom{r-ki-1}{n-1}$. (The sums are over those $i$ for which the top of the binomial coefficient is nonnegative.) This is the answer to the very question we raised in Section 2.4 about the florist's shop and "at most three flowers".
++++ hints
+$A_j$: the solutions with $x_j\geqslant k+1$. With $y_j=x_j-(k+1)$, find the value of $|A_{j_1}\cap\cdots\cap A_{j_i}|$ from @thm-arith.
++++ prompt
+The number of ways of getting the sum $10$ by throwing three dice (the dice are distinct):
+
+= c3-06-036
++++ body
+The *Bell number* $B_n$ is the total number of partitions of a set with $n$ elements: $B_n=\sum_{k=0}^n{n\brace k}$. Prove that $B_{n+1}=\sum_{k=0}^n\binom nkB_k$.
++++ hints
+Consider the element $n+1$. How many other elements are in the same block with it?
++++ prompt
+The value of $B_6$:
+
+= c3-06-037
++++ body
+The *number of partitions* $p(r)$ of the natural number $r$ is the number of ways of writing $r$ as a sum of natural numbers in which the order does not matter; that is, $p(r)=\sum_{n=1}^r\Pi(r,n)$. Using @thm-partition-rec and dynamic programming (keeping the earlier values in a table), write an algorithm that computes $p(r)$. How does the running time of your algorithm grow in terms of $r$?
++++ hints
+Build an $(r+1)\times(r+1)$ table of the values $\Pi(i,j)$. To compute each cell you need to add up $O(r)$ earlier cells; by keeping the partial sums $\sum_{k\leqslant j}\Pi(i,k)$ you can bring this down to $O(1)$.
++++ prompt
+The value of $p(50)$:
+
+= c3-06-038
++++ title
+The Stirling numbers
+
+= c3-06-039
++++ body
+Prove that ${r\brace 3}=\frac12(3^{r-1}+1)-2^{r-1}$.
+
+= c3-06-040
++++ body
+Prove that ${r\brace r-2}=\binom r3+3\binom r4$.
++++ hints
+In a partition of $r$ elements into $r-2$ blocks we have either one block of three or two blocks of two.
+
+= c3-06-041
++++ body
+Prove that $\sum_{k=0}^{n-1}(-1)^k\binom{n-1}k(n-1-k)^n=(n-1)!\binom n2$.
++++ hints
+The left-hand side is the number of onto functions from a set with $n$ elements to an $(n-1)$-element set. Solve this problem by two methods: by using induction and by using a combinatorial argument.
+
+= c3-06-042
++++ body
+Prove that
+{{D1}}
+Can you give a similar identity for $n-3$?
+
+= c3-06-043
++++ body
+Prove that ${r\brack 2}=(r-1)!\left(1+\frac12+\cdots+\frac1{r-1}\right)$.
++++ hints
+Use @thm-stirling1-rec and induction, or: in a permutation with two cycles, how many elements does the cycle that contains $r$ have?
+
+= c3-06-044
++++ body
+Prove that ${r\brack r-2}=\frac1{24}r(r-1)(r-2)(3r-1)$.
+
+= c3-06-045
++++ body
+Prove that $\sum_{n=0}^r{r\brack n}=r!$.
++++ hints
+Put $x=1$ in @thm-rising. Or without any computation: how many cycles does each permutation have?
+
+= c3-06-046
++++ body
+Prove that
+{{D1}}
+and write out the identities that result for $r=4,5$.
++++ hints
+Write @thm-stir with $x=i$, and use @thm-hockey for $\sum_i i^{\underline n}=n!\sum_i\binom in$.
+
+= c3-06-047
++++ body
+Find the value of $\sum_{n=0}^r(-1)^n{r\brack n}$.
++++ hints
+Put $x=-1$ in @thm-rising.
+---
+For $r\geqslant2$ the answer is $0$ (and for $r=1$ it is $-1$).
+
+= c3-06-048
++++ body
+Prove that
+$$F(r)=\sum_{n=0}^r(-1)^n{r\brack n}f(n)\quad\text{for every } r$$
+if and only if
+$$f(r)=\sum_{n=0}^r(-1)^n{r\brace n}F(n)\quad\text{for every } r.$$
+(This result can be regarded as a kind of inversion formula.)
++++ hints
+You must show that the matrices $\bigl((-1)^n{r\brack n}\bigr)$ and $\bigl((-1)^n{r\brace n}\bigr)$ are inverses of each other. Combine @thm-rising and @thm-stir: $x^r=\sum_k{r\brace k}x^{\underline k}=\sum_k{r\brace k}\sum_j(-1)^{k-j}{k\brack j}x^j$.
+
+= c3-06-049
++++ body
+Let $p$ be a prime number. Prove that ${p\brace k}\equiv{p\brack k}\equiv0\pmod p$ for every $1<k<p$.
++++ hints
+For ${p\brace k}$: the group of rotations of $\{1,\ldots,p\}$ acts on the partitions. For ${p\brack k}$: compare @thm-rising with $x^{\overline p}\equiv x^p-x\pmod p$ (why is this congruence true?).
+
+= c3-06-050
++++ body
+Let $p$ be a prime number. Prove that ${p-1\brack k}\equiv1\pmod p$ for every $1\leqslant k\leqslant p-1$.
++++ hints
+(2026 edition) In the earlier editions the range of $k$ was written up to $p$; but ${p-1\brack p}=0$.
+---
+$x^{\overline{p-1}}=\frac{x^{\overline p}}{x+p-1}\equiv\frac{x^p-x}{x-1}=x+x^2+\cdots+x^{p-1}\pmod p$.
+
+= c3-06-051
++++ body
+Let $p$ be an odd prime number. Prove that ${2p-2\brace p}\equiv{2p-2\brack p}\equiv0\pmod p$. Prove also that if $p>3$, then ${p\brack 2}\equiv0\pmod{p^2}$.
++++ hints
+(2026 edition) We have added the condition that $p$ is odd: for $p=2$ both numbers are equal to $1$.
+---
+For the second part use the exercise on ${r\brack 2}$; the claim is equivalent to *Wolstenholme's theorem*: the numerator of the fraction $1+\frac12+\cdots+\frac1{p-1}$ is divisible by $p^2$.
+
+= c3-06-052
++++ body
+Let $r$ and $n$ be natural numbers and $X=\{1,\ldots,n\}$. Prove that
+{{D1}}
+and deduce @thm-stir from it.
++++ hints
+Consider the set of all functions from a set with $r$ elements to $X$, and call the range of such a function $A$. For the final conclusion: two polynomials in $x$ that are equal at all natural numbers are equal.
+
+= c3-06-053
++++ body
+Prove that
+{{D1}}
++++ hints
+Consider the element $r+1$. If the block that contains it has $r-k$ other elements, the $k$ remaining elements must be partitioned into $n-1$ blocks.

@@ -1,0 +1,42 @@
+# block-id | kind | reason        (one file for the whole book; add your lines under your own chapter)
+# chapter 1
+c1-00-003 | fields | the translator of the quatrain is named in `source` (the Persian quotes the original)
+c1-03-012 | math | errata-1: the algorithm is compared only for n >= 4
+c1-04-036 | math | the Persian gives the English gloss "n divides m" in brackets; it would only repeat the English
+c1-06-016 | math | errata-1: one formula for all n >= 1
+c1-06-026 | math | errata-1: 3(t) -> 3t
+c1-06-060 | math | errata-1: the Persian has a TAB in place of \t of \times
+
+# chapter 2 (2.0-2.3, agent A)
+c2-03-021 | math | errata-2a: the second sum must run to k, not r
+c2-03-068 | math | errata-2a: the second sum must run to k, not r
+c2-02-037 | math | the Persian gives the English gloss "m-nomial coefficient" in brackets; it would only repeat the English
+# chapter 2, sections 2.4 and 2.5
+c2-04-078 | math | errata-2b: four solutions, not three, correspond to 1+2+1; 1+2+0+1 was missing
+c2-05-009 | math | errata-2b: i-1, not i, so that the sum is n-1
+# chapter 3, sections 3.0 to 3.3
+c3-02-052 | math | the Persian gives the English gloss "phi-Euler function" in brackets; it would only repeat the English
+c3-03-043 | math | errata-3a: the inner sum runs over d, not d'
+# chapter 3, sections 3.4 to 3.6
+c3-06-019 | math | the set of the rows with the black balls together is A_B; the S of the Persian A_S stands for the Persian word for black
+# chapter 4, sections 4.0 to 4.3
+c4-00-010 | math | errata-4a: a_{r-1,n-1} is in neither of the two lists, yet the example uses it
+c4-02-014 | math | "permutation of r-1 numbers": the brackets of (r-1) only carried a Persian suffix; and \genfrac for \atopwithdelims (check_4a.py)
+c4-03-007 | math | errata-4a: the three cases need r >= 4, and the case r = 3 is checked separately
+c4-02-012 | math | \atopwithdelims\langle\rangle does not render in MathJax; \genfrac does. Equal otherwise: check_4a.py
+c4-02-013 | math | \atopwithdelims\langle\rangle does not render in MathJax; \genfrac does. Equal otherwise: check_4a.py
+c4-02-016 | math | \atopwithdelims\langle\rangle does not render in MathJax; \genfrac does. Equal otherwise: check_4a.py
+c4-02-017 | math | \atopwithdelims\langle\rangle does not render in MathJax; \genfrac does. Equal otherwise: check_4a.py
+c4-02-021 | math | \atopwithdelims\langle\rangle does not render in MathJax; \genfrac does. Equal otherwise: check_4a.py
+c4-02-023 | math | \atopwithdelims\langle\rangle does not render in MathJax; \genfrac does. Equal otherwise: check_4a.py
+c4-02-025 | math | \atopwithdelims\langle\rangle does not render in MathJax; \genfrac does. Equal otherwise: check_4a.py
+c4-02-060 | math | \atopwithdelims\langle\rangle does not render in MathJax; \genfrac does. Equal otherwise: check_4a.py
+c4-02-063 | math | \atopwithdelims\langle\rangle does not render in MathJax; \genfrac does. Equal otherwise: check_4a.py
+c4-02-065 | math | \atopwithdelims\langle\rangle does not render in MathJax; \genfrac does. Equal otherwise: check_4a.py
+c4-02-066 | math | \atopwithdelims\langle\rangle does not render in MathJax; \genfrac does. Equal otherwise: check_4a.py
+# chapter 4, sections 4.4 to 4.6
+c4-05-018 | math | errata-4b: 2^n/n!, not 2^n n!; only then is it the product of a sequence with itself
+c4-05-043 | math | errata-4b: the case m+n < r is set aside first, since the expansion is used for a >= 0
+c4-04-035 | math | errata-4b: Theorem homog needs c_m = (r-s)s to be nonzero; the case of zero is set aside first
+c4-06-028 | math | \genfrac in place of \atopwithdelims\langle\rangle, which MathJax cannot read (as in 4.2)
+c4-06-029 | math | \genfrac in place of \atopwithdelims\langle\rangle, which MathJax cannot read (as in 4.2)

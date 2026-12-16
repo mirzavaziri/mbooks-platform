@@ -1,0 +1,46 @@
+<div class="lab" id="lab-c1-04-025">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>تتریس کوچک</h3></div>
+<style>
+#lab-c1-04-025 [hidden]{display:none!important}
+#lab-c1-04-025 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-c1-04-025 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-c1-04-025 button:disabled{opacity:.45;cursor:default}
+#lab-c1-04-025 input,#lab-c1-04-025 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-c1-04-025 input.num{width:4.5em;direction:ltr}
+#lab-c1-04-025 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-c1-04-025 svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-c1-04-025 .out{margin:.4rem 0}
+#lab-c1-04-025 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+</style>
+<p>\(n\) را انتخاب کنید تا همهٔ روش‌های ساختن مستطیل \(2\times n\) رسم شوند و تعداد آنها با فرمول \(\frac{2^{n+1}+(-1)^n}3\) مقایسه شود.</p>
+<div data-lab-body>
+<div class="row"><label><i>n</i>: <input type="text" inputmode="numeric" autocomplete="off" class="num" value="۴" data-k="n"></label></div>
+<div class="out" data-k="msg" aria-live="polite"></div>
+<div data-k="all" style="display:flex;flex-wrap:wrap;gap:.6rem;max-height:24rem;overflow:auto"></div>
+<script>
+(function(){
+var root=document.getElementById("lab-c1-04-025"); if(!root) return;
+var $=function(k){return root.querySelector("[data-k=\""+k+"\"]");};
+var FAD="۰۱۲۳۴۵۶۷۸۹";
+function fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}
+function lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,"-");}
+function ltr(s){return "\u2066"+s+"\u2069";}
+function dec(x){return x.toFixed(4).replace(".","٫");}
+var num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt(lat($(k).value),10)||a)); $(k).value=fa(v); return v;};
+function til(n){if(!n)return [[]];var A=til(n-1).map(function(t){return t.concat("|");});if(n>1)til(n-2).forEach(function(t){A.push(t.concat("="),t.concat("#"));});return A;}
+function pic(t,n){var u=16,x=1,s="",r=function(x,y,w,h,c){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" stroke="#fff" stroke-width="1.5"/>';};
+ t.forEach(function(p){if(p==="|"){r(x,1,u,2*u,"#2f6f5e");x+=u;}else if(p==="="){r(x,1,2*u,u,"#c0792b");r(x,1+u,2*u,u,"#c0792b");x+=2*u;}else{r(x,1,2*u,2*u,"#5a7391");x+=2*u;}});
+ return '<svg viewBox="0 0 '+(n*u+2)+' '+(2*u+2)+'" style="width:'+(n*u+2)+'px;margin:0" aria-hidden="true">'+s+'</svg>';}
+function draw(){var n=num("n",1,8),A=til(n);$("msg").innerHTML="همهٔ روش‌ها رسم شده‌اند و تعداد آنها <bdi dir='ltr'><i>T</i><sub>"+n+"</sub> = "+A.length+"</bdi> است. از فرمول هم <bdi dir='ltr'>(2<sup>"+(n+1)+"</sup>"+(n%2?" \u2212 1":" + 1")+") / 3 = "+((Math.pow(2,n+1)+(n%2?-1:1))/3)+"</bdi> به دست می‌آید.";$("all").innerHTML=A.map(function(t){return pic(t,n);}).join("");}
+$("n").onchange=draw;$("n").oninput=function(){if($("n").value)draw();};draw();
+})();
+</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-c1-04-025 [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>

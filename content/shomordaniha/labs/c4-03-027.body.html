@@ -1,0 +1,61 @@
+<div class="row"><label><i>n</i>: <select data-k="n"><option value="1">۱</option><option value="2">۲</option><option value="3">۳</option><option selected value="4">۴</option><option value="5">۵</option><option value="6">۶</option></select></label>
+<button type="button" data-k="prev">قبلی</button><button type="button" data-k="next">بعدی</button><button type="button" data-k="rand">تصادفی</button></div>
+<div class="out" data-k="msg" aria-live="polite"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.6rem">
+<div class="card"><div class="cap">دنبالهٔ جور و مسیر آن. رقم <b>۱</b> یک قدم به راست و رقم <b>۰</b> یک قدم به بالا است.</div><div class="big" data-k="word"></div><svg data-k="path" viewBox="0 0 200 170" role="img" aria-label="مسیر زیر قطر"></svg></div>
+<div class="card"><div class="cap" data-k="pcap"></div><div class="big" data-k="paren"></div></div>
+<div class="card"><div class="cap" data-k="tcap"></div><svg data-k="poly" viewBox="0 0 200 200" role="img" aria-label="مثلث‌بندی"></svg></div>
+<div class="card"><div class="cap">قطار و تونل. علامت ↓ ورود واگن به تونل و علامت ↑ خروج آن است.</div><div class="big" data-k="moves"></div><div class="cap" style="margin-top:.5rem">ترتیب واگن‌ها در خروجی، از چپ به راست:</div><div class="big" data-k="outp"></div></div>
+</div>
+<style>
+#LAB_ID .card{border:1px solid var(--rule,#ccc);border-radius:4px;padding:.5rem .6rem;min-width:0}
+#LAB_ID .cap{font-size:.85rem;line-height:1.4}
+#LAB_ID .big{direction:ltr;text-align:center;padding:.4rem 0;line-height:1.7;overflow-wrap:anywhere}
+#LAB_ID .big span{display:inline-block}
+#LAB_ID .first{color:#b0651a;font-weight:700}
+#LAB_ID .card svg[data-k]{max-width:230px;margin:.2rem auto}
+</style>
+<script>
+(function(){
+var root=document.getElementById("LAB_ID"); if(!root) return;
+var $=function(k){return root.querySelector("[data-k=\""+k+"\"]");};
+var FAD="۰۱۲۳۴۵۶۷۸۹";
+function fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}
+function lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,"-");}
+function ltr(s){return "\u2066"+s+"\u2069";}
+function dec(x){return x.toFixed(4).replace(".","٫");}
+var A="#c0792b",G="#2f6f5e",W=[],at=0;
+function words(n){var o=[];(function go(w,a,b){if(b===n){o.push(w);return;}if(a<n)go(w+"1",a+1,b);if(b<a)go(w+"0",a,b+1);})("",0,0);return o;}
+function ret(w){var h=0,i;for(i=0;;i++){h+=w[i]==="1"?1:-1;if(!h)return i;}}               /* place of the first return */
+function tree(w){if(!w)return null;var i=ret(w);return {L:tree(w.slice(1,i)),R:tree(w.slice(i+1))};}
+function size(t){return t?size(t.L)+size(t.R):1;}
+function a(i){return "a<sub>"+i+"</sub>";}
+function par(t,i,top){if(!t)return a(i);var s=par(t.L,i)+"·"+par(t.R,i+size(t.L));return top?s:"("+s+")";}
+function tris(t,i,o){if(!t)return o;var k=i+size(t.L),j=k+size(t.R);o.push([i,k,j]);tris(t.L,i,o);tris(t.R,k,o);return o;}   /* vertices; the sides i, ..., j-1 lie above i-j */
+function line(p,q,c,w){return '<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" style="stroke:'+c+';stroke-width:'+w+';stroke-linecap:round"/>';}
+function text(p,s,z,c){return '<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+z*.35).toFixed(1)+'" text-anchor="middle" font-size="'+z+'"'+(c?' style="fill:'+c+'"':'')+'>'+s+'</text>';}
+function draw(){var n=+$("n").value,w=W[at],f=ret(w),t=tree(w),i,s,d=150/n,x=25,y=160,m=n+2,P=[],v;
+ $("msg").textContent="این شیء شمارهٔ "+(at+1)+" از "+W.length+" شیء است، زیرا عدد کاتالان برای "+ltr("n = "+n)+" برابر "+W.length+" است. بخش نارنجی در هر چهار جامه یک چیز است: بخشی که به اولین بازگشت می‌رسد.";
+ $("word").innerHTML='<span class="first">'+w.slice(0,f+1)+"</span><span>"+w.slice(f+1)+"</span>";
+ s="";for(i=0;i<=n;i++)s+=line([25+i*d,160],[25+i*d,10],"var(--rule,#ccc)",.7)+line([25,160-i*d],[175,160-i*d],"var(--rule,#ccc)",.7);
+ s+='<line x1="25" y1="160" x2="175" y2="10" style="stroke:var(--ink,#222);stroke-width:1;stroke-dasharray:4 4"/>';
+ for(i=0;i<w.length;i++){var q=w[i]==="1"?[x+d,y]:[x,y-d];s+=line([x,y],q,i<=f?A:G,4);x=q[0];y=q[1];}$("path").innerHTML=s;
+ var k=size(t.L);$("pcap").textContent="پرانتزگذاری حاصلضرب "+(n+1)+" عامل. آخرین ضرب (×) بین دو رنگ ایستاده است.";
+ $("paren").innerHTML='<span class="first">'+par(t.L,1)+"</span> × <span>"+par(t.R,k+1)+"</span>";
+ for(v=0;v<m;v++){var g=Math.PI/2+Math.PI/m+2*Math.PI*v/m;P.push([Math.cos(g),Math.sin(g)]);}
+ var pt=function(v,r){return [100+r*P[v-1][0],100+r*P[v-1][1]];},T=tris(t,1,[]);
+ $("tcap").textContent=(m===3?"در این حالت فقط یک مثلث داریم و قطری رسم نمی‌شود.":"مثلث‌بندی یک چندضلعی با "+m+" ضلع.")+" ضلع پایینی همان کل حاصلضرب است و مثلث روی آن آخرین ضرب را نشان می‌دهد.";
+ s='<polygon data-root="'+T[0].join(" ")+'" points="'+T[0].map(function(v){return pt(v,72).map(function(c){return c.toFixed(1);}).join(",");}).join(" ")+'" style="fill:#c0792b44"/>';
+ T.forEach(function(r){[[r[0],r[1]],[r[1],r[2]]].forEach(function(e){if(e[1]-e[0]>1)s+='<g data-d="'+e.join("-")+'">'+line(pt(e[0],72),pt(e[1],72),e[1]<=k+1?A:G,2)+"</g>";});});
+ for(v=1;v<m;v++){s+=line(pt(v,72),pt(v+1,72),v<=k?A:G,3);var p=pt(v,72),u=pt(v+1,72),mx=(p[0]+u[0])/2-100,my=(p[1]+u[1])/2-100,l=Math.sqrt(mx*mx+my*my);
+  s+=text([100+mx*(l+11)/l,100+my*(l+11)/l],'a<tspan dy="3" font-size="8">'+v+'</tspan>',11);}
+ s+=line(pt(m,72),pt(1,72),"var(--ink,#222)",3);for(v=1;v<=m;v++)s+=text(pt(v,86),v,10,"#8a8378");$("poly").innerHTML=s;
+ var st=[],nx=n,o=[],mv=[],c;for(i=0;i<w.length;i++){if(w[i]==="1"){c=nx--;st.push(c);}else{c=st.pop();o.unshift([c,i<=f]);}mv.push("<span"+(i<=f?' class="first"':"")+">"+c+(w[i]==="1"?"↓":"↑")+"</span>");}
+ $("moves").innerHTML=mv.join(" ");$("outp").innerHTML=o.map(function(q){return "<span"+(q[1]?' class="first"':"")+">"+q[0]+"</span>";}).join(", ");}
+function step(d){at=(at+d+W.length)%W.length;draw();}
+function setup(){W=words(+$("n").value);at=0;draw();}
+$("n").onchange=setup;$("prev").onclick=function(){step(-1);};$("next").onclick=function(){step(1);};
+$("rand").onclick=function(){if(W.length>1)step(1+Math.floor(Math.random()*(W.length-1)));};
+setup();
+})();
+</script>

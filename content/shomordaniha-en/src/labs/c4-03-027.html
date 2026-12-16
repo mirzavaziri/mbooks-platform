@@ -1,0 +1,73 @@
+<div class="lab" id="lab-c4-03-027">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>Catalan in Four Guises</h3></div>
+<style>
+#lab-c4-03-027 [hidden]{display:none!important}
+#lab-c4-03-027 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-c4-03-027 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-c4-03-027 button:disabled{opacity:.45;cursor:default}
+#lab-c4-03-027 input,#lab-c4-03-027 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-c4-03-027 input[type=number]{width:4.5em}
+#lab-c4-03-027 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation}
+#lab-c4-03-027 svg[data-k] text{font-family:sans-serif;fill:var(--ink)}
+#lab-c4-03-027 .out,#lab-c4-03-027 input{font-variant-numeric:lining-nums tabular-nums}
+#lab-c4-03-027 .out{margin:.4rem 0}
+#lab-c4-03-027 .mono{font-family:ui-monospace,monospace;font-size:.85rem;max-height:15rem;overflow:auto;line-height:1.6}
+</style>
+<p>Choose \(n\) and, with the buttons for the previous and the next one (or "Random"), see one of the \(C_n\) objects. Each object is shown at the same time as a matched sequence of \(1\)s and \(0\)s (the path below the diagonal), a bracketing of a product of \(n+1\) factors, a triangulation of an \((n+2)\)-gon, and a sequence of movements of the wagons in the tunnel together with its output permutation.</p>
+<div class="row"><label><i>n</i>: <select data-k="n"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+<button type="button" data-k="prev">Previous</button><button type="button" data-k="next">Next</button><button type="button" data-k="rand">Random</button></div>
+<div class="out" data-k="msg" aria-live="polite"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.6rem">
+<div class="card"><div class="cap">The matched sequence and its path: <b>1</b> is a step to the right, <b>0</b> a step up</div><div class="big" data-k="word"></div><svg data-k="path" viewBox="0 0 200 170" role="img" aria-label="The path below the diagonal"></svg></div>
+<div class="card"><div class="cap" data-k="pcap"></div><div class="big" data-k="paren"></div></div>
+<div class="card"><div class="cap" data-k="tcap"></div><svg data-k="poly" viewBox="0 0 200 200" role="img" aria-label="The triangulation"></svg></div>
+<div class="card"><div class="cap">The train and the tunnel: ↓ a wagon goes in, ↑ a wagon comes out</div><div class="big" data-k="moves"></div><div class="cap" style="margin-top:.5rem">The output, from left to right:</div><div class="big" data-k="outp"></div></div>
+</div>
+<style>
+#lab-c4-03-027 .card{border:1px solid var(--rule,#ccc);border-radius:4px;padding:.5rem .6rem;min-width:0}
+#lab-c4-03-027 .cap{font-variant-numeric:lining-nums;font-size:.85rem;line-height:1.4}
+#lab-c4-03-027 .big{font-family:ui-monospace,monospace;text-align:center;padding:.4rem 0;line-height:1.7;overflow-wrap:anywhere}
+#lab-c4-03-027 .big span{display:inline-block}
+#lab-c4-03-027 .first{color:#b0651a;font-weight:700}
+#lab-c4-03-027 .card svg[data-k]{max-width:230px;margin:.2rem auto}
+</style>
+<script>
+(function(){
+var root=document.getElementById("lab-c4-03-027"); if(!root) return;
+var $=function(k){return root.querySelector("[data-k=\""+k+"\"]");};
+var A="#c0792b",G="#2f6f5e",W=[],at=0;
+function words(n){var o=[];(function go(w,a,b){if(b===n){o.push(w);return;}if(a<n)go(w+"1",a+1,b);if(b<a)go(w+"0",a,b+1);})("",0,0);return o;}
+function ret(w){var h=0,i;for(i=0;;i++){h+=w[i]==="1"?1:-1;if(!h)return i;}}               /* place of the first return */
+function tree(w){if(!w)return null;var i=ret(w);return {L:tree(w.slice(1,i)),R:tree(w.slice(i+1))};}
+function size(t){return t?size(t.L)+size(t.R):1;}
+function a(i){return "a<sub>"+i+"</sub>";}
+function par(t,i,top){if(!t)return a(i);var s=par(t.L,i)+"·"+par(t.R,i+size(t.L));return top?s:"("+s+")";}
+function tris(t,i,o){if(!t)return o;var k=i+size(t.L),j=k+size(t.R);o.push([i,k,j]);tris(t.L,i,o);tris(t.R,k,o);return o;}   /* vertices; the sides i, ..., j-1 lie above i-j */
+function line(p,q,c,w){return '<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" style="stroke:'+c+';stroke-width:'+w+';stroke-linecap:round"/>';}
+function text(p,s,z,c){return '<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+z*.35).toFixed(1)+'" text-anchor="middle" font-size="'+z+'"'+(c?' style="fill:'+c+'"':'')+'>'+s+'</text>';}
+function draw(){var n=+$("n").value,w=W[at],f=ret(w),t=tree(w),i,s,d=150/n,x=25,y=160,m=n+2,P=[],v;
+ $("msg").textContent="Object "+(at+1)+" of "+W.length+" (for n = "+n+" the Catalan number is "+W.length+"). The orange part is, in every guise, the part up to the first return.";
+ $("word").innerHTML='<span class="first">'+w.slice(0,f+1)+"</span><span>"+w.slice(f+1)+"</span>";
+ s="";for(i=0;i<=n;i++)s+=line([25+i*d,160],[25+i*d,10],"var(--rule,#ccc)",.7)+line([25,160-i*d],[175,160-i*d],"var(--rule,#ccc)",.7);
+ s+='<line x1="25" y1="160" x2="175" y2="10" style="stroke:var(--ink,#222);stroke-width:1;stroke-dasharray:4 4"/>';
+ for(i=0;i<w.length;i++){var q=w[i]==="1"?[x+d,y]:[x,y-d];s+=line([x,y],q,i<=f?A:G,4);x=q[0];y=q[1];}$("path").innerHTML=s;
+ var k=size(t.L);$("pcap").textContent="The bracketing of a product of "+(n+1)+" factors; the last multiplication (×) stands between the two colours";
+ $("paren").innerHTML='<span class="first">'+par(t.L,1)+"</span> × <span>"+par(t.R,k+1)+"</span>";
+ for(v=0;v<m;v++){var g=Math.PI/2+Math.PI/m+2*Math.PI*v/m;P.push([Math.cos(g),Math.sin(g)]);}
+ var pt=function(v,r){return [100+r*P[v-1][0],100+r*P[v-1][1]];},T=tris(t,1,[]);
+ $("tcap").textContent="The triangulation of "+(m===3?"a triangle (nothing to draw)":"a polygon with "+m+" sides")+"; the bottom side is the whole product, and the triangle on it is the last multiplication";
+ s='<polygon data-root="'+T[0].join(" ")+'" points="'+T[0].map(function(v){return pt(v,72).map(function(c){return c.toFixed(1);}).join(",");}).join(" ")+'" style="fill:#c0792b44"/>';
+ T.forEach(function(r){[[r[0],r[1]],[r[1],r[2]]].forEach(function(e){if(e[1]-e[0]>1)s+='<g data-d="'+e.join("-")+'">'+line(pt(e[0],72),pt(e[1],72),e[1]<=k+1?A:G,2)+"</g>";});});
+ for(v=1;v<m;v++){s+=line(pt(v,72),pt(v+1,72),v<=k?A:G,3);var p=pt(v,72),u=pt(v+1,72),mx=(p[0]+u[0])/2-100,my=(p[1]+u[1])/2-100,l=Math.sqrt(mx*mx+my*my);
+  s+=text([100+mx*(l+11)/l,100+my*(l+11)/l],'a<tspan dy="3" font-size="8">'+v+'</tspan>',11);}
+ s+=line(pt(m,72),pt(1,72),"var(--ink,#222)",3);for(v=1;v<=m;v++)s+=text(pt(v,86),v,10,"#8a8378");$("poly").innerHTML=s;
+ var st=[],nx=n,o=[],mv=[],c;for(i=0;i<w.length;i++){if(w[i]==="1"){c=nx--;st.push(c);}else{c=st.pop();o.unshift([c,i<=f]);}mv.push("<span"+(i<=f?' class="first"':"")+">"+c+(w[i]==="1"?"↓":"↑")+"</span>");}
+ $("moves").innerHTML=mv.join(" ");$("outp").innerHTML=o.map(function(q){return "<span"+(q[1]?' class="first"':"")+">"+q[0]+"</span>";}).join(", ");}
+function step(d){at=(at+d+W.length)%W.length;draw();}
+function setup(){W=words(+$("n").value);at=0;draw();}
+$("n").onchange=setup;$("prev").onclick=function(){step(-1);};$("next").onclick=function(){step(1);};
+$("rand").onclick=function(){if(W.length>1)step(1+Math.floor(Math.random()*(W.length-1)));};
+setup();
+})();
+</script>
+</div>

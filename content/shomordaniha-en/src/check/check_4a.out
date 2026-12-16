@@ -1,0 +1,51 @@
+ok   Hanoi 1 3 7 15 = 2^n-1, and every c 2^n - 1 satisfies the relation
+ok   Stirling recurrences (c4-00-010, c4-02-000)
+ok   C(r,n) and P(r,n) recurrences
+ok   D_1..D_8 as printed
+ok   D_n and n! satisfy one relation; explicit D_n
+ok   Pi(r,n) = Pi(r-1,n-1) + Pi(r-n,n), r <= 30
+ok   the false relation: 2 against 1 + 2
+ok   at least k balls in a box
+ok   B_0..B_8 as printed
+ok   B_{r+1} = sum C(r,n) B_n, and = sum of Stirling numbers
+ok   1 7 6 1; B_4 = 15; 52 symbols
+ok   the 5 partitions of {1,2,3}
+ok   equivalence relations counted directly
+ok   two places: at most n^(r-1), and the check digit reaches it
+ok   no 00: lists for r = 1..4 and 5, 2 3 5 8 13, recurrence
+ok   no 0 after a 2: lists for r = 1..3; 20+20+8 = 48; both formulas
+ok   digits 0..n: n^r + r n^(r-1)
+ok   after the last 2: lists for r = 1..3
+ok   3a+1, a+3^(r-1), (3^r-1)/2; the cases by the rightmost digit
+ok   the two columns: 13 wanted right, 13 unwanted left, 0 and 2 changed
+ok   last digit other than 1 decides
+ok   Lah: formula, recurrence, and the aside c4-02-005
+ok   five boxes: none for even r; cosh^2 sinh^3 for odd r
+ok   the 24 permutations with their signs; 1 11 11 1
+ok   Eulerian recurrence, symmetry, sum r!
+ok   the printed triangle
+ok   Euler: the numerator polynomials
+ok   16 + 16 alternating permutations of five numbers
+ok   the reflection of an increasing one is decreasing only for even r
+ok   A = A'; recurrence for r >= 1, false for r = 0
+ok   A_1..A_10 as printed
+ok   sec x + tan x
+ok   submultisets
+ok   multiplicities of the two examples
+ok   permutations of a multiset; (2r)!/2^r
+ok   round a circle
+ok   the 15 good permutations; 90 altogether; the three for r = 2
+ok   1*3*5...
+ok   second order: 1 8 6 (332211 alone has no ascent), 1 22 58 24, zero at n = r, recurrence
+ok   brackets built, formula, recurrence
+ok   C_0..C_11 as printed
+ok   triangulations: C_{r-2}; 14 for the hexagon with 3 diagonals
+ok   the three cases of the proof, one by one, for r >= 4
+ok   the three-term form fails for r = 3, the sum form holds
+ok   the 14 outputs; 2,4,1,3 impossible; 4,1,3,2 and 4,3,1,2 possible
+ok   outputs: C_r; n wagons right of the greatest are the n next ones, S_n S_(r-n) ways
+ok   the five sequences and the places of the first return
+ok   C_r sequences, W_n W_(r-n) by the first return
+ok   De Morgan: born 1806, 43 in 1849 = 43^2
+ok   12 blocks with Eulerian symbols: formulas equal to the Persian
+ALL GOOD

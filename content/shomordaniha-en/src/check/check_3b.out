@@ -1,0 +1,62 @@
+ok   the eight questions, built, for all r <= 7, n <= 4
+ok   the table for r = 8, n = 4
+ok   S(r,n) = onto/n!
+ok   the partitions of 8 into 4 and of 10 into 3
+ok   recurrence of Pi
+ok   the lines of Pi(10,3)
+ok   1 to n boxes: 2^(r-1) for n = r
+ok   Stirling's formula for 10!: less than 1 %
+ok   the 11 printed cases are the permutations with two cycles
+ok   both triangles as printed
+ok   the two recurrences
+ok   P(r,n) = nP(r-1,n-1)+P(r-1,n), and Pascal
+ok   special values
+ok   the twelve factorial powers as printed
+ok   (-x) falling and rising
+ok   rising and falling powers by the first kind
+ok   coloured cycles: n+i-1 choices
+ok   powers by falling powers as printed
+ok   powers by the second kind; x^k(x-k)
+ok   exactly m sets
+ok   c3-06-004: 1484
+ok   c3-06-005: 617 of 924
+ok   c3-06-007: 228571
+ok   c3-06-008: 1806
+ok   c3-06-009: 74460
+ok   D(n,r,k)
+ok   D(5,3,.) = 32 21 6 1, sum 60
+ok   c3-06-012, first
+ok   c3-06-012, second []
+ok   c3-06-013
+ok   c3-06-013, last; the old form gave 4 for 2
+ok   c3-06-014: 25
+ok   couples in a queue: 240, 15744; round a table: 1920
+ok   the two formulas
+ok   c3-06-018: 81
+ok   c3-06-019: 25762 of 27720
+ok   c3-06-021: 2119
+ok   c3-06-022: 426
+ok   c3-06-023 (and its bound for n <= 30)
+ok   c3-06-024: 135
+ok   c3-06-026: 265
+ok   c3-06-027, 028
+ok   c3-06-029: no 14; 13 21 26 28 36 42 for 12
+ok   c3-06-030: 4020
+ok   c3-06-031, 032: 400, 3044
+ok   c3-06-033: 130
+ok   c3-06-035
+ok   c3-06-036: 203
+ok   c3-06-037: 204226
+ok   the recurrences reproduce the counted numbers
+ok   c3-06-039, 040, 043, 044
+ok   c3-06-041, 042
+ok   c3-06-045, 047
+ok   c3-06-046
+ok   c3-06-048: inverse matrices
+ok   c3-06-049, 050
+ok   c3-06-051
+ok   c3-06-052
+ok   c3-06-053
+ok   the 24 stored answers
+
+ALL RIGHT

@@ -1,0 +1,414 @@
+## c1-03 | The First Few Pupils in the Queue Refuse the Exam!
+
+= c1-03-000
++++ body
+The first $m-1$ dominoes are stuck so firmly in their places that no knock can move them. There is no way out: we have to knock the $m$th domino.
+
+= c1-03-001
++++ text
+It sometimes happens in inductive proofs that the induction step can be taken but the base case cannot be proved. This is like the situation where every pupil promises to take the exam if the person before him takes it, but however hard we try, we cannot persuade the first person to take the exam.
+
+= c1-03-002
++++ text
+In such a situation we can give up on the first person and persuade the second person to take the exam. The second person may also refuse, and we may have to turn to the third. In any case, if the persons numbered $1$, $2$, $\ldots$, $m-1$ refuse and the $m$th person agrees to take the exam, then from the $m$th person onwards they are all obliged (according to the promise they have given) to take the exam.
+
+= c1-03-003
++++ text
+So we are faced with a new form of induction.
+
+= c1-03-004
++++ title
+The principle of mathematical induction starting from $m$
++++ body
+Let $P(n)$ be a statement about the natural number $n$. If we can prove that for every $n\geqslant m$ the truth of $P(n)$ implies the truth of $P(n+1)$, and if moreover we can prove that $P(m)$ is true, then the statement $P(n)$ is true for every natural number $n$ with $n\geqslant m$.
+
+= c1-03-005
++++ text
+In mathematical language one may say that
+{{D1}}
+implies the truth of $P(n)$ for every $n$ with $n\geqslant m$.
+
+= c1-03-006
++++ text
+See the following very simple example.
+
+= c1-03-007
++++ body
+Prove that for every $n\geqslant5$ we have $2^n>n^2$.
++++ sol
+Suppose that $2^n>n^2$ (induction hypothesis). Then, if $n\geqslant5$,
+{{D1}}
+(the last inequality is equivalent to $n^2\geqslant2n+1$, which is true for $n\geqslant3$). But we see that the base case runs into trouble for $n=2,3,4$: $2^2=2^2$, $2^3<3^2$ and $2^4=4^2$. Since the claim is true for $n=5$ ($32>25$), we conclude that the claim is true for every $n\geqslant5$.
+
+= c1-03-008
++++ text
+But if the claim of the problem is not specified, the problem becomes a little harder, because we ourselves have to investigate and find the desired $m$. See the following example.
+
+= c1-03-009
++++ title
+The gossip problem
++++ body
+$n$ people called $1$, $2$, $\ldots$, $n$ are in their own homes. Each of them knows a piece of news of which the others know nothing. Everyone has a telephone at home and can pass on his news to any of the other people. When two people $i$ and $j$ talk to each other on the telephone, $i$ tells $j$ all the news he has, and $j$ also tells $i$ all the news he knows. Give an algorithm by which these people can tell one another all the news.
++++ sol
+Let us first examine the case $n=3$ (it is not clear whether $m=3$ is really a good start for the induction). In this case $1$ and $2$ exchange their news. Then $1$ calls $3$, tells $3$ his own news and that of $2$ (which he now knows), and gets the news of $3$ in return. Now if $1$ and $2$ call each other again, $2$ can get the news of $3$ from $1$. So with three calls the news is spread among all of them.
+
+What should we do for $4$ people? With a little thought one can see that if $1$ calls $2$, then $3$ calls $4$, after that $1$ calls $3$, and finally $2$ calls $4$, all the news is spread.
+
+But can we see an induction step in this (from $3$ people to $4$)? There does not seem to be any connection between the two methods given for $3$ people and for $4$ people.
+
+Now let us see, in general, what new calls have to be considered when one person joins a company of $n$ people. Suppose that the way of calling for $n$ people is known (induction hypothesis) and that one person, numbered $n+1$, joins this company.
+
+First, person $n+1$ calls person $1$ and gives him his news. Then the people $1$ to $n$ call one another in the way they know by the induction hypothesis, and the news is spread. We note that in this way the news of $n+1$ will also be spread among the people $1$ to $n$. Now $1$ calls $n+1$ and gives him all the news of the other $n$ people. Thus, with two extra calls, everybody comes to know all the news (induction claim).
+
+But why did we not need two extra calls to get from the case $n=3$ to the case $n=4$?
+
+So we may say that for every $n\geqslant 4$ we can get from the $n$th stage to the $(n+1)$th with two extra calls. Now we claim that for every $n\geqslant4$ the job can be done with $2n-4$ calls. We prove this claim by induction.
+
+Suppose that $2n-4$ calls are enough at the $n$th stage. By what has been said, at the $(n+1)$th stage we need two more calls, and so the news is spread with {{D1}} calls (induction claim). Hence the induction step has been taken, and since for $n=4$ the number of calls is $4=2n-4$ (base case), the claim holds.
++++ voice
+When the start of the induction has to be searched for
+
+= c1-03-010
++++ body
+Can you prove that $2n-4$ is the least number of calls needed? You have already seen an example of this in the proof that $2^n-1$ is the minimum in the problem of the Tower of Hanoi. (A warning: this one is much harder! See below.)
+
+= c1-03-011
++++ body
+This problem became famous in the 1970s as the *gossip problem* or the *telephone problem*. That $2n-4$ calls really are the least possible number for $n\geqslant4$ was proved independently by several groups in 1971 and 1972; among them Tijdeman, and Baker and Shostak.
+
+= c1-03-012
++++ text
+For small $n$ a computer can find the least number of calls by searching through all the states. The following program, besides building the list of calls of the inductive algorithm and checking it, finds this least number for $n\leqslant6$: $1,3,4,6,8$ for $n=2,\ldots,6$. So, at least for these $n\geqslant4$, one cannot do better than our algorithm.
+
+= c1-03-013
++++ code
+%% «# تماس‌های الگوریتم استقرایی» => # the calls of the inductive algorithm
+%% «# تعداد افراد را عوض کنید» => # change the number of people (at least 4)
+%% «# جست‌وجوی سطح‌اول روی همهٔ حالت‌های دانستن» => # breadth-first search over all the states of knowledge
+
+= c1-03-014
++++ text
+As we saw, the difficulty of the problem was that the pattern in the induction step is right from $4$ people onwards, and if we busy ourselves with solving the first three problems we may fail to see this pattern. The next problem is difficult in two respects: first, the claim is not specified, and second, two natural variables appear in the problem, and at first sight one cannot decide on which of the variables induction may be useful.
+
+= c1-03-015
++++ body
+As a harder example, try to find the first $m$ for which $m!$ lies between $(\frac{m}3)^m$ and $(\frac{m}2)^m$. Then try to prove, with an inductive argument, that for every $n\geqslant m$ too, $n!$ lies between $(\frac{n}3)^n$ and $(\frac{n}2)^n$.
+
+= c1-03-016
++++ title
+The chocolates and the bowls
++++ body
+We have $m$ bowls, in each of which we have put some chocolates. The total number of chocolates is $n$. Some of the bowls may be empty, and the numbers of chocolates in the bowls are not necessarily equal. We want to play a game with these chocolates. The game is that at each step we may take one chocolate from each of two different bowls and put these two chocolates into some **other** bowl. Can all the chocolates be gathered into one bowl?
++++ sol
+Let us examine a simple example as a sample. Suppose that we have $m=8$ bowls and have put $n=22$ chocolates in them as follows.
+{{D1}}
+The following steps can be carried out (some of the rows are the result of several moves in succession; the lab at the end of this section shows all the moves one by one).
+
+{{T1}}
+
+Is there some general trick in this? And can the job be done at all for every number of bowls and every number of chocolates?
+
+If we want to solve the problem inductively, we must first decide whether to apply induction to the number of bowls (that is, $m$) or to the number of chocolates (that is, $n$). In other words, we must see whether it is easier to add a bowl or a chocolate.
+
+By adding a bowl, the number of chocolates may change a great deal. So it seems simpler to add a chocolate. Hence we call the claim of the problem $P(n)$ and take the number of bowls to be arbitrary.
+
+Suppose that gathering all the chocolates into one bowl is possible when we have $n$ chocolates (induction hypothesis). Now suppose that one extra chocolate *has been put* in one of the bowls. (Notice that we do not say that *we have put* another chocolate in one of the bowls, because if the placing of the chocolates were up to us, we could have put all of them in one bowl from the beginning and set our minds at rest! So we know nothing about where this new chocolate is.) We mark this new chocolate with a sign $*$ and, taking no notice of it, gather all the other chocolates into one bowl by the induction hypothesis. If $*$ is in the very bowl in which we have gathered all the chocolates, nothing remains to be proved; but if the $n$ other chocolates are in one bowl and $*$ is in another, we proceed as follows:
+
+{{T2}}
+
+Notice that this method is valid only if we have at least four bowls; and since we come across $n-3$ in the above steps, $n-3$ must be greater than or equal to $0$, and so $n+1$ must be at least four.
+
+In short, if we have at least four bowls and at least four chocolates, we can gather the $n+1$ given chocolates into one bowl (induction claim). By examining the different cases of $n=4$ chocolates and $m\geqslant4$ bowls, one can easily show that the claim holds in this case (base case). So, for at least four bowls and at least four chocolates, the chocolates can be gathered into one bowl.
+
+But we have not yet shown that the claim is false for fewer than four bowls or fewer than four chocolates. All that can be said is that our inductive process gives no result there. In fact we need a *counterexample*: an example which shows that the claim is simply not true in this case.
+
+If we have three chocolates and put one of them in one bowl and the other two in another bowl, then, whatever the number of bowls, we *cannot* gather the chocolates into one bowl (this is a counterexample for the case $n<4$).
+
+Also if, for example, we have six chocolates and put one in one bowl, two in another bowl and the other three in yet another, then with three bowls we cannot gather the chocolates into one bowl (this is a counterexample for the case $m<4$).
+
+= c1-03-017
++++ body
+After this game has been played, surely nobody will have the heart even to look at these chocolates! 🤢
+
+= c1-03-018
++++ body
+*Every human being is bald!* 😜
++++ why_label
+Where is the mistake?
++++ why
+"Bald" is a vague property and has no sharp boundary. The step "one more hair does not save anyone from baldness" seems acceptable for each single $n$, but for a well-defined mathematical property it cannot be true for *all* $n$. This is the *paradox of the heap* (sorites), known since ancient Greece.
++++ more_label
+Proof
++++ more
+Let $P(n)$ be the statement that every human being with $n$ hairs is bald. If $P(n)$ is true and we consider a person with $n+1$ hairs, then, since he would be bald if he had $n$ hairs, and since one more hair does not save him from being bald, we can conclude that with $n+1$ hairs he is bald too. It is also obvious that anyone with a single hair is bald.
+
+= c1-03-019
++++ text
+Why is the job impossible with three bowls and $1$, $2$ and $3$ chocolates? In each move one is taken from each of two bowls and two are added to the third. If we look at the remainders on division by $3$, then $+2$ and $-1$ are the same; so in each move, with three bowls, the remainder of *all three* bowls goes down by one, and the differences of the remainders never change. At the beginning the remainders are $1,2,0$ and no two of them are equal, but in the final position $(0,0,6)$ two bowls have equal remainders. A quantity like this, which does not change in the course of the game, is called an *invariant*, and we shall use invariants many times in the later chapters.
+
+= c1-03-020
++++ text
+For every arrangement of chocolates that you enter, the lab below finds the shortest sequence of moves by searching through all the states, or announces that the job is impossible. The Python program after it checks the claim of the example for all arrangements with at most $5$ bowls and $9$ chocolates.
+
+= c1-03-021
++++ title
+The Chocolates and the Bowls
++++ body
+Enter the number of chocolates in each bowl, separated by spaces (for example "1 7 0 5 2 6 0 1"). The lab shows the shortest way of gathering all the chocolates into one bowl.
+
+= c1-03-022
++++ code
+%% «# کوتاه‌ترین دنبالهٔ حرکت‌ها» => # the shortest sequence of moves
+%% «# آرایش دلخواه خود را بنویسید» => # write any arrangement you like
+
+= c1-03-023
++++ text
+The last lines of the output print, for each $m$, those numbers $n\leqslant9$ for which *all* arrangements of $n$ chocolates in $m$ bowls can be gathered. For $m\geqslant4$ only $n=3$ is missing from the list, exactly the one we proved in the example (for $n=1$ and $n=2$ the job is possible too, although our induction did not cover them). For $m=3$ the numbers $3$, $6$ and $9$ are missing; can you explain why, with the invariant of remainders on division by $3$?
+
+= c1-03-024
++++ text
+These examples show that if the trick of induction runs into trouble in proving a problem, we should not lose hope. Perhaps a few steps later we shall find an inductive pattern and be able to give a proof from that step onwards. We shall meet this trick again in solving problems. What matters is that the more varied our tools for proving results are, the more complicated the results we can prove.
+
+## c1-04 | If Everyone Before Me Takes the Exam...
+
+= c1-04-000
++++ body
+Which is easier: to be given only a nail, a board and a hammer and be asked to drive the nail into the board, or to have a fully equipped carpenter's workshop put at your disposal for driving the nail into the board?
+
+= c1-04-001
++++ text
+Suppose that this time each of the pupils in the class promises to take the exam only if *all* the people before him take it. What should be done in this case so that everyone is obliged to take the exam?
+
+= c1-04-002
++++ text
+Clearly, this time too it is enough to make the first person take the exam. Then, since the only one standing in the queue before the second person is the first person, the second person must take the exam too. Likewise, now that the first and second persons are taking the exam, the third person must take it as well, because all the people standing in the queue before him have agreed to take it. And in the same way all the people in the queue will take the exam.
+
+= c1-04-003
++++ text
+More precisely:
+
+= c1-04-004
++++ title
+The principle of [strong mathematical induction]{.gls key=strong-induction}
++++ body
+Let $P(n)$ be a statement about the natural number $n$. If we can prove that the truth of $P(1)$, $P(2)$, $\ldots$ and $P(n)$ implies the truth of $P(n+1)$, and if moreover we can prove that $P(1)$ is true, then the statement $P(n)$ is true for every natural number $n$.
++++ voice
+Why "strong"?
+
+= c1-04-005
++++ text
+(We note that this principle is another form of the principle of mathematical induction and is easily *proved* from it. You can do this as a simple exercise.)
+
+= c1-04-006
++++ text
+At first it may seem that the matter has not changed, but it should be noted that in this kind of induction we try to prove the induction claim from stronger assumptions.
+
+= c1-04-007
++++ text
+On the other hand, when we face a problem that has several assumptions, the question of which assumption is to be used in which part of the argument may make the solution harder.
+
+= c1-04-008
++++ text
+In any case, what has caused this kind of induction to be called *strong* is that we have a stronger assumption at our disposal for reaching the claim. Let us experience this strength by examining a few results. We note that in strong induction too the induction may start from a number other than $1$, and so one can also use *strong induction starting from $m$* in solving problems.
+
+= c1-04-009
++++ body
+Using strong induction, try to show that the factorisation mentioned in the next theorem is always unique.
+
+= c1-04-010
++++ body
+Every natural number greater than $1$ is a product of prime numbers.
+
+= c1-04-011
++++ body
+Let $P(n)$ be the statement that $n$ can be written as a product of prime numbers.
+
+We prove this statement for every $n\geqslant2$. Suppose that $P(2)$, $\ldots$, $P(n)$ are true (strong induction hypothesis). We consider the number $n+1$. If $n+1$ is prime, then $P(n+1)$ is clearly true; but if $n+1$ is not prime, then it can be written as $ab$ with $2\leqslant a,b\leqslant n$. Now, by the strong induction hypothesis, we know that $P(a)$ and $P(b)$ are true, that is, $a$ and $b$ are products of prime numbers, and hence so is $n+1=ab$ (induction claim).
+
+On the other hand, since $2$ is a prime number, we conclude that $P(2)$ is trivially true. So $P(n)$ holds for every $n\geqslant2$.
+
+= c1-04-012
++++ text
+This proof is in fact an algorithm: to factorise $n$, find a divisor $a$ and repeat *the same thing* for $a$ and for $n/a$. The following program is this very proof translated into Python.
+
+= c1-04-013
++++ code
+%% «# همان برهان قضیه: استقرای قوی» => # the very proof of the theorem: strong induction
+%% «# عدد اول است» => # n is prime
+%% «# عدد دلخواه» => # any number you like
+
+= c1-04-014
++++ text
+Strong induction may also appear in solving algorithmic problems. When we solve a problem with an inductive algorithm of the strong kind, we are in fact helped by the problem having been solved in some or all of the previous cases. See the following example.
+
+= c1-04-015
++++ title
+Little Tetris
++++ body
+Using rectangles of sizes $1\times2$, $2\times1$ and $2\times2$, we want to make a $2\times n$ rectangle. In how many ways is this possible?
++++ sol
+We denote the number of ways of making the rectangle at the $n$th stage by $T_n$. One can easily check that $T_1=1$, $T_2=3$ and $T_3=5$ (@fig-tetris).
+
+To make a $2\times n$ rectangle from smaller rectangles, we can proceed in three ways (look at the last columns of the rectangle):
+
+- we attach one $2\times 1$ rectangle to a $2\times(n-1)$ rectangle;
+- we attach one $2\times 2$ rectangle to a $2\times(n-2)$ rectangle;
+- we attach two $1\times 2$ rectangles to a $2\times(n-2)$ rectangle.
+
+So from every $2\times(n-1)$ rectangle of the $(n-1)$th stage we can make one rectangle of the $n$th stage, and from every $2\times(n-2)$ rectangle of the $(n-2)$th stage we can make two rectangles of the $n$th stage. Hence
+{{D1}}
+In this way, using the two previous steps, one can find the number of rectangles at the $n$th stage. For example,
+{{D2}}
+and the other values are calculated in the same way.
+
+= c1-04-016
++++ caption
+Top: the three ways of finishing a $2\times n$ rectangle. Bottom: the five ways of making a $2\times3$ rectangle, so $T_3=5$.
++++ alt
+Three ending positions and five tilings of a two-by-three rectangle
+
+= c1-04-017
++++ body
+The game of Tetris was first designed in 1984 by the Russian researcher Alexey Pajitnov. It is played with blocks of four $1\times1$ squares, and its name is taken from the two words *tetra* (four) and *tennis*, Pajitnov's favourite sport.
+
+= c1-04-018
++++ body
+The figures made from four $1\times1$ squares are called [tetrominoes]{.gls key=tetromino}. If we count rotations and reflections as the same, we have five different tetrominoes, namely the *square*, the *straight*, the *skew*, the *T* and the *L* tetromino (@fig-tetrominoes). In the game of Tetris the pieces can be rotated but not reflected, and so the L and the skew pieces each come in two kinds, and the game has seven pieces.
+
+= c1-04-019
++++ caption
+The five tetrominoes: square, straight, skew, T and L.
++++ alt
+Five pieces of four cells each
+
+= c1-04-020
++++ text
+The value of $T_n$ obtained in the above example can also be given explicitly. This too we do by strong induction.
+
+= c1-04-021
++++ body
+The number of rectangles that can be made in little Tetris is
+{{D1}}
+
+= c1-04-022
++++ body
+Suppose that the claim is true for all numbers less than $n$ (strong induction hypothesis). For $n$ we have
+{{D1}}
+This calculation is valid for $n\geqslant3$, since we have used $T_{n-2}$. On the other hand we have $T_1=1=\frac{2^{1+1}+(-1)^1}3$ and $T_2=3=\frac{2^{2+1}+(-1)^2}3$. Hence the claim holds.
+
+= c1-04-023
++++ text
+Look carefully at the proof above: the induction step uses the *two* previous cases, and for this reason the base case must also be checked for the first *two* values. If we check only $T_1$, the second domino never falls!
+
+= c1-04-024
++++ code
+%% «# همهٔ کاشی‌کاری‌ها، قطعه به قطعه از چپ به راست» => # all the tilings, piece by piece from left to right
+%% «# قطعهٔ ایستاده» => # an upright piece
+%% «# دو قطعهٔ خوابیده» => # two lying pieces
+%% «# قطعهٔ مربعی» => # a square piece
+%% «# طول مستطیل را عوض کنید» => # change the length of the rectangle
+
+= c1-04-025
++++ title
+Little Tetris
++++ body
+Choose $n$ to have all the ways of making a $2\times n$ rectangle drawn, and their number compared with the formula $\frac{2^{n+1}+(-1)^n}3$.
+
+= c1-04-026
++++ body
+We have an $n\times m$ bar of chocolate. Two people play a game with this bar. At his turn, each of them picks up one piece of chocolate and breaks it into two parts along one of its horizontal or vertical lines. The one who makes the last break wins. Who will win the game? The first or the second?
+
+= c1-04-027
++++ text
+Sometimes several variables appear in an inductive problem. For example, we may have a problem in which three variables $n$, $m$ and $k$ appear. One way of solving such problems is to take all the variables but one to be arbitrary and apply induction to that one variable. For example, one can take $n$ and $m$ to be arbitrary and do induction on $k$. This is what we did in @exm-bowls. To which variable induction should be applied is an important point, and one gets to see it with practice.
+
+= c1-04-028
++++ text
+But it is not always like this, and sometimes we may have to bring a new variable into the problem and apply induction to that new variable. For example, it may be that none of the variables $n$, $m$ and $k$ is suitable, and we have to apply induction to $\ell=n+m+k$. In such cases strong induction can usually be very useful. See the following example.
+
+= c1-04-029
++++ body
+We want to break a rectangular $n\times m$ bar of chocolate into $1\times1$ pieces. How many breaks are needed? A break is made only along a horizontal or a vertical line, and we must break along the whole length of the line.
++++ sol
+Let $P(k)$ be the statement that the number of breaks needed to break up a rectangle of area $k$ is $k-1$. In fact, instead of applying induction to $n$ or to $m$, we apply it to $k=nm$.
+
+Suppose that $P(1)$, $P(2)$, $\ldots$ and $P(k)$ are true (strong induction hypothesis). We consider a rectangular bar of chocolate of area $k+1$. With one break, this bar is divided into two rectangles of areas $a$ and $b$, where $k+1=a+b$. By the strong induction hypothesis, we need $a-1$ and $b-1$ breaks to break up these rectangles. So the total number of breaks needed is $1+(a-1)+(b-1)=a+b-1=k$ (induction claim). Since the number of breaks for a rectangle of area $k=1$ is $k-1=0$, the claim holds for every $k$.
+
+The interesting thing is that the answer does not depend on the *order* of the breaks: however we break the bar, exactly $nm-1$ breaks are needed. (Can you now answer the question in the margin about the two-player game with the chocolate?)
+
+= c1-04-030
++++ text
+The next result is about the [Fibonacci sequence]{.gls key=fibonacci}, which is defined inductively by
+{{D1}}
+(In many books the numbering starts from $F_0=0$ and $F_1=1$; in this book we keep to the above convention. The terms of the sequence are $1,1,2,3,5,8,13,21,\ldots$)
+
+= c1-04-031
++++ name
+Leonardo Pisano (Fibonacci)
++++ years
+c. 1170 – c. 1250
++++ bio
+An Italian mathematician from Pisa who introduced the Hindu–Arabic numeral system to Europe in his book *Liber Abaci* (1202). The Fibonacci sequence appears in this same book, in the problem of the breeding of rabbits.
+
+= c1-04-032
++++ body
+Every natural number can be written as a sum of distinct terms of the Fibonacci sequence.
+
+= c1-04-033
++++ body
+Let $P(n)$ be the statement that $n$ can be written as a sum of distinct terms of the Fibonacci sequence.
+
+Suppose that $P(1)$, $P(2)$, $\ldots$, $P(n)$ are true (strong induction hypothesis). If $n+1$ itself is a term of the Fibonacci sequence, nothing remains to be proved, and if it is not, then there is a number $k$ such that
+{{D1}}
+So $n+1-F_k$ is a natural number less than or equal to $n$, and since, by the strong induction hypothesis, $P(n+1-F_k)$ is true, we can write
+{{D2}}
+where the $F_{j_i}$ are distinct numbers and
+{{D3}}
+So the $F_{j_i}$ are different from $F_k$. Thus we have been able to write $n+1$ as
+{{D4}}
+and no two of these numbers are equal (induction claim). It is obvious that $P(1)$ is true, and so the claim holds.
+
+= c1-04-034
++++ text
+The proof above is an algorithm too: take the greatest Fibonacci term that does not exceed $n$, and repeat the same thing with the remainder. This is called the *greedy algorithm*. If we choose the terms in this way, no two consecutive terms of the sequence appear in the representation, and such a representation is unique; this fact is known as [Zeckendorf's theorem]{.gls key=zeckendorf}.
+
+= c1-04-035
++++ code
+%% «# جمله‌های متمایز دنباله» => # the distinct terms of the sequence
+%% «# عدد دلخواه» => # any number you like
+
+= c1-04-036
++++ text
+To complete the discussion, we study one example of the use of strong induction in number theory, in which we go from the statement for $n$ to the statement for $n/p$; an idea to which we return in the exercises at the end of the chapter under the name of *multiplicative induction*. We recall that for two integers $n$ and $m$ the notation $n\mid m$ means that $m$ is a multiple of $n$, or that $n$ *divides* $m$.
+
+= c1-04-037
++++ body
+Let $d$ and $n$ be natural numbers with $d\mid 2n^2$. Prove that $n^2+d$ cannot be a perfect square.
++++ sol
+Let $P(n)$ be the statement that, under the above hypotheses, $n^2+d$ cannot be a perfect square. Suppose also that $P$ is true for all numbers less than $n$ (strong induction hypothesis).
+
+If $p$ is an odd prime divisor of $d$, then, since $d\mid 2n^2$, we have $p\mid n^2$ and so $p\mid n$. Hence $p^2\mid n^2$. Now if $n^2+d=a^2$, then, since $p\mid n^2$ and $p\mid d$, we have $p\mid a^2$ and so $p\mid a$. Hence $p^2\mid a^2$.
+
+So $p^2\mid a^2-n^2=d$. Therefore we can write
+{{D1}}
+where $\frac{d}{p^2}\mid 2(\frac{n}p)^2$. So, putting $N=\frac{n}p$, $D=\frac{d}{p^2}$ and $A=\frac{a}p$, we have $D\mid 2N^2$ and $N^2+D=A^2$. But since $N<n$, we know that $P(N)$ is true, and so it is impossible for $N^2+D$ to be a perfect square. So we conclude that $d$ cannot have an odd prime factor. Therefore $d=2^\alpha$ where $\alpha=0,1,2,\ldots$.
+
+If $\alpha\geqslant2$, then in the same way as above we conclude that, putting $N=\frac{n}2$, $D=\frac{d}{2^2}$ and $A=\frac{a}2$, we have $D\mid 2N^2$ and $N^2+D=A^2$, which is again impossible. So $\alpha=0$ or $\alpha=1$, that is, $d=1$ or $d=2$.
+
+Hence $a^2-n^2$ is equal to $1$ or $2$. But we know that the difference of two distinct positive perfect squares is at least $2^2-1^2=3$. So $d$ cannot be $1$ or $2$ either.
+
+= c1-04-038
++++ name
+Pierre de Fermat
++++ bio
+A French lawyer and judge who pursued mathematics in his leisure hours and has been called the *prince of amateurs*. Fermat was the first to use the method of infinite descent systematically, and he applied it to Diophantine equations. He claimed to have proved by this method that every prime number of the form $4k+1$ can be written as a sum of two perfect squares; the first published proof of this result is due to Euler.
++++ quote
+And perhaps, posterity will thank me for having shown it that the ancients did not know everything.
+
+= c1-04-039
++++ text
+The following program tests the claim of the example for all $n<300$ and all divisors $d$ of $2n^2$. The result of the experiments with an odd prime number $p$ in place of $2$ is interesting too; see the exercises at the end of the chapter.
+
+= c1-04-040
++++ code
+%% «# جفت‌هایی که مجموعشان مربع کامل است» => # the pairs (n, d) for which n^2 + d is a perfect square

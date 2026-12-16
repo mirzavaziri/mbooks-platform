@@ -1,0 +1,50 @@
+[
+ {
+  "id": "refs-009",
+  "field": "text",
+  "old": "Count Countables!",
+  "new": "Count the Countables!",
+  "times": 1,
+  "why": "The English title of the book."
+ },
+ {
+  "id": "c4-03-007",
+  "field": "body",
+  "old": "و رأس‌ها را به ترتیب $1$ تا $r$ شماره‌گذاری می‌کنیم. سه حالت زیر ممکن است اتفاق افتد:",
+  "new": "و رأس‌ها را به ترتیب $1$ تا $r$ شماره‌گذاری می‌کنیم. روشن است که $T_3=1$. فرض کنیم $r\\geqslant4$. سه حالت زیر ممکن است اتفاق افتد:",
+  "times": 1,
+  "why": "For $r=3$ the first and the third case are the same triangle, and the three-term formula would give $T_3=T_2+T_2=2$. The three cases need $r\\geqslant4$; the formula with one sum holds for $r=3$ too."
+ },
+ {
+  "id": "c4-03-007",
+  "field": "body",
+  "old": "اکنون با فرض $C'_k=T_{k+2}$ داریم",
+  "new": "این تساوی برای $r=3$ نیز درست است، چون $T_3=T_2T_2=1$. اکنون با فرض $C'_k=T_{k+2}$ داریم",
+  "times": 1,
+  "why": "For $r=3$ the first and the third case are the same triangle, and the three-term formula would give $T_3=T_2+T_2=2$. The three cases need $r\\geqslant4$; the formula with one sum holds for $r=3$ too."
+ },
+ {
+  "id": "c4-00-010",
+  "field": "text",
+  "old": "و مقادیر $a_{1,n}$، $\\ldots$، $a_{r-1,n}$ در ارتباط است.",
+  "new": "و مقادیر $a_{1,n}$، $\\ldots$، $a_{r-1,n}$ و حتی با مقادیری مانند $a_{r-1,n-1}$، که در آنها هر دو متغیر عوض شده‌اند، در ارتباط است.",
+  "times": 1,
+  "why": "The example that follows uses $a_{r-1,n-1}$, which is in neither of the two lists."
+ },
+ {
+  "id": "c4-01-035",
+  "field": "sol",
+  "old": "همهٔ دنباله‌های ستون سمت راست، مطلوب هستند.",
+  "new": "همهٔ دنباله‌های ستون سمت راست، به جز آن که تنها در بالای ستون ایستاده است، مطلوب هستند.",
+  "times": 1,
+  "why": "The sequence $111$ stands at the top of the right-hand column and is not a wanted one."
+ },
+ {
+  "id": "c2-02-017",
+  "field": "text",
+  "old": "(یعنی همان تعداد $k$تایی‌های مرتب)",
+  "new": "(یعنی همان تعداد $k$تایی‌های مرتب بدون تکرار)",
+  "times": 1,
+  "why": "the number of all ordered k-tuples is n^k"
+ }
+]

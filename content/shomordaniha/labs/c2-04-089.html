@@ -1,0 +1,61 @@
+<div class="lab" id="lab-c2-04-089">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>توپ‌ها و دیوارها</h3></div>
+<style>
+#lab-c2-04-089 [hidden]{display:none!important}
+#lab-c2-04-089 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-c2-04-089 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-c2-04-089 button:disabled{opacity:.45;cursor:default}
+#lab-c2-04-089 input,#lab-c2-04-089 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-c2-04-089 input.num{width:4.5em;direction:ltr}
+#lab-c2-04-089 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-c2-04-089 svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-c2-04-089 .out{margin:.4rem 0}
+#lab-c2-04-089 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+</style>
+<p>\(n\) و \(k\) را انتخاب کنید و مشخص کنید که خانه‌ها می‌توانند خالی بمانند یا نه. آزمایشگاه همهٔ چیدمان‌های توپ و دیوار را یکی‌یکی (یا با پخش خودکار) نشان می‌دهد و در کنار هر کدام مجموع متناظر را می‌نویسد؛ در پایان تعداد آنها را با \(\binom{n-1}{k-1}\) یا \(\binom{n+k-1}{k-1}\) مقایسه کنید.</p>
+<div data-lab-body>
+<div class="row"><label>تعداد توپ‌ها، n: <input type="text" inputmode="numeric" autocomplete="off" class="num" value="۵" data-k="n"></label><label>تعداد خانه‌ها، k: <input type="text" inputmode="numeric" autocomplete="off" class="num" value="۳" data-k="k"></label>
+<label>هر خانه: <select data-k="low"><option value="1">نمی‌تواند خالی باشد</option><option value="0">می‌تواند خالی باشد</option></select></label></div>
+<div class="row"><button type="button" data-k="prev">قبلی</button><button type="button" data-k="next">بعدی</button><button type="button" data-k="play">پخش</button><button type="button" data-k="end">رفتن به آخر</button><button type="button" data-k="reset">از نو</button></div>
+<svg viewBox="0 0 560 70" data-k="svg" role="img" aria-label="توپ‌ها و دیوارها در یک ردیف"></svg>
+<div class="out" data-k="msg" aria-live="polite"></div>
+<div class="mono" data-k="list"></div>
+<script>
+(function(){
+var root=document.getElementById("lab-c2-04-089"); if(!root) return;
+var $=function(k){return root.querySelector("[data-k=\""+k+"\"]");};
+var FAD="۰۱۲۳۴۵۶۷۸۹";
+function fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}
+function lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,"-");}
+function ltr(s){return "\u2066"+s+"\u2069";}
+function dec(x){return x.toFixed(4).replace(".","٫");}
+var num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt(lat($(k).value),10)||a)); $(k).value=fa(v); return v;};
+var L=[],at=0,n=5,k=3,low=1,timer=null;
+function sols(n,k){if(k===1)return n>=low?[[n]]:[];var o=[];for(var x=low;x<=n;x++)sols(n-x,k-1).forEach(function(r){o.push([x].concat(r));});return o;}
+function choose(a,b){if(b<0||b>a)return 0;var r=1;for(var i=1;i<=b;i++)r=r*(a-b+i)/i;return r;}
+function stop(){if(timer)clearInterval(timer);timer=null;$("play").textContent="پخش";}
+function setup(){stop();n=num("n",1,13);k=num("k",1,5);low=+$("low").value;L=sols(n,k);at=0;draw();}
+function draw(){var a=low?n-1:n+k-1,f="انتخاب "+(k-1)+" از "+a+" برابر "+choose(a,k-1)+" است",last=at>=L.length-1;
+ $("prev").disabled=!at;$("next").disabled=$("end").disabled=$("play").disabled=last;
+ if(!L.length){$("svg").innerHTML="";$("list").textContent="";$("msg").textContent="هیچ چیدمانی وجود ندارد، زیرا "+n+" توپ نمی‌تواند "+k+" خانه را پر کند. در واقع "+f+".";return;}
+ var m=n+k-1,d=Math.min(38,540/m),x=280-d*(m-1)/2,s="";
+ L[at].forEach(function(c,i){if(i){s+='<rect data-w="1" x="'+(x-3)+'" y="8" width="6" height="54" fill="#c0792b"/>';x+=d;}for(var j=0;j<c;j++){s+='<circle cx="'+x+'" cy="35" r="'+d*.38+'" fill="#2f6f5e"/>';x+=d;}});
+ $("svg").innerHTML=s;
+ $("msg").textContent="چیدمان "+(at+1)+" متناظر با "+ltr(n+" = "+L[at].join(" + "))+" است."+(last?" این آخرین چیدمان بود. در مجموع "+L.length+" چیدمان هست و "+f+".":"");
+ $("list").textContent=L.slice(0,at+1).map(function(r){return r.join("+");}).join(",  ");$("list").scrollTop=1e6;}
+$("prev").onclick=function(){stop();if(at){at--;draw();}};$("next").onclick=function(){stop();if(at<L.length-1){at++;draw();}};
+$("end").onclick=function(){stop();at=L.length-1;draw();};
+$("reset").onclick=setup;$("n").onchange=$("k").onchange=$("low").onchange=setup;
+$("play").onclick=function(){if(timer){stop();return;}$("play").textContent="مکث";timer=setInterval(function(){if(at<L.length-1){at++;draw();}if(at>=L.length-1)stop();},600);};
+setup();
+})();
+</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-c2-04-089 [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>

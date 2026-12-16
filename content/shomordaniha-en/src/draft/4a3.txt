@@ -1,0 +1,194 @@
+## c4-03 | Catalan Numbers, Again
+
+= c4-03-000
++++ text
+In @exm-catalan we found a recurrence relation for computing the number of different bracketings for $n$ different variables, and in @thm-catalan we gave an explicit answer to this problem. If all the variables are taken to be the same, then the number of possible cases, which we call a [Catalan number]{.gls key=catalan} and denote by $C_{n-1}$, is $\frac{O_n}{n!}$. So, by @thm-catalan, one can say that
+{{D1}}
+This is a result that was also proved in another way in @exm-catalan-number. Now we want to prove another recurrence relation for the Catalan numbers.
++++ voice
+The Catalan numbers: one recurrence relation, four problems
+
+= c4-03-001
++++ body
+Let $r$ be a nonnegative integer. Then
+{{D1}}
+
+= c4-03-002
++++ body
+We consider $r+2$ identical variables, $a$ say. The number of ways in which the multiplications among these variables can be bracketed is $C_{r+1}$. On the other hand, if we look at the last multiplication that has to be done, we see that this multiplication can be in the $(n+1)$th place, where $n$ is $0$ **or** $1$ **or** $\ldots$ **or** $r$ (we know that for $r+2$ variables the number of multiplications is $r+1$). Now if we look to the left and to the right of this multiplication, we meet two groups of variables, in one of which there are $n$ multiplications **and** in the other $r-n$ multiplications. The number of ways in which variables can be multiplied together with $n$ multiplications is $C_n$, **and** the number of ways in which variables can be multiplied together with $r-n$ multiplications is $C_{r-n}$. Hence the claim holds.
+
+= c4-03-003
++++ body
+When we know the explicit answer, what need is there to prove a recurrence relation as complicated as the one in @thm-catalan-rec? The truth of the matter is that this relation is very useful for answering questions that resemble Catalan's problem: it is enough to show that the answer to a new problem satisfies this same relation and this same initial condition. In the rest of this section we shall see a few examples of this use.
+
+= c4-03-004
++++ text
+The first few values of the Catalan numbers are
+{{D1}}
+As applications of the Catalan numbers we can give the following few results.
+
+= c4-03-005
++++ body
+The number of [triangulations]{.gls key=triangulation} of a convex $r$-gon ($r\geqslant3$) is
+{{D1}}
+By a triangulation we mean that we join some of the vertices of the $r$-gon by diagonals that do not cross one another, so that the $r$-gon is divided into triangles.
+
+= c4-03-006
++++ caption
+The fourteen triangulations of a hexagon: $T_6=C_4=14$. In each of them the triangle that contains the bottom side (between the vertices $1$ and $6$) has been shaded; the third vertex of this triangle splits the hexagon into two smaller polygons.
++++ alt
+Fourteen hexagons, each divided into four triangles by three diagonals that do not cross
+
+= c4-03-007
++++ body
+We denote the number of triangulations of an $r$-gon by $T_r$ and number the vertices in order from $1$ to $r$. Clearly $T_3=1$. Let $r\geqslant4$. The following three cases may occur:
+
+- Vertex number $1$ is joined to vertex number $3$; in this case the $r$-gon is divided into a triangle and an $(r-1)$-gon, which can be triangulated in $T_{r-1}$ ways.
+- The first vertex to which vertex number $1$ is joined is vertex number $n$, where $4\leqslant n\leqslant r-1$; in this case vertex number $2$ must also be joined to vertex number $n$. So the $r$-gon is divided into an $(n-1)$-gon, a triangle and an $(r+2-n)$-gon, which can be triangulated in $T_{n-1}T_{r+2-n}$ ways.
+- Vertex number $1$ is not joined to any vertex; in this case vertex number $2$ must be joined to vertex number $r$, and so the $r$-gon is divided into a triangle and an $(r-1)$-gon, which can be triangulated in $T_{r-1}$ ways.
+
+So one can say that
+{{D1}}
+If we agree that $T_2=1$ (a "two-gon", that is, a line segment, is triangulated in one way: let us do nothing!), then the two terms $T_{r-1}$ are just the terms $n=3$ and $n=r$ of the sum, and
+{{D2}}
+This equality is true for $r=3$ too, since $T_3=T_2T_2=1$. Now, putting $C'_k=T_{k+2}$, we have $C'_0=T_2=1$ and
+{{D3}}
+that is, $C'_k$ satisfies the same recurrence relation and the same initial condition as the Catalan numbers. As a result $T_{k+2}=C_k$ and
+{{D4}}
+
+= c4-03-008
++++ body
+Try to prove the given explicit answer directly by induction. Is it possible? And can you connect the problem of triangulation directly with the problem of bracketing?
++++ more_label
+One way
++++ more
+Name the sides of the $r$-gon, except the bottom side, $a_1$, $\ldots$, $a_{r-1}$. Every diagonal that has been drawn puts the sides that lie "under" it in a bracket, and the bottom side corresponds to the whole product. For instance, in a hexagon the triangulation with the diagonals $1$–$3$, $1$–$4$ and $1$–$5$ corresponds to $(((a_1a_2)a_3)a_4)a_5$. The lab further down in this section shows this same correspondence.
+
+= c4-03-009
++++ body
+The problem of triangulation was posed by Leonhard Euler in 1751 in a letter to Christian Goldbach, and he found the numbers $1,2,5,14,42,132,\ldots$ for it. Johann Segner proved the recurrence relation of @thm-catalan-rec for this same problem in 1758, and in 1838 Eugène Catalan connected the numbers with the problem of bracketing. Ming Antu, a Chinese mathematician of Mongol descent, had found these numbers even before Euler (about 1730), in expansions of trigonometric functions. Today we know more than two hundred counting problems whose answer is the Catalan numbers.
+
+= c4-03-010
++++ text
+To present the next result, let us first examine an example.
+
+= c4-03-011
++++ body
+A train with $4$ wagons is standing on a track as follows:
+{{D1}}
+This train wants to go from left to right. On the way there is a dead-end tunnel (@fig-train-tunnel); a few wagons of the train can be sent into the tunnel and kept there for a while. When the wagons come out of the tunnel, their order changes. What permutations can we make on the right in this way?
++++ sol
+Note that we can keep the wagons in the tunnel as long as we like, and at any moment take as many of them as we like out of the tunnel; but since the tunnel is a dead end, the wagon that went in later comes out sooner. To make the question clear, let us examine a few of the possible outputs.
+
+For instance, if we send wagons $4$ and $3$ into the tunnel, $3$ stands on top of $4$, and $1,2$ wait behind the tunnel. Now we can pass $2$ straight along the track so that it comes to the right, take wagon $3$ out of the tunnel and place it to the left of wagon $2$, move wagon $1$ across to the right, and after that take $4$ out of the tunnel. In this way the arrangement
+{{D1}}
+results. We could have kept $4$ and $3$ in the tunnel, passed $2$ and after it $1$, and then placed $3$ and $4$ to their left. In this way we arrive at the arrangement $4,3,1,2$.
+
+But some arrangements cannot be produced in the output. For instance, the arrangement $2,4,1,3$ never arises, because if we want to have $3$ on the right, we must keep $4$ in the tunnel and pass $3$. But since the second number from the right is $1$, certainly $2$ too has gone into the tunnel, and this while $4$ had already been placed in the tunnel; so $2$ stands on top of $4$, and $4$ cannot be taken out of the tunnel before $2$; that is, $4$ cannot come to the right of $2$.
+
+With a little thought we can see that the following arrangements arise in the output:
+{{D2}}
+
+= c4-03-012
++++ caption
+The train $1,2,3,4$ and the dead-end tunnel. Counting from the right, the wagons reach the junction in the order $4$, $3$, $2$, $1$; each wagon either goes straight on or enters the tunnel, and the last wagon to have entered the tunnel is the first that can come out. In this picture $3$ and $4$ are in the tunnel, and the output so far is $2$.
++++ alt
+A train on a track, a vertical dead-end tunnel with two wagons in it, and one wagon that has passed the tunnel
+
+= c4-03-013
++++ body
+Do take the trouble to give it that little thought, and find all the possible cases for yourself. In computer science such a tunnel is called a *stack*, and the above permutations are called *stack-realisable permutations*; Donald Knuth posed this same problem, with wagons and a dead-end track, in the first volume of *The Art of Computer Programming*.
+
+= c4-03-014
++++ text
+If we look at the place of the greatest number, we can find a recurrence relation for the number of output permutations.
+
+= c4-03-015
++++ body
+Under the same assumptions as in @exm-train, if the number of wagons is $r$, then the number of output permutations is
+{{D1}}
+
+= c4-03-016
++++ body
+We denote the number of wanted permutations by $S_r$. Suppose that we have $r+1$ wagons, standing as
+{{D1}}
+In the output permutation wagon $r+1$ can be in the $(n+1)$th place (from the right), where $n$ is $0$ **or** $1$ **or** $\ldots$ **or** $r$.
+
+If $r+1$ is in the $(n+1)$th place, then there are $n$ wagons to the right of it and $r-n$ wagons to the left. Wagon $r+1$ is the first wagon to reach the junction; for exactly $n$ wagons to arrive at the output before it, we must keep $r+1$ in the tunnel and get the $n$ wagons that come after it, that is, $r$, $r-1$, $\ldots$, $r-n+1$, over it or past it somehow, and then take $r+1$ out of the tunnel. So the sets of the numbers of the wagons before and after $r+1$ must be as in
+{{D2}}
+where the wagons to the left and to the right of $r+1$ have not necessarily appeared in order. But in what orders can these wagons be placed?
+
+In fact the $n$ wagons on the right, while $r+1$ is at the bottom of the tunnel, behave exactly like a train of $n$ wagons and are arranged in $S_n$ ways, **and** the $r-n$ wagons on the left, after $r+1$ has come out, are arranged in $S_{r-n}$ ways. Hence, by the rule of product, we have
+{{D3}}
+This is the very recurrence relation of the Catalan numbers, and since $S_0=C_0=1$, for every $r$ we have $S_r=C_r$. As a result the claim holds.
+
+= c4-03-017
++++ body
+Can you connect this problem directly with the problem of bracketing?
++++ more_label
+One way
++++ more
+Every time a wagon enters the tunnel, write "$($", and every time a wagon leaves the tunnel, write "$)$" (going straight on means "$()$"). The sequence of moves is a matched string of $r$ opening brackets and $r$ closing brackets, and conversely, every matched string of brackets is exactly one sequence of moves that can be carried out. The next result says that the number of these strings is $C_r$.
+
+= c4-03-018
++++ text
+The next result, too, is an application of the recurrence relation of @thm-catalan-rec, but it would not be a bad idea to examine it first in the form of an example.
+
+= c4-03-019
++++ body
+We want to write a sequence of $6$ digits, using three digits $1$ and three digits $0$, in such a way that when we move from left to right, the number of $1$s is always greater than or equal to the number of $0$s. In how many ways can this be done?
++++ sol
+The question means that if our sequence is $a_1a_2a_3a_4a_5a_6$, then in each of the beginnings $a_1$, $a_1a_2$, $\ldots$, $a_1a_2\ldots a_6$ the number of $1$s must be greater than or equal to the number of $0$s. Such sequences are
+{{D1}}
+Move from the left and look for the first place at which the numbers of $1$s and $0$s become equal. For $111000$ and $110100$ this happens at the last digit, that is, when the number of $1$s and of $0$s is $3$. For $110010$ it happens at the fourth digit (the number is $2$), and for $101100$ and $101010$ at the second digit (the number is $1$).
+
+= c4-03-020
++++ body
+If in this problem we put an opening bracket in place of each $1$ and a closing bracket in place of each $0$, we get the different ways of writing $r$ opening brackets and $r$ closing brackets so that the brackets *match*. And if you take $1$ to be "one step to the right" and $0$ "one step up", you arrive at the paths of @fig-dyck in Chapter 2.
+
+= c4-03-021
++++ text
+This is the golden key to the proof of the next result! It is enough to look at the first place at which the numbers of $1$s and $0$s become equal.
+
+= c4-03-022
++++ body
+The number of sequences of $2r$ digits, with $r$ digits $0$ and $r$ digits $1$, in which, when we move from left to right, the number of $1$s is always greater than or equal to the number of $0$s is
+{{D1}}
+
+= c4-03-023
++++ body
+We denote the number wanted by $W_r$. Suppose that we have $r+1$ digits $1$ and $r+1$ digits $0$. We move from the left and look for the first place at which the numbers of $1$s and $0$s become equal. We call this number $n+1$, where $n$ can be $0$ **or** $1$ **or** $\ldots$ **or** $r$.
+
+For the numbers of $1$s and $0$s to be equal to each other and to $n+1$, we must have $n+1$ times $1$ and $n+1$ times $0$. Clearly the first digit on the left must be $1$, but the last digit of this part must also be $0$. So to the left of this place we have a sequence of $2(n+1)$ digits whose leftmost digit is $1$ and whose rightmost digit is $0$, and *in between* the number of $1$s is always strictly greater. Hence this sequence is made of a wanted sequence of $2n$ digits with a $1$ placed at its left and a $0$ at its right. The number of such sequences is $W_n$.
+
+On the other hand, after this place there must come a sequence of $2(r-n)$ digits, and since at the present place the numbers of $1$s and $0$s are equal, from here on too we must have a wanted sequence, and the number of these is $W_{r-n}$. Now, by the rule of product, we have
+{{D1}}
+and since $W_0=C_0=1$, the sequence $W_r$ is the Catalan sequence itself, and hence the claim holds.
+
+= c4-03-024
++++ body
+A famous mathematician was asked: how old are you? He said: I was $x$ years old in the year $x^2$. Who is this mathematician?
++++ more_label
+Answer
++++ more
+Augustus De Morgan (1806–1871), who was forty-three years old in the year $1849=43^2$. The same man whose words you will read at the beginning of the next section.
+
+= c4-03-025
++++ body
+Among the sequences that have $r$ digits $1$ and $r$ digits $0$ and satisfy this condition, which is the $k$th sequence? (We order the sequences by their values in base $2$.)
+
+= c4-03-026
++++ text
+There are many examples of the use of the Catalan numbers, some of which you will see in the exercises. The following lab puts the four problems of this section side by side; choose any one of the $C_n$ objects and see that in all four guises it is built by the same splitting at the "first return".
+
+= c4-03-027
++++ title
+Catalan in Four Guises
++++ body
+Choose $n$ and, with the buttons for the previous and the next one (or "Random"), see one of the $C_n$ objects. Each object is shown at the same time as a matched sequence of $1$s and $0$s (the path below the diagonal), a bracketing of a product of $n+1$ factors, a triangulation of an $(n+2)$-gon, and a sequence of movements of the wagons in the tunnel together with its output permutation.
+
+= c4-03-028
++++ code
+%% «# دنباله‌های جور» => # the matched sequences
+%% «# مثلث‌بندی‌های r ضلعی» => # the triangulations of an r-gon
+%% «# خروجی‌های تونل» => # the outputs of the tunnel

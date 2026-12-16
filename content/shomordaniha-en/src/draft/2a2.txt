@@ -1,0 +1,251 @@
+## c2-02 | Choosing
+
+= c2-02-000
++++ text
+Mathematics is the art of giving the same name to different things.
+
+= c2-02-001
++++ text
+In this section we deal with three important questions of combinatorics. Broadly speaking, combinatorics has to do with all sorts of problems about combinations, and a combination is something that we shall study in this section. The three important questions are contained in the following theorem.
+
+= c2-02-002
++++ body
+Let $n$ and $k$ be nonnegative integers with $k\leqslant n$. Then
+
+1. the number of different ways of placing $n$ people next to one another is $n!$;
+2. the number of different ways of choosing a team of $k$ people from among $n$ people, when the order of the people in the team matters, is $\frac{n!}{(n-k)!}$;
+3. the number of different ways of choosing a team of $k$ people from among $n$ people, when the order of the people in the team does not matter, is $\frac{n!}{k!(n-k)!}$.
++++ voice
+The three main questions of combinatorics
+
+= c2-02-003
++++ body
+If $n$ or $k$ is equal to $0$, the claim is trivial. So we may assume that $n$ and $k$ are natural numbers.
+
+1. This part was proved in @exm-perm.
+2. To choose a team of $k$ people, we consider $k$ empty squares. The first square can be filled in $n$ ways **and** the second square in $n-1$ ways **and** $\ldots$ **and** the last square in $n-k+1$ ways. (For example, if $n=8$ and $k=3$, we have three squares, of which the first can be filled in $8$ ways **and** the second in $7$ ways **and** the third in $6$ ways; note that $6=8-3+1$.) So the number of possible cases is the product of these numbers, that is, $n(n-1)\cdots(n-k+1)$. To write this number by means of factorials, we multiply it by $(n-k)\cdots2\cdot1$ and divide it by the same number: {{D1}}
+3. If the order does not matter, some of the cases that were regarded as different in the previous part are now the same. (For example, with $n=8$ and $k=3$, the teams $(1,2,4)$, $(1,4,2)$, $(2,1,4)$, $(2,4,1)$, $(4,1,2)$ and $(4,2,1)$ are regarded as different in the previous part, but if the order does not matter, all these cases turn into the single team $\{1,2,4\}$.) In fact, having chosen $k$ particular people, we can make $k!$ teams of them when the order matters (by part 1), but if the order does not matter, all these $k!$ teams turn into one. So the required number in this case is $\frac1{k!}$ times the number given in the previous part; that is, it is equal to {{D2}}
+
+= c2-02-004
++++ body
+Let $n$ and $m$ be natural numbers with $m<n$. How many permutations of the numbers $1$ to $n$ are there such that, if we delete the numbers $m+1$ to $n$ from them, the remaining permutation is $1\,2\ldots m$?
++++ more_label
+Answer
++++ more
+$\frac{n!}{m!}$. Out of every $m!$ permutations that differ from one another only in the order of the numbers $1$ to $m$, exactly one is what we want.
+
+= c2-02-005
++++ text
+The above three problems are among the most important questions of combinatorics. Each of the different ways in which the people stand in the queue in part 1 of the above theorem is called a [permutation]{.gls key=permutation}. Usually, instead of permutations of people, one considers permutations of letters of the alphabet or of natural numbers. For example, in the case $n=3$ the number of permutations is $3!=6$, and they are written, on the three letters $a$, $b$ and $c$, as
+{{D1}}
+or, on the three numbers $1$, $2$ and $3$, as
+{{D2}}
+
+= c2-02-006
++++ text
+We denote the set of all the different permutations on $n$ letters by $S_n$. The number of elements of $S_n$ is $n!$, and there are various ways of representing its elements, of which we describe here one that is easier to work with.
+
+= c2-02-007
++++ body
+If there are repeated letters among the letters used, how many permutations do we have? For example, in how many ways can the letters of the word MISSISSIPPI be arranged?
++++ more_label
+Answer
++++ more
+$\frac{11!}{1!\,4!\,4!\,2!}=34650$. A little further on, in @thm-multinomial, you will see this same number under the name of a *multinomial coefficient*.
+
+= c2-02-008
++++ text
+If we consider a permutation on the $n$ numbers $1$, $2$, $\ldots$, $n$, we may suppose that we have $n$ chairs numbered from $1$ to $n$, and $n$ people numbered from $1$ to $n$ who want to sit on these chairs. If everyone sits on his own chair, we get a permutation which we call the *identity permutation*. This permutation can be represented as
+{{D1}}
+Every other permutation, too, can be represented by arrows like these, but in practice this would make calculations complicated. For example, suppose that $n=7$ and consider the permutation
+{{D2}}
+Instead of representing this permutation in such a long-winded form, we introduce a simpler one.
+
+= c2-02-009
++++ text
+First we open a bracket and write any one of the numbers. This number may be any of the numbers $1$ to $n$, but usually we write the number $1$. Then we write the number which stands to the right of the arrow that begins with $1$. For example, for the permutation given above we write $(1~5$. After that we write the number which stands to the right of the arrow of our second number. For example, since in our permutation the second number is $5$, we must see which number is to the right of the arrow that has $5$ on its left. In our example this number is $1$.
+
+= c2-02-010
++++ text
+We carry on in this way, and whenever we come across a number that we have already written, we close the bracket, open a new one, and write one of the numbers that have not yet been written. For our permutation we must write
+{{D1}}
+The number $6$, which stands alone in a bracket, means that $6\to6$ has appeared in our permutation. We agree not to write the brackets that contain only one number. So we can represent our permutation as $(1~5)(2~4~3~7)$. We call this representation the *cycle notation*, and each of the brackets that appear in it is called a *cycle*. For example, one may say that in our permutation $1$ and $5$ change places cyclically, that $2$, $4$, $3$ and $7$ also change places with one another cyclically, and that $6$ sits on his own chair (@fig-cycles).
+
+= c2-02-011
++++ caption
+The permutation $(1~5)(2~4~3~7)$ of the numbers $1$ to $7$: each arrow goes from a person to the chair on which he sits. The number $6$ is in his own place.
++++ alt
+Three cycles: one with two elements, one with four elements and one fixed point
+
+= c2-02-012
++++ body
+How many permutations on $n$ numbers consist of exactly $k$ cycles (counting the one-element cycles too)? These numbers are called the *Stirling numbers of the first kind*, and we shall come back to them in later chapters.
+
+= c2-02-013
++++ text
+For example, all the permutations on the three numbers $1$, $2$ and $3$, which are
+
+| permutation | cycle notation |
+|:--|:--|
+| $1\to1,\ 2\to2,\ 3\to3$ | $(1)$ |
+| $1\to1,\ 2\to3,\ 3\to2$ | $(2~3)$ |
+| $1\to2,\ 2\to1,\ 3\to3$ | $(1~2)$ |
+| $1\to2,\ 2\to3,\ 3\to1$ | $(1~2~3)$ |
+| $1\to3,\ 2\to1,\ 3\to2$ | $(1~3~2)$ |
+| $1\to3,\ 2\to2,\ 3\to1$ | $(1~3)$ |
+
+can be represented as in the second column. Note that in the first permutation everyone sits in his own place, so every bracket contains only one number, and by our agreement none of them should be written at all; but, so as not to hand in a blank sheet, we write $(1)$!
+
+= c2-02-014
++++ body
+Every permutation can be regarded as a one-to-one and onto function from the set $\{1,\ldots,n\}$ to the same set. So two permutations can be *multiplied* together; in fact the product of two permutations means their composition. Can you give a rule for multiplying permutations in terms of their cycle notations?
+
+= c2-02-015
++++ text
+With this notation we can write
+{{D1}}
+Another interpretation of these $6$ permutations is to write the three numbers $1$, $2$ and $3$ on the vertices of an equilateral triangle and to regard each of the permutations as moving the vertices about. In this interpretation the identity permutation $(1)$ does nothing to the triangle, the permutations $(1~2)$, $(1~3)$ and $(2~3)$ correspond to the reflections in the altitudes of the triangle (or to rotations through $180$ degrees about these axes in space), and the permutations $(1~2~3)$ and $(1~3~2)$ correspond to the rotations through $120$ and $240$ degrees about the centre. This, however, is an exceptional case. For $n$ larger than $3$ we have other permutations too, which do not correspond to any symmetry of a regular $n$-gon; a regular $n$-gon has only $2n$ symmetries, whereas $n!>2n$. For example, on a square with vertices $1$, $2$, $3$ and $4$, the permutation $(1~2)$ merely gives a twist to the side between the two vertices $1$ and $2$!
+
+= c2-02-016
++++ text
+The second part of the above theorem is about choosing an ordered team of $k$ people from a company of $n$ people. We call each of the cases in this part an *ordered selection*, and we can represent it by an ordered $k$-tuple. For example, for $n=7$ and $k=3$ we can name the team $(2,5,6)$. (Note that this notation must not be confused with the cycle notation for a permutation; $(2~5~6)$ is a cyclic permutation and $(2,5,6)$ is an ordered team of three people.)
+
+= c2-02-017
++++ text
+We denote the number of ordered teams of $k$ (that is, the number of ordered $k$-tuples without repetition) from the set $\{1,2,\ldots,n\}$ of $n$ people, which is equal to $\frac{n!}{(n-k)!}$, by $P(n,k)$, and we call it the number of *arrangements* of $k$ out of $n$.
+
+= c2-02-018
++++ body
+If from a set with $n$ elements we want to choose an unordered team of $k$ members in which members may also be repeated, how many cases are there? And what is your answer for the number of ordered teams with repeated members?
++++ more_label
+Answer
++++ more
+Ordered teams with repetition: $n^k$ (each position in $n$ ways). Unordered teams with repetition: $\binom{n+k-1}{k}$; we shall prove this one in @thm-arith.
+
+= c2-02-019
++++ text
+Likewise, the third part of the theorem is about choosing a team of $k$ people, without regard to order, from a company of $n$ people. We call each of the cases in this part a [combination]{.gls key=combination}, and we can represent it by a subset with $k$ elements. For example, for $n=7$ and $k=3$ we can name the team $\{2,5,6\}$.
+
+= c2-02-020
++++ text
+We denote the number of teams of $k$ without regard to order (that is, the number of $k$-element subsets) from the set $\{1,2,\ldots,n\}$ of $n$ people, which is equal to $\frac{n!}{k!(n-k)!}$, by $\binom nk$, and we read it "$n$ choose $k$". In this way the three parts of the above theorem introduce three important symbols of combinatorics, namely $n!$, $P(n,k)$ and $\binom nk$. The following program really builds and counts all three kinds of object, and it also finds the cycle notation of a permutation.
+
+= c2-02-021
++++ code
+%% «# n و k را عوض کنید» => # change n and k
+%% «# p[i] = صندلیِ نفر i» => # p[i] = the chair of person i
+%% «# دورهای تک‌عضوی را نمی‌نویسیم» => # we do not write one-element cycles
+
+= c2-02-022
++++ text
+Now that we have got to know these three symbols, we can turn other questions into these three familiar ones, so that they can be solved.
+
+= c2-02-023
++++ text
+To prove the results that follow, we use a trick called [double counting]{.gls key=double-counting}. In this method we count a certain quantity in two different ways, and we use the fact that this quantity, whichever way it is counted, must come to the same number in order to prove an identity. Meanwhile we do not forget that **and** means **multiplication** and **or** means **addition**!
++++ voice
+Double counting: one thing, two counts, one identity
+
+= c2-02-024
++++ body
+If $n$ is a natural number, then
+{{D1}}
+
+= c2-02-025
++++ body
+Consider the set $X=\{1,2,\ldots,n\}$. We know that the number of subsets of this set is $2^n$ (see @exm-subsets). On the other hand, we know that each subset of $X$ **either** has $0$ elements, **or** has $1$ element, **or** $\ldots$ **or** has $n$ elements. We also know that the number of subsets with $0$ elements is $\binom n0$, the number of subsets with $1$ element is $\binom n1$, $\ldots$, and finally the number of subsets with $n$ elements is $\binom nn$. So the total number of subsets must be equal to the sum of these numbers; that is, the claim holds.
+
+= c2-02-026
++++ title
+The [binomial expansion]{.gls key=binomial-theorem}
++++ body
+For all $a$ and $b$ we have
+{{D1}}
+
+= c2-02-027
++++ body
+Consider the expression
+{{D1}}
+in which $(a+b)$ has been written $n$ times. This is trivially equal to $(a+b)^n$. On the other hand, when we multiply these brackets together, we must choose one term from each bracket and multiply the chosen terms together. In this multiplication, **either** $a$ is chosen from no bracket **and** $b$ is chosen from all of them, **or** we choose $a$ from $1$ bracket **and** $b$ from $n-1$ brackets, **or** $\ldots$ **or** we choose $a$ from all the brackets and $b$ from none. If we want to choose $a$ from $k$ brackets, we can do this in $\binom nk$ ways. So $(a+b)^n$ is the sum of $\binom nk$ (because of the number of ways of choosing the $k$ brackets for $a$) multiplied by $a^k$ (because when we choose $a$ from $k$ brackets, $a^k$ is produced) multiplied by $b^{n-k}$ (because from the rest of the brackets, of which there are $n-k$, we are obliged to choose $b$ and multiply these together); and this sum is taken over the values of $k$ from $0$ to $n$, because $k$ is **either** $0$ **or** $1$ **or** $\ldots$ **or** $n$.
+
+= c2-02-028
++++ body
+This theorem and many of the results of this chapter can also be proved by induction, but proof by double counting has two advantages: first, you need not have the result in advance, for the result emerges of its own accord; and second, the arguments are obtained without algebraic calculations, merely by saying a few sentences and paying attention to the conjunctions **and** and **or**.
+
+= c2-02-029
++++ body
+What result can be given for $(a-b)^n$?
++++ more_label
+Answer
++++ more
+Put $-b$ in place of $b$: $\;(a-b)^n=\sum_{k=0}^n\binom nk(-1)^{n-k}a^kb^{n-k}$. With $a=b=1$ it follows that for $n\geqslant1$, $\sum_k(-1)^k\binom nk=0$: the number of subsets with an even number of elements is equal to the number of those with an odd number.
+
+= c2-02-030
++++ text
+Since the numbers $\binom nk$ appear in the binomial expansion, they are also called [binomial coefficients]{.gls key=binomial-coefficient}.
+
+= c2-02-031
++++ body
+If $n$ is a natural number, then
+{{D1}}
+
+= c2-02-032
++++ body
+It is enough to put the number $1$ in place of $a$ and $b$ in the binomial expansion. (This is the very @thm-sum-binom that we had already proved once by double counting; now we have a second proof too!)
+
+= c2-02-033
++++ text
+The binomial expansion can be generalised as follows.
+
+= c2-02-034
++++ body
+We know that $\frac{n!}{k!(n-k)!}$ is the number of unordered teams with $k$ members from a set with $n$ elements. Can you think of an interpretation for $\frac{n!}{k_1!k_2!\cdots k_m!}$?
+
+= c2-02-035
++++ title
+The $m$[-nomial expansion]{.gls key=multinomial}
++++ body
+For all $a_1$, $a_2$, $\ldots$, $a_m$ we have
+{{D1}}
+where the sum is taken over all the $m$-tuples $(k_1,\ldots,k_m)$ of nonnegative integers with sum $n$.
+
+= c2-02-036
++++ body
+We multiply the expression $(a_1+a_2+\cdots+a_m)$ by itself, $n$ factors in all. The result is $(a_1+a_2+\cdots+a_m)^n$. On the other hand, in this multiplication one term is chosen from each bracket. So we have terms of the form $a_1^{k_1}a_2^{k_2}\cdots a_m^{k_m}$, in which the sum of the exponents must be equal to the total number of brackets, that is, $\sum_{i=1}^mk_i=n$. The coefficient of this term is the number of ways of choosing $k_1$ brackets from among the $n$ brackets for $a_1$ **and** $k_2$ brackets from among the $n-k_1$ remaining brackets for $a_2$ **and** $\ldots$ **and** $k_m$ brackets from the remaining ones for $a_m$.
+
+The number of choices of the first $k_1$ brackets is $\binom n{k_1}$, **and** that of the next $k_2$ brackets is $\binom{n-k_1}{k_2}$, **and** $\ldots$ **and** that of the last $k_m$ brackets is $\binom{n-k_1-\cdots-k_{m-1}}{k_m}$. So the coefficient we are looking for is
+{{D1}}
+and after cancelling, since $(n-k_1-\cdots-k_m)!=0!=1$, this coefficient is equal to $\frac{n!}{k_1!k_2!\cdots k_m!}$.
+
+= c2-02-037
++++ text
+We may call $\frac{n!}{k_1!k_2!\cdots k_m!}$ an $m$*-nomial coefficient* and denote it by $\binom n{k_1,k_2,\ldots,k_m}$. Clearly this notation agrees with that of the binomial coefficient: $\binom n{k,\,n-k}=\binom nk$. The multinomial coefficient is just the number of words that can be made with $k_1$ letters $a_1$, $k_2$ letters $a_2$, $\ldots$ and $k_m$ letters $a_m$; the word we have made says exactly which term we have taken from which bracket.
+
+= c2-02-038
++++ body
+If $n$ and $m$ are natural numbers, then
+{{D1}}
+
+= c2-02-039
++++ body
+It is enough to put the number $1$ in place of $a_1$ to $a_m$ in the $m$-nomial expansion.
+
+= c2-02-040
++++ code
+%% «# بسط (a1 + ... + am)^n» => # expansion of (a1 + ... + am)^n
+%% «# از هر پرانتز یک جمله» => # one term from each bracket
+
+= c2-02-041
++++ name
+Blaise Pascal
++++ bio
+A French mathematician, physicist and philosopher. In his *Treatise on the Arithmetical Triangle* (written in 1654 and published after his death, in 1665) he made a systematic study of the properties of the triangle that we shall see in the next section, and in his correspondence with Fermat he used it to solve problems of probability. At the age of nineteen he built one of the first mechanical calculating machines.
++++ quote
+God either exists or He doesn't. Either I believe in God or I don't. Of the four possibilities, only one is to my disadvantage. To avoid that possibility, I believe in God.
++++ qsource
+a free rendering of "Pascal's wager", Pensées
+
+= c2-02-042
++++ text
+An interesting question that arises is how many terms the expression $(a_1+\cdots+a_m)^n$ has after simplification. (The program above shows that for $m=3$ and $n=4$ this number is $15$.) We shall answer this question in @thm-arith.
+

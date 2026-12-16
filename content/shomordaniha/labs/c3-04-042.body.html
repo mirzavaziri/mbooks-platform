@@ -1,0 +1,59 @@
+<style>
+#LAB_ID table{display:table;width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.92em}
+#LAB_ID td,#LAB_ID th{border:1px solid var(--rule);padding:.35rem .3rem;text-align:center;font-weight:400}
+#LAB_ID td:first-child{text-align:right}
+#LAB_ID .val{font-weight:700;color:var(--clay);overflow-wrap:anywhere}
+</style>
+<div class="row"><label>تعداد توپ‌ها، r: <input class="num" type="text" inputmode="numeric" autocomplete="off" value="۸" data-k="r"></label><label>تعداد جعبه‌ها، n: <input class="num" type="text" inputmode="numeric" autocomplete="off" value="۴" data-k="n"></label><button type="button" data-k="go">حساب کن</button></div>
+<table><tr><th></th><th>هیچ جعبه‌ای خالی نیست</th><th>جعبه‌ها می‌توانند خالی باشند</th></tr><tr><td>توپ‌های متمایز، جعبه‌های متمایز</td><td><span data-tex>\(n!{r\brace n}\)</span><div class="val" data-k="v0" dir="ltr"></div></td><td><span data-tex>\(n^r\)</span><div class="val" data-k="v1" dir="ltr"></div></td></tr><tr><td>توپ‌های متمایز، جعبه‌های یکسان</td><td><span data-tex>\({r\brace n}\)</span><div class="val" data-k="v2" dir="ltr"></div></td><td><span data-tex>\(\sum_{k=1}^n{r\brace k}\)</span><div class="val" data-k="v3" dir="ltr"></div></td></tr><tr><td>توپ‌های یکسان، جعبه‌های متمایز</td><td><span data-tex>\(\binom{r-1}{n-1}\)</span><div class="val" data-k="v4" dir="ltr"></div></td><td><span data-tex>\(\binom{r+n-1}r\)</span><div class="val" data-k="v5" dir="ltr"></div></td></tr><tr><td>توپ‌های یکسان، جعبه‌های یکسان</td><td><span data-tex>\(\Pi(r,n)\)</span><div class="val" data-k="v6" dir="ltr"></div></td><td><span data-tex>\(\Pi(r+n,n)\)</span><div class="val" data-k="v7" dir="ltr"></div></td></tr></table>
+<div class="out" data-k="msg" aria-live="polite"></div>
+<div class="out" data-k="ex"></div>
+<script>
+(function(){
+var root=document.getElementById("LAB_ID"); if(!root) return;
+var $=function(k){return root.querySelector("[data-k=\""+k+"\"]");};
+var FAD="۰۱۲۳۴۵۶۷۸۹";
+function fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}
+function lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,"-");}
+function ltr(s){return "\u2066"+s+"\u2069";}
+function dec(x){return x.toFixed(4).replace(".","٫");}
+function C(a, b) { if (b < 0 || b > a) return 0n; var r = 1n; for (var i = 1; i <= b; i++) r = r * BigInt(a - b + i) / BigInt(i); return r; }
+  function S2(r, n) { var T = []; for (var i = 0; i <= r; i++) { T.push([]); for (var j = 0; j <= n; j++) T[i].push(0n); } T[0][0] = 1n;
+    for (var i = 1; i <= r; i++) for (var j = 1; j <= n; j++) T[i][j] = T[i - 1][j - 1] + BigInt(j) * T[i - 1][j]; return T; }
+  function Pi(r, n) { var T = []; for (var i = 0; i <= r; i++) { T.push([]); for (var j = 0; j <= n; j++) T[i].push(0n); } T[0][0] = 1n;
+    for (var i = 1; i <= r; i++) for (var j = 1; j <= Math.min(i, n); j++) { var s = 0n; for (var k = 0; k <= j; k++) s += T[i - j][k]; T[i][j] = s; } return T; }
+  function fact(n) { var f = 1n; for (var i = 2; i <= n; i++) f *= BigInt(i); return f; }
+  function brute(r, n) {          // [dd-no, dd-any, ds-no, ds-any, sd-no, sd-any, ss-no, ss-any]
+    var res = [0, 0, {}, {}, {}, {}, {}, {}], total = Math.pow(n, r), f = new Array(r).fill(0);
+    for (var x = 0; x < total; x++) {
+      var y = x; for (var i = 0; i < r; i++) { f[i] = y % n; y = Math.floor(y / n); }
+      var boxes = []; for (var b = 0; b < n; b++) boxes.push([]);
+      for (var i = 0; i < r; i++) boxes[f[i]].push(i);
+      var full = boxes.every(function (B) { return B.length; });
+      var ds = boxes.map(function (B) { return B.join(","); }).sort().join("|");
+      var sd = boxes.map(function (B) { return B.length; }).join(",");
+      var ss = boxes.map(function (B) { return B.length; }).sort().join(",");
+      res[1]++; res[3][ds] = 1; res[5][sd] = 1; res[7][ss] = 1;
+      if (full) { res[0]++; res[2][ds] = 1; res[4][sd] = 1; res[6][ss] = 1; }
+    }
+    return res.map(function (v) { return typeof v === "number" ? v : Object.keys(v).length; });
+  }
+  function go() {
+    var r = parseInt(lat($("r").value), 10), n = parseInt(lat($("n").value), 10), msg = $("msg");
+    if (!(r >= 1 && r <= 60 && n >= 1 && n <= 30)) { msg.textContent = "تعداد توپ‌ها باید عددی از ۱ تا ۶۰ و تعداد جعبه‌ها باید عددی از ۱ تا ۳۰ باشد."; $("ex").textContent = ""; for (var z = 0; z < 8; z++) $("v" + z).textContent = ""; return; }
+    $("r").value = fa(r); $("n").value = fa(n);
+    var T = S2(r, n), P = Pi(r + n, n), sumS = 0n; for (var k = 1; k <= n; k++) sumS += T[r][k];
+    var v = [fact(n) * T[r][n], BigInt(n) ** BigInt(r), T[r][n], sumS, C(r - 1, n - 1), C(r + n - 1, r), (r >= n ? Pi(r, n)[r][n] : 0n), P[r + n][n]];
+    var small = Math.pow(n, r) <= 300000, b = small ? brute(r, n) : null;
+    v.forEach(function (val, i) { $("v" + i).textContent = fa(val) + (b ? (BigInt(b[i]) === val ? " ✓" : " ✗") : ""); });
+    msg.textContent = small ? "همهٔ " + fa(Math.pow(n, r)) + " تابع از توپ‌ها به جعبه‌ها ساخته و دسته‌بندی شدند. علامت ✓ یعنی شمارش مستقیم با فرمول می‌خواند." : "این عددها فقط از فرمول‌ها به دست آمده‌اند. برای شمارش مستقیم، r و n کوچک‌تری انتخاب کنید.";
+    var parts = [], cur = [];
+    (function rec(rest, maxp) { if (parts.length >= 12) return; if (cur.length === n) { if (rest === 0) parts.push(cur.join("+")); return; }
+      for (var x = Math.min(rest - (n - cur.length - 1), maxp); x >= 1; x--) { cur.push(x); rec(rest - x, x); cur.pop(); } })(r, r);
+    $("ex").textContent = r < n ? "تعداد توپ‌ها از تعداد جعبه‌ها کمتر است، پس r را نمی‌توان به صورت مجموع n عدد طبیعی نوشت." : (Number(v[6]) > 12 ? "چند افراز از r به n عدد: " : "همهٔ افرازهای r به n عدد: ") + parts.map(function (p) { return ltr(fa(p)); }).join("، ") + (Number(v[6]) > 12 ? " و ..." : "");
+  }
+  $("go").onclick = go; $("r").onchange = $("n").onchange = go;
+  ["r", "n"].forEach(function (k) { $(k).addEventListener("keydown", function (e) { if (e.key === "Enter") go(); }); });
+  go();
+})();
+</script>

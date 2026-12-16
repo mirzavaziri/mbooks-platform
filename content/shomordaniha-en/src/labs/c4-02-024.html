@@ -1,0 +1,55 @@
+<div class="lab" id="lab-c4-02-024">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>Eulerian Numbers</h3></div>
+<style>
+#lab-c4-02-024 [hidden]{display:none!important}
+#lab-c4-02-024 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-c4-02-024 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-c4-02-024 button:disabled{opacity:.45;cursor:default}
+#lab-c4-02-024 input,#lab-c4-02-024 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-c4-02-024 input[type=number]{width:4.5em}
+#lab-c4-02-024 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation}
+#lab-c4-02-024 svg[data-k] text{font-family:sans-serif;fill:var(--ink)}
+#lab-c4-02-024 .out,#lab-c4-02-024 input{font-variant-numeric:lining-nums tabular-nums}
+#lab-c4-02-024 .out{margin:.4rem 0}
+#lab-c4-02-024 .mono{font-family:ui-monospace,monospace;font-size:.85rem;max-height:15rem;overflow:auto;line-height:1.6}
+</style>
+<p>Choose \(r\), and the triangle of Eulerian numbers will be built down to the \(r\)th row. Tap any cell: the lab lists all the permutations of that cell with the signs \(\uparrow\) and \(\downarrow\) (for \(r\leqslant6\)) and shows how the number in the cell is made from the two cells above it with the coefficients \(r-n\) and \(n+1\). The option "second order" does the same for the Eulerian numbers of the second order (further down in this section).</p>
+<div class="row"><label>Number of rows <i>r</i>: <select data-k="r"><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>9</option></select></label>
+<label>Order: <select data-k="o" style="max-width:100%"><option value="1" selected>first order</option><option value="2">second order</option></select></label></div>
+<div data-k="box" style="overflow-x:auto"><svg data-k="svg" role="group" aria-label="The triangle of Eulerian numbers"></svg></div>
+<div class="out" data-k="msg" aria-live="polite"></div>
+<div class="out" data-k="head"></div>
+<div class="mono" data-k="list" tabindex="0" aria-label="The permutations of the chosen cell" style="display:flex;flex-wrap:wrap;gap:.1rem 1.1rem"></div>
+<script>
+(function(){
+var root=document.getElementById("lab-c4-02-024"); if(!root) return;
+var $=function(k){return root.querySelector("[data-k=\""+k+"\"]");};
+var sel=[4,1];
+function table(R,o){var T=[[],[1]],r,n;for(r=2;r<=R;r++){T[r]=[];for(n=0;n<r;n++)T[r][n]=(o===1?r-n:2*r-1-n)*(n?T[r-1][n-1]:0)+(n+1)*(T[r-1][n]||0);}return T;}
+/* build by putting k (or kk) in every place of the earlier ones */
+function build(r,o){var cur=[[]],k;for(k=1;k<=r;k++){var nx=[];cur.forEach(function(p){for(var i=0;i<=p.length;i++)nx.push(p.slice(0,i).concat(o===1?[k]:[k,k],p.slice(i)));});cur=nx;}
+ return cur.map(function(p){return p.join("");}).sort();}
+function signs(p){var s=p[0],c=0,i;for(i=1;i<p.length;i++){if(p[i]>p[i-1]){s+="↑";c++;}else if(p[i]<p[i-1])s+="↓";s+=p[i];}return [s,c];}
+function draw(){var R=+$("r").value,o=+$("o").value,T=table(R,o),r,n,s="",big=0;T[R].forEach(function(v){big=Math.max(big,String(v).length);});
+ var w=Math.max(46,14+9*big),h=38,W=R*w;if(sel[0]>R)sel=[R,0];
+ for(r=1;r<=R;r++)for(n=0;n<r;n++){var x=W/2+(n-(r-1)/2)*w,y=(r-1)*h+3,me=sel[0]===r&&sel[1]===n,up=sel[0]===r+1&&(n===sel[1]||n===sel[1]-1);
+  s+='<g data-cell="'+r+' '+n+'" role="button" tabindex="0" aria-label="row '+r+', '+n+' ascent'+(n===1?"":"s")+': '+T[r][n]+'" style="cursor:pointer"><rect x="'+(x-w/2+2)+'" y="'+y+'" width="'+(w-4)+'" height="'+(h-6)+'" rx="4" style="fill:'+(me?"#c0792b55":up?"#2f6f5e33":"transparent")+';stroke:'+(me?"#c0792b":up?"#2f6f5e":"var(--rule,#ccc)")+';stroke-width:1.5"/><text x="'+x+'" y="'+(y+h/2+2)+'" text-anchor="middle" font-size="14">'+T[r][n]+'</text></g>';}
+ var v=$("svg"),H=R*h;v.setAttribute("viewBox","0 0 "+W+" "+H);v.style.maxWidth=W*1.15+"px";v.style.minWidth=W*.8+"px";v.innerHTML=s;
+ r=sel[0];n=sel[1];var val=T[r][n],sum=T[r].reduce(function(a,b){return a+b;},0),m;
+ if(r===1)m="The first row: one permutation, with no ascent.";
+ else m="Row "+r+", "+n+" ascent"+(n===1?"":"s")+": "+(o===1?r-n:2*r-1-n)+" × "+(n?T[r-1][n-1]:0)+" + "+(n+1)+" × "+(T[r-1][n]||0)+" = "+val+". The sum of row "+r+" is "+(o===1?r+"! = ":(r<5?Array.apply(null,Array(r)).map(function(_,i){return 2*i+1;}).join(" × "):"1 × 3 × ... × "+(2*r-1))+" = ")+sum+".";
+ $("msg").textContent=m;
+ if(r>(o===1?6:5)){$("head").textContent="The "+val+" permutation"+(val===1?" of this cell is":"s of this cell are")+" listed only for r up to "+(o===1?6:5)+".";$("list").innerHTML="";return;}
+ var L=build(r,o).map(signs).filter(function(q){return q[1]===n;});
+ $("head").textContent=(o===1?"Permutations of 1, ..., ":"Good permutations of 1, 1, ..., "+r+", ")+r+" with "+n+" ascent"+(n===1?"":"s")+": "+L.length;
+ if(r===1)$("head").textContent="The permutation: ";
+ $("list").innerHTML=L.map(function(q){return "<span>"+q[0]+"</span>";}).join("");$("list").scrollTop=0;}
+function pick(e){var g=e.target.closest("[data-cell]");if(!g)return;sel=g.getAttribute("data-cell").split(" ").map(Number);var b=$("box"),x=b.scrollLeft;draw();b.scrollLeft=x;return true;}
+$("svg").addEventListener("click",pick);
+$("svg").addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&pick(e)){e.preventDefault();$("svg").querySelector('[data-cell="'+sel.join(" ")+'"]').focus();}});
+function all(){draw();var b=$("box");b.scrollLeft=(b.scrollWidth-b.clientWidth)/2;}
+$("r").onchange=all;$("o").onchange=all;
+all();
+})();
+</script>
+</div>

@@ -1,0 +1,528 @@
+## c4-05 | Generating Functions
+
+= c4-05-000
++++ text
+Everything that can be said, can be said clearly.
+
+= c4-05-001
++++ text
+Let $\{a_n\}_{n=0,1,\ldots}$ be a sequence. With the help of this sequence one can define a function as follows:
+{{D1}}
+We call this function the [generating function]{.gls key=generating-function} of the sequence $\{a_n\}$. Getting to know this function and examining its properties can help us to identify the sequence $\{a_n\}$.
++++ voice
+The generating function: a clothesline on which we hang up all the terms of the sequence
+
+= c4-05-002
++++ text
+When we write the generating function of a sequence we are dealing with an infinite sum, which may or may not exist for a particular $x$. In this discussion we take it that this representation of the generating function is merely a symbolic form, in which what matters to us is determining the coefficients rather than computing the value of $f(x)$ for a particular $x$. So whenever in this section we meet an infinite representation such as $\sum_{n=0}^\infty a_nx^n$, we regard the series in question as convergent and the representation as valid.
+
+= c4-05-003
++++ body
+This can be made completely precise: *formal power series* are just sequences of coefficients, which are multiplied together by the rule of the Cauchy product (further down in this section), and there is never any need to take $x$ to be a number. Herbert Wilf summed up this point of view as follows: *"A generating function is a clothesline on which we hang up a sequence of numbers for display."*
+
+= c4-05-004
++++ text
+Let us give an example to make things clear. We consider the sequence $a_n=1$. The generating function of this sequence is
+{{D1}}
+If $|x|<1$, then the value of this series exists and is equal to $\frac1{1-x}$. So the value of $f(x)$ exists only for those $x$ for which $|x|<1$, and only in this case is the above sum valid. But since in the discussion of the present section we are merely in search of an explicit answer to recurrence relations, in cases like this we say, without mentioning the condition $|x|<1$, that the generating function of the sequence $a_n=1$ is $\frac1{1-x}$.
+
+= c4-05-005
++++ body
+Find the generating function of the Fibonacci sequence.
++++ sol
+In this section we consider the Fibonacci sequence with the initial conditions
+{{D1}}
+Therefore
+{{D2}}
+As a result $f(x)(1-x-x^2)=1$ and
+{{D3}}
+
+= c4-05-006
++++ body
+Can the generating function of every recurrent sequence be determined explicitly?
++++ more_label
+Answer
++++ more
+For relations that are *linear with constant coefficients*, always: the generating function is a rational function whose denominator is $1-c_1x-\cdots-c_mx^m$ (the characteristic equation itself, with its coefficients in reverse order). The lab of the last section writes down this fraction for any relation. For other relations (such as those of $D_n$ or $C_n$, which we shall see below) we sometimes get an algebraic or a differential equation, which may or may not be solvable.
+
+= c4-05-007
++++ text
+It would not be a bad idea to obtain the generating functions of a few other famous sequences too.
+
+= c4-05-008
++++ body
+Find the generating function of the sequence in the problem of the Tower of Hanoi.
++++ sol
+We have $a_0=0$ and $a_n=2a_{n-1}+1$ for $n\geqslant1$. Therefore
+{{D1}}
+As a result
+{{D2}}
+
+= c4-05-009
++++ text
+Sometimes we may meet the derivatives of $f$ as well. Look at the next example.
+
+= c4-05-010
++++ body
+Let $D_n$ be the number of derangements of $n$ numbers. Find a differential equation that is satisfied by the generating function of the sequence $\{D_n\}$.
++++ sol
+We have (@cor-derangement2)
+{{D1}}
+Therefore
+{{D2}}
+But since $f(x)=\sum_{n=0}^\infty D_nx^n$, we have $xf(x)=\sum_{n=0}^\infty D_nx^{n+1}$, and so
+{{D3}}
+As a result $\sum_{n=1}^\infty nD_{n-1}x^n=x\bigl(xf(x)\bigr)'=xf(x)+x^2f'(x)$. Therefore
+{{D4}}
+and hence
+{{D5}}
+
+= c4-05-011
++++ text
+But we can determine the generating function of this sequence exactly only if we are able to solve the differential equation that we have obtained. (A *differential equation* is an equation whose unknown is a function, and in which the function itself and its derivatives appear.)
+
+= c4-05-012
++++ body
+Can you solve this differential equation?
++++ more_label
+Answer
++++ more
+Not in the form of an ordinary function near zero! The coefficients $D_n$ grow like $n!/e$, and this series does not converge for any $x\neq0$; it is only a formal series. The differences between the solutions of this equation behave near zero like $e^{-1/x}$, and no power series notices them. The moral: for sequences that grow like $n!$ the *exponential* generating function is more suitable; a few pages further on we shall solve this same sequence with it.
+
+= c4-05-013
++++ text
+It sometimes happens that, in order to determine the generating function of a sequence, we have to multiply two infinite sums of the form $\sum_{n=0}^\infty a_nx^n$ and $\sum_{n=0}^\infty b_nx^n$ together and write the result in the form $\sum_{n=0}^\infty c_nx^n$.
+
+= c4-05-014
++++ body
+Let
+{{D1}}
+Then
+$$f(x)g(x)=\sum_{n=0}^\infty c_nx^n,\qquad\text{where}\qquad c_n=\sum_{i=0}^na_ib_{n-i}.$$
+
+= c4-05-015
++++ body
+To obtain the term in $x^n$ in the product, we must choose the term $a_ix^i$ from the first bracket **and** the term $b_jx^j$ from the second bracket with $i+j=n$, where $i$ can be $0$ **or** $1$ **or** $\ldots$ **or** $n$. So the coefficient of $x^n$ is $\sum_{i=0}^na_ib_{n-i}$.
+
+Another proof, by differentiation: if $h(x)=f(x)g(x)$, then $c_0=h(0)=a_0b_0$, $c_1=h'(0)=f'(0)g(0)+f(0)g'(0)=a_1b_0+a_0b_1$ and
+{{D1}}
+and in the same way (with Leibniz's rule for the $n$th derivative of a product) the claim is proved by induction on $n$.
+
+= c4-05-016
++++ body
+Give a combinatorial proof of this result: if $a_i$ is the number of objects "of the first kind" with weight $i$, and $b_j$ the number of objects "of the second kind" with weight $j$, what does $c_n$ count?
+
+= c4-05-017
++++ body
+Let $\{a_n\}$ and $\{b_n\}$ be two sequences and, for each $n$, let
+{{D1}}
+Then we call $\{c_n\}$ the [Cauchy product]{.gls key=cauchy-product} of the two sequences $\{a_n\}$ and $\{b_n\}$.
+
+= c4-05-018
++++ body
+Of which sequences is the sequence $\{\frac{2^n}{n!}\}$ the Cauchy product?
+
+= c4-05-019
++++ body
+Obtain the generating function of the Catalan sequence.
++++ sol
+We have (@thm-catalan-rec)
+{{D1}}
+Now if $f(x)=\sum_{n=0}^\infty C_nx^n$, then by @thm-cauchy
+{{D2}}
+Therefore $xf(x)^2-f(x)+1=0$. As a result
+{{D3}}
+
+= c4-05-020
++++ text
+But which of the two solutions obtained for $f(x)$ in the above example is acceptable? Since $f$ must be written as a power series about $0$ and $f(0)=C_0=1$, we are obliged to accept the solution $f(x)=\frac{1-\sqrt{1-4x}}{2x}$ for it. A little later we shall discuss this matter.
+
+= c4-05-021
++++ text
+The question that now arises is how, knowing the generating function of a recurrent sequence, we can determine the sequence explicitly.
+
+= c4-05-022
++++ body
+Let $f$ be a function defined in a neighbourhood of $0$. If we can write $f(x)$ in the form $\sum_{n=0}^\infty a_nx^n$, we say that this series is the [Maclaurin expansion]{.gls key=maclaurin} of the function $f$ about $0$.
+
+= c4-05-023
++++ text
+Let $f(x)=\sum_{n=0}^\infty a_nx^n$. Then
+{{D1}}
+Therefore $f^{(n)}(0)=n!\,a_n$, and so $a_n=\frac{f^{(n)}(0)}{n!}$. Hence one can say that if $f$ is a function that has a Maclaurin expansion, then by successive differentiation its Maclaurin expansion can be obtained in the form
+{{D2}}
+
+= c4-05-024
++++ body
+Obtain the Maclaurin expansions of $f'$ and $\int_0^xf$ in terms of the Maclaurin expansion of $f$. Then find the Maclaurin expansion of the function $\ln(1-x)$.
++++ more_label
+Answer
++++ more
+$\ln(1-x)=-\int_0^x\frac{dt}{1-t}=-\sum_{n=1}^\infty\frac{x^n}n$.
+
+= c4-05-025
++++ text
+This helps us to determine a recurrent sequence explicitly by using its generating function. Look at the following examples.
+
+= c4-05-026
++++ body
+Using the generating function of the Fibonacci sequence, specify this sequence explicitly.
++++ sol
+In @exm-fib-gf we saw that the generating function of the Fibonacci sequence is $f(x)=\frac{-1}{x^2+x-1}$. If $\alpha=\frac{-1-\sqrt5}2$ and $\beta=\frac{-1+\sqrt5}2$, then $\alpha$ and $\beta$ are the roots of $x^2+x-1=0$, and so we can write
+{{D1}}
+Now since $\frac1{1-x}=\sum_{n=0}^\infty x^n$, we have
+{{D2}}
+But we have $\alpha\beta=-1$, and so $\frac1\alpha=-\beta$ and $\frac1\beta=-\alpha$. Also $\alpha-\beta=-\sqrt5$. Therefore
+{{D3}}
+On the other hand we had $f(x)=\sum_{n=0}^\infty F_nx^n$. Therefore
+{{D4}}
+Note that since we had taken other initial values in the last section ($a_0=0$ and $a_1=1$), the answer that we have obtained here differs from the answer of @exm-binet by one unit in the index: $F_n=a_{n+1}$.
+
+= c4-05-027
++++ body
+(2026 edition) In the earlier editions, in the second line of this computation, $\bigl(\frac x\alpha\bigr)^n$ appeared by mistake in the second sum in place of $\bigl(\frac x\beta\bigr)^n$.
+
+= c4-05-028
++++ text
+Although it is much easier to obtain the explicit value of the Fibonacci sequence by the method that we introduced in the last section, this method is not without its charm either.
+
+= c4-05-029
++++ body
+Using the generating function, present an explicit answer to the problem of the Tower of Hanoi.
++++ sol
+In @exm-hanoi-gf we saw that the generating function of the sequence that answers this question is $f(x)=\frac1{1-2x}-\frac1{1-x}$. Therefore
+{{D1}}
+On the other hand we had $f(x)=\sum_{n=0}^\infty a_nx^n$. Therefore $a_n=2^n-1$, and this is the very thing that we had already obtained by two methods.
+
+= c4-05-030
++++ body
+Using the method of generating functions, determine the Catalan sequence explicitly.
++++ sol
+In @exm-catalan-gf we saw that $f(x)=\frac{1\pm\sqrt{1-4x}}{2x}$. Since the function $\frac{1+\sqrt{1-4x}}{2x}$ has no Maclaurin expansion about $0$, we take the function $\frac{1-\sqrt{1-4x}}{2x}$ as the generating function of the Catalan sequence. By successive differentiation of the function $\sqrt{1+y}$ we can obtain the Maclaurin expansion of this function in the form
+{{D1}}
+Therefore
+{{D2}}
+On the other hand we had $f(x)=\sum_{n=0}^\infty C_nx^n$. Therefore
+{{D3}}
+
+= c4-05-031
++++ body
+Why has the function $\frac{1+\sqrt{1-4x}}{2x}$ no Maclaurin expansion?
++++ more_label
+Answer
++++ more
+When $x\to0$, the numerator tends to $2$ and the denominator to $0$; so the function is unbounded near zero and cannot be equal to a power series. But in $\frac{1-\sqrt{1-4x}}{2x}$ the numerator tends to zero as well, and its limit at zero is $1=C_0$.
+
+= c4-05-032
++++ text
+For some sequences it is hard to find the generating function in the form described so far. In such cases it may be possible to obtain the [exponential generating function]{.gls key=egf} of the sequence. For a sequence such as $\{a_n\}$, its exponential generating function is defined by
+{{D1}}
+Since the terms "generating function" and "exponential generating function" may be confused, the generating function $\sum_{n=0}^\infty a_nx^n$ of this sequence is sometimes called its *ordinary generating function*.
+
+= c4-05-033
++++ text
+Since the Maclaurin expansion of the exponential function $e^x$ is
+{{D1}}
+one can say that the exponential generating function of the constant sequence $1$ is $e^x$, and this is why $\sum_{n=0}^\infty a_n\frac{x^n}{n!}$ has been named the *exponential* generating function of the sequence $\{a_n\}$. In view of what was explained about the Maclaurin expansion, one can say that if $f$ has a Maclaurin expansion, then
+{{D2}}
+We use this fact in the method of solving recurrence equations by means of the exponential generating function.
+
+= c4-05-034
++++ body
+Obtain the exponential generating functions of the sequences in the earlier examples. For instance, the exponential generating function of the sequence of the Tower of Hanoi is $e^{2x}-e^x$.
+
+= c4-05-035
++++ body
+Using the method of exponential generating functions, find an explicit answer to the problem of the number of derangements of $n$ numbers.
++++ sol
+We have $D_0=1$ and $D_n=nD_{n-1}+(-1)^n$ for $n\geqslant1$. Therefore
+{{D1}}
+As a result $(1-x)f(x)=e^{-x}$, and hence
+{{D2}}
+On the other hand we had $f(x)=\sum_{n=0}^\infty D_n\frac{x^n}{n!}$. Therefore
+{{D3}}
+
+= c4-05-036
++++ body
+Can you solve Catalan's problem by this same method?
+
+= c4-05-037
++++ text
+As we have seen, combinatorial arguments and the use of double counting can yield beautiful combinatorial identities. The method of generating functions, too, can bring us interesting identities, a few examples of which we examine here. What we have seen so far was the use of the recurrence relation of a sequence in order to determine its generating function, but this is not the whole power of the generating function. Sometimes, when the generating function of a sequence is known, a result about the sequence can be proved. You will become acquainted with this trick in the examples that follow.
+
+= c4-05-038
++++ body
+Of which sequence is the function $\frac{(e^x-1)^3}{3!}$ the exponential generating function?
++++ more_label
+Answer
++++ more
+$\{{n\brace3}\}_n$. The coefficient of $\frac{x^n}{n!}$ in $(e^x-1)^3$ is the number of onto functions from $n$ elements to $3$ elements (each factor $e^x-1=\sum_{k\geqslant1}\frac{x^k}{k!}$ means "one nonempty block"), and dividing by $3!$ makes the boxes identical. The exercises ask for the general case.
+
+= c4-05-039
++++ body
+Using the method of exponential generating functions, and without using the recurrence relation $D_n=nD_{n-1}+(-1)^n$, obtain the explicit value of the sequence $\{D_n\}$.
++++ sol
+Let $f(x)=\sum_{n=0}^\infty D_n\frac{x^n}{n!}$, where $D_0=1$. Putting $F(x)=e^xf(x)$, we have
+{{D1}}
+But we know that
+{{D2}}
+To prove this, we can use double counting. We know that the total number of permutations of $n$ numbers is $n!$. In any permutation exactly $i$ numbers are in their own places, where $i$ can be $0$ **or** $1$ **or** $\ldots$ **or** $n$. The number of permutations in which exactly $i$ numbers are in their own places is $\binom ni$ (the number of choices of $i$ numbers from among $n$ numbers) **multiplied by** $D_{n-i}$ (the number of ways in which the remaining numbers can be deranged). Therefore the above equality holds, and so
+{{D3}}
+As a result $f(x)=F(x)e^{-x}=\frac{e^{-x}}{1-x}$, and $D_n$ can be determined as in the previous example.
+
+= c4-05-040
++++ body
+Prove the identity $\sum_{i=0}^n\binom niD_{n-i}=n!$ by using the explicit formula for $D_n$.
+
+= c4-05-041
++++ text
+The following result is just @thm-ieiden, which this time we prove by the method of generating functions.
+
+= c4-05-042
++++ body
+Let $n$, $m$ and $r$ be natural numbers with $r\leqslant m$. Then
+{{D1}}
+Moreover, if $m<r$, then this sum is zero. (In this sum $\binom ab=0$ if $b<0$.)
+
+= c4-05-043
++++ body
+By successive differentiation of the function $\frac1{(1-x)^{a+1}}$ we see that for every nonnegative integer $a$
+{{D1}}
+(If $m+n<r$, every term of the sum in the theorem is zero and there is nothing to prove; so let $m+n\geqslant r$.) Therefore, with $a=m+n-r$, the coefficient of $x^{r-k}$ in the expansion of $\frac1{(1-x)^{m+n-r+1}}$ is $\binom{m+n-k}{r-k}$ (for $k\leqslant r$). As a result we have
+{{D2}}
+Now if we want to compute the coefficient of $x^r$ in the expression on the right-hand side, we must multiply the coefficient of $x^k$ in the first sum by the coefficient of $x^{r-k}$ in the second sum, where $k$ can be $0$ **or** $1$ **or** $\ldots$ **or** $n$. Therefore the coefficient of $x^r$ in the expansion of $\frac1{(1-x)^{m-r+1}}$ is
+{{D3}}
+On the other hand, if $m\geqslant r$, then $\frac1{(1-x)^{m-r+1}}=\sum_{j=0}^\infty\binom{m-r+j}jx^j$, in which the coefficient of $x^r$ is $\binom mr$, and if $m\leqslant r-1$, then
+{{D4}}
+and the coefficient of $x^r$ in this expansion is $0$. Hence the claim holds.
+
+= c4-05-044
++++ body
+Let $\{a_n\}$ be a sequence with $a_0=1$ which, for every $n\geqslant0$, satisfies the relation
+{{D1}}
+Determine the value of $a_n$ explicitly.
++++ sol
+Let $f(x)=\sum_{n=0}^\infty a_nx^n$ be the generating function of this sequence. By @thm-cauchy
+{{D1}}
+Therefore (bearing in mind that $f(0)=a_0=1$)
+{{D2}}
+and so $a_n=\frac1{4^n}\binom{2n}n$. For example, $a_1=\frac12$, $a_2=\frac38$ and $a_3=\frac5{16}$.
+
+= c4-05-045
++++ body
+(2026 edition) In the earlier editions the answer to this example appeared as $\frac{(2n)!}{2^{2n}n!}$, which is short of one $n!$ in the denominator; for instance, for $n=2$ this expression is $\frac{24}{32}=\frac34$, whereas $a_2=\frac38$. Prove by induction that the correct value satisfies the above recurrence relation.
+
+= c4-05-046
++++ text
+The next result is just @thm-partition-k, which we prove by using the exponential generating function.
+
+= c4-05-047
++++ body
+Let $X=\{1,2,\ldots,n\}$. Then the number of $(A_1,A_2,\ldots,A_k)$ for which $A_1\cup A_2\cup\cdots\cup A_k=X$ and the $A_j$ are pairwise disjoint is $k^n$.
+
+= c4-05-048
++++ body
+We denote the number we want by $a_{n,k}$. The set $A_1$ can have $i$ elements, where $i$ is $0$ **or** $1$ **or** $\ldots$ **or** $n$. If $A_1$ has $i$ elements, then we must put the $n-i$ other elements into the $k-1$ other sets, and this can be done in $a_{n-i,k-1}$ ways. Therefore
+{{D1}}
+Now if $f_k(x)=\sum_{n=0}^\infty a_{n,k}\frac{x^n}{n!}$ is the exponential generating function of the sequence $\{a_{n,k}\}_n$, then
+{{D2}}
+Since $f_1(x)=\sum_{n=0}^\infty\frac{x^n}{n!}=e^x$, by an inductive argument we have $f_k(x)=e^{kx}=\sum_{n=0}^\infty k^n\frac{x^n}{n!}$. Thus it follows that $a_{n,k}=k^n$.
+
+= c4-05-049
++++ body
+If we impose on the $A_j$ the condition of being nonempty, what is your answer?
++++ more_label
+Answer
++++ more
+The exponential generating function of each $A_j$ turns into $e^x-1$: the answer is the coefficient of $\frac{x^n}{n!}$ in $(e^x-1)^k$, that is, $k!{n\brace k}=\sum_j(-1)^j\binom kj(k-j)^n$ (@thm-surjections).
+
+= c4-05-050
++++ text
+The following result, which is just @thm-union, is proved with a little more difficulty.
+
+= c4-05-051
++++ body
+Let $X=\{1,2,\ldots,n\}$. Then the number of $(A_1,A_2,\ldots,A_k)$ for which $A_1\cup A_2\cup\cdots\cup A_k=X$ is $(2^k-1)^n$.
+
+= c4-05-052
++++ body
+We denote the number we want by $a_{n,k}$. We let the number of elements of $A_1\setminus\bigcup_{j=2}^kA_j$ be $i$, where $i$ can be $0$ **or** $1$ **or** $\ldots$ **or** $n$. (By $X\setminus Y$ we mean the set of all the elements of $X$ that are not in $Y$.) So first we choose $i$ elements (in $\binom ni$ ways) and put them into $A_1$; these $i$ elements do not appear in any of the sets $A_2$ to $A_k$. Then we put the $n-i$ remaining elements into the $k-1$ remaining sets (in $a_{n-i,k-1}$ ways). Now each of these $n-i$ elements may be in $A_1$ **or** not (in $2^{n-i}$ ways). Therefore
+{{D1}}
+Now if $f_k(x)=\sum_{n=0}^\infty a_{n,k}\frac{x^n}{n!}$, then
+{{D2}}
+Since $f_1(x)=e^x$, by an inductive argument we have $f_k(x)=e^{(2^k-1)x}$; because if $f_{k-1}(x)=e^{(2^{k-1}-1)x}$, then $f_k(x)=e^{(2^{k-1}-1)2x}e^x=e^{(2^k-1)x}$. Therefore $a_{n,k}=(2^k-1)^n$.
+
+= c4-05-053
++++ text
+The following result, too, is just Vandermonde's identity (@thm-vandermonde), which this time we prove by the method of generating functions.
+
+= c4-05-054
++++ body
+Let $r$, $s$ and $n$ be arbitrary natural numbers with $n\leqslant r+s$. Then
+{{D1}}
+
+= c4-05-055
++++ body
+We know that the generating function of the sequence $\{\binom an\}_{n=0,1,\ldots,a}$ is $\sum_{n=0}^a\binom anx^n=(1+x)^a$. Therefore we have
+{{D1}}
+and so the claim holds.
+
+= c4-05-056
++++ text
+The following two results, too, are just @thm-natural and @thm-arith, which this time we prove by using the generating function.
+
+= c4-05-057
++++ body
+Let $n$ and $k$ be natural numbers. Then the number of solutions of the equation $n=x_1+\cdots+x_k$ in natural numbers is $\binom{n-1}{k-1}$.
+
+= c4-05-058
++++ body
+We consider the expression $(x+x^2+x^3+\cdots)^k$. If we want to multiply these $k$ brackets together, each term of each bracket must be multiplied by each term of every other bracket. If we choose $x^{x_1}$ from the first bracket, $x^{x_2}$ from the second bracket, $\ldots$, and $x^{x_k}$ from the $k$th bracket, with $x_1+\cdots+x_k=n$, then $x^n$ results. So the coefficient of $x^n$ is the number of solutions of the equation $x_1+\cdots+x_k=n$ in natural numbers. Therefore, if we denote the number of solutions by $a_n$, then the generating function of the sequence $\{a_n\}$ is
+{{D1}}
+But by successive differentiation of the function $(1-x)^{-k}$ we can write the Maclaurin expansion of this function in the form
+{{D2}}
+As a result
+{{D3}}
+Therefore $a_n=\binom{n-1}{k-1}$, and so the claim holds.
+
+= c4-05-059
++++ body
+If, for instance, we add the condition $x_3\leqslant5$, what is the number we want?
++++ more_label
+Answer
++++ more
+The third bracket turns into $x+x^2+\cdots+x^5=\frac{x(1-x^5)}{1-x}$; the generating function is $\frac{x^k(1-x^5)}{(1-x)^k}$ and the answer is $\binom{n-1}{k-1}-\binom{n-6}{k-1}$.
+
+= c4-05-060
++++ body
+Let $n$ and $k$ be natural numbers. Then the number of solutions of the equation $n=x_1+\cdots+x_k$ in whole numbers is
+{{D1}}
+
+= c4-05-061
++++ body
+In the same way as in the previous proof, this time we consider the expression $(1+x+x^2+x^3+\cdots)^k$, because each $x_i$ can be $0$ as well. The coefficient of $x^n$ in this expression is the number of solutions of the equation $x_1+\cdots+x_k=n$ in whole numbers. Therefore, if we denote the number of solutions by $a_n$, then
+{{D1}}
+Therefore $a_n=\binom{n+k-1}{k-1}$, and so the claim holds.
+
+= c4-05-062
++++ body
+If, for instance, we add the condition that the $x_i$ are odd, what is the number we want?
++++ more_label
+Answer
++++ more
+The generating function is $\bigl(\frac x{1-x^2}\bigr)^k$; if $n-k$ is odd the answer is $0$, and if $n-k=2j$ is even the answer is $\binom{j+k-1}{k-1}$. (Each $x_i=2y_i+1$.)
+
+= c4-05-063
++++ text
+One might imagine that the generating function is of use only for solving over again problems for which we had already found some other method of solution. But we know of problems for which there really is no better method than the generating function.
+
+= c4-05-064
++++ body
+We have partitioned the set of natural numbers into $n\geqslant2$ arithmetic progressions. In other words
+{{D1}}
+where
+{{D2}}
+and the $A_i$ are pairwise disjoint. Prove that at least two of the common differences (that is, of the $d_i$) are equal and that
+{{D3}}
++++ sol
+Let
+{{D1}}
+Then
+{{D2}}
+because the exponents on the left-hand side in fact come from the sets $A_1$ to $A_n$, and since these sets are a partition of $\mathbb{N}$, every natural number has appeared exactly once among the exponents. But we have
+{{D3}}
+Therefore (for $|x|<1$)
+{{D4}}
+Now suppose that the greatest common difference, $d_n$, has appeared only once, that is, $d_i<d_n$ for $i<n$. (Since $n\geqslant2$, no $A_i$ is the whole of $\mathbb{N}$, and so all the $d_i$ are greater than $1$.) We consider the complex number $z=e^{2\pi\mathrm{i}/d_n}$. We have $z^{d_n}=1$, but $z^{d_i}\neq1$ for $i<n$, and $z\neq1$. If we let $x$ approach $z$ inside the unit circle, along the radius that leads to $z$, the term $\frac{x^{a_n}}{1-x^{d_n}}$ becomes unbounded, but the other fractions on the left-hand side and the fraction on the right-hand side remain bounded. This contradiction shows that the greatest common difference has appeared at least twice; so two of the $d_i$ are equal.
+
+Now since $1-x^{d_i}=(1-x)(1+x+x^2+\cdots+x^{d_i-1})$, we have
+{{D5}}
+The two sides of this equality are functions that are continuous on the interval $[0,1]$ and equal on $[0,1)$; so they are equal at $x=1$ too, and
+{{D6}}
+
+= c4-05-065
++++ body
+What right have we to put $x$ equal to $1$? Did we not cancel the expression $1-x$ from both sides on the condition that $x\neq1$? (The answer has come in the last paragraph of the solution: continuity.)
+
+= c4-05-066
++++ body
+Can you guess a stronger result about the $d_i$ and prove it? Also, give an example in which the set of natural numbers has been partitioned into *infinitely* many arithmetic progressions with pairwise distinct common differences.
++++ more_label
+Answer
++++ more
+A stronger result: the greatest common difference is repeated at least twice (this is the very thing that we proved!). This result is known as the *Mirsky–Newman* theorem, and it was conjectured by Erdős. An infinite example: take $A_k$ to be the numbers that are divisible by $2^{k-1}$ but not by $2^k$; then $A_k=\{2^{k-1},\,2^{k-1}+2^k,\,\ldots\}$ with common difference $2^k$, and $\sum_k2^{-k}=1$.
+
+= c4-05-067
++++ body
+We denote by $a_n$ the number of solutions of the equation
+{{D1}}
+where $a$, $b$ and $c$ are whole numbers. Determine the generating function of the sequence $\{a_n\}$.
++++ sol
+We consider the expression
+{{D1}}
+If we choose $x^a$ from the first bracket, $x^{2b}$ from the second bracket and $x^{3c}$ from the third bracket, with $a+2b+3c=n$, then $x^n$ results. So the coefficient of $x^n$ is the number of solutions of the equation $a+2b+3c=n$ in whole numbers. On the other hand, this expression is equal to
+{{D2}}
+{{D3}}
+
+= c4-05-068
++++ text
+Although the form $\frac1{(1-x)^3(1+x)(1+x+x^2)}$ in the above example is simpler, writing it as a sum of several fractions makes it possible for us to compute the coefficient $a_n$ in the expansion of the generating function explicitly.
+
+= c4-05-069
++++ body
+Do this, and obtain the value of $a_n$ explicitly.
++++ more_label
+Answer
++++ more
+Using $\frac{x+2}{1+x+x^2}=\frac{(x+2)(1-x)}{1-x^3}=\frac{2-x-x^2}{1-x^3}$ we have
+$$a_n=\frac{(n+3)^2}{12}-\frac7{72}+\frac{(-1)^n}8+\frac{\varepsilon_n}9,\qquad\varepsilon_n=\begin{cases}2&3\mid n\\-1&\text{otherwise}\end{cases}.$$
+Since the last three terms together are less than $\frac12$ in absolute value, $a_n$ is the integer nearest to $\frac{(n+3)^2}{12}$! This is also the number of partitions of $n$ into parts that are at most $3$. The program at the end of the section checks both.
+
+= c4-05-070
++++ text
+The trick of using the generating function can appear in problems in two ways: we may use a recurrence relation for the sequence $\{a_n\}$ to determine its generating function, and obtain the Maclaurin expansion of the function in order to find an explicit answer for $\{a_n\}$; or we may determine the generating function by a combinatorial argument, and after that find a recurrence relation or an identity for the sequence $\{a_n\}$. The next theorem offers a beautiful application of the generating function, and it may serve as a happy ending to this discussion.
+
+= c4-05-071
++++ body
+Let $n$ be a natural number. Then the number of partitions of $n$ into natural numbers in which each number has appeared at most twice is equal to the number of partitions of $n$ into natural numbers that are not multiples of $3$.
+
+= c4-05-072
++++ body
+For example, for $n=6$ the partitions of the first kind are $6$, $5+1$, $4+2$, $4+1+1$, $3+3$, $3+2+1$ and $2+2+1+1$, and the partitions of the second kind are $5+1$, $4+2$, $4+1+1$, $2+2+2$, $2+2+1+1$, $2+1+1+1+1$ and $1+1+1+1+1+1$. In both lists we have $7$ partitions.
+
+= c4-05-073
++++ body
+We consider the expression
+{{D1}}
+The coefficient of $x^n$ in this expression is the number of ways in which $n$ can be written as a sum of the form $\varepsilon_1\cdot1+\varepsilon_2\cdot2+\varepsilon_3\cdot3+\cdots$, where $\varepsilon_i$ is $0$, $1$ or $2$. In this way each number appears at most twice, and so if $a_n$ is the number of partitions of $n$ in which each number has appeared at most twice, then the above expression is the generating function of the sequence $\{a_n\}$. As a result
+{{D2}}
+(In the third line each numerator $1-x^{3j}$ has been cancelled with the denominator $1-x^{3j}$.) Now the coefficient of $x^n$ in the last product is the number of ways in which $n$ can be written as a sum of the form $\varepsilon_1\cdot1+\varepsilon_2\cdot2+\varepsilon_4\cdot4+\cdots$, where $\varepsilon_i$ is the number of times that $i$ appears in the partition of $n$. In this way the numbers that are multiples of $3$ do not appear in the partition, and so if $b_n$ is the number of partitions of $n$ into natural numbers that are not multiples of $3$, then the above expression is the generating function of the sequence $\{b_n\}$ too. Therefore the two sequences $\{a_n\}$ and $\{b_n\}$ have the same generating function, and so they are equal.
+
+= c4-05-074
++++ body
+Prove that the number of partitions of $n$ into natural numbers the greatest of which is $k$ is equal to $\Pi(n,k)$.
++++ more_label
+One way
++++ more
+Reflect the dot diagram of the partition (whose $i$th row is as long as the $i$th part) in its diagonal: the rows become columns. A partition with exactly $k$ parts turns into a partition whose greatest part is $k$.
+
+= c4-05-075
++++ body
+In 1748, in the book *Introduction to the Analysis of the Infinite*, Euler proved by this same trick that the number of partitions of $n$ into distinct parts is equal to the number of its partitions into odd parts (one of the exercises of this chapter); the above result is a generalisation of it that James Whitbread Glaisher proved in 1883: "each number at most $d-1$ times" has the same count as "no multiple of $d$". Euler is rightly regarded as the father of the method of generating functions in the theory of partitions.
+
+= c4-05-076
++++ code
+%% «# حاصلضرب کوشی» => # the Cauchy product
+%% «# 1/a(x) وقتی a_0 = 1» => # 1/a(x) when a_0 = 1
+%% «# هر جزء حداکثر دو بار» => # each part at most twice
+%% «# هیچ جزء مضرب ۳» => # no part a multiple of 3
+
+= c4-05-077
++++ text
+Let us not forget that all that we have learnt in this book was meant to enable us to take the first steps towards counting the countables. Of course this is not the whole story. There are still a great many counting problems that cannot be solved by the methods set out in this book. This is perhaps the first step on this inductive path. Without doubt you should be thinking of the next steps, so that you may carry on the inductive process of learning.
++++ voice
+The next step: how shall we go on counting?
+
+= c4-05-078
++++ text
+As for everything else, so for a mathematical theory: beauty can be perceived but not explained.

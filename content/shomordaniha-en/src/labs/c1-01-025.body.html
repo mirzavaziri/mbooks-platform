@@ -1,0 +1,26 @@
+<div class="row"><label>Rows: <input type="number" min="2" max="6" value="4" data-k="rows"></label>
+<button type="button" data-k="rnd">Shuffle</button></div>
+<svg viewBox="0 0 400 350" data-k="svg" role="group" aria-label="A triangle of coins"></svg>
+<div class="out" data-k="msg" aria-live="polite"></div>
+<script>
+(function(){
+var root=document.getElementById("LAB_ID"); if(!root) return;
+var $=function(k){return root.querySelector("[data-k=\""+k+"\"]");};
+var num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt($(k).value,10)||a)); $(k).value=v; return v;};
+var S=[],P=[],T=[];
+function d2(p,q){var a=p[0]-q[0],b=p[1]-q[1];return a*a-a*b+b*b;}
+function setup(rnd){var R=num("rows",2,6),i,j,k;P=[];T=[];for(i=0;i<R;i++)for(j=0;j<=i;j++)P.push([i,j]);
+ if(S.length!==P.length||rnd)S=P.map(function(){return Math.random()<.5?"X":"O";});
+ for(i=0;i<P.length;i++)for(j=i+1;j<P.length;j++)for(k=j+1;k<P.length;k++){var a=d2(P[i],P[j]);if(a===d2(P[j],P[k])&&a===d2(P[i],P[k]))T.push([i,j,k]);}
+ draw();}
+function xy(p){var g=62;return [200+(p[1]-p[0]/2)*g,34+p[0]*g*.866];}
+function draw(){var s="",bad=T.filter(function(t){return S[t[0]]===S[t[1]]&&S[t[1]]===S[t[2]];});
+ bad.forEach(function(t){s+='<polygon points="'+t.map(function(i){return xy(P[i]).join(",");}).join(" ")+'" fill="'+(S[t[0]]==="X"?"#c0792b":"#2f6f5e")+'" fill-opacity=".22" stroke="'+(S[t[0]]==="X"?"#c0792b":"#2f6f5e")+'" stroke-width="3"/>';});
+ P.forEach(function(p,i){var c=xy(p),n=i<26?String.fromCharCode(65+i):"";s+='<g data-i="'+i+'" tabindex="0" role="button" aria-label="coin '+n+': '+(S[i]==="X"?"heads":"tails")+'" style="cursor:pointer"><circle cx="'+c[0]+'" cy="'+c[1]+'" r="21" fill="'+(S[i]==="X"?"#e7c27d":"#cfd8d4")+'" stroke="#6b6357" stroke-width="2"/><text x="'+c[0]+'" y="'+(c[1]+6)+'" text-anchor="middle" font-size="17" font-weight="700" style="fill:#2b2620">'+S[i]+'</text><text x="'+(c[0]+26)+'" y="'+(c[1]-12)+'" text-anchor="middle" font-size="11">'+n+'</text></g>';});
+ $("svg").setAttribute("viewBox","0 0 400 "+(68+(num("rows",2,6)-1)*54));$("svg").innerHTML=s;
+ $("msg").textContent=T.length+(T.length===1?" equilateral triangle":" equilateral triangles")+" in all; one-coloured: "+bad.length+(bad.length?".":". You have made an arrangement with no one-coloured triangle!");}
+function flip(e){var g=e.target.closest("g[data-i]");if(!g)return;var i=+g.getAttribute("data-i");S[i]=S[i]==="X"?"O":"X";draw();var h=root.querySelector('g[data-i="'+i+'"]');if(h&&e.type==="keydown")h.focus();}
+$("svg").addEventListener("click",flip);$("svg").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip(e);}});
+$("rnd").onclick=function(){setup(true);};$("rows").onchange=function(){setup(true);};setup(true);
+})();
+</script>

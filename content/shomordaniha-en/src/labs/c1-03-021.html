@@ -1,0 +1,44 @@
+<div class="lab" id="lab-c1-03-021">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>The Chocolates and the Bowls</h3></div>
+<style>
+#lab-c1-03-021 [hidden]{display:none!important}
+#lab-c1-03-021 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-c1-03-021 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-c1-03-021 button:disabled{opacity:.45;cursor:default}
+#lab-c1-03-021 input,#lab-c1-03-021 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-c1-03-021 input[type=number]{width:4.5em}
+#lab-c1-03-021 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation}
+#lab-c1-03-021 svg[data-k] text{font-family:sans-serif;fill:var(--ink)}
+#lab-c1-03-021 .out,#lab-c1-03-021 input{font-variant-numeric:lining-nums tabular-nums}
+#lab-c1-03-021 .out{margin:.4rem 0}
+#lab-c1-03-021 .mono{font-family:ui-monospace,monospace;font-size:.85rem;max-height:15rem;overflow:auto;line-height:1.6}
+</style>
+<p>Enter the number of chocolates in each bowl, separated by spaces (for example "1 7 0 5 2 6 0 1"). The lab shows the shortest way of gathering all the chocolates into one bowl.</p>
+<div class="row"><label>Bowls: <input type="text" data-k="in" value="1 7 0 5 2 6 0 1" style="width:13em" inputmode="numeric" autocomplete="off"></label>
+<button type="button" data-k="go">Find the shortest way</button></div>
+<div class="out" data-k="msg" aria-live="polite"></div>
+<div class="mono" data-k="list"></div>
+<script>
+(function(){
+var root=document.getElementById("lab-c1-03-021"); if(!root) return;
+var $=function(k){return root.querySelector("[data-k=\""+k+"\"]");};
+var num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt($(k).value,10)||a)); $(k).value=v; return v;};
+var LIMIT=400000;
+/* bowls are interchangeable for the search, so states are sorted; this keeps it small */
+function key(s){return s.slice().sort(function(a,b){return b-a;}).join(",");}
+function moves(s,f){var m=s.length,i,j,k;for(i=0;i<m;i++)if(s[i])for(j=i+1;j<m;j++)if(s[j])for(k=0;k<m;k++)if(k!==i&&k!==j){var t=s.slice();t[i]--;t[j]--;t[k]+=2;if(f(t))return true;}return false;}
+function done(s){return s.filter(function(x){return x;}).length<=1;}
+function solve(s){var seen={},q=[s],at=0,prev=[-1],end=-1;seen[key(s)]=1;if(done(s))return [s];
+ while(at<q.length&&end<0){if(q.length>LIMIT)return "big";var i=at++;moves(q[i],function(t){var k=key(t);if(!seen[k]){seen[k]=1;q.push(t);prev.push(i);if(done(t)){end=q.length-1;return true;}}});}
+ if(end<0)return null;var p=[];while(end>=0){p.push(q[end]);end=prev[end];}return p.reverse();}
+function go(){var s=$("in").value.trim().split(/[\s,]+/).map(Number),N=s.reduce(function(a,b){return a+b;},0);$("list").textContent="";
+ if(s.length<2||s.length>10||N>40||s.some(function(x){return !(x>=0)||x%1;})){$("msg").textContent="Please enter 2 to 10 whole numbers, separated by spaces, with a sum of at most 40.";return;}
+ $("msg").textContent="Searching\u2026";setTimeout(function(){var p=solve(s);
+ if(p==="big"){$("msg").textContent="There are too many states for this page; try fewer chocolates.";return;}
+ if(!p){$("msg").textContent="Impossible: none of the states that can be reached has all the chocolates in one bowl.";return;}
+ $("msg").textContent="Possible. The shortest way has "+(p.length-1)+(p.length===2?" move.":" moves.");
+ $("list").innerHTML=p.map(function(r,i){return "<div>"+(i<10?"&nbsp;":"")+i+": &nbsp;"+r.map(function(x){return (x<10?"&nbsp;":"")+x;}).join("&nbsp; ")+"</div>";}).join("");},20);}
+$("go").onclick=go;$("in").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go();}});go();
+})();
+</script>
+</div>

@@ -1,0 +1,18 @@
+{"lang": "fa", "align": "justify", "cover": "1aaa1180-72d0-40a8-b6cb-1dbc2d3575c7", "fonts": [{"name": "Yekan Bakh Fanum", "asset": "08d5524c2df1d59ddefd50017a8f9217", "weight": 200}, {"name": "Yekan Bakh Fanum", "asset": "ebc7eee8-fdbb-4c6a-91b0-ccc8375f4090", "weight": 500}, {"name": "Yekan Bakh Fanum", "asset": "6d868a11-c4cd-4021-bf19-94b861832d83", "weight": 400}, {"name": "Yekan Bakh Fanum", "asset": "a54c8f86-28db-48c9-91d5-a5f59e1650ed", "weight": 300}, {"name": "Yekan Bakh Fanum", "asset": "92394885-3c16-41b8-afe2-0e406334e074", "weight": 900}, {"name": "Yekan Bakh Fanum", "asset": "40bd9058-026d-4c44-b3a9-c0e12ecd8c69", "weight": 700}, {"name": "Kamand", "asset": "2c320f8a-5568-45a9-9786-3b12b4929fa7", "weight": 700}, {"name": "Kamand", "asset": "ebcbe790-b6d8-4be2-8ecb-085061a11597", "weight": 900}, {"name": "Kamand", "asset": "e0ad48882b80bfd1d0574f36bd4bef72", "weight": 800}, {"name": "Kamand", "asset": "5ab16e24-1996-4e45-a98f-434d5f4d0b2a", "weight": 300}, {"name": "Kamand", "asset": "a8bdaf6c-b2bf-4a17-b5de-14eec6392d72", "weight": 500}, {"name": "Kamand", "asset": "c29aa1e9-ec33-46cb-a553-fa111607c68e", "weight": 400}], "title": "شمردنی‌ها را بشمار!", "digits": "", "authors": ["مجید میرزاوزیری"], "edition": "", "bodyFont": "Yekan Bakh Fanum", "chapters": {}, "subtitle": "ویرایش ۲۰۲۶ | ام‌بوک", "direction": "rtl", "labelFont": "", "updatedAt": "2026-10-06T15:05:53.104Z", "marginFont": "", "affiliation": "استاد گروه ریاضی محض و گروه مهندسی کامپیوتر دانشگاه فردوسی مشهد", "coverInPage": true, "headingFont": "Kamand"}
+===
+8ab3940ea20fda7265aa9b68b31d8b1f.jpg|56683|/data/books/23515b47-d774-4326-8f19-2f66425418a0/assets/154fc806-bdb8-44f2-9488-06db2e1d25c3.jpg
+YekanBakhFaNum-Medium.woff2|27044|/data/books/23515b47-d774-4326-8f19-2f66425418a0/assets/ebc7eee8-fdbb-4c6a-91b0-ccc8375f4090.woff2
+YekanBakhFaNum-Regular.woff2|27128|/data/books/23515b47-d774-4326-8f19-2f66425418a0/assets/6d868a11-c4cd-4021-bf19-94b861832d83.woff2
+YekanBakhFaNum-Light.woff2|27128|/data/books/23515b47-d774-4326-8f19-2f66425418a0/assets/a54c8f86-28db-48c9-91d5-a5f59e1650ed.woff2
+YekanBakhFaNum-Heavy.woff2|26484|/data/books/23515b47-d774-4326-8f19-2f66425418a0/assets/92394885-3c16-41b8-afe2-0e406334e074.woff2
+YekanBakhFaNum-Bold.woff2|26808|/data/books/23515b47-d774-4326-8f19-2f66425418a0/assets/40bd9058-026d-4c44-b3a9-c0e12ecd8c69.woff2
+Kamand-Bold.woff2|39512|/data/books/23515b47-d774-4326-8f19-2f66425418a0/assets/2c320f8a-5568-45a9-9786-3b12b4929fa7.woff2
+Kamand-Black.woff2|39988|/data/books/23515b47-d774-4326-8f19-2f66425418a0/assets/ebcbe790-b6d8-4be2-8ecb-085061a11597.woff2
+Kamand-Light.woff2|37140|/data/books/23515b47-d774-4326-8f19-2f66425418a0/assets/5ab16e24-1996-4e45-a98f-434d5f4d0b2a.woff2
+Kamand-Medium.woff2|39360|/data/books/23515b47-d774-4326-8f19-2f66425418a0/assets/a8bdaf6c-b2bf-4a17-b5de-14eec6392d72.woff2
+Kamand-Regular.woff2|39192|/data/books/23515b47-d774-4326-8f19-2f66425418a0/assets/c29aa1e9-ec33-46cb-a553-fa111607c68e.woff2
+upload|73|/data/books/23515b47-d774-4326-8f19-2f66425418a0/assets/9874dc03-1de2-41c2-8dbb-72b0d9404325
+YekanBakh-Thin.woff2|27028|/data/books/23515b47-d774-4326-8f19-2f66425418a0/assets/08d5524c2df1d59ddefd50017a8f9217.woff2
+Kamand-ExtraBold.woff2|37096|/data/books/23515b47-d774-4326-8f19-2f66425418a0/assets/e0ad48882b80bfd1d0574f36bd4bef72.woff2
+shomordaniha-cover-v1.jpg|104367|/data/books/23515b47-d774-4326-8f19-2f66425418a0/assets/f2111198-14b5-4bb0-a023-6a5c889e8a99.jpg
+shomordaniha-cover-print.jpg|237200|/data/books/23515b47-d774-4326-8f19-2f66425418a0/assets/1aaa1180-72d0-40a8-b6cb-1dbc2d3575c7.jpg

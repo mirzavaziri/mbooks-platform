@@ -1,0 +1,360 @@
+## c4-02 | Ascents and Descents
+
+= c4-02-000
++++ text
+More complicated recurrence relations arise when the sequence that answers the problem has more than one variable, or when the answer is determined by two different sequences that are connected with each other recurrently. We now turn to sequences with more than one variable. Of course we have already seen many examples of this sort. For instance, if we take $a_{r,n}$ to be $\binom rn$, then by Khayyam's triangle we know that this sequence satisfies the recurrence relation
+{{D1}}
+Also the sequence $b_{r,n}=P(r,n)$ satisfies the recurrence relation
+{{D2}}
+(@thm-pascal-p, with $r$ and $n$ in place of the letters used there). Other sequences of this kind whose recurrence relations are known to us are $c_{r,n}={r\brace n}$ and $d_{r,n}={r\brack n}$, which satisfy the recurrence relations
+{{D3}}
+We remember that these sequences came from the problem of placing $r$ distinct balls in $n$ identical boxes so that no box is left empty; in the first we merely put the balls in the boxes, and in the second we arranged the balls of each box round a circle. If we want to put the balls of each box one behind another in a queue, what sequence will arise? See the following definition.
+
+= c4-02-001
++++ body
+Let $r$ and $n$ be natural numbers. We denote by ${r\atopwithdelims|| n}$ the number of ways of placing $r$ distinct balls in $n$ identical boxes so that the boxes are not empty and the balls in each box are arranged in a queue, and we read it "$r$ queue $n$".
+
+= c4-02-002
++++ body
+In English books these numbers are called the *Lah numbers*, and they are explicitly equal to $\binom{r-1}{n-1}\frac{r!}{n!}$. Can you prove this explicit formula by a combinatorial argument?
++++ more_label
+One way
++++ more
+Arrange the $r$ balls in a queue in $r!$ ways **and** cut the queue into $n$ nonempty queues with $n-1$ walls in the $r-1$ gaps between the balls ($\binom{r-1}{n-1}$ ways). Since the boxes are identical, every arrangement has been counted $n!$ times (once for each order of the queues).
+
+= c4-02-003
++++ body
+Let $r$ and $n$ be natural numbers greater than or equal to $2$. Then
+{{D1}}
+
+= c4-02-004
++++ body
+We consider ball number $1$. **Either** this ball is alone in a box **or** there is another ball too in the box that contains it. If this ball is alone in a box, then we must place the rest of the balls in the rest of the boxes, which can be done in ${r-1\atopwithdelims|| n-1}$ ways. And if there is to be another ball in the box containing this ball, then we must place the rest of the balls in all the boxes (in ${r-1\atopwithdelims|| n}$ ways) **and** this ball can come at the head of the queue of any box (in $n$ ways) **or** it can stand behind one of the other balls in one of the queues (in $r-1$ ways). Hence, by the rule of sum and the rule of product, the claim follows.
+
+= c4-02-005
++++ body
+Let $a_{r,n}$ be ${r\atopwithdelims|| n}-{r-1\atopwithdelims|| n-1}$. Which recurrence relation does the sequence $\{a_{r,n}\}$ satisfy?
+
+= c4-02-006
++++ body
+*In how many ways can* $30$ *different balls be put in* $5$ *different boxes so that the first and the fourth boxes get an even number of balls and the other boxes an odd number?* 🤔
++++ more_label
+Answer
++++ more
+In no way at all! Three boxes have an odd number of balls and two boxes an even number, so the total number of balls is odd and cannot be $30$. (If in place of $30$ we put an odd number such as $31$, the answer is the coefficient of $\frac{x^{31}}{31!}$ in the exponential generating function $\cosh^2x\,\sinh^3x$; see Section 4.5.)
+
+= c4-02-007
++++ text
+It is still worth looking at other examples of finding recurrence relations in order to answer counting problems. We do not forget that *guessing*, *proving* and *solving* recurrence relations are the three important matters that we mean to deal with in this chapter, and that in this section we are attending to the first two.
+
+= c4-02-008
++++ text
+To make the statement of the next problem, and the result that we are after, more tangible, let us first examine the following example together.
+
+= c4-02-009
++++ body
+Write down all the permutations of the four numbers $1$, $2$, $3$ and $4$, and, by putting the signs $\uparrow$ and $\downarrow$ between the consecutive terms of each permutation, show whether the term on the left ascends to reach the term after it or descends.
++++ sol
+For example, if we consider the permutation $1342$, we must put the sign $\uparrow$ between $1$ and $3$, because the term on the left must ascend to reach the next term. Between $3$ and $4$ we must do the same, but from $4$ to $2$ we must have a descent. So we write $1\uparrow3\uparrow4\downarrow2$. In this way the list of all the permutations of the four numbers $1$, $2$, $3$ and $4$ is as follows:
+{{D1}}
+Counting the signs $\uparrow$, we see that we have $1$ permutation with no ascent, $11$ permutations with one ascent, $11$ permutations with two ascents and $1$ permutation with three ascents.
+
+= c4-02-010
++++ text
+The question that now arises is how many of the permutations that can be written with the numbers $1$, $\ldots$, $r$ show the sign of ascent $n$ times.
+
+= c4-02-011
++++ body
+How many signs of descent shall we have then?
++++ more_label
+Answer
++++ more
+$r-1-n$; because between $r$ numbers there are $r-1$ signs.
+
+= c4-02-012
++++ body
+Let $r$ be a natural number and $n$ a nonnegative integer. We denote by $\genfrac\langle\rangle{0pt}{}{r}{n}$ the number of permutations of the numbers $1$, $\ldots$, $r$ in which we have $n$ ascents. These numbers are called the [Eulerian numbers of the first order]{.gls key=eulerian-number}.
+
+= c4-02-013
++++ body
+Let $r\geqslant2$ be a natural number and $0\leqslant n\leqslant r-1$. Then
+$$\genfrac\langle\rangle{0pt}{}{r}{n}=(r-n)\genfrac\langle\rangle{0pt}{}{r-1}{n-1}+(n+1)\genfrac\langle\rangle{0pt}{}{r-1}{n},$$
+where $\genfrac\langle\rangle{0pt}{}{r-1}{-1}=0$ and $\genfrac\langle\rangle{0pt}{}{r-1}{r-1}=0$.
+
+= c4-02-014
++++ body
+We consider a permutation $i_1i_2\ldots i_{r-1}$ of the numbers $1$, $\ldots$, $r-1$. If the sign $\uparrow$ stands between two consecutive numbers $i_ki_{k+1}$ of this permutation and we put the number $r$ between those two, then this part of the permutation turns into $i_k\uparrow r\downarrow i_{k+1}$; that is, in this way the number of signs $\uparrow$ does not change. But if the sign between these two consecutive numbers of the permutation is $\downarrow$, then by turning this part into $i_k\uparrow r\downarrow i_{k+1}$ we in fact add one to the number of signs $\uparrow$. Also, putting $r$ at the left end of a permutation makes no change in the number of signs $\uparrow$, but if we put $r$ at its right end, the number of $\uparrow$s goes up by one.
+
+So when $r$ is added to a permutation, two cases may arise; the number of $\uparrow$s does not change or it goes up by one. If we put $r$ at the left end of the permutation **or** in places where $\uparrow$ has occurred, the number of $\uparrow$s does not change, and if we put $r$ at the right end of the permutation **or** in places where $\downarrow$ has occurred, the number of $\uparrow$s goes up by one.
+
+As a result, to make a permutation of $r$ numbers with $n$ ascents, **either** we choose a permutation of $r-1$ numbers with $n$ ascents (in $\genfrac\langle\rangle{0pt}{}{r-1}{n}$ ways) **and** add $r$ in such a way that the number of ascents does not change (in $1+n$ ways: the left end or one of the $n$ ascents) **or** we choose a permutation of $r-1$ numbers with $n-1$ ascents (in $\genfrac\langle\rangle{0pt}{}{r-1}{n-1}$ ways) **and** add $r$ in such a way that the number of ascents goes up by one (in $1+(r-2)-(n-1)=r-n$ ways: the right end or one of the descents). Since every permutation of $r$ numbers is made, in one way only, from exactly one permutation of $r-1$ numbers (the one we get by deleting $r$), the claim holds.
+
+= c4-02-015
++++ body
+What is your answer in this theorem if the numbers have been written round a circle?
+
+= c4-02-016
++++ text
+This theorem shows that the sequence $a_{r,n}=\genfrac\langle\rangle{0pt}{}{r}{n}$ satisfies the recurrence relation
+{{D1}}
+Another interesting point is that these numbers are, in a way, symmetric. The result that follows is something like the identity $\binom nk=\binom n{n-k}$, whose proof we have already seen (@thm-sym).
+
+= c4-02-017
++++ body
+Let $r$ be a natural number and $0\leqslant n\leqslant r-1$. Then
+$$\genfrac\langle\rangle{0pt}{}{r}{n}=\genfrac\langle\rangle{0pt}{}{r}{r-1-n}.$$
+
+= c4-02-018
++++ body
+We consider the permutation $i_1\ldots i_r$. If this permutation has $n$ ascents, then its *reflection*, that is, the permutation $i_r\ldots i_1$, will have $(r-1)-n$ ascents, because the signs $\uparrow$ turn into $\downarrow$ and vice versa (we note that the total number of signs is $r-1$, and when we have $n$ ascents, we must have $(r-1)-n$ descents). So reflection in fact sets up a one-to-one correspondence between the permutations with $n$ ascents and the permutations with $(r-1)-n$ ascents, and hence the claim holds.
+
+= c4-02-019
++++ body
+Using the recurrence relation of @thm-eulerian-rec, make a triangle like Khayyam's triangle and show how the result of @thm-eulerian-sym makes the numbers of that triangle symmetric. (The lab further down in this section does just this.)
+
+= c4-02-020
++++ text
+There are of course other results about the Eulerian numbers, which are usually proved by a combinatorial argument. Here is another simple example.
+
+= c4-02-021
++++ body
+Let $r$ be a natural number. Then
+$$\sum_{n=0}^{r-1}\genfrac\langle\rangle{0pt}{}{r}{n}=r!.$$
+
+= c4-02-022
++++ body
+Every permutation can have $0$ ascents **or** $1$ ascent **or** $\ldots$ **or** $r-1$ ascents. So the claim clearly holds.
+
+= c4-02-023
++++ text
+It is obvious that $\genfrac\langle\rangle{0pt}{}{r}{0}=\genfrac\langle\rangle{0pt}{}{r}{r-1}=1$. The permutation with no ascent at all is $r\,(r-1)\ldots1$, and the permutation with $r-1$ ascents is $1\,2\ldots r$. There are also other identities about the Eulerian numbers and their connection with the Stirling numbers, which will be introduced in the exercises. The first few rows of the triangle of Eulerian numbers are as follows:
+{{D1}}
+
+= c4-02-024
++++ title
+Eulerian Numbers
++++ body
+Choose $r$, and the triangle of Eulerian numbers will be built down to the $r$th row. Tap any cell: the lab lists all the permutations of that cell with the signs $\uparrow$ and $\downarrow$ (for $r\leqslant6$) and shows how the number in the cell is made from the two cells above it with the coefficients $r-n$ and $n+1$. The option "second order" does the same for the Eulerian numbers of the second order (further down in this section).
+
+= c4-02-025
++++ body
+Leonhard Euler introduced these numbers in 1755 in his book *Institutiones calculi differentialis* (Foundations of Differential Calculus), while computing sums such as $\sum_kk^mx^k$; they are the coefficients of the polynomials that appear in the numerator of the fraction $\sum_{k\geqslant0}(k+1)^mx^k=\frac{\sum_n\genfrac\langle\rangle{0pt}{}{m}{n}x^n}{(1-x)^{m+1}}$. Their combinatorial meaning, that is, counting the ascents of permutations, was found much later, in the works of Percy MacMahon at the beginning of the twentieth century.
+
+= c4-02-026
++++ text
+Another interesting problem that can be posed about the number of special permutations is to find the number of permutations in which the signs $\uparrow$ and $\downarrow$ appear alternately. We first examine this problem for the permutations of $5$ numbers.
+
+= c4-02-027
++++ body
+Write down all the permutations of the numbers $1$, $2$, $3$, $4$ and $5$ in which we have no two consecutive ascents and no two consecutive descents.
++++ sol
+For instance, the permutation $1\uparrow3\downarrow2\uparrow5\downarrow4$ is an example of such permutations, but $1\uparrow3\downarrow2\uparrow4\uparrow5$ is not of this kind. The permutations that begin with $\uparrow$ and have this property are
+{{D1}}
+And the permutations that begin with $\downarrow$ and have this property are
+{{D2}}
+
+= c4-02-028
++++ body
+How many permutations do we have with no three consecutive ascents and no two consecutive descents?
+
+= c4-02-029
++++ body
+We call a permutation $i_1\ldots i_r$ of the numbers $1$, $\ldots$, $r$ [alternating]{.gls key=alternating-permutation} if there are no two consecutive ascents and no two consecutive descents in it. We call the alternating permutation $i_1\ldots i_r$ *increasing* if $i_1<i_2$ and *decreasing* if $i_1>i_2$.
+
+= c4-02-030
++++ text
+In view of this definition and of the above example, we can guess that the number of increasing alternating permutations is equal to that of the decreasing ones. One might imagine that if an alternating permutation is increasing, then its reflection is decreasing; but this very example shows that this is not true. In fact it is true only when the number of the numbers in the permutation is even.
+
+= c4-02-031
++++ body
+Let $r\geqslant2$ be a natural number, and let $A_r$ be the number of increasing alternating permutations of $r$ numbers and $A'_r$ the number of decreasing alternating permutations of $r$ numbers. Then $A_r=A'_r$.
+
+= c4-02-032
++++ body
+To every permutation $i_1\ldots i_r$ we assign the permutation $(r+1-i_1)\ldots(r+1-i_r)$. This turns every ascent into a descent and every descent into an ascent. So the permutation $i_1\ldots i_r$ is increasing alternating if and only if the permutation $(r+1-i_1)\ldots(r+1-i_r)$ is decreasing alternating. In this way a one-to-one correspondence arises between the increasing alternating permutations and the decreasing alternating permutations, and hence their numbers are equal.
+
+= c4-02-033
++++ body
+Let $A_r$ be the number of increasing alternating permutations of $r$ numbers, and let us agree that $A_0=A_1=1$. Then for every natural number $r$
+{{D1}}
+
+= c4-02-034
++++ body
+We consider the number $r+1$. Suppose that this number has come in the $(n+1)$th place, where $n$ can be $0$ **or** $1$ **or** $\ldots$ **or** $r$. Wherever this number has come (except at the two ends of the permutation), it appears in the form $\uparrow(r+1)\downarrow$. So the $n$ numbers before it, when they are read from right to left, must form an increasing alternating permutation, and the $r-n$ numbers after it must form an increasing alternating permutation in the direction from left to right. As a result, to make an alternating permutation of $r+1$ numbers, we first choose $n$ numbers from among the numbers $1$, $\ldots$, $r$ (in $\binom rn$ ways), then we write them from right to left in increasing alternating form (in $A_n$ ways), after that we write $r+1$, and after it we write the rest of the numbers in increasing alternating form from left to right (in $A_{r-n}$ ways). But in this way both the increasing alternating permutations and the decreasing ones are made (and the convention $A_0=A_1=1$ counts correctly just those cases in which $r+1$ is at one of the two ends of the permutation or has only one number on one side). Hence $\sum_{n=0}^r\binom rnA_nA_{r-n}$ will be equal to $A_{r+1}+A'_{r+1}$, that is, by @lem-alt-sym, to $2A_{r+1}$.
+
+= c4-02-035
++++ body
+(2026 edition) In the earlier editions the convention $A_0=A_1=1$ and the condition $r\geqslant1$ were not mentioned. For $r=0$ the relation gives $A_1=\frac12A_0^2=\frac12$, which is not right; for a single number "increasing" and "decreasing" are one and the same, and the factor $\frac12$ no longer has any meaning.
+
+= c4-02-036
++++ body
+Using the result of this theorem, determine the first $10$ values of $A_r$.
++++ more_label
+Answer
++++ more
+$A_1,\ldots,A_{10}$ are $1,1,2,5,16,61,272,1385,7936,50521$. These are the *zigzag numbers* or *André numbers*; in 1879 Désiré André showed that $\sum_rA_r\frac{x^r}{r!}=\sec x+\tan x$.
+
+= c4-02-037
++++ code
+%% «# شمارش مستقیم» => # direct counting
+%% «# رابطهٔ بازگشتی» => # the recurrence relation
+
+= c4-02-038
++++ text
+We now want to generalise the definition of the Eulerian numbers of the first order, but before that we need to study a few things about *multisets*.
+
+= c4-02-039
++++ body
+A [multiset]{.gls key=multiset} is a collection of completely specified (and not necessarily distinct) objects. In other words, if $X$ is a set, then any function $m:X\to\mathbb{N}\cup\{0\}$ is called a multiset, in which we call $m(x)$ the *multiplicity* of the element $x$. To represent a multiset we use the same symbol $\{\}$ that is used to represent sets.
+
+= c4-02-040
++++ text
+To put it more simply, a multiset is something like a set, with the difference that its elements can be repeated.
+
+= c4-02-041
++++ body
+How many submultisets does a finite multiset have?
++++ more_label
+Answer
++++ more
+$\prod_x\bigl(m(x)+1\bigr)$: of the element $x$ one can take $0$, $1$, $\ldots$ or $m(x)$ copies. (Compare with @cor-tau-formula; the divisors of $p_1^{t_1}\cdots p_r^{t_r}$ are just the submultisets of $\{p_1,\ldots,p_1,\ldots,p_r,\ldots,p_r\}$!)
+
+= c4-02-042
++++ body
+Determine the multiplicity of every element of the multiset $\{1,1,1,2,3,3,3,3,7,7\}$.
++++ sol
+If we denote the multiplicity of $x$ by $m(x)$, we have
+{{D1}}
+and one can say that for every $x$ other than $1$, $2$, $3$ and $7$ we have $m(x)=0$.
+
+= c4-02-043
++++ text
+So, to specify a multiset, we can give its multiplicity function, that is, $m$.
+
+= c4-02-044
++++ body
+If
+{{D1}}
+then write down the multiset that $m$ specifies.
++++ sol
+This multiset is
+{{D1}}
+
+= c4-02-045
++++ text
+As we know, the number of permutations of a set with $r$ elements is $r!$. An interesting counting problem may be to determine the number of permutations of a multiset.
+
+= c4-02-046
++++ body
+Let $r$ be a natural number and $m:\{1,\ldots,r\}\to\mathbb{N}$ a multiset. Then the number of permutations of the multiset that $m$ specifies is
+{{D1}}
+
+= c4-02-047
++++ body
+If the multiset that $m$ specifies is denoted by $M$, then $M$ has $m(1)$ times $1$, $m(2)$ times $2$, $\ldots$ and $m(r)$ times $r$; that is, altogether $M$ will have $a=m(1)+\cdots+m(r)$ elements.
+
+Now we consider $a$ places with the numbers $1$, $\ldots$, $a$. If all our objects were different, they could be put next to one another in $a!$ ways, but among them the number $i$ has come $m(i)$ times, and these copies have no difference from one another and can change places among themselves in $m(i)!$ different ways without making any difference to the arrangement. So we must divide $a!$ by the number of ways in which the $1$s, the $2$s, $\ldots$ and the $r$s can change places among themselves, and this is equal to $m(1)!\cdots m(r)!$.
+
+= c4-02-048
++++ body
+We have met this number before, as a coefficient in the multinomial expansion (@thm-multinomial). What is the connection between these two problems?
+
+= c4-02-049
++++ body
+In how many ways can the elements of $M$ be placed round a circle?
++++ more_label
+Answer
++++ more
+This question is just the problem of necklaces with a given number of beads of each colour, and its answer is found by the method of @exm-necklace: if $d=\gcd\bigl(m(1),\ldots,m(r)\bigr)$ and $a=\sum m(i)$, the answer is $\frac1a\sum_{e\mid d}\varphi(e)\frac{(a/e)!}{\prod_i(m(i)/e)!}$.
+
+= c4-02-050
++++ body
+The multiset $M$ specified by the multiplicity function $m$ is called a $2$*-set* if for every $x\in M$ we have $m(x)=2$.
+
+= c4-02-051
++++ body
+Let $M=\{1,1,2,2,\ldots,r,r\}$ be a $2$-set. Then the number of permutations of $M$ is $\frac{(2r)!}{2^r}$.
+
+= c4-02-052
++++ body
+Since $m(1)=\cdots=m(r)=2$, the claim is obvious by @thm-multiset-perm.
+
+= c4-02-053
++++ text
+The counting problems about ordinary permutations can also be posed for the permutations of a multiset. One of them is a problem like that of determining the number of permutations with $n$ ascents. Let us first examine an example.
+
+= c4-02-054
++++ body
+We consider the $2$-set $M=\{1,1,2,2,3,3\}$. We call a permutation of $M$ *good* if, for each $n=1,2,3$, either no number occurs between the two occurrences of $n$ or every number that has come between the two occurrences of $n$ is greater than $n$. How many permutations of $M$ are there altogether? Write down all the good permutations of $M$.
++++ sol
+We know that the total number of permutations of $M$ is $\frac{6!}{2^3}=90$. Since $3$ is the greatest number, the two occurrences of $3$ must be next to each other (because there is no greater number to occur between them). So we can regard $33$ as one object. Now $33$ may come between the two occurrences of $1$ and between the two occurrences of $2$. In other words, we can write $33$ anywhere we like. With these remarks, the good permutations are
+{{D1}}
+
+= c4-02-055
++++ text
+The method used in the above example gives an inductive way of writing the good permutations. Note that all the good permutations of $\{1,1,2,2\}$ are $1122$, $1221$ and $2211$. So, to make the good permutations of $\{1,1,2,2,3,3\}$, one can put $33$ anywhere between two members of the previous good permutations or at either end of them.
+
+= c4-02-056
++++ body
+Let $r$ be a natural number and $M=\{1,1,\ldots,r,r\}$. Then the number of permutations of $M$ in which, for each $n=1,\ldots,r$, either no number has come between the two occurrences of $n$ or every number that has come between the two occurrences of $n$ is greater than $n$ is
+{{D1}}
+
+= c4-02-057
++++ body
+The two occurrences of $r$ must be next to each other. So $rr$ is one object, which can occur anywhere in the good permutations of $\{1,1,\ldots,r-1,r-1\}$. Since the number of these numbers is $2(r-1)$, we have $2(r-1)+1$ places in which to put $rr$. So if $a_r$ is the answer to the problem, then
+{{D1}}
+and since $a_1=1$, the claim is proved by induction on $r$.
+
+= c4-02-058
++++ body
+How many good permutations do we have in which the $1$s have come before the $2$s?
+
+= c4-02-059
++++ text
+By a *good* permutation in the following definition we mean one of those permutations whose number we found in the above theorem.
+
+= c4-02-060
++++ body
+Let $r$ be a natural number and $n$ a nonnegative integer. We denote by $\bigl\langle\!\genfrac\langle\rangle{0pt}{}{r}{n}\!\bigr\rangle$ the number of *good* permutations of the $2$-set $\{1,1,\ldots,r,r\}$ in which we have $n$ (strict) ascents. We call these numbers the *Eulerian numbers of the second order*.
+
+= c4-02-061
++++ body
+And so how many (strict) descents do we have? (Take care: between two equal numbers standing side by side there is neither an ascent nor a descent.)
+
+= c4-02-062
++++ text
+We can now prove a recurrence relation for the Eulerian numbers of the second order. It is something like the recurrence relation for the Eulerian numbers of the first order in @thm-eulerian-rec, with the difference that the coefficient of the first term on the right-hand side of the equality is $2r-1-n$ in place of $r-n$. This is why we call these numbers Eulerian of the second order.
+
+= c4-02-063
++++ body
+Let $r\geqslant2$ be a natural number and $n\geqslant0$. Then
+$$\Bigl\langle\!\!\genfrac\langle\rangle{0pt}{}{r}{n}\!\!\Bigr\rangle=(2r-1-n)\Bigl\langle\!\!\genfrac\langle\rangle{0pt}{}{r-1}{n-1}\!\!\Bigr\rangle+(n+1)\Bigl\langle\!\!\genfrac\langle\rangle{0pt}{}{r-1}{n}\!\!\Bigr\rangle,$$
+where we take the term with $n-1=-1$ to be zero.
+
+= c4-02-064
++++ body
+We agree to put between two consecutive members of a permutation either $\uparrow$ (in the case of a strict ascent) or $\downarrow$ (in the case of a strict descent) or no sign at all (in the case of equality). We consider a good permutation $i_1i_2\ldots i_{2(r-1)}$ of the $2$-set $\{1,1,\ldots,r-1,r-1\}$. If the sign $\uparrow$ stands between two consecutive numbers $i_ki_{k+1}$ of this permutation and we put $rr$ between those two, then this part of the permutation turns into $i_k\uparrow rr\downarrow i_{k+1}$; that is, the number of signs $\uparrow$ does not change. But if the sign between these two numbers is not $\uparrow$ (that is, it is $\downarrow$ or there is no sign), then by turning this part into $i_k\uparrow rr\downarrow i_{k+1}$ we add one to the number of signs $\uparrow$. Also, putting $rr$ at the left end of a permutation makes no change in the number of signs $\uparrow$, but if we put $rr$ at its right end, the number of $\uparrow$s goes up by one.
+
+So, to make a good permutation of $\{1,1,\ldots,r,r\}$ with $n$ ascents, **either** we choose a good permutation of $\{1,1,\ldots,r-1,r-1\}$ with $n$ ascents **and** add $rr$ in such a way that the number of ascents does not change (in $1+n$ ways) **or** we choose a good permutation with $n-1$ ascents **and** add $rr$ in such a way that the number of ascents goes up by one. The number of these places is $1$ (the right end) **plus** the number of places between two consecutive numbers that have no $\uparrow$, that is, $1+(2(r-1)-1)-(n-1)=2r-1-n$.
+
+= c4-02-065
++++ text
+By the above theorem one can easily prove by induction that $\bigl\langle\!\genfrac\langle\rangle{0pt}{}{r}{r}\!\bigr\rangle=0$. As in @thm-eulerian-sum, we can prove the following result.
+
+= c4-02-066
++++ body
+Let $r$ be a natural number. Then
+$$\sum_{n=0}^{r-1}\Bigl\langle\!\!\genfrac\langle\rangle{0pt}{}{r}{n}\!\!\Bigr\rangle=\frac{(2r)!}{2^rr!}.$$
+
+= c4-02-067
++++ body
+Since in a good permutation we have at most $r-1$ (strict) ascents, and the total number of good permutations is, by @thm-good-count, equal to $\frac{(2r)!}{2^rr!}$, the claim holds.
+
+= c4-02-068
++++ text
+For instance, for $r=3$, of the fifteen good permutations in @exm-good3, one ($332211$) has no ascent, eight have one ascent and six have two ascents: $1+8+6=15$. The next row is $1,22,58,24$, whose sum is $105=1\cdot3\cdot5\cdot7$.
+
+= c4-02-069
++++ code
+%% «# جایگشت‌های خوب {1,1,...,r,r}» => # the good permutations of {1,1,...,r,r}
+

@@ -28,9 +28,11 @@ function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-// Splits on $$...$$ and $...$ first (so bold/italic never run across a
-// math span), escapes everything else, then applies the remaining inline
-// rules only to the non-math text.
+// Takes $$...$$ and $...$ out first, leaving a placeholder (\u0002n\u0002)
+// for each, escapes everything else, applies the remaining inline rules to
+// the text, then puts the formulas back. Emphasis and a glossary term may
+// therefore hold a formula («*if $P$ then $Q$*»); no other rule reaches
+// across a placeholder.
 export function renderInline(raw: string, ctx: InlineContext): string {
   if (!raw) return '';
 
@@ -59,23 +61,29 @@ export function renderInline(raw: string, ctx: InlineContext): string {
     i = chunkEnd;
   }
 
-  return parts
+  const formulas: string[] = [];
+  const masked = parts
     .map((p) => {
       // The TeX source is HTML-escaped (MathJax reads the text content, so
       // \\(r<n\\) still typesets): unescaped, "<n" opened a bogus tag that
       // swallowed the rest of the paragraph.
-      if (p.math === 'display') return `<span class="math display">\\[${escapeHtml(p.text)}\\]</span>`;
-      if (p.math === 'inline') return `<span class="math inline">\\(${escapeHtml(p.text)}\\)</span>`;
-      return renderPlainInline(p.text, ctx);
+      if (p.math === null) return p.text;
+      formulas.push(
+        p.math === 'display'
+          ? `<span class="math display">\\[${escapeHtml(p.text)}\\]</span>`
+          : `<span class="math inline">\\(${escapeHtml(p.text)}\\)</span>`,
+      );
+      return `\u0002${formulas.length - 1}\u0002`;
     })
     .join('');
+  return renderPlainInline(masked, ctx).replace(/\u0002(\d+)\u0002/g, (_m, n) => formulas[Number(n)]);
 }
 
 function renderPlainInline(text: string, ctx: InlineContext): string {
   // `inline code` is pulled out first so nothing inside it (an "@", a "*")
   // is treated as markup, then restored at the end.
   const codeSpans: string[] = [];
-  let out = escapeHtml(text).replace(/`([^`\n]+)`/g, (_m, c: string) => {
+  let out = escapeHtml(text).replace(/`([^`\n\u0002]+)`/g, (_m, c: string) => {
     codeSpans.push(`<code>${c}</code>`);
     return `\u0001${codeSpans.length - 1}\u0001`;
   });
@@ -84,7 +92,7 @@ function renderPlainInline(text: string, ctx: InlineContext): string {
   // drawn as in the studio preview (60% wide unless a width is given).
   // A span, not a <figure>, because it may sit inside a <p>.
   out = out.replace(
-    /!\[([^\]]*)\]\(asset:([A-Za-z0-9_-]+)\)(?:\{width=(\d{1,3})%\})?/g,
+    /!\[([^\]\u0002]*)\]\(asset:([A-Za-z0-9_-]+)\)(?:\{width=(\d{1,3})%\})?/g,
     (m, cap: string, id: string, w: string | undefined) => {
       const asset = ctx.resolveAsset?.(id);
       if (!asset) return m;
@@ -135,16 +143,21 @@ function renderPlainInline(text: string, ctx: InlineContext): string {
 
   // [text](#id) - a link inside the same page (an index or a list of
   // symbols pointing at a ⟦id⟧ anchor); the text may hold one [..] pair.
-  out = out.replace(/\[((?:[^\[\]]|\[[^\]]*\])+)\]\(#([a-z0-9][a-z0-9-]*)\)/g, (_m, t: string, id: string) =>
+  out = out.replace(/\[((?:[^\[\]\u0002]|\[[^\]\u0002]*\])+)\]\(#([a-z0-9][a-z0-9-]*)\)/g, (_m, t: string, id: string) =>
     `<a href="#${id}">${t}</a>`);
 
   // [text](https://...) - an external link (a book written from LaTeX
   // keeps its \\href links).
-  out = out.replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+)\)/g, (_m, t: string, u: string) =>
+  out = out.replace(/\[([^\]\u0002]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+)\)/g, (_m, t: string, u: string) =>
     `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
 
-  out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  out = out.replace(/(?<![a-zA-Z0-9*])\*([^*]+)\*(?![a-zA-Z0-9*])/g, '<em>$1</em>');
+  // A pair of marks with a formula between them counts only when it hugs its
+  // text («*a $x$*», not «2 * $x$ * 3»).
+  out = out.replace(/\*\*(?:([^*\u0002]+)|(?=\S)([^*]+)(?<=\S))\*\*/g, (_m, a, b) => `<strong>${a ?? b}</strong>`);
+  out = out.replace(
+    /(?<![a-zA-Z0-9*])\*(?:([^*\u0002]+)|(?=\S)([^*]+)(?<=\S))\*(?![a-zA-Z0-9*])/g,
+    (_m, a, b) => `<em>${a ?? b}</em>`,
+  );
 
   // Stable deep-link anchors of a sentence: ⟦some-id⟧ ... ⟦/⟧ becomes a
   // <span id> that a link like /book/#some-id opens and highlights.
@@ -207,6 +220,18 @@ export function renderBody(raw: string, ctx: InlineContext): string {
       );
       list = null;
     }
+  }
+
+  // The line of the list's next item (same kind, next number or letter) if
+  // nothing but text follows line `from` before it; -1 otherwise.
+  function beforeNextItem(from: number, open: { type: string; items: string[] }): number {
+    const n = open.items.length;
+    const next = open.type === 'a' ? String.fromCharCode(97 + n) : String(n + 1);
+    for (let j = from + 1; j < lines.length && lines[j].trim() !== ''; j++) {
+      const m = /^([a-z]|\d+)\.\s/.exec(lines[j].trim());
+      if (m) return m[1] === next ? j : -1;
+    }
+    return -1;
   }
 
   for (let i = 0; i < lines.length; i++) {
@@ -273,6 +298,15 @@ export function renderBody(raw: string, ctx: InlineContext): string {
       }
       list.items.push(bulletMatch[1]);
     } else {
+      // A displayed formula on its own line between two items belongs to the
+      // item above it; as a paragraph of its own it ended the list and the
+      // next item was numbered 1 again.
+      const end = list && list.type !== '-' && trimmed.startsWith('$$') ? beforeNextItem(i, list) : -1;
+      if (list && end !== -1) {
+        list.items[list.items.length - 1] += ' ' + lines.slice(i, end).map((l) => l.trim()).join(' ');
+        i = end - 1;
+        continue;
+      }
       flushList();
       para.push(trimmed);
     }

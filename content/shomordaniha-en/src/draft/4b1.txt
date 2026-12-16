@@ -1,0 +1,344 @@
+## c4-04 | Solving Recurrence Relations
+
+= c4-04-000
++++ text
+The moving power of mathematical invention is not reasoning but imagination.
+
+= c4-04-001
++++ text
+In this section we present methods for solving a few very simple recurrence relations. We could have offered here a detailed discussion of homogeneous and inhomogeneous recurrence relations and the various ways of solving them; but the truth of the matter is that most beautiful recurrence relations are problems that are solved by tricks of their own, and the usual methods are of no avail with them. Sometimes problems about recurrence relations are solved by spotting familiar examples and turning the problem into a familiar one. For instance, in the last section we saw how one can prove that the answer to a particular problem satisfies the Catalan recurrence relation; and after that, since we know the solution of the Catalan recurrence relation, we can obtain the explicit answer to the problem.
++++ voice
+Solving a recurrence relation: from the telescoping sum to the characteristic equation
+
+= c4-04-002
++++ text
+Since every recurrence relation with its initial condition (or conditions) has a unique solution, if we can present an explicit solution of it, or present a method by which a solution can be reached, that is enough for the problem, and so there is no need to argue where this solution was brought from.
+
+= c4-04-003
++++ text
+The simplest kind of recurrence equations are equations of the form $a_n=a_{n-1}+f(n)$, where $f$ is an arbitrary function of $n$. For example, the greatest number of regions that can be made by drawing $n$ lines in a plane satisfies the recurrence relation $a_n=a_{n-1}+n$.
+
+= c4-04-004
++++ body
+Why? The $n$th line cuts the $n-1$ previous lines in at most $n-1$ points, and these points cut it into $n$ pieces; each piece splits one region in two. With $a_0=1$ we have $a_n=1+\frac{n(n+1)}2$.
+
+= c4-04-005
++++ body
+Solve the recurrence relation
+{{D1}}
+with the initial condition $a_0=5$.
++++ sol
+We have
+{{D1}}
+Now if we add up the right-hand sides and add up the left-hand sides, and cancel $a_1+a_2+\cdots+a_{n-1}$ from both sides of the equality, we have
+{{D2}}
+Although this is an explicit solution of our recurrence relation, since $1+3+5+\cdots+(2n-1)$ is equal to $n^2$ it can also be written in the simpler form $a_n=n^2+5$.
+
+= c4-04-006
++++ body
+Prove by induction that $1+3+\cdots+(2n-1)=n^2$. (Or look at @fig-squares in Chapter 1!)
+
+= c4-04-007
++++ text
+This method can be used to solve equations of this kind in general.
+
+= c4-04-008
++++ body
+Suppose that the sequence $\{a_n\}$ satisfies the recurrence relation
+{{D1}}
+where $f$ is a function defined on the natural numbers. Then
+{{D2}}
+
+= c4-04-009
++++ body
+We have $a_n-a_{n-1}=f(n)$. Therefore
+{{D1}}
+Hence the claim holds. (The sum in the middle is called a *telescoping sum*; the terms slide into one another like the tubes of a telescope, and only the two ends remain.)
+
+= c4-04-010
++++ body
+If $a_n$ is equal to $a_{n-2}+f(n)$, what is the explicit solution?
++++ more_label
+Answer
++++ more
+The even terms and the odd terms part company: $a_{2m}=a_0+\sum_{k=1}^mf(2k)$ and $a_{2m+1}=a_1+\sum_{k=1}^mf(2k+1)$.
+
+= c4-04-011
++++ text
+With a similar trick one can solve the recurrence equation $a_n=f(n)a_{n-1}$.
+
+= c4-04-012
++++ body
+Solve the recurrence relation
+{{D1}}
+with the initial condition $a_0=3$.
++++ sol
+We have
+{{D1}}
+Now if we multiply the right-hand sides together and multiply the left-hand sides together, and cancel $a_1a_2\cdots a_{n-1}$ from both sides of the equality, we have
+{{D2}}
+Although this is an explicit solution of our recurrence relation, it can also be written in the simpler form
+{{D3}}
+
+= c4-04-013
++++ body
+Suppose that the sequence $\{a_n\}$ satisfies the recurrence relation
+{{D1}}
+where $f$ is a function defined on the natural numbers. Then
+{{D2}}
+
+= c4-04-014
++++ body
+By induction on $n$: for $n=0$ the empty product is equal to $1$ and the claim holds, and if $a_{n-1}=a_0\prod_{k=1}^{n-1}f(k)$, then $a_n=f(n)a_{n-1}=a_0\prod_{k=1}^nf(k)$. (If $f$ and $a_0$ are never zero, this is the same argument by "telescoping division", $\frac{a_n}{a_0}=\prod_{k=1}^n\frac{a_k}{a_{k-1}}$, that appeared in the previous edition.)
+
+= c4-04-015
++++ body
+If $a_n$ is equal to $f(n)a_{n-2}$, what is the explicit solution?
+
+= c4-04-016
++++ text
+But what is to be done if our recurrence relation is of the form $a_n=f(n)a_{n-1}+g(n)$? Look at the following example.
+
+= c4-04-017
++++ body
+Solve the recurrence relation
+{{D1}}
+with the initial condition $a_0=1$.
++++ sol
+First we solve the recurrence relation $b_n=2^nb_{n-1}$. From the previous example we know that its solution is $b_n=b_02^{\frac{n(n+1)}2}$. Now we put $a_n=b_nc_n$ into the original recurrence relation. We have
+{{D1}}
+Therefore
+{{D2}}
+and by @thm-rec-sum we have
+{{D3}}
+So (bearing in mind that $b_0c_0=a_0=1$)
+{{D4}}
+
+= c4-04-018
++++ body
+Why must $a_n$ be equal to $b_nc_n$?
++++ more_label
+Answer
++++ more
+There is no "must" about it; we *define* $c_n$ to be $c_n=\frac{a_n}{b_n}$. Since $f(n)=2^n$ is never zero, if $b_0\neq0$ then $b_n$ is never zero, and so $c_n$ is well defined. All we have done is to find a simpler recurrence relation for $c_n$.
+
+= c4-04-019
++++ text
+This method works for recurrence equations of this kind in general. The following theorem states the result in the general case. We recall that the choice $a_n=b_nc_n$ can lead us to the explicit solution of this equation, and since the solution is unique, there is logically no need to say where this solution came from.
+
+= c4-04-020
++++ body
+Suppose that the sequence $\{a_n\}$ satisfies the recurrence relation
+{{D1}}
+where $f$ and $g$ are functions defined on the natural numbers and $f$ is never zero. Then $a_n=b_nc_n$, where $b_n$ satisfies the recurrence relation
+{{D2}}
+and $c_n$ satisfies the recurrence relation
+{{D3}}
+
+= c4-04-021
++++ body
+Under the hypotheses of the theorem we have
+{{D1}}
+So the sequence $b_nc_n$ satisfies the very recurrence equation of the theorem, and $b_0c_0=a_0$. Since the solution of this recurrence equation with its initial condition is unique, the claim holds.
+
+= c4-04-022
++++ body
+Solve the recurrence equation of the Tower of Hanoi.
++++ sol
+We have $a_n=2a_{n-1}+1$ with $a_0=0$. First we solve the equation $b_n=2b_{n-1}$ with $b_0=1$. By @thm-rec-prod we have $b_n=\prod_{k=1}^n2=2^n$. Therefore, by @thm-rec-sumprod, we have $a_n=b_nc_n$, where $c_n$ satisfies the recurrence relation
+{{D1}}
+So by @thm-rec-sum we have $c_n=\sum_{k=1}^n\frac1{2^k}$. Hence
+{{D2}}
+
+But sometimes there are ingenious ways that are much simpler. Let $x_n=a_n+1$. Then we have
+{{D3}}
+So $x_n$ satisfies the recurrence relation $x_n=2x_{n-1}$, and since $x_0=1$, by @thm-rec-prod we have $x_n=2^n$. Hence $a_n=x_n-1=2^n-1$.
+
+= c4-04-023
++++ body
+Of course this is a very simple problem, in which $f(n)$ and $g(n)$ are constant functions. Taking $f(n)=c\neq1$ and $g(n)=d$, find the solution in the general case.
++++ more_label
+Answer
++++ more
+$a_n=c^na_0+d\,\frac{c^n-1}{c-1}$. (The same trick: $x_n=a_n+\frac d{c-1}$ satisfies $x_n=cx_{n-1}$.)
+
+= c4-04-024
++++ text
+In fact we arrived at the second method of solving the above recurrence equation because we already knew that the solution of this equation is $a_n=2^n-1$, and so we could guess that the sequence $a_n+1$ behaves better than the sequence $a_n$ and satisfies a simpler recurrence equation. There is yet another method, which will be presented in the next section.
+
+= c4-04-025
++++ text
+Sometimes the solution of a recurrence equation can be obtained by guessing, and since the solution of a recurrence equation is unique, if the solution that we have guessed satisfies the equation and the initial conditions, we conclude that we really have found the solution.
+
+= c4-04-026
++++ body
+Obtain the explicit solution of the Fibonacci equation, that is,
+{{D1}}
+with the conditions $a_0=0$ and $a_1=1$.
++++ sol
+We guess that the solution is of the form $a_n=\lambda^n$. Let us put this solution to the test. If $\lambda^n$ is to be a solution of this equation, then we must have
+{{D1}}
+So $\lambda^2=\lambda+1$, and hence
+{{D2}}
+Both of the sequences $\bigl(\frac{1+\sqrt5}2\bigr)^n$ and $\bigl(\frac{1-\sqrt5}2\bigr)^n$ satisfy the equation, and since the equation is *linear*, every linear combination of them satisfies the equation too. Therefore
+{{D3}}
+and from the conditions $a_0=0$ and $a_1=1$ we can obtain $\alpha$ and $\beta$. We have
+{{D4}}
+As a result $\alpha=-\beta=\frac1{\sqrt5}$, and hence
+{{D5}}
+
+= c4-04-027
++++ body
+*How did we come to make such a guess?* 🤔 *And if our guess was right, why did the solution not turn out to be of the form* $\lambda^n$*, but of the form* $\alpha\lambda_1^n+\beta\lambda_2^n$*?* 😅
++++ more_label
+Answer
++++ more
+The guess comes from the earlier solutions: $2^n$, $3^n$ and so on were all exponential. And the guess was right! Each of $\lambda_1^n$ and $\lambda_2^n$ really does satisfy the *equation*; it is just that neither of them on its own satisfies the *initial conditions*. The linear combination provides the freedom that is needed to meet two initial conditions.
+
+= c4-04-028
++++ body
+Check this solution for the first few values of $n$. Why is it that, although $\sqrt5$ is irrational, the result always comes out as an integer?
+
+= c4-04-029
++++ body
+This formula is usually called *Binet's formula*, after Jacques Philippe Marie Binet, who published it in 1843. But more than a century earlier Abraham de Moivre had arrived at the same formula by the method of generating functions (next section), and he published it in 1730; Daniel Bernoulli knew it too.
+
+= c4-04-030
++++ text
+What we did in the above example can be generalised as follows.
+
+= c4-04-031
++++ body
+Suppose that the sequence $\{a_n\}$ satisfies the recurrence relation
+{{D1}}
+where $c_0$ and $c_m$ are nonzero. If $\lambda_1$, $\ldots$, $\lambda_k$ are the distinct roots (real or complex) of the [characteristic equation]{.gls key=characteristic-polynomial}
+{{D2}}
+and the multiplicity of $\lambda_i$ is $m_i$, then
+{{D3}}
+where the $\alpha_{ij}$ are constants that are determined by the initial conditions of the recurrence relation.
+
+= c4-04-032
++++ body
+Let $a_n=\lambda^n$. Then $c_0\lambda^n+c_1\lambda^{n-1}+\cdots+c_m\lambda^{n-m}=0$. So $\lambda$ satisfies the equation $p(x)=c_0x^m+c_1x^{m-1}+\cdots+c_{m-1}x+c_m=0$. But if $\lambda$ is a root of this equation with multiplicity $t$, then $p(x)$ is divisible by $(x-\lambda)^t$, and so we can write $p(x)=(x-\lambda)^tq(x)$. If we compute the successive derivatives of $p$, we see that $\lambda$ is also a root of the derivatives of $p$ from the first to the $(t-1)$th:
+{{D1}}
+The same is true of the polynomial $x^{n-m}p(x)=c_0x^n+c_1x^{n-1}+\cdots+c_mx^{n-m}$ (it has the root $\lambda\neq0$ with the same multiplicity). Now consider the operator $D=x\frac{d}{dx}$, which takes $x^j$ to $jx^j$. With a little calculation we see that for $s<t$ the expression $D^s\bigl(x^{n-m}p(x)\bigr)$ is zero at $x=\lambda$, that is,
+{{D2}}
+Therefore $a_n=n^s\lambda^n$, for $s=0,1,\ldots,t-1$, also satisfies our recurrence relation. Since the equation is linear, every linear combination of these solutions satisfies the equation as well.
+
+It remains to show that *every* solution is of this form. A solution is completely determined by the $m$ initial values $a_0$, $\ldots$, $a_{m-1}$. On the other hand, the $m$ solutions that we constructed above (there are $m_1+\cdots+m_k=m$ of them) are linearly independent; that is, the system of $m$ equations in $m$ unknowns that we get by equating the initial values always has a solution. So for any initial conditions we can find the $\alpha_{ij}$ in such a way that the above linear combination has those very initial values, and by uniqueness this combination is the solution itself.
+
+= c4-04-033
++++ body
+(2026 edition) In the earlier editions the proof showed only that the expressions $n^s\lambda_i^n$ are solutions, and the question "why must every solution of this equation necessarily be a linear combination of these few solutions?" had been left to the margin. We have added the last paragraph of the proof to answer this question. The linear independence of these $m$ solutions is one form of the fact that a determinant resembling the *Vandermonde determinant* is nonzero.
+
+= c4-04-034
++++ text
+In the next example we see an application of this method.
+
+= c4-04-035
++++ body
+Let $r$ and $s$ be two real numbers, and let $A_n$ be the $n\times n$ matrix whose entries on the main diagonal are equal to $r$, whose entries above the main diagonal are equal to $r-s$ and whose entries below the main diagonal are equal to $s$. Find a recurrence relation for computing the determinant of $A_n$, and solve it.
++++ sol
+By "above the diagonal" and "below the diagonal" we mean the entries that are right next to the main diagonal; the remaining entries are zero:
+{{D1}}
+If we compute the determinant of $A_n$ by expanding along the first row, we have
+{{D2}}
+where $B_{n-1}$ is an $(n-1)\times(n-1)$ matrix whose first column is $(s,0,\ldots,0)$ and which, if we set aside its first row and first column, leaves an $(n-2)\times(n-2)$ matrix that is just $A_{n-2}$. So to compute the determinant of the matrix $B_{n-1}$ we can expand along the first column, and hence we have
+{{D3}}
+As a result, if $a_n=\det(A_n)$, then
+{{D4}}
+where $a_1=r$ and $a_2=r^2-s(r-s)=r^2-rs+s^2$. (If we put $a_0=1$, the relation is true for $n=2$ as well.)
+
+To solve this recurrence relation, by @thm-homog we must first solve the equation
+{{D5}}
+The roots of this equation are $r-s$ and $s$. (If $(r-s)s=0$, the relation is simply $a_n=ra_{n-1}$ and hence $a_n=r^n$, which agrees with the result below; so let $(r-s)s\neq0$.) Now two cases arise.
+
+**First case.** $r\neq2s$. In this case the roots of the equation are distinct, and the solution of the recurrence relation is of the form $a_n=\alpha(r-s)^n+\beta s^n$. From $a_0=1$ and $a_1=r$ we have $\alpha+\beta=1$ and $\alpha(r-s)+\beta s=r$, so
+{{D6}}
+
+**Second case.** $r=2s$. In this case the equation has the double root $r-s=s$, and so $a_n=(\alpha+\beta n)s^n$, where by the initial conditions $\alpha=\beta=1$, and hence $a_n=(1+n)s^n$.
+
+Therefore one can say that
+{{D7}}
+
+= c4-04-036
++++ body
+Let $n$ be a natural number. How many permutations $\alpha$ of the $n$ numbers $1$ to $n$ are there in which the value of $\alpha(1)$ is $1$ or $2$, the value of $\alpha(n)$ is $n-1$ or $n$, and the value of $\alpha(i)$, for each $i$ from $2$ to $n-1$, is $i-1$ or $i$ or $i+1$? What has this question to do with the above example?
++++ more_label
+Answer
++++ more
+$F_{n+1}$ (the Fibonacci number, with $F_1=F_2=1$). In such a permutation each number is either in its own place or changes places with its neighbour; so the permutations are just the tilings of a $1\times n$ strip with tiles $1\times1$ and $1\times2$.<br>
+
+The connection with the above example: in the expansion of the determinant of a tridiagonal matrix only permutations of this very kind give a nonzero term; each fixed point contributes the factor $r$, and each exchange $i\leftrightarrow i+1$ the factor $-(r-s)s$. So if $r=1$ and $-(r-s)s=1$, that is, $s^2-s-1=0$, the determinant counts exactly the number of these permutations. With $s=\frac{1-\sqrt5}2$ we have $r-s=\frac{1+\sqrt5}2$ and $r-2s=\sqrt5$, and the formula of the first case turns into the Fibonacci formula of @exm-binet itself!
+
+= c4-04-037
++++ text
+The recurrence relation $c_0a_n+c_1a_{n-1}+\cdots+c_ma_{n-m}=0$, which was examined in the above theorem, is called *homogeneous*. In the case
+{{D1}}
+where $f$ is an arbitrary function defined on the natural numbers, the equation is called *inhomogeneous*. If we have no initial condition for the homogeneous equation, the solution that is obtained for it is called the *general solution* of this equation. If we can obtain the general solution of the homogeneous equation and guess just one solution of the corresponding inhomogeneous equation, then we can obtain the general solution of the inhomogeneous equation. The solution that is guessed is called a *particular solution* of the inhomogeneous equation.
+
+= c4-04-038
++++ body
+Usually the best guess one can make is to take a solution of the same kind as $f$. For instance, if $f$ is a polynomial, one can try a solution that is a polynomial, and if $f(n)=c\,\mu^n$, a solution of the form $\gamma\mu^n$ (and if $\mu$ is a simple root of the characteristic equation, $\gamma n\mu^n$).
+
+= c4-04-039
++++ body
+Suppose that the sequence $\{a_n\}$ satisfies the recurrence relation
+{{D1}}
+where $c_0$ and $c_m$ are nonzero. If $a_n^{(h)}$ is the general solution of the corresponding homogeneous equation and $a_n^{(p)}$ is a particular solution of the inhomogeneous equation, then
+{{D2}}
+is the general solution of the inhomogeneous equation.
+
+= c4-04-040
++++ body
+By the hypotheses of the theorem we have
+{{D1}}
+Adding these two equalities, we see that $a_n^{(h)}+a_n^{(p)}$ satisfies the inhomogeneous equation. Conversely, if $a_n$ is a solution of the inhomogeneous equation, by subtracting the same two equalities we see that $a_n-a_n^{(p)}$ satisfies the homogeneous equation, and so it is one of the solutions $a_n^{(h)}$. Hence the claim holds.
+
+= c4-04-041
++++ body
+We have divided a circle into $n$ equal sectors and have numbered these slices clockwise from $1$ to $n$. We want to colour the slices with $k$ colours in such a way that no two adjacent slices have the same colour. In how many ways can this be done?
++++ sol
+We denote the answer to the problem by $a_n$. We have
+{{D1}}
+because if we have one slice, we can colour this one slice in $k$ ways; if we have two slices, then the first slice is coloured in $k$ ways **and** the second slice in $k-1$ ways; and if we have three slices, then the first slice is coloured in $k$ ways **and** the second slice in $k-1$ ways, **and** since the colour of the third slice must differ both from that of the first slice and from that of the second, it is coloured in $k-2$ ways.
+
+But the problem is a little harder when we have four slices, because in this case the colour of the third slice may **or** may not be the same as the colour of the first. If it is the same, then the first slice is coloured in $k$ ways **and** the second in $k-1$ ways **and** the third in $1$ way **and** the fourth in $k-1$ ways. But if the first and the third slices are not of the same colour, then the first is coloured in $k$ ways **and** the second in $k-1$ ways **and** the third in $k-2$ ways **and** the fourth, too, in $k-2$ ways. As a result
+{{D2}}
+Now we try to obtain a recurrence relation for determining $a_n$. First we solve another problem. Suppose it does not matter whether slices number $1$ and $n$ have the same colour. That is, we want to count the ways in which $n$ slices can be coloured so that numbers $1$ and $2$ are not of the same colour **and** numbers $2$ and $3$ are not of the same colour **and** $\ldots$ **and** numbers $n-1$ and $n$ are not of the same colour. Clearly, by the rule of product, this can be done in $k(k-1)^{n-1}$ ways. Now we observe that the two slices $1$ and $n$ are not of the same colour **or** they are of the same colour.
+
+If $1$ and $n$ are not of the same colour, then we have done the colouring of our own problem, and this can be done in $a_n$ ways. But if $1$ and $n$ are of the same colour, then we can say that these two slices were really one, and we have done the colouring of our own problem for $n-1$ slices, which can be done in $a_{n-1}$ ways. As a result
+{{D3}}
+Now we set about solving this recurrence relation. According to @thm-inhomog, we must first solve the corresponding homogeneous equation, that is, $a_n+a_{n-1}=0$. By @thm-homog the general solution of this equation is of the form $\alpha\lambda^n$, where $\lambda$ is the root of the equation $x+1=0$. So $a_n^{(h)}=\alpha(-1)^n$. On the other hand, since the right-hand side of this inhomogeneous equation is a multiple of $(k-1)^{n}$, we guess that the particular solution is of the form $\gamma(k-1)^n$. Putting this solution into the equation, we have $\gamma(k-1)^n+\gamma(k-1)^{n-1}=k(k-1)^{n-1}$, that is, $\gamma k=k$ and $\gamma=1$. So
+{{D4}}
+is a particular solution of the inhomogeneous equation. As a result $a_n=\alpha(-1)^n+(k-1)^n$, and since $a_3=k(k-1)(k-2)$, we have
+{{D5}}
+Therefore for $n\geqslant2$
+{{D6}}
+
+= c4-04-042
++++ caption
+A colouring of the six slices of a pizza with three colours in such a way that no two adjacent slices have the same colour. The total number of these colourings is $a_6=2^6+2=66$. If we disregard the fact that slices $1$ and $6$ are adjacent, we have $3\cdot2^5=96$ colourings; the $30$ extra ones are just the colourings in which $1$ and $6$ have the same colour, that is, $a_5=2^5-2=30$.
++++ alt
+A circle in six sectors, coloured in turn with three colours
+
+= c4-04-043
++++ body
+Before you read the rest of the solution, it would not be a bad idea to examine the case $n=5$ for yourself. The final answer is right for $n=2$ and $n=3$ too. Is it right for $n=1$ as well?
+
+= c4-04-044
++++ text
+The following lab carries out all these steps for any linear relation with constant coefficients (up to order three, with an arbitrary constant term): it builds the first terms of the sequence, finds the roots of the characteristic equation (complex ones if need be), obtains the coefficients $\alpha_{ij}$ from the initial conditions and compares the explicit solution with the actual terms. It also writes down the generating function of the sequence, which is the subject of the next section.
+
+= c4-04-045
++++ title
+The Recurrence Solver
++++ body
+Enter the coefficients $c_1$, $c_2$, $c_3$ and the constant term $d$ in $a_n=c_1a_{n-1}+c_2a_{n-2}+c_3a_{n-3}+d$ together with the initial values, or choose one of the examples (Fibonacci, the Tower of Hanoi, a determinant, a double root, $2\times n$ tilings and so on). When $d\neq0$, the lab adds the root $1$ to the characteristic equation; why is this the right thing to do?
+
+= c4-04-046
++++ code
+%% «# جمله‌های اول یک رابطهٔ بازگشتی» => # the first terms of a recurrence relation
+%% «(پاسخ صریح با کسرهای دقیق)» => (the explicit solution with exact fractions)
+%% «# فرمول بینه با دقت بالا» => # Binet's formula with high precision
+%% «# پیتزا: شمارش مستقیم در برابر (k-1)^n + (-1)^n (k-1)» => # the pizza: direct counting against (k-1)^n + (-1)^n (k-1)

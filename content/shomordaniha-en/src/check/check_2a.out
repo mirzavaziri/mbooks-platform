@@ -1,0 +1,52 @@
+ok   codes, subsets 2^n
+ok   8 subsets, 12 edges: the cube
+ok   queues n!, 0! = 1
+ok   gloves n(n-1)
+ok   socks 2n(2n-2), picked up 2n(n-1)
+ok   books 5040
+ok   table of A and B; columns 1 and 3
+ok   the four theorems, n=1, k=1
+ok   the four theorems, n=2, k=2
+ok   the four theorems, n=3, k=2
+ok   the four theorems, n=2, k=3
+ok   the four theorems, n=3, k=3
+ok   the four theorems, n=2, k=4
+ok   the four theorems, n=4, k=2
+ok   the three questions
+ok   8, 7, 6 and the six teams
+ok   n!/m! permutations with 1..m in order
+ok   MISSISSIPPI 34650
+ok   (1 5)(2 4 3 7)
+ok   table of S_3
+ok   polygon: 2n symmetries, all of S_3 only for n = 3; (1 2) is none of the square
+ok   with repetition: n^k and C(n+k-1,k)
+ok   binomial expansion
+ok   (a-b)^n and the alternating sum
+ok   m-nomial m=2, n=5: 6 terms
+ok   m-nomial m=3, n=4: 15 terms
+ok   m-nomial m=4, n=4: 35 terms
+ok   m-nomial m=5, n=3: 35 terms
+ok   15 terms for m=3, n=4
+ok   cancelling in the proof
+ok   symmetry
+ok   recurrence
+ok   two people out
+ok   Vandermonde, both forms (second sum to k)
+ok   the Persian upper limit r is wrong: 0 for 5,3,1 (and for P)
+ok   Vandermonde, second line of the algebraic proof
+ok   captain n 2^(n-1); two captains; captain and vice-captain
+ok   subteam
+ok   S(n,r) = S(n-1,r-1) + 2S(n-1,r)
+ok   k C(n,k) = n C(n-1,k-1)
+ok   sum C(n,k)/(k+1)
+ok   C(n,k) C(k,r)
+ok   hockey stick
+ok   hockey stick by the greatest element
+ok   Khayyam's triangle: rows 2 and 3, C(6,3) = 20 = 10 + 10, row sums
+ok   m = 2: the Sierpinski pattern (C(n,k) odd iff k is part of n in binary)
+ok   P recurrence
+ok   P two people out
+ok   P Vandermonde, both forms (second sum to k)
+ok   P Vandermonde: the term i counts the teams with i girls
+
+0 wrong

@@ -1,0 +1,425 @@
+## c2-03 | Throw People Out of the Company
+
+= c2-03-000
++++ text
+In this section we get to know a few combinatorial identities. These identities can be proved by two methods: algebraic and combinatorial. In algebraic proofs we use algebraic operations and induction, whereas in combinatorial proofs we prove results by saying one or more sentences, paying attention to the conjunctions and using double counting. Combinatorial proofs have two advantages over algebraic ones: the proofs are shorter, and you do not need to learn the results by heart.
++++ voice
+An algebraic proof or a combinatorial one?
+
+= c2-03-001
++++ text
+In this section we shall use both methods to prove that the identities are true. In the simpler results these advantages do not show, but when we come to prove complicated results, you will see how much more efficient combinatorial proofs are.
+
+= c2-03-002
++++ body
+The binomial coefficients satisfy the relation
+{{D1}}
+
+= c2-03-003
++++ heading
+Algebraic proof
++++ body
+Using the definition of the binomial coefficients we have
+{{D1}}
+
+= c2-03-004
++++ heading
+Combinatorial proof
++++ body
+If we want to choose a subset with $k$ elements from a set with $n$ elements, we can instead consider a subset with $n-k$ elements and leave it out. So the number of ways of choosing $k$ elements out of $n$ is equal to the number of ways of choosing $n-k$ elements out of $n$.
+
+= c2-03-005
++++ body
+The binomial coefficients satisfy the recurrence relation
+{{D1}}
+
+= c2-03-006
++++ body
+Can you prove the same result by induction? Would you use induction on $n$ or on $k$?
+
+= c2-03-007
++++ heading
+Algebraic proof
++++ body
+We have
+{{D1}}
+
+= c2-03-008
++++ heading
+Combinatorial proof
++++ body
+We want to choose a subset with $k$ elements from the set $X=\{1,2,\ldots,n\}$ with $n$ elements. This can be done in $\binom nk$ ways. On the other hand, if we consider $1$, then **either** $1$ is in the chosen subset **or** it is not. If $1$ is there, then we must choose the other $k-1$ elements from the $n-1$ other elements (in $\binom{n-1}{k-1}$ ways). And if $1$ is not there, then we must choose all the $k$ elements we want from the $n-1$ other elements (in $\binom{n-1}k$ ways). So the claim follows from the rule of sum.
+
+= c2-03-009
++++ text
+We called the relation in the above theorem a *recurrence* because by means of it the binomial coefficients can be *defined* inductively. This result, together with the theorem before it, is the foundation on which [Khayyam's triangle]{.gls key=pascal-triangle} (which Europe knows as Pascal's triangle) is built. This triangle begins with one number $1$ in the first row and two numbers $1$ in the second row, and in its later rows each number is the sum of the two numbers that stand above it. Thus the next row is $1~2~1$ and the row after that is $1~3~3~1$ (@fig-khayyam).
+
+= c2-03-010
++++ caption
+Khayyam's triangle down to row seven. The $k$th number of the $n$th row is $\binom nk$; for example, $\binom 63=20$ is the sum of the two numbers $10$ above it (@thm-pascal). The symmetry of the triangle about its altitude is just @thm-sym.
++++ alt
+Khayyam's triangle with eight rows, with 10 + 10 = 20 highlighted
+
+= c2-03-011
++++ text
+If we call the row that contains only a single $1$ the zeroth row, the row of the form $1~1$ the first row, the row $1~2~1$ the second row, and number the later rows in the same way, and if we call the numbers that stand in each row, in order, the zeroth number, the first number, the second number and so on, then we see that the $k$th number in the $n$th row is just the binomial coefficient $\binom nk$.
+
+= c2-03-012
++++ text
+In view of the above theorem, this is easily proved by induction on $n$. If we suppose that the claim is true for the $(n-1)$th row, then, since the $k$th number of the $n$th row is the sum of the two numbers above it, we conclude that this number is equal to $\binom{n-1}{k-1}+\binom{n-1}k$, which by the above theorem is just $\binom nk$. In fact @thm-sym says that this triangle is symmetric about its altitude.
+
+= c2-03-013
++++ body
+In Iran we know this triangle by the name of Omar Khayyam, and in Europe it goes by the name of Pascal. But its history is older than both of them: Abū Bakr al-Karajī (around the year 1000) used it for the expansion of $(a+b)^n$; Khayyam, in a treatise that has not come down to us, speaks of a method of extracting $n$th roots which rests on these same coefficients; and in China it is called "Yang Hui's triangle" (1261). Pascal's name has stuck to it because of his *Treatise on the Arithmetical Triangle*.
+
+= c2-03-014
++++ body
+Write out Khayyam's triangle down to the tenth row and try to find general rules in it. For example, the sum of the numbers in the $n$th row is $2^n$; or you might, for example, look at the greatest common divisor of the numbers in each row (apart from the first and the last). Can you prove the conjectures you make? The lab below will help you.
+
+= c2-03-015
++++ title
+Khayyam's Triangle
++++ body
+Choose the number of rows, and tap any cell to highlight the two numbers that make it. If you choose "colour by the remainder on division by $m$", astonishing patterns appear; for $m=2$ you will see the Sierpiński triangle.
+
+= c2-03-016
++++ body
+The binomial coefficients satisfy the recurrence relation
+{{D1}}
+
+= c2-03-017
++++ heading
+Algebraic proof
++++ body
+Using the previous theorem we have
+{{D1}}
+
+= c2-03-018
++++ body
+*A mathematician was given a kettle and asked to make tea. He filled the kettle with water, waited until it boiled, and carried out the rest of the steps. The next morning he was given a kettle full of boiling water and asked to make tea. He emptied the water out of the kettle, heaved a sigh of relief and said: "Now the problem has been reduced to yesterday's problem, whose answer, fortunately, we know!"* 😄
+
+= c2-03-019
++++ heading
+Combinatorial proof
++++ body
+We have a company of $n$ people, and we want to choose a team of $k$ people from it (without regard to order). This can be done in $\binom nk$ ways.
+
+We take two people out of the company and keep the other $n-2$. We call these two people $1$ and $2$. **Either** $1$ and $2$ are both in the team, **or** $1$ is in it but $2$ is not, **or** $2$ is in it but $1$ is not, **or** neither of them is in the team.
+
+- If $1$ and $2$ are in the team, then we must choose the other $k-2$ people of the team from the other $n-2$ people. This can be done in $\binom{n-2}{k-2}$ ways.
+- If $1$ is in the team and $2$ is not, then we must choose the other $k-1$ people of the team from the other $n-2$ people. This can be done in $\binom{n-2}{k-1}$ ways.
+- If $2$ is in the team and $1$ is not, then we must choose the other $k-1$ people of the team from the other $n-2$ people. This can be done in $\binom{n-2}{k-1}$ ways.
+- And finally, if $1$ and $2$ are not in the team, then we must choose all the $k$ people of the team from the other $n-2$ people. This can be done in $\binom{n-2}k$ ways.
+
+So $\binom nk$ is equal to the sum of the numbers given in these four cases, and hence the claim holds.
+
+= c2-03-020
++++ text
+Can you foresee how this process might be continued so that the above result is generalised? No doubt you will foresee the next result more easily if you keep the combinatorial proof in mind. Ask yourself, for example, what will happen if you throw $3$ people or more out of the company.
+
+= c2-03-021
++++ title
+[Vandermonde's identity]{.gls key=vandermonde}
++++ body
+Let $n$, $k$ and $r$ be any natural numbers with $r\leqslant k\leqslant n$. Then the binomial coefficients satisfy the relations
+$$\binom nk=\sum_{i=0}^r\binom ri\binom{n-r}{k-i}=\sum_{i=0}^k\binom r{k-i}\binom{n-r}i$$
+
+= c2-03-022
++++ heading
+Algebraic proof
++++ body
+It is enough to prove one of the equalities (the other is obtained by putting $k-i$ in place of $i$ and summing over all the $i$ for which the terms are nonzero). We use induction on $r$. For $r=1$ the claim is just what was proved in @thm-pascal. Suppose that the claim is true for $r-1$ and all $n$ and $k$. Separating the terms $i=0$ and $i=r$ and applying @thm-pascal to $\binom ri$, we have
+{{D1}}
+where in the second line we have absorbed the term $\binom{n-r}{k-r}$ as the term $j=r-1$ of the first sum, and $\binom{n-r}k$ as the term $i=0$ of the second sum, and in the third line we have used the induction hypothesis twice (with $n-1$ in place of $n$).
+
+= c2-03-023
++++ body
+Wouldn't it have been easier to use induction on $n$ or on $k$?
+
+= c2-03-024
++++ heading
+Combinatorial proof
++++ body
+We have a company of $n$ people, of whom $r$ are girls and the rest are boys. We want to choose a team of $k$ people (without regard to order). This can be done in $\binom nk$ ways. We take the girls out of the company. To choose the team of $k$ people, we choose **either** $0$ girls **and** $k$ boys, **or** $1$ girl **and** $k-1$ boys, **or** $2$ girls **and** $k-2$ boys, **or** $\ldots$ **or** $r$ girls **and** $k-r$ boys. We can choose $i$ girls in $\binom ri$ ways **and** we can choose $k-i$ boys in $\binom{n-r}{k-i}$ ways; that is, this can be done in $\binom ri\binom{n-r}{k-i}$ ways. Now the claim is obvious by the rule of sum.
+
+= c2-03-025
++++ body
+What would have happened if we had taken the boys out of the company?
+
+= c2-03-026
++++ text
+Combinatorial proofs give us ideas for finding new results. It is enough to think of a simple sentence, throw some people out of the company, single out one person in the company **and** savour the result that you have cooked with your own hands!
+
+= c2-03-027
++++ body
+Let $n$ be any natural number. Then
+{{D1}}
+
+= c2-03-028
++++ heading
+Algebraic proof
++++ body
+We use induction on $n$. For $n=1$ the claim is trivial. Suppose that the claim holds for $n-1$. Using @thm-pascal and writing $k=(k-1)+1$ we have
+{{D1}}
+
+= c2-03-029
++++ heading
+Combinatorial proof
++++ body
+From a company of $n$ people we want to choose a team (without regard to order) **and** appoint one of its members captain of the team (the number of people in the team may be anything from $1$ to $n$). To do this we can first choose the captain of the team (in $n$ ways) **and** then, from among the $n-1$ remaining people, take an arbitrary subset as the rest of the team (in $2^{n-1}$ ways). So by the rule of product this can be done in $n\cdot2^{n-1}$ ways.
+
+On the other hand, we can say that this team has **either** $1$ member **or** $2$ members **or** $\ldots$ **or** $n$ members. A team of $k$ people can be chosen in $\binom nk$ ways, **and** after the team has been chosen, one of its members can be appointed captain in $k$ ways. So this can be done in $k\binom nk$ ways, and by the rule of sum we must add up these numbers for the values of $k$ from $1$ to $n$.
+
+= c2-03-030
++++ body
+For those who are acquainted with derivatives we have another proof too!
++++ more_label
+A third proof
++++ more
+Let $f(x)=\sum_{k=0}^n\binom nkx^k$. By the binomial expansion we know that $f(x)=(x+1)^n$. So $f'(x)=n(x+1)^{n-1}$. On the other hand, $f'(x)=\sum_{k=1}^n\binom nkkx^{k-1}$. Equating these two expressions at the point $x=1$ gives the result.
+
+= c2-03-031
++++ body
+If we wanted to choose two captains, and it were possible for both captains to be the same person, what identity would we arrive at?
++++ more_label
+Answer
++++ more
+$\sum_k k^2\binom nk=n(n+1)2^{n-2}$. Either the two captains are the same person ($n\cdot2^{n-1}$ cases) or they are two different people ($n(n-1)2^{n-2}$ cases).
+
+= c2-03-032
++++ text
+In the above theorem we wanted to name one person as captain. What happens if we need a captain and a vice-captain? No doubt you have already found in yourself the power to guess the next result.
+
+= c2-03-033
++++ body
+Let $n\geqslant2$ be any natural number. Then
+{{D1}}
+
+= c2-03-034
++++ body
+And what if we are to choose a team and, within that team, to appoint an ordered team of $r$ people?
+
+= c2-03-035
++++ text
+But allow us to prove the following more general result instead. (@thm-leader2 is its case $r=2$, because $k(k-1)=2\binom k2$.)
+
+= c2-03-036
++++ body
+Let $n$ and $r$ be any natural numbers with $r\leqslant n$. Then
+{{D1}}
+
+= c2-03-037
++++ heading
+Algebraic proof
++++ body
+Put $S(n,r)=\sum_{k}\binom nk\binom kr$; we prove the claim for all $0\leqslant r\leqslant n$ by induction on $n$. For $r=0$ the claim is just @thm-sum-binom, and for $n=1$ it is trivial. Applying @thm-pascal once to $\binom nk$ and once to $\binom kr$, we have
+{{D1}}
+where in the second line we have used the induction hypothesis.
+
+= c2-03-038
++++ body
+We have made this algebraic proof shorter than it was in the earlier editions, but it still does not bear comparison with the combinatorial proof that follows, which is five lines long and has no calculation in it at all!
+
+= c2-03-039
++++ heading
+Combinatorial proof
++++ body
+From a company of $n$ people we want to choose a team (without regard to order) **and** appoint $r$ of its members as a subteam (the number of people in the team may be anything from $r$ to $n$). To do this we can first choose the $r$ people (in $\binom nr$ ways) **and** then, from among the $n-r$ remaining people, take an arbitrary subset as the rest of the team (in $2^{n-r}$ ways). So by the rule of product this can be done in $\binom nr\cdot2^{n-r}$ ways. On the other hand, we can say that this team has **either** $r$ members **or** $r+1$ members **or** $\ldots$ **or** $n$ members. A team of $k$ people can be chosen in $\binom nk$ ways, **and** after the team has been chosen, $r$ of its members can be appointed as the subteam in $\binom kr$ ways. So this can be done in $\binom nk\binom kr$ ways, and by the rule of sum we must add up these numbers for the values of $k$ from $r$ to $n$.
+
+= c2-03-040
++++ body
+Imagine a situation in which our teams may also have repeated members. Can you state and prove similar identities?
+
+= c2-03-041
++++ text
+To find a new identity, it is enough to think of a company of $n$ people and of choosing a team with some special feature. Something is sure to come of it. Try it!
+
+= c2-03-042
++++ body
+Let $n$ and $k$ be natural numbers with $k\leqslant n$. Then
+{{D1}}
+
+= c2-03-043
++++ heading
+Algebraic proof
++++ body
+We have
+{{D1}}
+
+= c2-03-044
++++ heading
+Combinatorial proof
++++ body
+From a company of $n$ people we want to choose a team of $k$ people **and** appoint one of them captain. This can be done in $\binom nk$ **multiplied by** $k$ ways. On the other hand, we can first appoint one person captain (in $n$ ways) **and** then choose the other $k-1$ people of the team from among the $n-1$ remaining people (in $\binom{n-1}{k-1}$ ways). Hence the claim holds.
+
+= c2-03-045
++++ body
+Let $n$ be a natural number. Then
+{{D1}}
+
+= c2-03-046
++++ body
+By the above theorem (with $n+1$ and $k+1$) we have
+{{D1}}
+
+= c2-03-047
++++ body
+For those who are acquainted with integrals there is another solution too! (Integrate $(1+x)^n$ between $0$ and $1$.) And will anyone who knows a combinatorial argument for this result please raise a hand! ✋
+
+= c2-03-048
++++ text
+You can still go on finding new results. It is enough to think about the choosing of your team from another angle!
+
+= c2-03-049
++++ body
+Let $n$, $k$ and $r$ be any natural numbers with $r\leqslant k\leqslant n$. Then
+{{D1}}
+
+= c2-03-050
++++ heading
+Algebraic proof
++++ body
+We have
+{{D1}}
+
+= c2-03-051
++++ text
+Any good idea can be stated in fifty words or less.
+
+= c2-03-052
++++ heading
+Combinatorial proof
++++ body
+From a company of $n$ people we want to choose a team of $k$ people **and** then, within that team of $k$ people, choose a team of $r$ people. This can be done in $\binom nk$ **multiplied by** $\binom kr$ ways. On the other hand, we can first choose, from among the $n$ people, $r$ people for the small team **and** then choose the other $k-r$ people of the large team from among the $n-r$ remaining people. This can be done in $\binom nr$ **multiplied by** $\binom{n-r}{k-r}$ ways.
+
+= c2-03-053
++++ title
+The [hockey-stick identity]{.gls key=hockey-stick}
++++ body
+Let $n$ and $r$ be any natural numbers with $r\leqslant n$. Then
+{{D1}}
+
+= c2-03-054
++++ heading
+Algebraic proof
++++ body
+We use induction on $n$. For $n=r$ the claim is trivial. Suppose that the claim holds for $n-1$. We have
+{{D1}}
+
+= c2-03-055
++++ heading
+Combinatorial proof
++++ body
+We want to choose a subset with $r+1$ elements from the set $X=\{1,2,\ldots,n+1\}$. This can be done in $\binom{n+1}{r+1}$ ways. On the other hand, we can say that **either** the number $n+1$ is in the chosen subset **or** it is not.
+
+If the number $n+1$ is in the subset, then to choose the rest of the subset we must choose $r$ elements from the $n$ other elements, and this can be done in $\binom nr$ ways. But if $n+1$ is not in the subset, then we throw $n+1$ out of the set $X$ and have nothing more to do with it. In this case **either** $n$ is in the subset **or** it is not.
+
+If $n$ is in the subset, then to choose the rest of the subset we must choose $r$ elements from the $n-1$ other elements, and this can be done in $\binom{n-1}r$ ways. But if $n$ is not in the subset, then we throw $n$ out of the set $X$ and have nothing more to do with it. In this case **either** $n-1$ is in the subset **or** it is not.
+
+This process can be continued until we throw the number $r+2$ out of the set $X$ and the numbers $1$ to $r+1$ are left in $X$, because after that there is only one way of choosing a set with $r+1$ elements. Now, by the rule of sum, we must add together $\binom nr$, $\binom{n-1}r$, $\ldots$, $\binom rr$, and hence the claim holds.
+
+= c2-03-056
++++ body
+Why was the combinatorial argument longer this time? All the same, if you want to find the identity for yourself, it may still be better to learn the combinatorial argument. (The identity takes its name from the shape of the cells that are added up in Khayyam's triangle: a slanting handle with a bent blade at the end.)
++++ more_label
+A one-line proof
++++ more
+Ask: *who is the greatest element of the subset?* If the greatest element is $k+1$, we take the other $r$ elements from $\{1,\ldots,k\}$: $\binom kr$ ways, and $k$ runs from $r$ to $n$. The same proof, in one line!
+
+= c2-03-057
++++ text
+The results stated so far were about the numbers of combinations, that is, $\binom nk$. Similar results can be proved about $P(n,k)$. We only have to remember that from now on the order matters. Let us look at a few examples together.
+
+= c2-03-058
++++ body
+$P(n,k)$ satisfies the recurrence relation
+{{D1}}
+
+= c2-03-059
++++ heading
+Algebraic proof
++++ body
+We have
+{{D1}}
+
+= c2-03-060
++++ heading
+Combinatorial proof
++++ body
+We want to choose an ordered team of $k$ members from the set $X=\{1,2,\ldots,n\}$ with $n$ elements. This can be done in $P(n,k)$ ways. On the other hand, if we consider $1$, then **either** $1$ is in the chosen ordered team **or** it is not. If $1$ is there, then $1$ can take one of $k$ different places in the ordered team (in $k$ ways), **and** then we must choose the other $k-1$ members, in order, from the $n-1$ other elements (in $P(n-1,k-1)$ ways). And if $1$ is not there, then we must choose all the $k$ members we want from the $n-1$ other elements (in $P(n-1,k)$ ways). So the claim follows from the rule of sum.
+
+= c2-03-061
++++ text
+The above theorem can be used to build something like Khayyam's triangle. In this triangle, to write the $k$th number in the $n$th row we must add $k$ times the $(k-1)$th number of the $(n-1)$th row to the $k$th number of the $(n-1)$th row. The following program builds both triangles.
+
+= c2-03-062
++++ code
+%% «# تعداد سطرها را عوض کنید» => # change the number of rows
+%% «# مثلث خیام» => # Khayyam's triangle
+%% «# مثلثِ P(n,k)» => # the triangle of P(n,k)
+
+= c2-03-063
++++ body
+$P(n,k)$ satisfies the recurrence relation
+{{D1}}
+
+= c2-03-064
++++ heading
+Algebraic proof
++++ body
+Using the previous theorem we have
+{{D1}}
+
+= c2-03-065
++++ heading
+Combinatorial proof
++++ body
+We have a company of $n$ people, and we want to choose an ordered team of $k$ people from it. This can be done in $P(n,k)$ ways. We take two people out of the company and keep the other $n-2$. We call these two people $1$ and $2$. **Either** $1$ and $2$ are both in the team, **or** $1$ is in it but $2$ is not, **or** $2$ is in it but $1$ is not, **or** neither of them is in the team.
+
+- If $1$ and $2$ are in the team, then $1$ must choose one of the $k$ possible places in the team, **and** $2$ must choose one of the $k-1$ remaining places in the team, **and** we must choose the other $k-2$ people of the team, in order, from the other $n-2$ people. This can be done in $k$ **multiplied by** $k-1$ **multiplied by** $P(n-2,k-2)$ ways.
+- If $1$ is in the team and $2$ is not, then $1$ must choose one of the $k$ possible places in the team, **and** we must choose the other $k-1$ people of the team from the other $n-2$ people. This can be done in $k$ **multiplied by** $P(n-2,k-1)$ ways.
+- If $2$ is in the team and $1$ is not, then in the same way we have $kP(n-2,k-1)$ cases.
+- And finally, if $1$ and $2$ are not in the team, then we must choose all the $k$ people of the team from the other $n-2$ people. This can be done in $P(n-2,k)$ ways.
+
+So $P(n,k)$ is equal to the sum of the numbers given in these four cases, and hence the claim holds.
+
+= c2-03-066
++++ text
+Now you can guess the next results more easily. It is enough to look back a few pages and give an *ordered* version of the earlier results.
+
+= c2-03-067
++++ body
+Do try to do this with great care, though, and it is not a bad idea to check the identity you obtain for a few small numbers. The program at the end of this section is there for just this purpose.
+
+= c2-03-068
++++ body
+Let $n$, $k$ and $r$ be any natural numbers with $r\leqslant k\leqslant n$. Then $P(n,k)$ satisfies the relations
+$$P(n,k)=\sum_{i=0}^r\binom kiP(r,i)P(n-r,k-i)=\sum_{i=0}^k\binom kiP(r,k-i)P(n-r,i)$$
+
+= c2-03-069
++++ body
+Don't be in a hurry! It is true that after this proof comes the combinatorial argument for the theorem, which is much shorter and more beautiful, but do not forget that long proofs, too, have many instructive points in them. Read this proof in peace, and rest assured that nobody can rob you of the pleasure of reading the next one.
+
+= c2-03-070
++++ heading
+Algebraic proof
++++ body
+It is enough to prove one of the equalities. By a similar argument (or by putting $k-i$ in place of $i$ in one of the identities) the other can be deduced. Put $T(n,k,r)=\sum_i\binom kiP(r,i)P(n-r,k-i)$; we use induction on $r$. For $r=0$ we have $T(n,k,0)=P(n,k)$. Suppose that the claim is true for $r-1$ and all $n$ and $k$. Applying @thm-pascal-p to $P(r,i)$, and @thm-absorb in the form $i\binom ki=k\binom{k-1}{i-1}$, we have
+{{D1}}
+
+= c2-03-071
++++ heading
+Combinatorial proof
++++ body
+We have a company of $n$ people, of whom $r$ are girls and the rest are boys. We want to choose an ordered team of $k$ people. This can be done in $P(n,k)$ ways. We set out $k$ chairs for the $k$ places we have in the team and number them from $1$ to $k$. The number of girls in the team may be $i$, where $i$ is **either** $0$ **or** $1$ **or** $\ldots$ **or** $r$.
+
+From among the $k$ chairs we choose $i$, without order, for the girls (in $\binom ki$ ways) **and** from among the girls we choose an ordered team of $i$ people to sit on the chosen chairs (in $P(r,i)$ ways) **and** from among the boys, of whom there are $n-r$, we choose the rest of the team, that is, $k-i$ people, in order, to sit on the remaining chairs (in $P(n-r,k-i)$ ways). Hence the claim holds.
+
+= c2-03-072
++++ text
+By now you should have seen the advantages of combinatorial proof: the proofs can be understood, there is no need to learn them by heart, and you do not even need to learn the results themselves by heart. But the computer has something to say too: any identity that you guess, test it for a few hundred small values before you try to prove it. The following program checks the main identities of this section; add your own identity to the list.
+
+= c2-03-073
+= c2-03-074
++++ text
+We bring this section to an end right here. We must leave some things for the exercises. It would be a pity if you were to miss this pleasure.

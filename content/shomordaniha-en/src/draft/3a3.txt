@@ -1,0 +1,266 @@
+## c3-03 | Multiplicative Arithmetic Functions
+
+= c3-03-000
++++ text
+If we show that an arithmetic function $f$ is multiplicative, then in order to find its value at any point $m$ it is enough to know what its value is at $p^t$ for a prime number $p$ and a natural number $t$. In other words, every multiplicative function (other than the function that is zero everywhere) is determined by its values on the set $\{p^t:p\in\mathbb{P},t\in\mathbb{N}\}$. In this section we prove that the functions introduced in the last section are multiplicative.
+
+= c3-03-001
++++ body
+The arithmetic function $\tau:\mathbb{N}\to\mathbb{N}$ that assigns to each $m\in\mathbb{N}$ the number of its divisors is multiplicative.
+
+= c3-03-002
++++ body
+Let $m$ and $n$ be two coprime numbers. Then a natural number $d$ is a divisor of $mn$ if and only if $d=d_1d_2$, where $d_1$ is a divisor of $m$ **and** $d_2$ is a divisor of $n$, and this representation is unique ($d_1=\gcd(d,m)$ and $d_2=\gcd(d,n)$). So by the rule of product we conclude that the number of divisors of $mn$ is equal to the number of divisors of $m$ **multiplied by** the number of divisors of $n$.
+
+= c3-03-003
++++ body
+Give an example of an arithmetic function $f$ for which $f(nm)=f(n)+f(m)$ for any two coprime numbers $n$ and $m$. Can you describe all such functions exactly?
+
+= c3-03-004
++++ body
+Let $m=p_1^{t_1}\cdots p_r^{t_r}$ be the factorisation of $m$ into distinct primes. Then
+{{D1}}
+
+= c3-03-005
++++ body
+First we find $\tau(p^t)$ for a prime number $p$ and a natural number $t$. A natural number $d$ is a divisor of $p^t$ if and only if it is of the form $p^s$ with $s=0,1,\ldots,t$. So $d$ can be equal to $p^0$ **or** $p^1$ **or** $\ldots$ **or** $p^t$, and hence the number of divisors of $p^t$ is $t+1$. Now, since $\tau$ is multiplicative, we have $\tau(m)=\tau(p_1^{t_1})\cdots\tau(p_r^{t_r})=(t_1+1)\cdots(t_r+1)$.
+
+= c3-03-006
++++ text
+Another way to prove this is to say that a natural number $d$ is a divisor of $m=p_1^{t_1}\cdots p_r^{t_r}$ if and only if it is of the form $p_1^{s_1}\cdots p_r^{s_r}$ with $s_i=0,1,\ldots,t_i$. Now, since each $s_i$ can be chosen in $t_i+1$ ways, the claim follows by the rule of product.
+
+= c3-03-007
++++ body
+The arithmetic function $\sigma:\mathbb{N}\to\mathbb{N}$ that assigns to each $m\in\mathbb{N}$ the sum of its divisors is multiplicative.
+
+= c3-03-008
++++ body
+Let $m$ and $n$ be two coprime numbers. As we saw in the proof about the number of divisors, the divisors of $mn$ are exactly the numbers $d_1d_2$ with $d_1|m$ and $d_2|n$. Therefore
+{{D1}}
+
+= c3-03-009
++++ body
+We call a natural number $n$ [perfect]{.gls key=perfect-number} if $\sigma(n)=2n$. An even number $n$ is perfect if and only if it is of the form $2^{p-1}(2^p-1)$ with $2^p-1$ prime (and then $p$ too is inevitably prime). Whether or not there is an odd perfect number remains an unsolved problem.
+
+= c3-03-010
++++ body
+Let $m=p_1^{t_1}\cdots p_r^{t_r}$ be the factorisation of $m$ into distinct primes. Then
+{{D1}}
+
+= c3-03-011
++++ body
+The divisors of $p^t$ are the numbers $p^0$, $p^1$, $\ldots$, $p^t$, and hence $\sigma(p^t)=\sum_{s=0}^tp^s=\frac{p^{t+1}-1}{p-1}$. Now the claim follows, since $\sigma$ is multiplicative.
+
+= c3-03-012
++++ body
+We call two different natural numbers $n$ and $m$ *amicable* if $\sigma(n)=\sigma(m)=n+m$; that is, if the sum of the proper divisors of each is equal to the other. For example, $220$ and $284$ are amicable. Whether there are an odd number and an even number that are amicable is an unsolved problem.
+
+= c3-03-013
++++ body
+The arithmetic function $\sigma_k:\mathbb{N}\to\mathbb{N}$ that assigns to each $m\in\mathbb{N}$ the sum of the $k$th powers of its divisors is multiplicative.
+
+= c3-03-014
++++ body
+As in the previous proof, if $m$ and $n$ are coprime, we have
+{{D1}}
+
+= c3-03-015
++++ body
+Let $m=p_1^{t_1}\cdots p_r^{t_r}$ be the factorisation of $m$ into distinct primes. Then
+{{D1}}
+
+= c3-03-016
++++ body
+We have
+{{D1}}
+Now the claim follows, since $\sigma_k$ is multiplicative.
+
+= c3-03-017
++++ body
+(2026 edition) In the earlier editions the denominators of the fractions in this formula were wrongly written as $p_i-1$. For $m=2$ and $k=2$ we have $\sigma_2(2)=1+4=5$, which agrees with $\frac{2^4-1}{2^2-1}=5$ but not with $\frac{2^4-1}{2-1}=15$.
+
+= c3-03-018
++++ name
+August Ferdinand Möbius
++++ bio
+A German mathematician and astronomer, a pupil of Gauss. Möbius is known in mathematics not only for the arithmetic function $\mu$ but also for his *strip*. The Möbius strip is an example of a non-orientable surface: give a belt half a twist and then join its two ends together.
+
+= c3-03-019
++++ body
+The Möbius function $\mu:\mathbb{N}\to\mathbb{Z}$ is multiplicative.
+
+= c3-03-020
++++ body
+When $m$ or $n$ is equal to $1$ or is divisible by the square of a prime, it is obvious that $\mu(mn)=\mu(m)\mu(n)$ (in the second case $mn$ is divisible by the same square too, and both sides are zero). So let $m=p_1\cdots p_r$ and $n=q_1\cdots q_s$, where the $p_i$ are prime and distinct and the $q_j$ too are prime and distinct. If $m$ and $n$ are coprime, the $p_i$ and the $q_j$ are different from one another, and hence $p_1\cdots p_rq_1\cdots q_s$ is the factorisation of $mn$ into *distinct* primes. As a result, $\mu(mn)=(-1)^{r+s}=(-1)^r(-1)^s=\mu(m)\mu(n)$.
+
+= c3-03-021
++++ text
+Summing over the divisors of a number $m$ opens up a field for obtaining identities of an almost combinatorial kind. In combinatorial identities we usually deal with a sum of the form $\sum_{k=1}^na_k$, and to prove it we use double counting, the rule of sum and the fact that $k$ can be equal to $1$ **or** $2$ **or** $\ldots$ **or** $n$. Now if we apply the same trick of double counting and the rule of sum to the numbers $d$ that can be $1$ **or** any other divisor of $m$, we shall obtain interesting identities. Allow us first to prove one interesting result.
+
+= c3-03-022
++++ body
+Can you find the value of $\sum_{d|m}\varphi(d)$? First compute it for a few different values of $m$.
+
+= c3-03-023
++++ body
+Let $f$ be a multiplicative function and let $F:\mathbb{N}\to\mathbb{Z}$ be defined by $F(m)=\sum_{d|m}f(d)$. Then $F$ is multiplicative too.
+
+= c3-03-024
++++ body
+Let $m$ and $n$ be two coprime numbers. The divisors of $mn$ are exactly the numbers $d_1d_2$ with $d_1|m$ and $d_2|n$, and in this case $d_1$ and $d_2$ are coprime. Therefore
+{{D1}}
+
+= c3-03-025
++++ text
+Now we can prove once again that the arithmetic functions mentioned above are multiplicative.
+
+= c3-03-026
++++ body
+The functions $\tau$, $\sigma$ and $\sigma_k$ are multiplicative.
+
+= c3-03-027
++++ body
+We have $\tau(m)=\sum_{d|m}1$, and since the function $f(d)=1$ is multiplicative, $\tau$ is multiplicative too. Similarly $\sigma(m)=\sum_{d|m}d$, and since the function $f(d)=d$ is multiplicative, $\sigma$ is multiplicative too. In the same way, since $f(d)=d^k$ is multiplicative, $\sigma_k(m)=\sum_{d|m}d^k$ is multiplicative.
+
+= c3-03-028
++++ body
+Let $m$ be a natural number. Then
+{{D1}}
+
+= c3-03-029
++++ body
+*If I had only one day left to live, I would spend it in a mathematics class, because it seems longer than a hundred centuries!* 😴
+
+= c3-03-030
++++ body
+Let $F(m)=\sum_{d|m}\varphi(d)$. Since $\varphi$ is multiplicative, $F$ is multiplicative too. First we find the value of $F(p^t)$ for $p$ prime and $t$ natural:
+{{D1}}
+Now, since $F$ is multiplicative, for every $m=p_1^{t_1}\cdots p_r^{t_r}$ we have $F(m)=F(p_1^{t_1})\cdots F(p_r^{t_r})=p_1^{t_1}\cdots p_r^{t_r}=m$.
+
+= c3-03-031
++++ text
+But there is another way to prove the above theorem as well.
+
+= c3-03-032
++++ heading
+Second proof
++++ body
+Consider the set $X=\{1,2,\ldots,m\}$. For each $n\in X$ we know that $\gcd(m,n)=d$ if and only if $d|n$ and $\gcd(\frac md,\frac nd)=1$. So the number of those $n$ for which $\gcd(m,n)=d$ is equal to the number of those $d'=\frac nd$ that are less than or equal to $\frac md$ and coprime to it. We know that this number is $\varphi(\frac md)$.
+
+So instead of counting the numbers $n$ that are elements of $X$ (we know that there are $m$ of them), we can sort them according to $\gcd(m,n)$: **either** $\gcd(m,n)=d_1$ **or** $\gcd(m,n)=d_2$ **or** $\ldots$, where the $d_i$ are the divisors of $m$. That is, $m=\sum_{d|m}\varphi(\frac md)$. But when $d$ runs through all the divisors of $m$, $e=\frac md$ runs through all the divisors too; so $\sum_{d|m}\varphi(\frac md)=\sum_{e|m}\varphi(e)$.
+
+= c3-03-033
++++ body
+This proof is an example of using the trick of double counting to compute a sum over the divisors of a number. Keep this trick in mind.
+
+= c3-03-034
++++ text
+This time we put the Möbius function in place of $\varphi$.
+
+= c3-03-035
++++ body
+Let $m$ be a natural number. Then
+{{D1}}
+
+= c3-03-036
++++ body
+$F(m)=\sum_{d|m}\mu(d)$ is a multiplicative function. For $p$ prime and $t$ natural we have
+{{D1}}
+So, since $F$ is multiplicative, for every $m=p_1^{t_1}\cdots p_r^{t_r}>1$ we have $F(m)=F(p_1^{t_1})\cdots F(p_r^{t_r})=0$. It is also obvious that $F(1)=1$.
+
+= c3-03-037
++++ text
+... Mathematics ... is a bit like discovering oil. ... But mathematics has one great advantage over oil, in that no one has yet ... found a way that you can keep using the same oil forever.
+
+= c3-03-038
++++ text
+This result can also be proved combinatorially.
+
+= c3-03-039
++++ heading
+Second proof
++++ body
+Let $m=p_1^{t_1}\cdots p_r^{t_r}>1$. The divisors of $m$ that are divisible by the square of a prime have no effect on the sum. The other divisors are products of $k$ distinct primes from among $p_1$ to $p_r$ ($0\leqslant k\leqslant r$), and for them $\mu(d)=(-1)^k$. The number of such $d$ is equal to the number of ways in which $k$ of the $r$ primes can be chosen, that is, $\binom rk$. Therefore
+{{D1}}
+
+= c3-03-040
++++ text
+Compare this second proof with the proof of @thm-pie: both rest on the same equality $\sum_k(-1)^k\binom rk=0$. In fact the Möbius function is the arithmetical form of the principle of inclusion and exclusion! The above theorem helps us to prove the following famous result, which has a great many uses.
+
+= c3-03-041
++++ title
+The [Möbius inversion formula]{.gls key=mobius-inversion}
++++ body
+Let $f$ be any arithmetic function ($f$ need not be multiplicative) and let $F(m)=\sum_{d|m}f(d)$. Then
+{{D1}}
+
+= c3-03-042
++++ body
+In such a situation we call $f$ and $F$ the *Möbius transforms* of each other.
+
+= c3-03-043
++++ body
+It is enough to prove the second equality (the first is obtained by the change of variable $d\mapsto\frac md$). We have
+$$\sum_{d|m}\mu\Bigl(\frac md\Bigr)F(d)=\sum_{d|m}\mu\Bigl(\frac md\Bigr)\sum_{d'|d}f(d')=\sum_{d'|m}f(d')\sum_{d:\;d'|d|m}\mu\Bigl(\frac md\Bigr)=\sum_{d'|m}f(d')\sum_{e|\frac m{d'}}\mu(e),$$
+where $e=\frac md$; when $d$ runs through the multiples of $d'$ that are divisors of $m$, $e$ runs through all the divisors of $\frac m{d'}$. But by @thm-mu-sum the value of $\sum_{e|\frac m{d'}}\mu(e)$ is different from zero (and equal to $1$) only if $\frac m{d'}=1$, that is, $d'=m$. So the sum is equal to $f(m)$.
+
+= c3-03-044
++++ text
+This theorem is known as an inversion formula because what it really does is to *solve* the equation $F(m)=\sum_{d|m}f(d)$ for $f$: working in the inverse direction, with $F$ known, it gives us the unknown $f$. See the following result.
+
+= c3-03-045
++++ body
+Let $m$ be a natural number. Then
+{{D1}}
+
+= c3-03-046
++++ body
+As we saw in @thm-gauss-phi, $m=\sum_{d|m}\varphi(d)$. If we apply the Möbius inversion formula with $F(m)=m$ and $f=\varphi$, we have
+{{D1}}
+and hence the claim holds.
+
+= c3-03-047
++++ text
+As an application of the Möbius inversion formula we solve a counting problem.
+
+= c3-03-048
++++ body
+We want to make a [necklace]{.gls key=necklace} of $m$ beads out of black and white beads. We regard two necklaces as the same if one is turned into the other by *rotating* it (and not by turning it over). How many necklaces of $m$ beads can be made?
++++ sol
+First let us make the problem clearer. Consider a necklace in which, going clockwise, we see the beads black, black, white, white, black and white. If we denote black by $0$ and white by $1$, this necklace can be shown as $(0~0~1~1~0~1)$. If we rotate this necklace about its centre, the other necklaces that are regarded as the same as this one are $(0~1~1~0~1~0)$, $(1~1~0~1~0~0)$, $(1~0~1~0~0~1)$, $(0~1~0~0~1~1)$ and $(1~0~0~1~1~0)$. But if we turn this necklace over (flip it about a diameter), other shapes will arise as well. For example, $(1~0~1~1~0~0)$ is a necklace that results from turning the original necklace over, and it is the same as none of the above six necklaces (@fig-necklace). The problem of counting the necklaces that are regarded as the same under both rotating and turning over is harder and needs matters of a higher level.
+
+We denote the answer to the problem by $a_m$. We call a string of $m$ digits $0$ and $1$ *aperiodic* if no nontrivial rotation turns it into itself, and we let $M(d)$ be the number of necklaces of $d$ beads that are aperiodic (we regard necklaces as the same under rotation). Then $a_m=\sum_{d|m}M(d)$, because any necklace $C$ that we consider is **either** aperiodic (and the number of such necklaces is $M(m)$) **or** its smallest period is some $d<m$; that is, $C$ is made by repeating an aperiodic necklace of $d$ beads $\frac md$ times. So in this case $d|m$ and the number of such necklaces is $M(d)$.
+
+On the other hand, if we number the beads (that is, if we count the strings and do not regard rotations as the same), the total number will be $2^m$, since each bead is **either** black **or** white. This value is equal to $\sum_{d|m}dM(d)$, because every necklace with smallest period $d$ makes exactly $d$ different strings (we can take the first, the second, $\ldots$ or the $d$th bead of the repeated part to be bead number $1$).
+
+As a result $2^m=\sum_{d|m}dM(d)$, and if we use the Möbius inversion formula, we have $mM(m)=\sum_{d|m}\mu(\frac md)2^d$. Therefore, with the help of @thm-mu-over-d,
+{{D1}}
+For example, for $m=6$ we have $a_6=\frac16(\varphi(6)\cdot2+\varphi(3)\cdot4+\varphi(2)\cdot8+\varphi(1)\cdot64)=\frac16(4+8+8+64)=14$.
+
+= c3-03-049
++++ caption
+The necklace $(0~0~1~1~0~1)$ and its five rotations, which are all one and the same necklace. What we get by turning it over, $(1~0~1~1~0~0)$, is a different necklace.
++++ alt
+The six rotations of a necklace of six beads, and its mirror image
+
+= c3-03-050
++++ body
+As an example, find all the $14$ possible necklaces for $m=6$. The lab below does just this.
+
+= c3-03-051
++++ body
+Don't worry about the complexity of the solution of this problem. Perhaps, with a bit of luck, your professor will leave this example out of the course; but don't forget that the problem exists all the same, and it is not a bad idea to know its solution! 😉
+
+= c3-03-052
++++ text
+Try to write out the argument of this example for yourself with a numerical example. The program and the lab below will help you too.
+
+= c3-03-053
++++ code
+%% «# نمایندهٔ هر گردنبند: کوچک‌ترین چرخش» => # the representative of each necklace: its smallest rotation
+
+= c3-03-054
++++ title
+Necklaces
++++ body
+Choose the number of beads $m$ and the number of colours. The lab draws all the different necklaces (under rotation), writes beside each of them the number of strings that turn into it, and at the end compares their number with the formula $\frac1m\sum_{d|m}\varphi(\frac md)k^d$.

@@ -1,0 +1,118 @@
+ok   coins: 2,3,5,8,13,21,34 = F_(n+1)
+ok   digits 1,3,4: first twelve
+ok   lists for n=1..6
+ok   a_n recurrence, convention
+ok   four claims
+ok   F^2,F^3,F^4
+ok   F^n
+ok   addition
+ok   Cassini; 3F^2
+ok   13*5-8^2=1; Brahmagupta
+ok   gcd(u_n,u_m)
+ok   coprime
+ok   D_n two recurrences
+ok   1/e, 37 per cent, nearest integer
+ok   the two permutations of 7
+ok   flowers 495, 220, 2380, 126
+ok   natural, whole-number solutions
+ok   (a+b+c)^4 has 15 terms
+ok   compositions 2^(n-1); 8 against 35
+ok   1+2+1 has FOUR partners
+ok   the five types for 4
+ok   code of 2+3+5+2+1
+ok   Catalan = formula = difference = O_n/n!
+ok   Catalan chain
+ok   grid
+ok   rectangles
+ok   c2-05-004 = 243 
+ok     A1..Ak: (k+1)^n
+ok   c2-05-005 = 35 
+ok     formula
+ok   c2-05-006 = 1001 
+ok     formula
+ok   007, 008
+ok   c2-05-009 = 220 
+ok     hint: i-1 + (j-i) + (k-j) + (n-k) = n-1
+ok   c2-05-010 = 245 
+ok   c2-05-011 = 50 
+ok     formula
+ok   c2-05-012 = 1458 
+ok     3^n
+ok   c2-05-013 = 126 
+ok     decreasing 714
+ok   c2-05-014 = 126 
+ok     groups 84, 21+15, 4, 1
+ok     example
+ok   c2-05-016 = 90 
+ok     n!; 0,1,6,90,2040
+ok   c2-05-017 = 297200 
+ok     formula with (n!)^2
+ok   c2-05-018 = 295 
+ok   c2-05-019 = 210 one cycle of 4
+ok     C(n,k)(k-1)!
+ok   c2-05-020 = 2436571 
+ok   c2-05-021 = 6720 
+ok     12367458 holds 274
+ok   c2-05-023 = 541 
+ok     recurrence
+ok   c2-05-024 = 16 
+ok     same for every permutation; example; n!-a!(n-a+1)!
+ok   025, n=3
+ok   025, n=4
+ok   025, n=5
+ok   c2-05-026 = 15 construction: one lock for each pair
+ok     it works; each pair needs its own lock
+ok   027
+ok   c2-05-028 = 76 
+ok     recurrence, formula
+ok   029
+ok   c2-05-030 = 0.367879 
+ok     sum
+ok   c2-05-031 = 945 
+ok     formula
+ok     couples n=2..4
+ok   c2-05-032 = 768 
+ok   034
+ok   c2-05-035 = 184756 
+ok     C(2n,n)
+ok   036
+ok   037 first
+ok   037 old form wrong
+ok   037 second
+ok   c2-05-038 = 90 
+ok     Dixon; 7 against 6
+ok   039, 043
+ok   c2-05-040 = 1092 
+ok     identity
+ok   041
+ok   c2-05-042 = 8 
+ok     sum, power of 2 in 2n
+ok   044
+ok   c2-05-046 = 91 
+ok     3n^2+3n+1
+ok   047
+ok   c2-05-048 = 20 
+ok   c2-05-049 = 56 
+ok   c2-05-050 = 1260 
+ok   c2-05-051 = 377407800 
+ok     two solutions
+ok   c2-05-053 = 330 
+ok     formula
+ok   c2-05-054 = 3344 
+ok     recurrence
+ok   c2-05-055 = 89 
+ok     F_n
+ok   c2-05-056 = 1000010100 
+ok     unique; 28
+ok   057 explicit answer
+ok   057 a zero at the end
+ok   c2-05-059 = 132 
+ok   c2-05-060 = 42 
+ok     fourteen for n=4; C_n
+ok     well-formed
+ok   c2-05-062 = 1430 
+ok   c2-05-063 = 1296 
+ok     1092 are not squares
+ok   all answers visited: 39
+everything agrees
+exit 0

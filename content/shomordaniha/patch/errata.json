@@ -1,0 +1,634 @@
+[
+ {
+  "id": "c1-06-060",
+  "field": "prompt",
+  "old": "$7\times9$",
+  "new": "$7\\times9$",
+  "times": 1,
+  "why": "a TAB stands in place of \\t"
+ },
+ {
+  "id": "c1-06-026",
+  "field": "hints",
+  "old": "$j+3(t)",
+  "new": "$j+3t",
+  "times": 1,
+  "why": "stray brackets"
+ },
+ {
+  "id": "c1-06-016",
+  "field": "hints",
+  "old": "پاسخ برای $n\\geqslant2$ برابر $2^{n+2}-5$ است (و برای $n=1$ برابر $3$).",
+  "new": "پاسخ برای هر $n$ برابر $2^{n+2}-5$ است.",
+  "times": 1,
+  "why": "the formula holds for n = 1 too; search of all states gives 3, 11, 27, 59 for n = 1..4"
+ },
+ {
+  "id": "c1-03-012",
+  "field": "text",
+  "old": "پس دست‌کم برای این $n$ها از الگوریتم ما",
+  "new": "پس دست‌کم برای $n=4,5,6$ از الگوریتم ما",
+  "times": 1,
+  "why": "for n = 2, 3 the formula 2n-4 does not apply"
+ },
+ {
+  "id": "c2-03-021",
+  "field": "body",
+  "old": "=\\sum_{i=0}^r\\binom r{k-i}",
+  "new": "=\\sum_{i=0}^k\\binom r{k-i}",
+  "times": 1,
+  "why": "upper limit; tested for all n <= 10"
+ },
+ {
+  "id": "c2-03-068",
+  "field": "body",
+  "old": "=\\sum_{i=0}^r\\binom kiP(r,k-i)",
+  "new": "=\\sum_{i=0}^k\\binom kiP(r,k-i)",
+  "times": 1,
+  "why": "upper limit; tested for all n <= 10"
+ },
+ {
+  "id": "c2-03-072",
+  "field": "text",
+  "old": "برنامهٔ زیر همهٔ اتحادهای این بخش را",
+  "new": "برنامهٔ زیر اتحادهای اصلی این بخش را",
+  "times": 1,
+  "why": "the program does not contain all of them"
+ },
+ {
+  "id": "c2-04-078",
+  "field": "sol",
+  "old": "با هر سه جواب $1+2+1+0$، $1+0+2+1$ و $0+1+2+1$",
+  "new": "با هر چهار جواب $1+2+1+0$، $1+2+0+1$، $1+0+2+1$ و $0+1+2+1$",
+  "times": 1,
+  "why": "the 0 has four places"
+ },
+ {
+  "id": "c2-05-009",
+  "field": "hints",
+  "old": "$i$، $j-i$، $k-j$ و $n-k$",
+  "new": "$i-1$، $j-i$، $k-j$ و $n-k$",
+  "times": 1,
+  "why": "the sum n-1 needs i-1"
+ },
+ {
+  "id": "c2-05-014",
+  "field": "hints",
+  "old": "هر دسته یک ضریب دوجمله‌ای است.",
+  "new": "تعداد اعضای هر دسته با ضرایب دوجمله‌ای به دست می‌آید.",
+  "times": 1,
+  "why": "in the example the groups have 84, 36 = 21 + 15, 4, 1 members"
+ },
+ {
+  "id": "c2-02-041",
+  "field": "qsource",
+  "old": "*اندیشه‌ها*",
+  "new": "اندیشه‌ها",
+  "times": 1,
+  "why": "this field takes no emphasis; the asterisks are printed"
+ },
+ {
+  "id": "c3-03-018",
+  "field": "bio",
+  "old": "کمربندی را یک دور بپیچانید",
+  "new": "کمربندی را نیم دور بپیچانید",
+  "times": 1,
+  "why": "a full twist gives a two-sided band"
+ },
+ {
+  "id": "c3-03-043",
+  "field": "body",
+  "old": "\\sum_{d':\\;d'|d|m}",
+  "new": "\\sum_{d:\\;d'|d|m}",
+  "times": 1,
+  "why": "the sum runs over d"
+ },
+ {
+  "id": "c3-02-059",
+  "field": "text",
+  "old": "با سه روش حساب می‌کند",
+  "new": "با دو روش حساب می‌کند",
+  "times": 1,
+  "why": "the program has phi_count and phi_pie only"
+ },
+ {
+  "id": "c3-02-029",
+  "field": "text",
+  "old": "همهٔ حکم‌های این بخش تا اینجا را",
+  "new": "حکم‌های اصلی این بخش تا اینجا را",
+  "times": 1,
+  "why": "the program tests derangements, onto functions and teams only"
+ },
+ {
+  "id": "c3-03-000",
+  "field": "text",
+  "old": "هر تابع ضربی توسط مقادیرش",
+  "new": "هر تابع ضربی (به جز تابعی که همه جا صفر است) توسط مقادیرش",
+  "times": 1,
+  "why": "the zero function; approved by the author 2026-12-16"
+ },
+ {
+  "id": "c3-02-047",
+  "field": "body",
+  "old": "مجموع حاصلضرب‌های $k$تایی از عناصر متمایز مجموعهٔ $\\{b_1,b_2,\\ldots,b_n\\}$",
+  "new": "مجموع حاصلضرب‌های $k$تایی از اعضای خانوادهٔ $\\{b_1,b_2,\\ldots,b_n\\}$ با اندیس‌های متمایز",
+  "times": 1,
+  "why": "equal b_i; approved by the author 2026-12-16"
+ },
+ {
+  "id": "c3-02-047",
+  "field": "body",
+  "old": "$C_k$ مجموع حاصلضرب‌های $k$تایی از $c_i$ها باشد",
+  "new": "$C_k$ به همین معنی مجموع حاصلضرب‌های $k$تایی از $c_i$ها باشد",
+  "times": 1,
+  "why": "the same; approved by the author 2026-12-16"
+ },
+ {
+  "id": "c3-02-043",
+  "field": "code",
+  "old": "# زن i بین مرد i و مرد i+1 می‌نشیند",
+  "new": "# women[i] بین men[i] و men[i+1] می‌نشیند",
+  "times": 1,
+  "why": "comment only"
+ },
+ {
+  "id": "c3-03-008",
+  "field": "body",
+  "old": "همان طور که در برهان قبل دیدیم",
+  "new": "همان طور که در برهان مربوط به تعداد مقسوم‌علیه‌ها دیدیم",
+  "times": 1,
+  "why": "two other proofs stand between"
+ },
+ {
+  "id": "c1-02-022",
+  "field": "body",
+  "old": "نبوده ببرید.\\\n",
+  "new": "نبوده ببرید.<br>",
+  "times": 1,
+  "why": "a backslash is printed at the end of the line"
+ },
+ {
+  "id": "c1-00-003",
+  "field": "text",
+  "old": "در او حیرانیم\\\n",
+  "new": "در او حیرانیم<br>",
+  "times": 1,
+  "why": "the same"
+ },
+ {
+  "id": "c1-00-003",
+  "field": "text",
+  "old": "مثالی دانیم\\\n",
+  "new": "مثالی دانیم<br>",
+  "times": 1,
+  "why": "the same"
+ },
+ {
+  "id": "c1-00-003",
+  "field": "text",
+  "old": "عالم فانوس\\\n",
+  "new": "عالم فانوس<br>",
+  "times": 1,
+  "why": "the same"
+ },
+ {
+  "id": "pref1386-008",
+  "field": "text",
+  "old": "مجید میرزاوزیری\\\n",
+  "new": "مجید میرزاوزیری<br>",
+  "times": 1,
+  "why": "the same"
+ },
+ {
+  "id": "pref1386-008",
+  "field": "text",
+  "old": "دانشگاه فردوسی مشهد\\\n",
+  "new": "دانشگاه فردوسی مشهد<br>",
+  "times": 1,
+  "why": "the same"
+ },
+ {
+  "id": "pref1393-004",
+  "field": "text",
+  "old": "مجید میرزاوزیری\\\n",
+  "new": "مجید میرزاوزیری<br>",
+  "times": 1,
+  "why": "the same"
+ },
+ {
+  "id": "pref1393-004",
+  "field": "text",
+  "old": "دانشگاه فردوسی مشهد\\\n",
+  "new": "دانشگاه فردوسی مشهد<br>",
+  "times": 1,
+  "why": "the same"
+ },
+ {
+  "id": "pref2026-015",
+  "field": "text",
+  "old": "مجید میرزاوزیری\\\n",
+  "new": "مجید میرزاوزیری<br>",
+  "times": 1,
+  "why": "the same"
+ },
+ {
+  "id": "pref2026-015",
+  "field": "text",
+  "old": "دانشگاه فردوسی مشهد\\\n",
+  "new": "دانشگاه فردوسی مشهد<br>",
+  "times": 1,
+  "why": "the same"
+ },
+ {
+  "id": "c3-05-050",
+  "field": "body",
+  "old": "آخرین تمرین این فصل همین است",
+  "new": "تمرین یکی مانده به آخر این فصل همین است",
+  "times": 1,
+  "why": "The exercise on functions and their ranges (c3-06-052) is the last but one; the last is a recurrence."
+ },
+ {
+  "id": "c3-06-000",
+  "field": "text",
+  "old": "در شش دسته آمده‌اند",
+  "new": "در پنج دسته آمده‌اند",
+  "times": 1,
+  "why": "The exercises stand under five headings, not six."
+ },
+ {
+  "id": "c3-05-051",
+  "field": "text",
+  "old": "و دو قضیهٔ اخیر را با ضرب کردن واقعی چندجمله‌ای‌ها می‌آزماید",
+  "new": "و قضیهٔ مربوط به توان‌های فاکتوریلی افزایشی را با ضرب کردن واقعی چندجمله‌ای‌ها می‌آزماید",
+  "times": 1,
+  "why": "The program multiplies polynomials only for @thm-rising (its first formula); it does not test @thm-stir."
+ },
+ {
+  "id": "c3-06-016",
+  "field": "hints",
+  "old": "از دو تمرین قبل و تمرین",
+  "new": "از تمرین قبل و تمرین",
+  "times": 1,
+  "why": "Only the previous exercise is needed; the one before it (subsets round a circle) has no part in this."
+ },
+ {
+  "id": "c3-05-012",
+  "field": "body",
+  "old": "تمرین ۲.۵ را ببینید",
+  "new": "تمرین‌های بخش ۲.۵ را ببینید",
+  "times": 1,
+  "why": "2.5 is a section, not an exercise (the exercise meant is c2-05-018)."
+ },
+ {
+  "id": "refs-008",
+  "field": "text",
+  "old": "https://mathshistory.st-andrews.ac.uk/Quotations/<نام>/",
+  "new": "https://mathshistory.st-andrews.ac.uk/Biographies/<نام>/quotations/",
+  "times": 1,
+  "why": "The address of the quotation pages does not exist (404, tried on 2026-12-16); the new form works."
+ },
+ {
+  "id": "refs-002",
+  "field": "text",
+  "old": "نسخهٔ الکترونیکی رایگان آن را",
+  "new": "نسخهٔ الکترونیکی رایگان ویرایش دوم آن را",
+  "times": 1,
+  "why": "The book listed is the third edition; the free electronic version is of the second."
+ },
+ {
+  "id": "c3-04-006",
+  "field": "text",
+  "old": "جواب این چهار سؤال را",
+  "new": "جواب چهار سؤال اول را",
+  "times": 1,
+  "why": "Eight questions have just been described; the first four are meant."
+ },
+ {
+  "id": "c3-05-013",
+  "field": "text",
+  "old": "سطرهای $r=1$ تا $6$ این دو مثلث چنین‌اند",
+  "new": "سطرهای $r=1$ تا $6$ دو مثلث اخیر چنین‌اند",
+  "times": 1,
+  "why": "Three triangles have been mentioned; the table shows the last two."
+ },
+ {
+  "id": "c3-05-045",
+  "field": "body",
+  "old": "توان‌های معمولی متغیر $x$ را بر حسب توان‌های فاکتوریلی کاهشی اول تا ششم آن بنویسید.",
+  "new": "توان‌های معمولی اول تا ششم متغیر $x$ را بر حسب توان‌های فاکتوریلی کاهشی آن بنویسید.",
+  "times": 1,
+  "why": "It is the ordinary powers that run from the first to the sixth."
+ },
+ {
+  "id": "c3-06-030",
+  "field": "prompt",
+  "old": "تعداد رشته‌های نامتناوب ۱۲ رقمی",
+  "new": "تعداد رشته‌های نامتناوب ۱۲ رقمی از ۰ و ۱",
+  "times": 1,
+  "why": "The strings are of 0 and 1; with the digits 0 to 9 the number is another."
+ },
+ {
+  "id": "c4-03-019",
+  "field": "sol",
+  "old": "برای $111000$، $110100$ و $101100$ این اتفاق در آخرین رقم می‌افتد، یعنی وقتی که تعداد $1$ها و $0$ها برابر $3$ است. برای $110010$ در چهارمین رقم (تعداد $2$) و برای $101010$ در دومین رقم (تعداد $1$) رخ می‌دهد.",
+  "new": "برای $111000$ و $110100$ این اتفاق در آخرین رقم می‌افتد، یعنی وقتی که تعداد $1$ها و $0$ها برابر $3$ است. برای $110010$ در چهارمین رقم (تعداد $2$) و برای $101100$ و $101010$ در دومین رقم (تعداد $1$) رخ می‌دهد.",
+  "times": 1,
+  "why": "In $101100$ the numbers of 1s and 0s become equal at the second digit ($10$), not at the last one."
+ },
+ {
+  "id": "c4-01-009",
+  "field": "body",
+  "old": "(برنامهٔ پایین بخش، رابطه را برای همهٔ $r\\leqslant30$ با شمارش مستقیم تحقیق می‌کند.)",
+  "new": "(شمارش مستقیم، رابطه را برای همهٔ $r\\leqslant30$ تأیید می‌کند.)",
+  "times": 1,
+  "why": "Neither program of the section tests this relation (they are about the Bell numbers and the sequences), and no program of chapter 3 does. The relation is true; check_4a.py has counted it for $r\\leqslant30$."
+ },
+ {
+  "id": "c4-02-000",
+  "field": "text",
+  "old": "(@thm-pascal-p، با جای $r$ و $n$ که عوض شده است)",
+  "new": "(@thm-pascal-p، با حروف $r$ و $n$ به جای حروف آنجا)",
+  "times": 1,
+  "why": "@thm-pascal-p is written with $n$ and $k$; $r$ and $n$ have not changed places."
+ },
+ {
+  "id": "c4-06-007",
+  "field": "hints",
+  "old": "$a_i$ را تعداد $1$هایی بگیرید که پیش از $0$ام $i$ام نوشته می‌شوند.",
+  "new": "$a_i$ را تعداد $1$هایی بگیرید که بلافاصله پیش از $i$امین $0$، یعنی پس از صفر قبلی، نوشته می‌شوند.",
+  "times": 1,
+  "why": "If $a_i$ counted *all* the 1s before the $i$th 0, the partial sums would not be $a_1+\\cdots+a_i$; it counts only those after the previous 0. («$0$ام $i$ام» is a slip of the pen too.)"
+ },
+ {
+  "id": "c4-05-069",
+  "field": "more",
+  "old": "چون سه جملهٔ آخر روی هم از $\\frac12$ کمترند",
+  "new": "چون قدر مطلق مجموع سه جملهٔ آخر از $\\frac12$ کمتر است",
+  "times": 1,
+  "why": "The three terms can be negative together (down to $-\\frac13$); what matters is their absolute value."
+ },
+ {
+  "id": "c4-05-018",
+  "field": "body",
+  "old": "$\\{2^nn!\\}$",
+  "new": "$\\{\\frac{2^n}{n!}\\}$",
+  "times": 1,
+  "why": "approved by the author, 2026-12-16"
+ },
+ {
+  "id": "refs-002",
+  "field": "text",
+  "old": "*Concrete Mathematics*, Addison-Wesley, 1992.",
+  "new": "*Concrete Mathematics*, 2nd ed., Addison-Wesley, 1994.",
+  "times": 1,
+  "why": "the author: the second edition"
+ },
+ {
+  "id": "c4-04-036",
+  "field": "more",
+  "old": "هستند.\n\nارتباط با مثال بالا",
+  "new": "هستند.<br>\n\nارتباط با مثال بالا",
+  "times": 1,
+  "why": "a folding answer is printed as one paragraph"
+ },
+ {
+  "id": "c4-05-012",
+  "field": "more",
+  "old": "جواب‌های این معادله در نزدیکی صفر رفتاری مانند $e^{-1/x}$ دارند.",
+  "new": "تفاضل جواب‌های این معادله در نزدیکی صفر رفتاری مانند $e^{-1/x}$ دارد و هیچ سری توانی آن را نشان نمی‌دهد.",
+  "times": 1,
+  "why": "errata-4b; approved by the coordinator"
+ },
+ {
+  "id": "c4-05-043",
+  "field": "body",
+  "old": "بنابراین با $a=m+n-r$، ضریب",
+  "new": "(اگر $m+n<r$، همهٔ جمله‌های مجموعِ قضیه صفرند و چیزی برای اثبات نمی‌ماند؛ پس فرض کنیم $m+n\\geqslant r$.) بنابراین با $a=m+n-r$، ضریب",
+  "times": 1,
+  "why": "errata-4b; approved by the coordinator"
+ },
+ {
+  "id": "c4-04-035",
+  "field": "sol",
+  "old": "ریشه‌های این معادله $r-s$ و $s$ هستند. اکنون دو حالت به وجود می‌آید.",
+  "new": "ریشه‌های این معادله $r-s$ و $s$ هستند. (اگر $(r-s)s=0$، رابطه همان $a_n=ra_{n-1}$ است و لذا $a_n=r^n$، که با نتیجهٔ پایین سازگار است؛ پس فرض کنیم $(r-s)s\\neq0$.) اکنون دو حالت به وجود می‌آید.",
+  "times": 1,
+  "why": "errata-4b; approved by the coordinator"
+ },
+ {
+  "id": "c4-04-038",
+  "field": "body",
+  "old": "و اگر $\\mu$ ریشهٔ معادلهٔ مشخصه باشد، $\\gamma n\\mu^n$",
+  "new": "و اگر $\\mu$ ریشهٔ سادهٔ معادلهٔ مشخصه باشد، $\\gamma n\\mu^n$",
+  "times": 1,
+  "why": "errata-4b; approved by the coordinator"
+ },
+ {
+  "id": "c4-05-066",
+  "field": "more",
+  "old": "دقیقاً بر $2^{k-1}$ بخش‌پذیرند و نه بر $2^k$",
+  "new": "بر $2^{k-1}$ بخش‌پذیرند ولی بر $2^k$ بخش‌پذیر نیستند",
+  "times": 1,
+  "why": "errata-4b; approved by the coordinator"
+ },
+ {
+  "id": "c4-02-012",
+  "field": "body",
+  "old": "{r\\atopwithdelims\\langle\\rangle n}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{n}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-013",
+  "field": "body",
+  "old": "{r\\atopwithdelims\\langle\\rangle n}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{n}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-013",
+  "field": "body",
+  "old": "{r-1\\atopwithdelims\\langle\\rangle n-1}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r-1}{n-1}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-013",
+  "field": "body",
+  "old": "{r-1\\atopwithdelims\\langle\\rangle n}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r-1}{n}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-013",
+  "field": "body",
+  "old": "{r-1\\atopwithdelims\\langle\\rangle -1}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r-1}{-1}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-013",
+  "field": "body",
+  "old": "{r-1\\atopwithdelims\\langle\\rangle r-1}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r-1}{r-1}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-014",
+  "field": "body",
+  "old": "{r-1\\atopwithdelims\\langle\\rangle n}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r-1}{n}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-014",
+  "field": "body",
+  "old": "{r-1\\atopwithdelims\\langle\\rangle n-1}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r-1}{n-1}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-016",
+  "field": "text",
+  "old": "{r\\atopwithdelims\\langle\\rangle n}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{n}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-017",
+  "field": "body",
+  "old": "{r\\atopwithdelims\\langle\\rangle n}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{n}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-017",
+  "field": "body",
+  "old": "{r\\atopwithdelims\\langle\\rangle r-1-n}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{r-1-n}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-021",
+  "field": "body",
+  "old": "{r\\atopwithdelims\\langle\\rangle n}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{n}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-023",
+  "field": "text",
+  "old": "{r\\atopwithdelims\\langle\\rangle 0}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{0}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-023",
+  "field": "text",
+  "old": "{r\\atopwithdelims\\langle\\rangle r-1}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{r-1}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-025",
+  "field": "body",
+  "old": "{m\\atopwithdelims\\langle\\rangle n}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{m}{n}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-06-028",
+  "field": "body",
+  "old": "{n\\atopwithdelims\\langle\\rangle m}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{n}{m}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-06-028",
+  "field": "hints",
+  "old": "{m\\atopwithdelims\\langle\\rangle n}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{m}{n}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-06-028",
+  "field": "hints",
+  "old": "{0\\atopwithdelims\\langle\\rangle 0}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{0}{0}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-06-029",
+  "field": "more",
+  "old": "{n\\atopwithdelims\\langle\\rangle m}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{n}{m}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-060",
+  "field": "body",
+  "old": "{r\\atopwithdelims\\langle\\rangle n}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{n}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-063",
+  "field": "body",
+  "old": "{r\\atopwithdelims\\langle\\rangle n}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{n}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-063",
+  "field": "body",
+  "old": "{r-1\\atopwithdelims\\langle\\rangle n-1}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r-1}{n-1}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-063",
+  "field": "body",
+  "old": "{r-1\\atopwithdelims\\langle\\rangle n}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r-1}{n}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-065",
+  "field": "text",
+  "old": "{r\\atopwithdelims\\langle\\rangle r}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{r}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ },
+ {
+  "id": "c4-02-066",
+  "field": "body",
+  "old": "{r\\atopwithdelims\\langle\\rangle n}",
+  "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{n}",
+  "times": 1,
+  "why": "the formula is an error message on the page"
+ }
+]

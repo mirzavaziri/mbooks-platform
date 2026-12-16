@@ -1,0 +1,32 @@
+<div class="row"><label>ظرف‌ها: <input type="text" data-k="in" value="۱ ۷ ۰ ۵ ۲ ۶ ۰ ۱" dir="ltr" style="width:13em" inputmode="numeric" autocomplete="off"></label>
+<button type="button" data-k="go">یافتن کوتاه‌ترین راه</button></div>
+<div class="out" data-k="msg" aria-live="polite"></div>
+<div class="mono" data-k="list"></div>
+<script>
+(function(){
+var root=document.getElementById("LAB_ID"); if(!root) return;
+var $=function(k){return root.querySelector("[data-k=\""+k+"\"]");};
+var FAD="۰۱۲۳۴۵۶۷۸۹";
+function fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}
+function lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,"-");}
+function ltr(s){return "\u2066"+s+"\u2069";}
+function dec(x){return x.toFixed(4).replace(".","٫");}
+var num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt(lat($(k).value),10)||a)); $(k).value=fa(v); return v;};
+var LIMIT=400000;
+/* bowls are interchangeable for the search, so states are sorted; this keeps it small */
+function key(s){return s.slice().sort(function(a,b){return b-a;}).join(",");}
+function moves(s,f){var m=s.length,i,j,k;for(i=0;i<m;i++)if(s[i])for(j=i+1;j<m;j++)if(s[j])for(k=0;k<m;k++)if(k!==i&&k!==j){var t=s.slice();t[i]--;t[j]--;t[k]+=2;if(f(t))return true;}return false;}
+function done(s){return s.filter(function(x){return x;}).length<=1;}
+function solve(s){var seen={},q=[s],at=0,prev=[-1],end=-1;seen[key(s)]=1;if(done(s))return [s];
+ while(at<q.length&&end<0){if(q.length>LIMIT)return "big";var i=at++;moves(q[i],function(t){var k=key(t);if(!seen[k]){seen[k]=1;q.push(t);prev.push(i);if(done(t)){end=q.length-1;return true;}}});}
+ if(end<0)return null;var p=[];while(end>=0){p.push(q[end]);end=prev[end];}return p.reverse();}
+function go(){var s=lat($("in").value).trim().split(/[\s,،]+/).map(Number),N=s.reduce(function(a,b){return a+b;},0);$("list").textContent="";
+ if(s.length<2||s.length>10||N>40||s.some(function(x){return !(x>=0)||x%1;})){$("msg").textContent="لطفاً ۲ تا ۱۰ عدد صحیح نامنفی را با فاصله وارد کنید. مجموع آنها باید حداکثر ۴۰ باشد.";return;}
+ $("msg").textContent="در حال جستجو";setTimeout(function(){var p=solve(s);
+ if(p==="big"){$("msg").textContent="تعداد وضعیت‌ها برای این صفحه زیاد است. با شکلات‌های کمتری امتحان کنید.";return;}
+ if(!p){$("msg").textContent="این کار ممکن نیست. در هیچ یک از وضعیت‌هایی که می‌توان به آنها رسید همهٔ شکلات‌ها در یک ظرف نیستند.";return;}
+ $("msg").textContent="این کار ممکن است. کوتاه‌ترین راه "+(p.length-1)+" حرکت دارد.";
+ $("list").innerHTML=p.map(function(r,i){return "<div>"+(i<10?"&nbsp;":"")+i+": &nbsp;"+r.map(function(x){return (x<10?"&nbsp;":"")+x;}).join("&nbsp; ")+"</div>";}).join("");},20);}
+$("go").onclick=go;$("in").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go();}});go();
+})();
+</script>

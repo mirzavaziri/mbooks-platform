@@ -1,0 +1,431 @@
+## c4-06 | Exercises
+
+= c4-06-000
++++ text
+In some of the exercises that follow you are asked to obtain a recurrence relation for determining the number of ways of doing something. You may be able to obtain an explicit answer without an inductive argument, but it would not be a bad idea to prove the recurrence relation in question and then obtain the explicit answer. To obtain the explicit answer, use all the methods that you have learnt in this chapter, and compare the solutions with one another.
+
+= c4-06-001
++++ text
+The exercises that carry the label *new* were added in the 2026 edition, and wherever the statement of an exercise was wrong in the earlier editions, we have mentioned its correction in the hints to that exercise. For the exercises that have a numerical answer we have asked for a numerical instance, so that you can test your answer.
+
+= c4-06-002
++++ title
+Finding recurrence relations
+
+= c4-06-003
++++ body
+We have a $1\times n$ rectangle that we want to cover with $1\times1$ squares and $1\times2$ rectangles. Let the number of ways of doing this be $a_n$. Prove that $a_n$ satisfies the recurrence relation
+{{D1}}
+with the initial conditions $a_1=1$ and $a_2=2$.
++++ hints
+Look at the leftmost tile: it is either a square or a $1\times2$ rectangle.
++++ prompt
+The value of $a_{10}$:
+
+= c4-06-004
++++ body
+In how many ways can a $2\times n$ rectangle be covered with $2\times2$ squares and $1\times2$ rectangles (horizontal or vertical)?
++++ hints
+Either the leftmost column is covered by a vertical rectangle, or the first two columns by two horizontal rectangles or by a $2\times2$ square: $a_n=a_{n-1}+2a_{n-2}$.
+---
+The explicit answer: $a_n=\frac{2^{n+1}+(-1)^n}3$.
++++ prompt
+For $n=8$:
+
+= c4-06-005
++++ body
+How many increasing functions $f$ (that is, with $f(i)\leqslant f(i+1)$) are there from $\{1,2,\ldots,n\}$ to $\{0,1,\ldots,n-1\}$ such that $f(i)<i$ for every $1\leqslant i\leqslant n$?
++++ hints
+Turn the graph of $f$ into a lattice path that never goes above the diagonal. The answer is $C_n$.
++++ prompt
+For $n=5$:
+
+= c4-06-006
++++ body
+Let $n$ be a natural number. How many $n$-digit numbers with the digits $1$, $2$, $3$, $4$ are there in which $1$ and $2$ do not appear next to each other?
++++ hints
+Let $b_n$ be the number of wanted sequences that end in $1$ or $2$, and $c_n$ the number of those that end in $3$ or $4$. Show that $b_n=b_{n-1}+2c_{n-1}$ and $c_n=2(b_{n-1}+c_{n-1})$, and conclude that $a_n=3a_{n-1}+2a_{n-2}$.
++++ prompt
+For $n=8$:
+
+= c4-06-007
++++ body
+How many ordered $n$-tuples $(a_1,\ldots,a_n)$ of nonnegative integers are there for which $\sum_{i=1}^na_i=n$ and, for every $1\leqslant i\leqslant n$, we have $a_1+\cdots+a_i\geqslant i$?
++++ hints
+Take $a_i$ to be the number of $1$s that are written immediately before the $i$th $0$, that is, after the previous zero. The answer is $C_n$.
++++ prompt
+For $n=6$:
+
+= c4-06-008
++++ body
+How many ordered $n$-tuples $(a_1,\ldots,a_n)$ are there such that
+{{D1}}
+and $a_i=i$ for exactly one $i$?
++++ hints
+A computer count for $n=1,2,\ldots,8$ gives the numbers $1,2,5,14,42,132,429,1430$. Guess, and prove!
++++ prompt
+For $n=8$:
+
+= c4-06-009
++++ body
+If we drop the condition that $a_i=i$ for exactly one $i$, how many $n$-tuples are there?
++++ more_label
+Answer
++++ more
+$\binom{2n-1}n$ (@thm-arith).
+
+= c4-06-010
++++ body
+How many ordered $2n$-tuples $(a_1,\ldots,a_{2n})$ of nonnegative integers are there for which $a_1=1$, $a_{2n}=0$ and, for every $2\leqslant i\leqslant2n$, we have $a_i-a_{i-1}=\pm1$?
++++ hints
+(2026 edition) In the earlier editions the condition was $a_{2n}=1$. But from $a_1$ to $a_{2n}$ we take $2n-1$ steps of $\pm1$, which is an odd number, so $a_{2n}$ and $a_1$ do not have the same parity, and there is no $2n$-tuple with $a_1=a_{2n}=1$.
+---
+By adding $a_0=0$ at the beginning of the sequence we get a path of $2n$ steps from $0$ to $0$ that never becomes negative (@thm-ballot).
++++ prompt
+For $n=5$:
+
+= c4-06-011
++++ body
+How many terms does the expression $\prod_{i=1}^n(x_1+\cdots+x_i)$ contain after it has been simplified?
++++ hints
+A term $x_1^{e_1}\cdots x_n^{e_n}$ appears if and only if $e_1+\cdots+e_n=n$ and $e_1+\cdots+e_i\geqslant i$ for every $i$. See the fifth exercise.
++++ prompt
+For $n=6$:
+
+= c4-06-012
++++ body
+We toss a coin $n$ times. In how many ways can heads come up at least twice? First find a recurrence relation for the answer, and then solve it.
++++ hints
+The answer is $2^n-n-1$. The recurrence relation: $a_n=2a_{n-1}+(n-1)$; why?
++++ prompt
+For $n=10$:
+
+= c4-06-013
++++ title
+Generating functions: skills
+
+= c4-06-014
++++ body
+Let $f$ be the generating function of the sequence $\{a_n\}$. Obtain the generating function of the sequence $\{n^2a_n\}$ in terms of $f$.
++++ hints
+The operator $D=x\frac{d}{dx}$ takes the sequence $a_n$ to $na_n$. The answer is $x\bigl(xf'(x)\bigr)'=xf'(x)+x^2f''(x)$.
+
+= c4-06-015
++++ body
+Let $f$ be the generating function of the sequence $\{a_n\}$, with $a_0=0$. Obtain the generating function of the sequence $\{\frac{a_n}{n^2}\}_{n\geqslant1}$ in terms of $f$.
++++ hints
+The inverse of the operator $D$ is dividing by $x$ and integrating: $\int_0^x\frac1t\int_0^t\frac{f(u)}u\,du\,dt$. (We have added the condition $a_0=0$ because $\frac{a_0}{0^2}$ is not defined.)
+
+= c4-06-016
++++ body
+Let $f$ be the generating function of the sequence $\{a_n\}$ and $c$ a constant. Obtain the generating function of the sequence $\{c^na_n\}$ in terms of $f$.
++++ hints
+$f(cx)$.
+
+= c4-06-017
++++ body
+Of which sequence is the function $f(x)=\frac1{(1-x)^k}$ the generating function?
++++ hints
+$\binom{n+k-1}{k-1}$; see the proof of @thm-arith-gf.
+
+= c4-06-018
++++ body
+Obtain the Maclaurin expansions of the functions $\ln(1-x)$ and $\ln(1+x)$.
+
+= c4-06-019
++++ body
+Let $f$ be the generating function of the sequence $\{a_n\}$. Obtain the generating functions of the sequences $\{a_{2n}\}$ and $\{a_{2n+1}\}$ in terms of $f$.
++++ hints
+$\frac{f(x)+f(-x)}2$ keeps only the even powers. The answers are $\frac{f(\sqrt x)+f(-\sqrt x)}2$ and $\frac{f(\sqrt x)-f(-\sqrt x)}{2\sqrt x}$.
+
+= c4-06-020
++++ body
+Obtain the ordinary and the exponential generating functions of the sequence $a_n=2^n+3^n$.
++++ hints
+$\frac1{1-2x}+\frac1{1-3x}$ and $e^{2x}+e^{3x}$.
+
+= c4-06-021
++++ title
+Generating functions and famous numbers
+
+= c4-06-022
++++ body
+What connection is there between the ordinary generating function and the exponential generating function of a sequence?
++++ more_label
+Answer
++++ more
+If $F(x)=\sum a_n\frac{x^n}{n!}$, then (formally) $f(x)=\sum a_nx^n=\int_0^\infty e^{-t}F(xt)\,dt$, because $\int_0^\infty e^{-t}t^n\,dt=n!$. This is the *Laplace–Borel transform*.
+
+= c4-06-023
++++ body
+Let $m$ be a fixed natural number. Prove that the function
+{{D1}}
+is the generating function of the sequence $a_n={n\brace m}$.
++++ hints
+By induction on $m$ and by the relation ${n\brace m}={n-1\brace m-1}+m{n-1\brace m}$, show that $f_m(x)(1-mx)=xf_{m-1}(x)$.
++++ prompt
+The coefficient of $x^8$ for $m=3$:
+
+= c4-06-024
++++ body
+Let $m$ be a fixed natural number. Prove that the function
+{{D1}}
+is the exponential generating function of the sequence $a_n={n\brace m}$.
+
+= c4-06-025
++++ body
+Let $m$ be a fixed natural number. Prove that
+{{D1}}
+that is, this polynomial is the generating function of the sequence $\{{m\brack n}\}_n$.
++++ hints
+(2026 edition) In the earlier editions it was said that this function is the generating function of the sequence $a_n={n\brack m}$; but the fixed number $m$ must sit at the *top*: the product has degree $m$ and its coefficients are ${m\brack0},\ldots,{m\brack m}$. Compare it with @thm-rising.
+
+= c4-06-026
++++ body
+Let $m$ be a fixed natural number. Prove that the function
+{{D1}}
+is the exponential generating function of the sequence $a_n={n\brack m}$.
++++ hints
+(2026 edition) The factor $\frac1{m!}$ had been left out in the earlier editions; for $m=2$ and $n=2$ the coefficient of $\frac{x^2}{2!}$ in $\bigl(\ln\frac1{1-x}\bigr)^2=x^2+\cdots$ is $2$, whereas ${2\brack2}=1$.
+---
+$\ln\frac1{1-x}=\sum_{k\geqslant1}(k-1)!\frac{x^k}{k!}$ is the exponential generating function of "one cycle": $k$ numbers sit round a circle in $(k-1)!$ ways.
+
+= c4-06-027
++++ body
+Let $m$ be a fixed natural number. Prove that for $0\leqslant n\leqslant m-1$ the coefficient of $\frac{x^n}{n!}$ in the expansion of $\left(\frac x{\ln(1+x)}\right)^m$ is
+{{D1}}
+Show also that for $0\leqslant n\leqslant m-1$ the coefficient of $\frac{x^n}{n!}$ in the expansion of $\left(\frac x{1-e^{-x}}\right)^m$ is $\frac{{m\brack m-n}}{\binom{m-1}n}$.
++++ hints
+(2026 edition) In the earlier editions these two equalities appeared as a complete expansion $\sum_{n=0}^\infty$. But for $n\geqslant m$ the right-hand side is not defined ($\binom{m-1}n=0$), and the equality holds only for $n<m$. For example, for $m=1$: $\frac x{\ln(1+x)}=1+\frac x2-\frac{x^2}{12}+\cdots$.
+---
+These identities appear in the book *Concrete Mathematics* by Graham, Knuth and Patashnik, and they are connected with the *Stirling polynomials*.
+
+= c4-06-028
++++ body
+Prove that
+$$\begin{aligned}e^{x(y+1)}&=\sum_{m,n\geqslant0}\binom nm\frac{x^n}{n!}y^m,\\
+e^{(e^x-1)y}&=\sum_{m,n\geqslant0}{n\brace m}\frac{x^n}{n!}y^m,\\
+\frac1{(1-x)^y}&=\sum_{m,n\geqslant0}{n\brack m}\frac{x^n}{n!}y^m,\\
+\frac{1-y}{e^{x(y-1)}-y}&=\sum_{m,n\geqslant0}\genfrac\langle\rangle{0pt}{}{n}{m}\frac{x^n}{n!}y^m.\end{aligned}$$
+These functions can be called *two-variable ordinary–exponential generating functions*.
++++ hints
+(2026 edition) In the last line of the earlier editions there was $\genfrac\langle\rangle{0pt}{}{m}{n}$; but the upper number must be $n$ (the number of numbers in the permutation) and the lower number $m$ (the number of ascents), as in the three other lines. (For $n=0$ let us agree that $\genfrac\langle\rangle{0pt}{}{0}{0}=1$.)
+---
+The second line: each block of the partition gives one $e^x-1$ and one $y$. The third line: each cycle gives one $\ln\frac1{1-x}$ and one $y$.
+
+= c4-06-029
++++ body
+What happens if you put $x$ or $y$ equal to $1$?
++++ more_label
+Answer
++++ more
+With $y=1$ the second line gives the exponential generating function of the Bell numbers, $e^{e^x-1}$, and the third line gives $\frac1{1-x}=\sum n!\frac{x^n}{n!}$ (all the permutations). In the fourth line we cannot put $y=1$ directly; its limit as $y\to1$ is $\frac1{1-x}$, that is, $\sum_m\genfrac\langle\rangle{0pt}{}{n}{m}=n!$ (@thm-eulerian-sum).
+
+= c4-06-030
++++ body
+Let $\{B_n\}$ be the sequence of Bell numbers. Find the exponential generating function of this sequence.
++++ hints
+Translate @thm-bell-rec into the language of exponential generating functions: $f'(x)=e^xf(x)$. The answer is $e^{e^x-1}$.
++++ prompt
+The value of $B_{10}$:
+
+= c4-06-031
++++ body
+Solve the recurrence relation
+{{D1}}
+by using the exponential generating function.
++++ hints
+If $f$ is the exponential generating function, then $f(x)-x=-2xf(x)+f(x)^2$. So $f(x)=\frac{1+2x-\sqrt{1+4x^2}}2$.
+---
+$a_1=1$, $a_{2m+1}=0$ for $m\geqslant1$, and $a_{2m}=(-1)^m(2m)!\,C_{m-1}$.
++++ prompt
+The value of $a_8$:
+
+= c4-06-032
++++ body
+Can you devise problems whose answers are these recurrent sequences?
+
+= c4-06-033
++++ body
+Solve the recurrence relation
+{{D1}}
+by using the exponential generating function. Show that $a_n$ is the number of permutations of $\{1,\ldots,n\}$ that return to the original state when they are carried out twice (that is, $\alpha(\alpha(i))=i$ for every $i$).
++++ hints
+$f'(x)=(1+x)f(x)$, so $f(x)=e^{x+\frac{x^2}2}$.
+---
+For the combinatorial interpretation: the number $n$ is either fixed ($a_{n-1}$) or changes places with one of the $n-1$ other numbers.
++++ prompt
+The value of $a_{10}$:
+
+= c4-06-034
++++ body
+Using the recurrence relation
+{{D1}}
+obtain the exponential generating function of the sequence $\{D_n\}$, and determine its explicit solution with the conditions $D_0=1$ and $D_1=0$.
++++ hints
+$f'(x)=xf'(x)+xf(x)$, that is, $\frac{f'}f=\frac x{1-x}$.
+
+= c4-06-035
++++ title
+Partitions and generating functions
+
+= c4-06-036
++++ body
+Prove that the number of partitions of $n$ as a sum of distinct numbers is equal to the number of partitions of $n$ as a sum of odd numbers.
++++ hints
+$\prod_k(1+x^k)=\prod_k\frac{1-x^{2k}}{1-x^k}$; as in the proof of @thm-at-most-two.
++++ prompt
+The number of partitions of $10$ into odd numbers:
+
+= c4-06-037
++++ body
+How many ordered partitions (compositions) of $n$ into odd parts are there? For example, $5=1+1+3=1+3+1=3+1+1=5=1+1+1+1+1$, which makes five compositions.
++++ hints
+The generating function is $\sum_k\bigl(\frac x{1-x^2}\bigr)^k=\frac{x}{1-x-x^2}$. The answer is the Fibonacci number $F_n$ (with $F_1=F_2=1$).
++++ prompt
+For $n=10$:
+
+= c4-06-038
++++ title
+Dirichlet generating functions
+
+= c4-06-039
++++ body
+Let $\{a_n\}_{n=1,2,\ldots}$ be a sequence. We call the function
+{{D1}}
+the [Dirichlet generating function]{.gls key=dirichlet-series} of the sequence $\{a_n\}$. When the sequence $\{a_n\}$ is multiplicative, that is, when for any two coprime numbers $m$ and $n$ we have $a_{nm}=a_na_m$ (and $a_1=1$), the Dirichlet generating function can be very useful. Prove that in this case we have
+{{D2}}
+where $\mathbb{P}$ is the set of prime numbers.
++++ hints
+Multiply out the product: take one term from each bracket, and from all but a finite number of the brackets the term $1$. The uniqueness of factorisation into primes (@thm-primes) says that each $n$ appears exactly once.
+
+= c4-06-040
++++ name
+Johann Peter Gustav Lejeune Dirichlet
++++ bio
+A German mathematician, and Gauss's successor at Göttingen. With these very generating functions (which today are called *Dirichlet series*) Dirichlet proved that there are infinitely many primes in every arithmetic progression $a,a+d,a+2d,\ldots$ with $\gcd(a,d)=1$; this was the beginning of analytic number theory. The *pigeonhole principle*, too, is called "Dirichlet's box principle" after him.
+
+= c4-06-041
++++ body
+Obtain the Dirichlet generating function of the constant sequence $a_n=1$, and show that
+{{D1}}
+The above equality is called the *Euler product*. The function $\sum_{n=1}^\infty\frac1{n^x}$ is called the [Riemann zeta function]{.gls key=riemann-zeta} and is denoted by $\zeta(x)$.
+
+= c4-06-042
++++ name
+Georg Friedrich Bernhard Riemann
++++ bio
+A German mathematician, a pupil of Gauss and Dirichlet. In his only paper on number theory (1859) Riemann extended the function $\zeta$ to the complex numbers and showed that the distribution of the primes is bound up with its zeros. His conjecture, that all the "nontrivial" zeros of $\zeta$ lie on the line $\operatorname{Re}x=\frac12$, is still one of the most famous unsolved problems of mathematics.
+
+= c4-06-043
++++ body
+Let $\mu$ be the Möbius function. Obtain the Dirichlet generating function of the sequence $a_n=\mu(n)$, and show that
+{{D1}}
++++ hints
+This is just @thm-mu-sum in the language of Dirichlet series: $\bigl(\sum\frac{\mu(n)}{n^x}\bigr)\bigl(\sum\frac1{n^x}\bigr)=\sum_n\frac{\sum_{d\mid n}\mu(d)}{n^x}=1$.
+
+= c4-06-044
++++ body
+Let $\varphi$ be Euler's function. Obtain the Dirichlet generating function of the sequence $a_n=\varphi(n)$, and show that
+{{D1}}
+Conclude that the Dirichlet generating function of the sequence $a_n=\varphi(n)$ is $\frac{\zeta(x-1)}{\zeta(x)}$.
+
+= c4-06-045
++++ body
+Find the Dirichlet generating functions of the sequences $\{\sqrt n\}$ and $\{\ln n\}$, and express them in terms of the function $\zeta$.
++++ hints
+$\zeta(x-\frac12)$ and $-\zeta'(x)$.
+
+= c4-06-046
++++ body
+Let
+{{D1}}
+Prove that $\ln f(x)=x$, and conclude that $f(x)=e^x$.
++++ hints
+$\ln f(x)=\sum_n\frac{\mu(n)}n\sum_{k\geqslant1}\frac{x^{nk}}k=\sum_N\frac{x^N}N\sum_{n\mid N}\mu(n)$, and use @thm-mu-sum.
+
+= c4-06-047
++++ title
+New exercises
+
+= c4-06-048
++++ body
+How many binary strings of length $n$ are there in which no three consecutive $1$s appear? Find a recurrence relation.
++++ hints
+Look at the last $0$: the string ends in $0$, $01$ or $011$ (or the whole string is one of $\varepsilon$, $1$, $11$). $a_n=a_{n-1}+a_{n-2}+a_{n-3}$ with $a_0=1$, $a_1=2$, $a_2=4$.
++++ prompt
+For $n=10$:
+
+= c4-06-049
++++ body
+A staircase has $10$ steps. At each stride Ali goes up $1$, $2$ or $3$ steps. In how many ways can he get from the bottom to the top of the staircase?
++++ hints
+Consider the size of the last stride: $s_n=s_{n-1}+s_{n-2}+s_{n-3}$ with $s_0=1$.
+
+= c4-06-050
++++ body
+Solve the recurrence relation $a_n=5a_{n-1}-6a_{n-2}$ with the conditions $a_0=1$ and $a_1=4$.
++++ hints
+The characteristic equation $x^2-5x+6=0$ has the roots $2$ and $3$. The solution is $a_n=2\cdot3^n-2^n$.
++++ prompt
+The value of $a_{10}$:
+
+= c4-06-051
++++ body
+How many strings of length $n$ with the digits $0$, $1$ and $2$ are there in which the number of $0$s is even? Obtain the answer both by a recurrence relation and by the exponential generating function.
++++ hints
+If $e_n$ and $o_n$ are the numbers of strings with an even and with an odd number of zeros, then $e_n=2e_{n-1}+o_{n-1}$ and $e_n+o_n=3^n$.
+---
+The exponential generating function is $\cosh x\cdot e^{2x}=\frac{e^{3x}+e^x}2$; so the answer is $\frac{3^n+1}2$.
++++ prompt
+For $n=6$:
+
+= c4-06-052
++++ body
+We have drawn $n$ lines in the plane so that no two of them are parallel and no three of them pass through one point. Into how many regions is the plane divided?
++++ hints
+$a_n=a_{n-1}+n$ (Section 4.4) and $a_0=1$.
++++ prompt
+For $n=10$:
+
+= c4-06-053
++++ body
+A *binary search tree* with the keys $1,\ldots,n$ is a tree in which each node has at most one left child and one right child, and all the keys in the left subtree of each node are smaller than it and all the keys in its right subtree are greater than it. How many binary search trees with the keys $1,\ldots,n$ are there?
++++ hints
+If the root is $k$, the left subtree has the keys $1,\ldots,k-1$ and the right subtree the keys $k+1,\ldots,n$: $b_n=\sum_{k=1}^nb_{k-1}b_{n-k}$. The answer is $C_n$.
++++ prompt
+For $n=6$:
+
+= c4-06-054
++++ body
+In how many ways can a $3\times n$ rectangle be covered with $1\times2$ dominoes? (For odd $n$ the answer is zero; why?)
++++ hints
+If $t_m$ is the number of tilings of a $3\times2m$ rectangle, show that $t_m=4t_{m-1}-t_{m-2}$ with $t_0=1$ and $t_1=3$.
+---
+One way: let $u_m$ be the number of tilings of a $3\times(2m-1)$ rectangle with one extra corner cell, and write down a system of two recurrence relations.
++++ prompt
+For $n=8$:
+
+= c4-06-055
++++ body
+Using @thm-homog, compute the answer to the pizza example (@exm-pizza) with *six* colours and $n=8$ slices, and compare it with the number of colourings of an "open pizza" (in which slices $1$ and $8$ are not neighbours).
++++ prompt
+The number of colourings of a pizza of $8$ slices with $6$ colours:
+
+= c4-06-056
++++ body
+How many permutations of $\{1,\ldots,6\}$ have exactly two ascents?
++++ hints
+Build the sixth row of the triangle of Eulerian numbers with @thm-eulerian-rec.
+
+= c4-06-057
++++ body
+Show that the number $A_r$ of increasing alternating permutations satisfies the relation $\sum_{r\geqslant0}A_r\frac{x^r}{r!}=\sec x+\tan x$, and compute $A_{10}$ from it.
++++ hints
+Write @thm-alt-rec for $F(x)=\sum A_r\frac{x^r}{r!}$: $2F'(x)=F(x)^2+1$. Then check that $\sec x+\tan x$ satisfies this equation and the condition $F(0)=1$.
++++ prompt
+The value of $A_{10}$:
+
+= c4-06-058
++++ text
+Perhaps the best exercise is to count everything that is countable; if, of course, you have now found in yourself the power to do it! 😉

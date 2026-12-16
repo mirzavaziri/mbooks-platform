@@ -1,0 +1,227 @@
+# Chapter 1 · The First Step
+
+## c1-00 | What You Will Read in This Chapter
+
+= c1-00-000
++++ text
+The first rule of discovery is to have brains and good luck. The second rule of discovery is to sit tight and wait till you get a bright idea.
+
+= c1-00-001
++++ text
+Mathematics advances by the proving of new results. This can happen in two ways. To answer a question, we may have to prove certain things as intermediate results, until at last we arrive at what we want. Or we may introduce new definitions ourselves, which give rise to new questions; questions whose answers, at first sight at least, may not help to answer the earlier ones.
++++ voice
+Two ways of making progress in mathematics
+
+= c1-00-002
++++ text
+In the first kind it is as if we had joined a game that was already laid out, and our effort to find an answer is really a continuation of the steps taken by those before us. In the second kind, one may say, we are the inventors of a game. We set the rules, and we ourselves decide what the goal is.
+
+= c1-00-003
++++ text
+For in and out, above, about, below,<br>
+'Tis nothing but a Magic Shadow-show,<br>
+Play'd in a Box whose Candle is the Sun,<br>
+Round which we Phantom Figures come and go.
++++ source
+translated by Edward FitzGerald
+
+= c1-00-004
++++ text
+In either case, whether we want to answer old unsolved questions or mean to lay the foundations of new ones, what matters is that we should accept general and uniform methods of reasoning for both. We must know what we mean by answering a question logically, and how we can do it.
+
+= c1-00-005
++++ text
+A mathematical problem is usually stated in the form *if $P$ then $Q$*, where $P$ is called the *hypothesis* and $Q$ the *result* (or the claim) of the problem. The hypothesis and the result may each consist of one simple sentence or of a combination of sentences. What matters is which method or methods of getting from $P$ to $Q$ are valid, and when we may claim that we have given a logical argument proving $Q$ from $P$.
+
+= c1-00-006
++++ text
+Among the methods that are considered logical, the one that interests us most, and that we shall have a great deal to do with in this book, is [proof by contradiction]{.gls key=contradiction} (reductio ad absurdum). In a short section of this chapter we introduce this method, and we show by examples how it is used.
+
+= c1-00-007
++++ name
+Kurt Gödel
++++ bio
+An Austrian logician who later worked at the Institute for Advanced Study in Princeton. His incompleteness theorems (1931) showed that in every consistent axiomatic system that contains the arithmetic of the natural numbers there are true statements which cannot be proved in that system.
++++ quote
+Either mathematics is too big for the human mind or the human mind is more than a machine.
+
+= c1-00-008
++++ text
+Many beautiful and difficult problems can be solved by contradiction, but not all of them. Almost all the problems we meet in this book are about some finite number of objects, and so a general method for solving problems of this kind would help with an important part of our work.
+
+= c1-00-009
++++ text
+In questions of this kind we usually deal with one or more natural variables. (The set $\{1,2,3,\ldots\}$ is called the set of *natural numbers* and is denoted by $\mathbb N$.) For example, we may come across $n$ people at a party, $n$ blue balls and $m$ red balls, the number of $k$-step paths from one corner of an $n\times m$ rectangle to another, and other problems of this sort.
+
+= c1-00-010
++++ text
+In the later sections of this chapter we introduce a method for solving problems of this kind: [mathematical induction]{.gls key=induction}. Clearly this method cannot solve *all* problems of this type, and we shall need other tricks too.
+
+= c1-00-011
++++ text
+In this edition, most of the examples of this chapter are accompanied by a short program that counts by computer the very number we find by reasoning, and there are six interactive labs: the triangle of coins, the Tower of Hanoi, the doorkeeper of the room, the Josephus problem, the chocolates and the bowls, and little Tetris.
+
+## c1-01 | Casting the Bait
+
+= c1-01-000
++++ body
+When you wrestle with a problem, the aim is to bring it to the ground. But sometimes, to get the better of this opponent, you may have to sacrifice something; something that, like a bait, lures the opponent into a trap. In a proof by contradiction, the bait we cast before our opponent is the whole claim of the problem!
+
+= c1-01-001
++++ text
+The method of proof by contradiction can be described very simply. If you want to prove $Q$ from the hypothesis $P$, first suppose that $Q$ is not true (this is the *contrary assumption*) and then try to show that this contrary assumption leads to a *contradiction*. The contradiction may be something that is always false, or something that conflicts with our hypothesis. In any case, the contradiction we reach shows that our contrary assumption was not right, and so the claim must hold.
++++ voice
+Why "casting the bait"?
+
+= c1-01-002
++++ text
+Although this method seems very simple, reaching a contradiction takes a special kind of practice, and until you have solved many problems you cannot be sure that you have learnt the method well. Many complicated results in mathematics are proved by contradiction, and it should not be underestimated. As we shall see, there are fine and beautiful points in using this method. Let us look at a few simple examples.
+
+= c1-01-003
++++ body
+Prove that if $n$ is a natural number for which we know that $n^2$ is even, then $n$ itself is even.
++++ sol
+Suppose, for contradiction, that $n$ is not even. Then $n$ is odd. But we know that the product of two odd numbers is odd. So $n^2$ must be odd too, which contradicts the hypothesis of the problem.
+
+= c1-01-004
++++ text
+Do you know another method by which the above result could be proved?
+
+= c1-01-005
++++ body
+Don't imagine that the cleverest one saw the reflection of his own hat in the pupils of his friend's eyes and so announced its colour! 😄 There must certainly be a logical reason in the matter!
+
+= c1-01-006
++++ body
+We have six hats, five of them black and one white. We bring five people into a room and tell them: "There are six hats here, and there are five of you. We shall blindfold you and throw one of the hats, whichever we please, out of the window. Then we shall put one hat on the head of each of you five. When we have uncovered your eyes, each of you will be able to see the hats of the others, but not to tell the colour of your own. We shall give a prize to the first person who can announce the colour of his own hat with a logical reason." We put the hats on their heads and uncover their eyes. After a short pause, the cleverest of them announces the colour of his hat. What colour do you think this person's hat is? Why?
++++ sol
+The hat thrown out of the window is certainly the white one. For if we suppose, for contradiction, that one of the black hats was thrown out, then the white hat must be on the head of one of the five, and so, when their eyes are uncovered, the four others see the white hat and shout out that their own hats are black; for they know that there is at most one white hat among the hats. But why was there a pause? Because the white hat was not there among the hats. This shows that our contrary assumption is wrong. That is, everyone's hat was black, and the clever one understood this from the silence of the others.
+
+= c1-01-007
++++ text
+Do not move on until you are sure that you have mastered this kind of reasoning.
+
+= c1-01-008
++++ body
+For example, suppose that these three people look like this: 🌚 🌚 🌚 So nobody can tell whom the others are laughing at!
+
+= c1-01-009
++++ body
+Three people called $x$, $y$ and $z$ are sitting in a compartment of a train. The window is open, and the train enters a tunnel. The smoke from the locomotive comes into the compartment, and the faces of all three turn black. When the train leaves the tunnel and it is light again, the three catch sight of one another, and each makes fun of the others' sooty faces. But after a little while the cleverest of them realises that his own face is black too, and stops making fun of the other two. Why?
++++ sol
+Let us call the clever one $x$. Obviously, if $x$ thinks that his face must be sooty merely because the faces of the other two are, there is no logic in it at all. In fact $x$ reasons with himself like this: suppose that my face is not sooty. Then it is possible that $y$ is laughing at $z$ and $z$ at $y$. So far there is no contradiction. But if my face is clean and $y$ is laughing at $z$, should he not be surprised by the laughter of $z$? If my face were clean, wouldn't it look strange to $y$ that $z$ is laughing? So my face must certainly be sooty too, and each of $y$ and $z$ thinks that the other is laughing at me.
+
+= c1-01-010
++++ text
+Using contradiction becomes hard when we do not know which claim we have to prove. In the examples above it was clear what the claim was, and so we could tell what it was whose opposite we had to assume in order to reach a contradiction. The next example is not of this kind. Pay attention.
+
+= c1-01-011
++++ body
+Anyone who can say this sentence three times in a row is the winner! 😜
+
+= c1-01-012
++++ body
+The father of a professor's son is talking with the son of the same professor's father, but neither of these two people is the professor. How is such a thing possible? (All the relationships are by blood.)
++++ sol
+The trouble is that here it is not quite clear what the claim is, so that we could assume it to be false, as in a proof by contradiction. Let us change the wording of the question a little.
+
+*The father of a professor's son is talking with the son of the same professor's father, but neither of these two people is the professor. Prove that the professor is a woman.*
+
+Now we can solve the problem more easily. Suppose that the professor is not a woman. The son of the professor's father may be the professor's brother, but the father of the professor's son is certainly the professor, since the professor is a man. So one of the two people is definitely the professor, which contradicts the hypothesis of the problem. Hence the professor is a woman, and it is her brother and her husband who are talking with each other.
+
+= c1-01-013
++++ text
+Let us look at one more example together.
+
+= c1-01-014
++++ body
+Before you read the next line, think about the question for a while and see whether you can solve it.
+
+= c1-01-015
++++ body
+With six identical matchsticks of unit length, make four equilateral triangles such that each side of each triangle has unit length.
++++ sol
+This time too the trouble is that we do not know what the claim of the problem is, so that we could consider its opposite. Perhaps it is easier to think about the following question.
+
+*Prove that with six line segments of unit length one cannot draw four equilateral triangles in the plane such that each side of each triangle has unit length.*
+
+Suppose, for contradiction, that this is possible. Since we have $6$ segments, and drawing four triangles calls for $12$ segments, we are $6$ segments short. So every segment must play the part of two sides, belonging to two different triangles. But if each of the three sides of a triangle is shared with some other triangle, then there must be three different triangles around the first one, and in this way we need at least $9$ segments, which contradicts the assumption that there are $6$.
+
+Now we go back to the original question. We have learnt that no answer to this question can be found in two-dimensional space. And it was not without reason that the original problem spoke of making four triangles with six matchsticks, not of drawing four triangles with six line segments. If we want to look for an answer in three-dimensional space, we can think of a pyramid with a triangular base; that is, we put three of the matchsticks on the ground and with the other three we build a solid figure (@fig-matches).
+
+= c1-01-016
++++ caption
+Six matchsticks and four equilateral triangles: a pyramid with a triangular base (a regular tetrahedron).
++++ alt
+A regular tetrahedron made of six matchsticks
+
+= c1-01-017
++++ text
+The lesson we learn from this example is that, to solve a problem, we must not add an extra condition to it! As long as we imagine that we have to solve the problem in two-dimensional space, we shall never reach the answer.
+
+= c1-01-018
++++ text
+But harder problems, too, can be solved with the help of contradiction. See the following example.
+
+= c1-01-019
++++ body
+In the earlier editions of this book the coins were nothing but letters, and we had written: "If you don't like it, draw circles round the letters yourself later on, so that they look like coins." In this edition we have finally drawn the circles ourselves! 🙂
+
+= c1-01-020
++++ body
+We have 10 coins of the same shape, which we have put beside one another in the form of a triangle: one at the top, two below it, three in the next row and four in the bottom row (@fig-coins). The two sides of a coin are different. Prove that, however we turn the coins, we can always find among them three coins showing the same side (all three heads or all three tails) which are the vertices of an equilateral triangle.
++++ sol
+We denote a coin that shows heads by $X$ and a coin that shows tails by $O$.
+
+Without loss of generality we may assume that the coin $E$ shows heads. So we can put the letter $X$ in place of $E$.
+
+Now suppose, for contradiction, that there is no equilateral triangle with three equal vertices. Then either $B$ and $C$ are both $O$, or one of them is $O$ and the other is $X$.
+
+Suppose that $B$ and $C$ are both $O$. Then $A$ cannot be $O$ (@fig-coins-proof, left). Now one of the two coins $G$ and $J$ must be $O$. Since the present figure is symmetric, it makes no difference which of them we take to be $O$. Suppose, say, that $G$ is $O$. If we look at the triangle $BGI$, we see that $I$ must be $X$, and so $H$ is $O$. Then from the triangle $CHJ$ we conclude that $J$ must be $X$. Finally, the triangle $FIJ$ shows that $F$ is $O$, and so the equilateral triangle $BFH$ has three vertices $O$, which contradicts our assumption (@fig-coins-proof, centre).
+
+The second case is that one of $B$ and $C$ is $O$ and the other is $X$. Without loss of generality we may assume that $B$ is $O$ and the coin $C$ is $X$. From the triangle $CEF$, the coin $F$ must be $O$, and now the triangle $BFH$ shows that $H$ is $X$. So from the triangle $CHJ$ we conclude that $J$ must in turn be $O$ (@fig-coins-proof, right). Now, whether $I$ is $O$ or $X$, we reach a contradiction: if $I=O$ then the triangle $FIJ$, and if $I=X$ then the triangle $EHI$, has three equal vertices.
+
+So in every case the contrary assumption is impossible, and hence the claim is true.
+
+= c1-01-021
++++ caption
+Ten coins in four rows. Among these ten points there are exactly $15$ equilateral triangles; two of them, such as $BFH$, are "tilted".
++++ alt
+Ten coins labelled A to J in a triangular arrangement
+
+= c1-01-022
++++ caption
+Three stages of the proof: from left to right, the case $B=C=O$; the continuation of the same case, which leads to the triangle $BFH$ with three vertices $O$; and the case $B=O$, $C=X$.
++++ alt
+Three arrangements of the coins at the stages of the proof
+
+= c1-01-023
++++ text
+The proof above covers all the $2^{10}=1024$ possible arrangements with a few short arguments. A computer can do the same thing by brute force: it can build all $1024$ arrangements one by one and look in each of them for a one-coloured triangle. The following program does just this, and it also shows that if we had only the first three rows (six coins), the claim would not be true.
+
+= c1-01-024
++++ code
+%% «# تعداد سطرها را عوض کنید» => # change the number of rows
+%% «# مختصات واقعی سکه در صفحه» => # the real coordinates of a coin in the plane
+
+= c1-01-025
++++ title
+The Triangle of Coins
++++ body
+Tap a coin to turn it over. The equilateral triangles whose three vertices show the same side are coloured. Try to make an arrangement that has no one-coloured triangle!
+
+= c1-01-026
++++ body
+*All natural numbers are interesting!* 😜
++++ why_label
+Where is the mistake?
++++ why
+"Interesting" is not a defined mathematical property; the set of "uninteresting numbers" is not well defined, and so one cannot speak of its least element. And if we define "interesting" by a definite list of properties, then "being the least uninteresting number" is not on that list.
++++ more_label
+Proof
++++ more
+Suppose, for contradiction, that there is a natural number which is not interesting. Among all the uninteresting natural numbers, take the least one. Then this number is bound to be an interesting number, because being the least uninteresting number is an interesting property! This contradiction refutes the contrary assumption, and so every natural number is interesting.
+
+= c1-01-027
++++ text
+For the moment we shall content ourselves with these few simple examples.

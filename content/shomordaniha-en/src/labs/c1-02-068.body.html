@@ -1,0 +1,25 @@
+<div class="row"><label>People <i>n</i>: <input type="number" min="1" max="60" value="13" data-k="n"></label><label>Step <i>q</i>: <input type="number" min="1" max="60" value="2" data-k="q"></label></div>
+<div class="row"><button type="button" data-k="next">Eliminate the next one</button><button type="button" data-k="play">Play</button><button type="button" data-k="reset">Start again</button></div>
+<svg viewBox="0 0 400 400" data-k="svg" role="img" aria-label="People round a table"></svg>
+<div class="out" data-k="msg" aria-live="polite"></div>
+<div class="mono" data-k="list"></div>
+<script>
+(function(){
+var root=document.getElementById("LAB_ID"); if(!root) return;
+var $=function(k){return root.querySelector("[data-k=\""+k+"\"]");};
+var num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt($(k).value,10)||a)); $(k).value=v; return v;};
+var O=[],last=1,at=0,n=13,q=2,timer=null;
+function stop(){if(timer)clearInterval(timer);timer=null;$("play").textContent="Play";}
+function setup(){stop();n=num("n",1,60);q=num("q",1,60);var P=[],i=0;O=[];for(var k=1;k<=n;k++)P.push(k);while(P.length>1){i=(i+q-1)%P.length;O.push(P.splice(i,1)[0]);}last=P[0];at=0;draw();}
+function draw(){var s='<circle cx="200" cy="200" r="108" fill="none" stroke="#8a8378" stroke-width="3"/>',r=n>36?11:n>20?14:18,i;
+ for(i=1;i<=n;i++){var a=-Math.PI/2+2*Math.PI*(i-1)/n,c=Math.cos(a),d=Math.sin(a),t=O.indexOf(i),out=t>=0&&t<at,win=at===O.length&&i===last;
+  s+='<circle cx="'+(200+158*c)+'" cy="'+(200+158*d)+'" r="'+r+'" fill="'+(win?"#c0792b":out?"#d9d3c8":"#2f6f5e")+'"/><text x="'+(200+158*c)+'" y="'+(204+158*d)+'" text-anchor="middle" font-size="'+(r>14?14:11)+'" style="fill:'+(out?"#8a8378":"#fff")+'">'+i+'</text>';
+  if(out)s+='<text x="'+(200+124*c)+'" y="'+(204+124*d)+'" text-anchor="middle" font-size="11">'+(t+1)+'</text>';}
+ $("svg").innerHTML=s;$("next").disabled=at===O.length;
+ $("msg").innerHTML=at<O.length?"Eliminated: "+at+" of "+O.length+". The small number is the turn of elimination.":"The survivor is number "+last+". In base 2: n = "+n.toString(2)+", "+(q===2?"<i>J<sub>n</sub></i>":"the survivor")+" = "+last.toString(2)+"."+(q===2?" The first digit has gone to the end"+(last.toString(2).length<n.toString(2).length?" (zeros at the front are not written)":"")+".":"");
+ $("list").textContent=O.slice(0,at).join(", ");}
+$("next").onclick=function(){stop();if(at<O.length){at++;draw();}};$("reset").onclick=setup;$("n").onchange=setup;$("q").onchange=setup;
+$("play").onclick=function(){if(timer){stop();return;}if(at===O.length)at=0;draw();if(!O.length)return;$("play").textContent="Pause";timer=setInterval(function(){if(at<O.length){at++;draw();}if(at===O.length)stop();},n>25?180:450);};
+setup();
+})();
+</script>

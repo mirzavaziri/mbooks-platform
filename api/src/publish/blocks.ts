@@ -28,11 +28,13 @@ const EX_TAG_LABEL: Record<'en' | 'fa', Record<string, string>> = {
     code: 'برنامه‌نویسی',
     cs: 'علوم کامپیوتر',
     research: 'پروژه‌ی پژوهشی',
+    new: 'تازه',
   },
 };
 
 const HINT_WORD: Record<'en' | 'fa', string> = { en: 'Hint', fa: 'راهنمایی' };
 const SOLUTION_WORD: Record<'en' | 'fa', string> = { en: 'Solution', fa: 'پاسخ تشریحی' };
+const EXAMPLE_SOLUTION_WORD: Record<'en' | 'fa', string> = { en: 'Solution', fa: 'حل' };
 const PROOF_WORD: Record<'en' | 'fa', string> = { en: 'Proof', fa: 'اثبات' };
 const PROOF_OF_WORD: Record<'en' | 'fa', string> = { en: 'Proof of', fa: 'اثبات' };
 const CHECK_BUTTON: Record<'en' | 'fa', string> = { en: 'Check', fa: 'بررسی' };
@@ -64,7 +66,14 @@ export function renderBlock(block: { id: string; type: string; fields: any }, de
     const anchorId = entry?.anchorId ?? `env-${block.id}`;
     const titled = f.title ? `${display} (${renderInline(f.title, ctx)})` : display;
     const paragraphs = renderBody(f.body ?? '', ctx);
-    const withLead = withEndMark(leadParagraphWith(paragraphs, `<strong>${titled}.</strong> `), END_MARK[block.type]);
+    // An example may carry its solution (fields.sol): folded, inside the box.
+    // late-math: the formulas inside are typeset when the reader opens it (page.ts),
+    // so that the solutions do not make the page of a long book slower to load.
+    const solution =
+      block.type === 'example' && f.sol && String(f.sol).trim()
+        ? `\n<details class="reveal late-math mathjax_ignore"><summary>${EXAMPLE_SOLUTION_WORD[lang]}</summary><div class="reveal-body">${renderBody(f.sol, ctx)}</div></details>`
+        : '';
+    const withLead = withEndMark(leadParagraphWith(paragraphs, `<strong>${titled}.</strong> `) + solution, END_MARK[block.type]);
     return `<div id="${anchorId}" class="env env-${block.type}">\n${withLead}\n</div>`;
   }
 
@@ -260,6 +269,7 @@ function renderMarginNote(type: string, f: any, deps: RenderDeps): string {
     const who = f.author && f.years ? `${f.author} (${f.years})` : f.author;
     const byline = [who, f.source].filter(Boolean).join(lang === 'fa' ? '، ' : ', ');
     inner += `<blockquote><p>${renderInline(f.text ?? '', ctx)}</p>${byline ? `<p>${escapeHtml(byline)}</p>` : ''}</blockquote>`;
+    if (portrait && f.credit) inner += `<p class="credit">${lang === 'fa' ? 'تصویر' : 'Portrait'}: ${escapeHtml(f.credit)}</p>`;
   } else {
     // aside (Persian): a main note, plus optional "why"/"more" asides
     // each behind their own small reveal.

@@ -1,0 +1,362 @@
+{
+ "contradiction": {
+  "term": "برهان خلف",
+  "def": "روشی برای اثبات: فرض می‌کنیم حکم نادرست است و نشان می‌دهیم این فرض به تناقض می‌انجامد.",
+  "wiki": "https://en.wikipedia.org/wiki/Proof_by_contradiction",
+  "mw": "https://mathworld.wolfram.com/ReductioadAbsurdum.html"
+ },
+ "induction": {
+  "term": "استقرای ریاضی",
+  "def": "اگر $P(1)$ درست باشد و درستی $P(n)$ درستی $P(n+1)$ را نتیجه دهد، آنگاه $P(n)$ برای هر عدد طبیعی $n$ درست است.",
+  "wiki": "https://en.wikipedia.org/wiki/Mathematical_induction",
+  "mw": "https://mathworld.wolfram.com/PrincipleofMathematicalInduction.html"
+ },
+ "strong-induction": {
+  "term": "استقرای قوی",
+  "def": "صورتی از استقرا که در گام استقرا درستی $P(1),\\ldots,P(n)$ همگی فرض می‌شوند تا $P(n+1)$ ثابت شود.",
+  "wiki": "https://en.wikipedia.org/wiki/Mathematical_induction#Complete_(strong)_induction",
+  "mw": ""
+ },
+ "algorithm": {
+  "term": "الگوریتم",
+  "def": "دستورالعملی متناهی و دقیق، گام به گام، برای حل یک مسأله؛ نام آن از محمد بن موسی خوارزمی گرفته شده است.",
+  "wiki": "https://en.wikipedia.org/wiki/Algorithm",
+  "mw": "https://mathworld.wolfram.com/Algorithm.html"
+ },
+ "hypercube": {
+  "term": "ابرمکعب",
+  "def": "گراف $Q_n$ که رئوس آن رشته‌های $n$ رقمی صفر و یکی‌اند و دو رأس وقتی مجاورند که دقیقاً در یک رقم تفاوت داشته باشند.",
+  "wiki": "https://en.wikipedia.org/wiki/Hypercube_graph",
+  "mw": "https://mathworld.wolfram.com/HypercubeGraph.html"
+ },
+ "hamiltonian": {
+  "term": "همیلتونی",
+  "def": "گرافی که دوری دارد که از هر رأس دقیقاً یک بار می‌گذرد (دور همیلتونی).",
+  "wiki": "https://en.wikipedia.org/wiki/Hamiltonian_path",
+  "mw": "https://mathworld.wolfram.com/HamiltonianCycle.html"
+ },
+ "gray-code": {
+  "term": "کد گری",
+  "def": "ترتیبی از همهٔ رشته‌های $n$ رقمی صفر و یکی که در آن هر دو رشتهٔ متوالی دقیقاً در یک رقم تفاوت دارند.",
+  "wiki": "https://en.wikipedia.org/wiki/Gray_code",
+  "mw": "https://mathworld.wolfram.com/GrayCode.html"
+ },
+ "factorial": {
+  "term": "فاکتوریل",
+  "def": "$n!=1\\cdot2\\cdots n$ و $0!=1$؛ تعداد ترتیب‌های مختلف $n$ شیء.",
+  "wiki": "https://en.wikipedia.org/wiki/Factorial",
+  "mw": "https://mathworld.wolfram.com/Factorial.html"
+ },
+ "catalan": {
+  "term": "اعداد کاتالان",
+  "def": "$C_n=\\frac1{n+1}\\binom{2n}n$: $1,1,2,5,14,42,\\ldots$؛ تعداد پرانتزگذاری‌های یک حاصلضرب، مسیرهای دایک و بسیاری اشیای دیگر.",
+  "wiki": "https://en.wikipedia.org/wiki/Catalan_number",
+  "mw": "https://mathworld.wolfram.com/CatalanNumber.html"
+ },
+ "tetromino": {
+  "term": "چهارمینو",
+  "def": "شکلی که از چهار مربع واحد که ضلع به ضلع به هم چسبیده‌اند ساخته می‌شود؛ پنج چهارمینوی آزاد وجود دارد.",
+  "wiki": "https://en.wikipedia.org/wiki/Tetromino",
+  "mw": "https://mathworld.wolfram.com/Tetromino.html"
+ },
+ "fibonacci": {
+  "term": "دنبالهٔ فیبوناچی",
+  "def": "دنباله‌ای که هر جمله‌اش مجموع دو جملهٔ قبلی است: $1,1,2,3,5,8,13,\\ldots$",
+  "wiki": "https://en.wikipedia.org/wiki/Fibonacci_sequence",
+  "mw": "https://mathworld.wolfram.com/FibonacciNumber.html"
+ },
+ "zeckendorf": {
+  "term": "قضیهٔ زکندورف",
+  "def": "هر عدد طبیعی به طور یکتا مجموع جمله‌های متمایز و غیرمتوالی دنبالهٔ فیبوناچی است.",
+  "wiki": "https://en.wikipedia.org/wiki/Zeckendorf%27s_theorem",
+  "mw": "https://mathworld.wolfram.com/ZeckendorfsTheorem.html"
+ },
+ "descent": {
+  "term": "نزول نامتناهی",
+  "def": "روش اثباتی که نشان می‌دهد از هر جواب می‌توان جوابی «کوچک‌تر» ساخت؛ چون دنبالهٔ اکیداً نزولی نامتناهی از اعداد طبیعی وجود ندارد، جوابی در کار نیست.",
+  "wiki": "https://en.wikipedia.org/wiki/Proof_by_infinite_descent",
+  "mw": "https://mathworld.wolfram.com/InfiniteDescent.html"
+ },
+ "flt": {
+  "term": "قضیهٔ آخر فرما",
+  "def": "معادلهٔ $x^n+y^n=z^n$ برای $n\\geqslant3$ جوابی در اعداد صحیح ناصفر ندارد؛ اثبات‌شده توسط اندرو وایلز (۱۹۹۴).",
+  "wiki": "https://en.wikipedia.org/wiki/Fermat%27s_Last_Theorem",
+  "mw": "https://mathworld.wolfram.com/FermatsLastTheorem.html"
+ },
+ "pythagorean": {
+  "term": "سه‌تایی فیثاغورسی",
+  "def": "سه عدد طبیعی $X,Y,Z$ با $X^2+Y^2=Z^2$؛ اگر بزرگ‌ترین مقسوم‌علیه مشترکشان $1$ باشد، سه‌تایی اولیه نامیده می‌شود.",
+  "wiki": "https://en.wikipedia.org/wiki/Pythagorean_triple",
+  "mw": "https://mathworld.wolfram.com/PythagoreanTriple.html"
+ },
+ "well-ordering": {
+  "term": "اصل خوش‌ترتیبی",
+  "def": "هر زیرمجموعهٔ ناتهی از اعداد طبیعی کوچک‌ترین عضو دارد.",
+  "wiki": "https://en.wikipedia.org/wiki/Well-ordering_principle",
+  "mw": "https://mathworld.wolfram.com/WellOrderingPrinciple.html"
+ },
+ "euclid": {
+  "term": "الگوریتم اقلیدس",
+  "def": "روش محاسبهٔ بزرگ‌ترین مقسوم‌علیه مشترک با تکرار $\\gcd(a,b)=\\gcd(b,a\\bmod b)$؛ صورت گسترش‌یافتهٔ آن ضرایب اتحاد بزو را هم می‌دهد.",
+  "wiki": "https://en.wikipedia.org/wiki/Euclidean_algorithm",
+  "mw": "https://mathworld.wolfram.com/EuclideanAlgorithm.html"
+ },
+ "complete-graph": {
+  "term": "گراف کامل",
+  "def": "گراف $K_n$ با $n$ رأس که هر دو رأس آن با یک یال به هم وصل‌اند؛ $\\binom n2$ یال دارد.",
+  "wiki": "https://en.wikipedia.org/wiki/Complete_graph",
+  "mw": "https://mathworld.wolfram.com/CompleteGraph.html"
+ },
+ "rule-of-sum": {
+  "term": "اصل جمع",
+  "def": "اگر کاری به یکی از دو روشِ جدا از هم انجام شود و روش اول $n$ حالت و روش دوم $m$ حالت داشته باشد، کار به $n+m$ حالت انجام می‌شود: «یا» یعنی جمع.",
+  "wiki": "https://en.wikipedia.org/wiki/Rule_of_sum",
+  "mw": ""
+ },
+ "rule-of-product": {
+  "term": "اصل ضرب",
+  "def": "اگر کاری از دو مرحله تشکیل شده باشد که مرحلهٔ اول $n$ حالت و مرحلهٔ دوم (به ازای هر حالت اول) $m$ حالت داشته باشد، کار به $nm$ حالت انجام می‌شود: «و» یعنی ضرب.",
+  "wiki": "https://en.wikipedia.org/wiki/Rule_of_product",
+  "mw": ""
+ },
+ "permutation": {
+  "term": "جایگشت",
+  "def": "چیدن $n$ شیء متمایز در یک ردیف؛ یا تابعی یک به یک و پوشا از یک مجموعه به خودش. تعداد جایگشت‌های $n$ شیء $n!$ است.",
+  "wiki": "https://en.wikipedia.org/wiki/Permutation",
+  "mw": "https://mathworld.wolfram.com/Permutation.html"
+ },
+ "combination": {
+  "term": "ترکیب",
+  "def": "انتخاب $k$ شیء از $n$ شیء بدون توجه به ترتیب؛ همان زیرمجموعهٔ $k$ عضوی. تعداد آنها $\\binom nk$ است.",
+  "wiki": "https://en.wikipedia.org/wiki/Combination",
+  "mw": "https://mathworld.wolfram.com/Combination.html"
+ },
+ "double-counting": {
+  "term": "دوبار شمار",
+  "def": "شمردن یک مجموعه به دو روش مختلف و برابر قرار دادن دو پاسخ؛ ابزاری برای اثبات اتحادهای ترکیبیاتی.",
+  "wiki": "https://en.wikipedia.org/wiki/Double_counting_(proof_technique)",
+  "mw": ""
+ },
+ "binomial-theorem": {
+  "term": "بسط دوجمله‌ای",
+  "def": "$(a+b)^n=\\sum_{k=0}^n\\binom nka^kb^{n-k}$.",
+  "wiki": "https://en.wikipedia.org/wiki/Binomial_theorem",
+  "mw": "https://mathworld.wolfram.com/BinomialTheorem.html"
+ },
+ "binomial-coefficient": {
+  "term": "ضرایب دوجمله‌ای",
+  "def": "$\\binom nk=\\frac{n!}{k!(n-k)!}$، تعداد زیرمجموعه‌های $k$ عضوی یک مجموعهٔ $n$ عضوی و ضریب $a^kb^{n-k}$ در $(a+b)^n$.",
+  "wiki": "https://en.wikipedia.org/wiki/Binomial_coefficient",
+  "mw": "https://mathworld.wolfram.com/BinomialCoefficient.html"
+ },
+ "multinomial": {
+  "term": "بسط چندجمله‌ای",
+  "def": "ضریب $a_1^{k_1}\\cdots a_m^{k_m}$ در $(a_1+\\cdots+a_m)^n$ برابر $\\frac{n!}{k_1!\\cdots k_m!}$ است.",
+  "wiki": "https://en.wikipedia.org/wiki/Multinomial_theorem",
+  "mw": "https://mathworld.wolfram.com/MultinomialCoefficient.html"
+ },
+ "pascal-triangle": {
+  "term": "مثلث خیام (پاسکال)",
+  "def": "آرایهٔ مثلثی ضرایب دوجمله‌ای که در آن هر عدد مجموع دو عدد بالای خود است.",
+  "wiki": "https://en.wikipedia.org/wiki/Pascal%27s_triangle",
+  "mw": "https://mathworld.wolfram.com/PascalsTriangle.html"
+ },
+ "vandermonde": {
+  "term": "اتحاد واندرموند",
+  "def": "$\\binom{m+n}k=\\sum_i\\binom mi\\binom n{k-i}$: انتخاب تیمی از دختران و پسران.",
+  "wiki": "https://en.wikipedia.org/wiki/Vandermonde%27s_identity",
+  "mw": "https://mathworld.wolfram.com/Chu-VandermondeIdentity.html"
+ },
+ "hockey-stick": {
+  "term": "اتحاد چوب هاکی",
+  "def": "$\\sum_{k=r}^n\\binom kr=\\binom{n+1}{r+1}$؛ مجموع یک قطر مثلث خیام.",
+  "wiki": "https://en.wikipedia.org/wiki/Hockey-stick_identity",
+  "mw": ""
+ },
+ "cassini": {
+  "term": "اتحاد کاسینی",
+  "def": "$F_{n+1}F_{n-1}-F_n^2=\\pm1$ برای اعداد فیبوناچی؛ دترمینان توان‌های ماتریس $\\begin{bmatrix}1&1\\\\1&0\\end{bmatrix}$.",
+  "wiki": "https://en.wikipedia.org/wiki/Cassini_and_Catalan_identities",
+  "mw": "https://mathworld.wolfram.com/CassinisIdentity.html"
+ },
+ "derangement": {
+  "term": "جایگشت پریش",
+  "def": "جایگشتی که هیچ عضوی را سر جای خود نمی‌گذارد. تعداد آنها $D_n$ نزدیک‌ترین عدد صحیح به $n!/e$ است.",
+  "wiki": "https://en.wikipedia.org/wiki/Derangement",
+  "mw": "https://mathworld.wolfram.com/Derangement.html"
+ },
+ "composition": {
+  "term": "افراز مرتب",
+  "def": "نوشتن $n$ به صورت مجموع اعداد طبیعی با در نظر گرفتن ترتیب جمع‌وندها. تعداد آنها $2^{n-1}$ است.",
+  "wiki": "https://en.wikipedia.org/wiki/Composition_(combinatorics)",
+  "mw": "https://mathworld.wolfram.com/Composition.html"
+ },
+ "inclusion-exclusion": {
+  "term": "اصل شمول و طرد",
+  "def": "$|A_1\\cup\\cdots\\cup A_n|$ برابر است با مجموع اندازهٔ مجموعه‌ها، منهای اشتراک‌های دوتایی، به اضافهٔ سه‌تایی‌ها و الی آخر.",
+  "wiki": "https://en.wikipedia.org/wiki/Inclusion%E2%80%93exclusion_principle",
+  "mw": "https://mathworld.wolfram.com/Inclusion-ExclusionPrinciple.html"
+ },
+ "menage": {
+  "term": "مسألهٔ زوج‌های ازدواج کرده",
+  "def": "شمردن نشستن‌های $n$ زوج دور میز گرد، یکی در میان زن و مرد، که هیچ زنی کنار شوهرش نباشد (مسألهٔ مِناژ، لوکا ۱۸۹۱).",
+  "wiki": "https://en.wikipedia.org/wiki/M%C3%A9nage_problem",
+  "mw": "https://mathworld.wolfram.com/MarriedCouplesProblem.html"
+ },
+ "surjection": {
+  "term": "تابع پوشا",
+  "def": "تابعی که هر عضو مجموعهٔ مقصد را دست‌کم یک بار می‌گیرد. تعداد توابع پوشا از $m$ عضو به $n$ عضو $\\sum_k(-1)^k\\binom nk(n-k)^m$ است.",
+  "wiki": "https://en.wikipedia.org/wiki/Surjective_function",
+  "mw": "https://mathworld.wolfram.com/Surjection.html"
+ },
+ "multiplicative": {
+  "term": "تابع ضربی",
+  "def": "تابع حسابی $f$ با $f(mn)=f(m)f(n)$ برای هر $m$ و $n$ نسبت به هم اول؛ چنین تابعی با مقدارهایش روی توان‌های اعداد اول تعیین می‌شود.",
+  "wiki": "https://en.wikipedia.org/wiki/Multiplicative_function",
+  "mw": "https://mathworld.wolfram.com/MultiplicativeFunction.html"
+ },
+ "euler-phi": {
+  "term": "تابع $\\varphi$-اویلر",
+  "def": "$\\varphi(m)$ تعداد اعداد $1\\leqslant k\\leqslant m$ است که نسبت به $m$ اول‌اند؛ $\\varphi(m)=m\\prod_{p|m}(1-\\frac1p)$.",
+  "wiki": "https://en.wikipedia.org/wiki/Euler%27s_totient_function",
+  "mw": "https://mathworld.wolfram.com/TotientFunction.html"
+ },
+ "mobius": {
+  "term": "تابع موبیوس",
+  "def": "$\\mu(1)=1$، $\\mu(m)=0$ اگر $m$ بر مربع عددی اول بخش‌پذیر باشد و $\\mu(p_1\\cdots p_r)=(-1)^r$.",
+  "wiki": "https://en.wikipedia.org/wiki/M%C3%B6bius_function",
+  "mw": "https://mathworld.wolfram.com/MoebiusFunction.html"
+ },
+ "mobius-inversion": {
+  "term": "دستور عکس موبیوس",
+  "def": "اگر $F(m)=\\sum_{d|m}f(d)$ آنگاه $f(m)=\\sum_{d|m}\\mu(d)F(m/d)$.",
+  "wiki": "https://en.wikipedia.org/wiki/M%C3%B6bius_inversion_formula",
+  "mw": "https://mathworld.wolfram.com/MoebiusInversionFormula.html"
+ },
+ "perfect-number": {
+  "term": "عدد تام",
+  "def": "عددی که برابر مجموع مقسوم‌علیه‌های سرهٔ خود است، مانند $6$ و $28$؛ یعنی $\\sigma(n)=2n$.",
+  "wiki": "https://en.wikipedia.org/wiki/Perfect_number",
+  "mw": "https://mathworld.wolfram.com/PerfectNumber.html"
+ },
+ "necklace": {
+  "term": "گردنبند",
+  "def": "کلاس رشته‌هایی که با چرخش به هم تبدیل می‌شوند؛ تعداد گردنبندهای $m$ مهره‌ای با $k$ رنگ $\\frac1m\\sum_{d|m}\\varphi(\\frac md)k^d$ است.",
+  "wiki": "https://en.wikipedia.org/wiki/Necklace_(combinatorics)",
+  "mw": "https://mathworld.wolfram.com/Necklace.html"
+ },
+ "stirling2": {
+  "term": "اعداد استرلینگ نوع دوم",
+  "def": "${r\\brace n}$: تعداد افرازهای یک مجموعهٔ $r$ عضوی به $n$ قطعهٔ ناتهی.",
+  "wiki": "https://en.wikipedia.org/wiki/Stirling_numbers_of_the_second_kind",
+  "mw": "https://mathworld.wolfram.com/StirlingNumberoftheSecondKind.html"
+ },
+ "stirling1": {
+  "term": "اعداد استرلینگ نوع اول",
+  "def": "${r\\brack n}$: تعداد جایگشت‌های $r$ شیء که دقیقاً $n$ دور دارند.",
+  "wiki": "https://en.wikipedia.org/wiki/Stirling_numbers_of_the_first_kind",
+  "mw": "https://mathworld.wolfram.com/StirlingNumberoftheFirstKind.html"
+ },
+ "integer-partition": {
+  "term": "افراز عدد",
+  "def": "نوشتن عدد طبیعی به صورت مجموع اعداد طبیعی بدون توجه به ترتیب؛ مثلاً $4=3+1=2+2=2+1+1=1+1+1+1$.",
+  "wiki": "https://en.wikipedia.org/wiki/Integer_partition",
+  "mw": "https://mathworld.wolfram.com/Partition.html"
+ },
+ "falling-factorial": {
+  "term": "توان فاکتوریلی",
+  "def": "$x^{\\underline r}=x(x-1)\\cdots(x-r+1)$ و $x^{\\overline r}=x(x+1)\\cdots(x+r-1)$.",
+  "wiki": "https://en.wikipedia.org/wiki/Falling_and_rising_factorials",
+  "mw": "https://mathworld.wolfram.com/FallingFactorial.html"
+ },
+ "recurrence": {
+  "term": "رابطهٔ بازگشتی",
+  "def": "رابطه‌ای که هر جملهٔ یک دنباله را بر حسب جمله‌های قبلی (و شمارهٔ جمله) بیان می‌کند؛ با چند مقدار اولیه، دنباله را به طور یکتا مشخص می‌کند.",
+  "wiki": "https://en.wikipedia.org/wiki/Recurrence_relation",
+  "mw": "https://mathworld.wolfram.com/RecurrenceRelation.html"
+ },
+ "subfactorial": {
+  "term": "زیرفاکتوریل",
+  "def": "تعداد جایگشت‌های پریش $n$ شیء، که با $n¡$ یا $!n$ نمایش داده می‌شود: $n¡=n!\\sum_{k=0}^n\\frac{(-1)^k}{k!}$.",
+  "wiki": "https://en.wikipedia.org/wiki/Derangement",
+  "mw": "https://mathworld.wolfram.com/Subfactorial.html"
+ },
+ "bell-number": {
+  "term": "اعداد بل",
+  "def": "$B_r$ تعداد افرازهای یک مجموعهٔ $r$ عضوی به زیرمجموعه‌های ناتهی است: $1,1,2,5,15,52,203,\\ldots$ و $B_{r+1}=\\sum_n\\binom rnB_n$.",
+  "wiki": "https://en.wikipedia.org/wiki/Bell_number",
+  "mw": "https://mathworld.wolfram.com/BellNumber.html"
+ },
+ "equivalence-relation": {
+  "term": "رابطهٔ هم‌ارزی",
+  "def": "رابطه‌ای روی یک مجموعه که منعکس، متقارن و متعدی است. رابطه‌های هم‌ارزی روی یک مجموعه با افرازهای آن در تناظر یک به یک‌اند.",
+  "wiki": "https://en.wikipedia.org/wiki/Equivalence_relation",
+  "mw": "https://mathworld.wolfram.com/EquivalenceRelation.html"
+ },
+ "eulerian-number": {
+  "term": "اعداد اویلری",
+  "def": "${r\\atopwithdelims<> n}$ تعداد جایگشت‌های $1,\\ldots,r$ با دقیقاً $n$ صعود است؛ مثلث این اعداد متقارن است و مجموع سطر $r$ام برابر $r!$.",
+  "wiki": "https://en.wikipedia.org/wiki/Eulerian_number",
+  "mw": "https://mathworld.wolfram.com/EulerianNumber.html"
+ },
+ "alternating-permutation": {
+  "term": "جایگشت متناوب",
+  "def": "جایگشتی که در آن صعودها و نزول‌ها یکی در میان می‌آیند، مانند $1\\,3\\,2\\,5\\,4$. تعداد آنها اعداد زیگزاگی (آندره) است: $1,1,2,5,16,61,\\ldots$.",
+  "wiki": "https://en.wikipedia.org/wiki/Alternating_permutation",
+  "mw": "https://mathworld.wolfram.com/AlternatingPermutation.html"
+ },
+ "multiset": {
+  "term": "مجموعهٔ چندگانه",
+  "def": "گردایه‌ای مانند مجموعه که عضوهایش می‌توانند تکراری باشند؛ با تابع درجهٔ تکرار $m(x)$ مشخص می‌شود.",
+  "wiki": "https://en.wikipedia.org/wiki/Multiset",
+  "mw": "https://mathworld.wolfram.com/Multiset.html"
+ },
+ "triangulation": {
+  "term": "مثلث‌بندی چندضلعی",
+  "def": "تقسیم یک چندضلعی محدب به مثلث‌ها با قطرهای غیرمتقاطع. یک $r$ضلعی به $C_{r-2}$ طریق مثلث‌بندی می‌شود.",
+  "wiki": "https://en.wikipedia.org/wiki/Polygon_triangulation",
+  "mw": "https://mathworld.wolfram.com/Triangulation.html"
+ },
+ "characteristic-polynomial": {
+  "term": "معادلهٔ مشخصه",
+  "def": "برای رابطهٔ خطی $c_0a_n+\\cdots+c_ma_{n-m}=0$، معادلهٔ $c_0x^m+\\cdots+c_m=0$؛ ریشه‌های آن پایه‌های نمایی جواب صریح‌اند.",
+  "wiki": "https://en.wikipedia.org/wiki/Linear_recurrence_with_constant_coefficients",
+  "mw": "https://mathworld.wolfram.com/LinearRecurrenceEquation.html"
+ },
+ "generating-function": {
+  "term": "تابع مولد",
+  "def": "سری توانی $\\sum_na_nx^n$ که دنبالهٔ $\\{a_n\\}$ را در ضرایب خود نگه می‌دارد؛ عمل‌های جبری روی آن با عمل‌های ترکیبیاتی روی دنباله متناظرند.",
+  "wiki": "https://en.wikipedia.org/wiki/Generating_function",
+  "mw": "https://mathworld.wolfram.com/GeneratingFunction.html"
+ },
+ "cauchy-product": {
+  "term": "حاصلضرب کوشی",
+  "def": "دنبالهٔ $c_n=\\sum_{i=0}^na_ib_{n-i}$؛ ضرایب حاصلضرب دو سری توانی.",
+  "wiki": "https://en.wikipedia.org/wiki/Cauchy_product",
+  "mw": "https://mathworld.wolfram.com/CauchyProduct.html"
+ },
+ "maclaurin": {
+  "term": "بسط مکلورن",
+  "def": "نمایش یک تابع به صورت سری توانی حول صفر: $f(x)=\\sum_n\\frac{f^{(n)}(0)}{n!}x^n$.",
+  "wiki": "https://en.wikipedia.org/wiki/Taylor_series",
+  "mw": "https://mathworld.wolfram.com/MaclaurinSeries.html"
+ },
+ "egf": {
+  "term": "تابع مولد نمایی",
+  "def": "سری $\\sum_na_n\\frac{x^n}{n!}$؛ برای شمردن ساختارهای برچسب‌دار (جایگشت‌ها، افرازهای مجموعه‌ها و ...) مناسب است.",
+  "wiki": "https://en.wikipedia.org/wiki/Generating_function#Exponential_generating_function_(EGF)",
+  "mw": "https://mathworld.wolfram.com/ExponentialGeneratingFunction.html"
+ },
+ "dirichlet-series": {
+  "term": "تابع مولد دیریکله",
+  "def": "سری $\\sum_{n\\geqslant1}\\frac{a_n}{n^x}$؛ حاصلضرب دو سری دیریکله با حاصلضرب دیریکلهٔ $\\sum_{d\\mid n}a_db_{n/d}$ متناظر است.",
+  "wiki": "https://en.wikipedia.org/wiki/Dirichlet_series",
+  "mw": "https://mathworld.wolfram.com/DirichletGeneratingFunction.html"
+ },
+ "riemann-zeta": {
+  "term": "تابع زتای ریمان",
+  "def": "$\\zeta(x)=\\sum_{n\\geqslant1}\\frac1{n^x}=\\prod_p\\frac1{1-p^{-x}}$؛ مهم‌ترین تابع در نظریهٔ تحلیلی اعداد.",
+  "wiki": "https://en.wikipedia.org/wiki/Riemann_zeta_function",
+  "mw": "https://mathworld.wolfram.com/RiemannZetaFunction.html"
+ }
+}

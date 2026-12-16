@@ -1,0 +1,29 @@
+<div class="row"><label>People: <input type="number" min="1" max="12" value="7" data-k="n"></label>
+<button type="button" data-k="one">New permutation</button><button type="button" data-k="many">A hundred times</button><button type="button" data-k="reset">Start again</button></div>
+<svg viewBox="0 0 560 190" data-k="svg" role="img" aria-label="People sitting on numbered chairs"></svg>
+<div class="out" data-k="msg" aria-live="polite"></div>
+<div class="out" data-k="stat"></div>
+<script>
+(function(){
+var root=document.getElementById("LAB_ID"); if(!root) return;
+var $=function(k){return root.querySelector("[data-k=\""+k+"\"]");};
+var num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt($(k).value,10)||a)); $(k).value=v; return v;};
+var n=7,p=[],runs=0,der=0;
+function shuffle(){p=[];var i,j,t;for(i=0;i<n;i++)p.push(i);for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=p[i];p[i]=p[j];p[j]=t;}
+ runs++;if(p.every(function(v,i){return v!==i;}))der++;}
+function cycles(){var seen=[],o="",i,j,c;for(i=0;i<n;i++){if(seen[i])continue;c=[];j=i;while(!seen[j]){seen[j]=true;c.push(j+1);j=p[j];}if(c.length>1)o+="("+c.join(" ")+")";}return o;}
+function exact(){var a=1,b=0,i,t,f=1;for(i=2;i<=n;i++){t=(i-1)*(a+b);a=b;b=t;}for(i=2;i<=n;i++)f*=i;return (n===1?0:b)/f;}
+function draw(){/* p[person] = chair */var at=[],i,s="",w=Math.min(n,6);for(i=0;i<n;i++)at[p[i]]=i;
+ for(i=0;i<n;i++){var x=280+((i%6)-(Math.min(w,i<6?w:n-6)-1)/2)*86,y=(n>6?12:50)+Math.floor(i/6)*90,f=at[i]===i;
+  s+='<path d="M'+(x-22)+' '+(y+2)+'v62M'+(x-22)+' '+(y+42)+'h44v22" fill="none" stroke="#8a8378" stroke-width="4"/><circle cx="'+(x+1)+'" cy="'+(y+19)+'" r="18" fill="'+(f?"#c0792b":"#2f6f5e")+'"'+(f?' data-fixed="1"':'')+'/><text x="'+(x+1)+'" y="'+(y+25)+'" text-anchor="middle" font-size="16" style="fill:#fff">'+(at[i]+1)+'</text><text x="'+x+'" y="'+(y+60)+'" text-anchor="middle" font-size="13">'+(i+1)+'</text>';}
+ $("svg").innerHTML=s;
+ var fx=[];for(i=0;i<n;i++)if(p[i]===i)fx.push(i+1);var c=cycles();
+ $("msg").textContent=(c?"Cycle notation: "+c+". ":"Everybody is in their own place, so there is no cycle to write. ")+(fx.length?(c?"In their own place: "+fx.join(", ")+". ":"")+"Not a derangement.":"Nobody is in their own place: a derangement!");
+ $("stat").textContent="Derangements: "+der+" out of "+runs+" ("+(der/runs).toFixed(4)+"). The exact proportion for n = "+n+" is "+exact().toFixed(4)+", and 1/e = 0.3679.";}
+function setup(){n=num("n",1,12);runs=der=0;shuffle();draw();}
+$("one").onclick=function(){shuffle();draw();};
+$("many").onclick=function(){for(var i=0;i<100;i++)shuffle();draw();};
+$("reset").onclick=setup;$("n").onchange=setup;
+setup();
+})();
+</script>

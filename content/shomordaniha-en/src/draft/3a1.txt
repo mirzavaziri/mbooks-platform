@@ -1,0 +1,160 @@
+# Chapter 3 · To Be or Not to Be; That Is the Question
+
+## c3-00 | What You Will Read in This Chapter
+
+= c3-00-000
++++ text
+Suppose a contradiction were to be found in the axioms of set theory. Do you seriously believe that a bridge would fall down?
+
+= c3-00-001
++++ text
+In the last chapter we saw how the rules of sum and product can help in solving counting problems. Among these there are also problems which we may not be able to solve with these two rules alone, so that we may be forced to call in the principle of induction as well. Even so, there are still problems that are not to be solved so simply, and to face them we need to put other tools to work.
++++ voice
+The problem of the married couples: why are "and" and "or" not enough this time?
+
+= c3-00-002
++++ text
+To get an idea of what a hard problem is like, you had better think a little about the [problem of the married couples]{.gls key=menage} (problème des ménages). $n$ women and their husbands enter a dining room in which a round table has been set. These $2n$ people want to sit round the table and have their dinner in such a way that women and men alternate and no woman is *sitting* next to her own husband. In how many ways can this be done?
+
+= c3-00-003
++++ body
+If we regard two seatings as the same when one is turned into the other by rotating the table, then for $n$ equal to $2$, $3$, $4$, $5$, $6$ and $7$ the numbers of cases are $0$, $2$, $12$, $312$, $9600$ and $416880$.
+
+= c3-00-004
++++ text
+Try a hard problem. You may not solve it, but you will prove something else.
+
+= c3-00-005
++++ text
+The difficulty of the problem is that the ways people sit affect one another, and the rule of sum or the rule of product cannot simply be used to solve it. If we want to solve the problem by means of these rules, we may say that the first chair can be filled in $2n$ ways, **and** the next chair cannot go to someone of the same sex as the first person, nor to that person's spouse. So the second chair can be filled in $n-1$ ways. But what can be said about the next chair? And if we settle the number of ways of filling the third chair, what can we say about the fourth? How the earlier chairs have been filled, and whether or not the spouse of one of the people now seated is already sitting on a chair, can affect the number of ways of filling the next chair.
+
+= c3-00-006
++++ text
+So we find ourselves dealing with tasks one of which affects the other, and when we want to do **either** the first task **or** the second, we must pay attention to the cases in which both the first task **and** the second take place. In other words, when we want to compute the number of elements of the union of two sets $A$ and $B$ that are not necessarily disjoint, we must also pay attention to the number of elements that lie in $A\cap B$.
+
+= c3-00-007
++++ text
+So whether an element is or is not in the intersection of these two sets can affect the number that we are counting, and hence our question in this chapter is this: to be or not to be!
+
+= c3-00-008
++++ text
+In this edition three labs have been added to this chapter: *Inclusion and Exclusion*, in which you count divisible numbers in a Venn diagram and see the terms of the principle of inclusion and exclusion one by one; *Necklaces*, which really draws all the different necklaces; and *The Eight Questions*, which puts side by side the answers to all the questions about balls and boxes for any numbers you like.
+
+## c3-01 | The Principle of Inclusion and Exclusion
+
+= c3-01-000
++++ text
+Science is what we understand well enough to explain to a computer. Art is all the rest.
+
+= c3-01-001
++++ text
+As we have seen, what the rule of sum really says is that when $A$ and $B$ are two disjoint sets, we have $|A\cup B|=|A|+|B|$. But what can we say if these two sets have elements in common?
+
+= c3-01-002
++++ text
+For example, let $A=\{1,2,3,a,b\}$ and $B=\{a,b,\square,\circ,\diamond\}$. When we add the number of elements of $A$ to that of $B$, the elements $a$ and $b$, which occur in both sets, are counted twice. So it seems that if we subtract the number of these twice-counted elements from the sum of the sizes of the two sets, we shall arrive at what we wanted. In other words,
+{{D1}}
+
+= c3-01-003
++++ text
+To prove this equality we can use the trick of double counting. We want to count the elements of $A\cup B$. This number is equal to $|A\cup B|$. But let us see what happens on the right-hand side of the equality. If $x$ is an element of $A$ that is not in $B$, then on the right-hand side this $x$ is counted once in $|A|$, but it is not counted in $|B|$ or in $|A\cap B|$. Similarly, if $x$ is an element of $B$ that is not in $A$, then on the right-hand side this $x$ is counted once in $|B|$, but it is not counted in $|A|$ or in $|A\cap B|$. Moreover, any $x$ that is both in $A$ and in $B$ is counted on the right-hand side once in $|A|$ and once in $|B|$, and one of these countings is taken away in $-|A\cap B|$; hence it is counted $1+1-1=1$ time.
+
+= c3-01-004
++++ text
+If we work with three sets, we have
+{{D1}}
+
+= c3-01-005
++++ caption
+Three sets and seven regions. The number in each region tells how many times an element of that region is counted in each row of the right-hand side of the identity: the first row ($|A|+|B|+|C|$), the second row (the intersections of two sets) and the third row ($|A\cap B\cap C|$). The result is $1$ for every region.
++++ alt
+Venn diagram of three sets with the count of each region
+
+= c3-01-006
++++ body
+*When your professor leaves something to you as an exercise, you may be sure that to solve it you will have to apply* $3$ *of the principles of counting, use strong induction* $2$ *times with a lengthy argument, and that there will still be* $6$ *other special cases left which you must examine directly!* 😅
+
+= c3-01-007
++++ text
+This equality, too, can be obtained by double counting. We can continue this process and give an identity in which $n$ sets appear. Its proof by induction is not very hard, but there is a simpler way too. In fact, to count the elements of a union of sets, we *include* the number of elements of every single set in our count, we *exclude* the numbers of elements of the intersections of two sets, we take the triple ones in, we leave the quadruple ones out, and so we go on.
+
+= c3-01-008
++++ title
+The [principle of inclusion and exclusion]{.gls key=inclusion-exclusion}
++++ body
+Let $A_1$, $\ldots$, $A_n$ be finite sets. Then
+{{D1}}
++++ voice
+The principle of inclusion and exclusion: count everyone, take away the surplus, give back the shortfall
+
+= c3-01-009
++++ body
+We want to count the elements of $\bigcup_{i=1}^nA_i$. This number is equal to the expression written on the left-hand side of the equality. But let us see what happens on the right-hand side.
+
+Let $x$ be an element that occurs in exactly $r\geqslant1$ of the sets $A_1$, $\ldots$, $A_n$. We call these sets $A_{j_1}$, $\ldots$, $A_{j_r}$. So on the right-hand side of the equality this $x$ is counted only when $k\leqslant r$, because in intersections of more than $r$ sets this $x$ cannot appear. And when $k\leqslant r$, this $x$ is counted in $|A_{i_1}\cap\cdots\cap A_{i_k}|$ when $i_1<\cdots<i_k$ have been chosen from among the numbers $j_1$ to $j_r$. Hence we must choose $k$ numbers from among these $r$ numbers. Note that the order of the chosen numbers does not matter, because however they are chosen, they must be put in order from the smallest to the largest in the form $i_1<\cdots<i_k$. So this $x$ appears in $\binom rk$ of the terms of the form $|A_{i_1}\cap\cdots\cap A_{i_k}|$.
+
+Therefore we can say that the number of times $x$ is counted on the right-hand side of the equality is $\sum_{k=1}^r(-1)^{k+1}\binom rk$. But using the binomial expansion (@thm-binomial) we have
+{{D1}}
+Hence every $x$ that is counted once on the left is also counted once on the right, and so the claim holds.
+
+= c3-01-010
++++ body
+If we have a proof of this result, why have we called it a "principle"? (Short answer: out of respect for tradition! Most books call this result the *principle* of inclusion and exclusion, although it is a theorem, and one that is proved.)
+
+= c3-01-011
++++ body
+For the sets
+{{D1}}
+verify the principle of inclusion and exclusion.
++++ sol
+We have
+{{D1}}
+And we see that
+{{D2}}
+is equal to the number of elements of the union of these four sets, that is, of $\{1,2,\ldots,11\}$.
+
+= c3-01-012
++++ body
+Try to prove the principle of inclusion and exclusion by induction.
+
+= c3-01-013
++++ text
+As can be seen in the above example, there is no need for the intersections of $k$ of the given sets all to have the same number of elements. For instance, the intersection of the first two sets may have $2$ elements and the intersection of two other sets $1$.
+
+= c3-01-014
++++ text
+On the other hand, as an exceptional case it may happen that *every* $k$ of the $n$ given sets have an intersection with the same number of elements. For example, all the intersections of two of the sets might have $4$ elements, and all the intersections of three of them $2$ elements. When this happens, the principle of inclusion and exclusion takes a simpler form.
+
+= c3-01-015
++++ title
+The principle of inclusion and exclusion; a special case
++++ body
+Let $A_1$, $\ldots$, $A_n$ be finite sets such that, for every $k$ with $1\leqslant k\leqslant n$, the value of $|A_{i_1}\cap\cdots\cap A_{i_k}|$ is independent of the choice of $i_1<\cdots<i_k$ and depends only on $k$. If we call this value $\alpha_k$, then
+{{D1}}
+
+= c3-01-016
++++ body
+In the equality given in the principle of inclusion and exclusion, we must put $\alpha_k$ in place of $|A_{i_1}\cap\cdots\cap A_{i_k}|$. But how many times does this term appear in that sum? The number of terms that we must replace by $\alpha_k$ is equal to the number of ways in which $k$ indices can be chosen from among the $n$ indices $1$ to $n$. We note that the order does not matter in this choice, since however we choose the indices, we must write them in order from the smallest to the largest. The number of such choices is $\binom nk$. Hence we have $\alpha_k$ taken $\binom nk$ times, where $k$ runs from $1$ to $n$.
+
+= c3-01-017
++++ body
+Use the principle of inclusion and exclusion to find the number of primes less than $1000$.
++++ more_label
+Hint and answer
++++ more
+A number between $2$ and $1000$ is composite only when it is divisible by one of the primes $2,3,5,\ldots,31$ (the primes less than $\sqrt{1000}$) and is not that prime itself. If $A_p$ is the set of multiples of $p$ in $\{1,\ldots,1000\}$, then $|A_{p_1}\cap\cdots\cap A_{p_k}|=\lfloor1000/(p_1\cdots p_k)\rfloor$. With $11$ primes and $2^{11}=2048$ terms (most of them zero!) you will arrive at the number $168$. This method is called the *sieve of Legendre*; the program of the next section carries it out.
+
+= c3-01-018
++++ text
+If you read these two forms of the principle of inclusion and exclusion once more, you will see that they really are simple results. The only thing that makes it look hard is the complicated expression we gave for the union of $n$ sets; otherwise the principle itself has a simple wording: to count the ways of doing the first task **or** the second, it is enough to *include* everything in your count once, and then to *exclude* whatever you have counted too often. All the same, until you have seen various examples of the use of this principle, you cannot get a proper feel for it. The following program tests the principle on any sets you like.
+
+= c3-01-019
++++ code
+%% «# سمت راست اصل شمول و طرد» => # the right-hand side of the principle of inclusion and exclusion
+%% «# آزمایش روی ۱۰۰۰ خانوادهٔ تصادفی» => # a test on 1000 random families
+
+= c3-01-020
++++ title
+Inclusion and Exclusion
++++ body
+Choose the number $N$ and three numbers $a$, $b$ and $c$. The lab counts, in a Venn diagram, the numbers from $1$ to $N$ that are divisible by $a$, $b$ or $c$, and puts the terms of the principle of inclusion and exclusion side by side, one by one. With $a=2$, $b=3$ and $c=5$, the number of numbers coprime to $30$ appears.

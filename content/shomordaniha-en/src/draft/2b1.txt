@@ -1,0 +1,578 @@
+# Chapter 2 · Or, And
+
+## c2-04 | Nobody Sits in Their Own Place
+
+= c2-04-000
++++ text
+Don't just read it; fight it! Ask your own questions, look for your own examples, discover your own proofs. Is the hypothesis necessary? Is the converse true? What happens in the classical special case? What about the degenerate cases? Where does the proof use the hypothesis?
+
+= c2-04-001
++++ text
+In this section we try out various examples that are solved with the help of the principle of induction, the rule of sum and the rule of product. We intend to throw all the provisions we have gathered into the battle with a problem at one go. We begin with simpler examples and gradually put more complicated ones to the test.
+
+= c2-04-002
++++ body
+We have $n$ identical coins. Each coin has a head and a tail. We want to put these $n$ coins side by side in a row in such a way that no two heads are next to each other. In how many ways can this be done?
++++ sol
+If we denote tails by $0$ and heads by $1$, then we want to find the number of $n$-digit codes with the digits $0$ and $1$ in which no two neighbouring digits are both $1$. For the first $4$ values of $n$ the possibilities are
+{{D1}}
+If we denote the answer to the problem by $a_n$, a little investigation shows that the first values of $a_n$ are
+{{D2}}
+This sequence seems to behave like the Fibonacci sequence, but how can we prove this conjecture of ours? To put it more precisely, if $\{F_n\}$ is the Fibonacci sequence beginning with $F_0=1$ and $F_1=1$ (Section 1.4), we conjecture that $a_n=F_{n+1}$. We prove this conjecture by induction.
+
+The claim is obvious for $n=1$ and $n=2$. Suppose that the claim holds for $n$ and $n-1$, and that we have $n+1$ coins. We place the leftmost coin **either** tails up **or** heads up. If the leftmost coin shows tails, then by the induction hypothesis the other $n$ coins can be placed in $a_n=F_{n+1}$ ways. But if the leftmost coin shows heads, then the second coin from the left *must* show tails, and by the induction hypothesis the other $n-1$ coins will be placed in $a_{n-1}=F_n$ ways. So by the rule of sum we have
+{{D3}}
+Hence the claim holds.
++++ voice
+From counting a few cases to a conjecture, and from the conjecture to a proof
+
+= c2-04-003
++++ body
+*There are* $10$ *kinds of people in the world: those who know numbers in base* $3$*, those who don't, and those who think that* $10$ *must mean either the number ten or the number* $2=(10)_2$*!* 😜
+
+= c2-04-004
++++ body
+Using the digits $1$, $3$ and $4$, we want to make numbers whose digits add up to $n$. We may repeat digits, and we may also leave some digit out altogether. In how many ways can this be done?
++++ sol
+For the first $6$ values of $n$ the possibilities are
+{{D1}}
+If we call the answer to the problem $a_n$, a little investigation gives us the first few values of $a_n$:
+{{D2}}
+Can you make a conjecture? Let us see whether the rule of sum can be of any help.
+
+When we write a number whose digits add up to $n$, its leftmost digit is **either** $1$ **or** $3$ **or** $4$.
+
+- If the leftmost digit is $1$, the sum of the remaining digits must be $n-1$. This can be done in $a_{n-1}$ ways;
+- if the leftmost digit is $3$, the sum of the remaining digits must be $n-3$. This can be done in $a_{n-3}$ ways;
+- and finally, if the leftmost digit is $4$, the sum of the remaining digits must be $n-4$. This can be done in $a_{n-4}$ ways.
+
+So by the rule of sum we conclude that $a_n=a_{n-1}+a_{n-3}+a_{n-4}$ (with the convention that $a_0=1$, for the "number with no digits", and $a_{-1}=a_{-2}=a_{-3}=0$).
+
+But the first few values of $a_n$ may have led you to other conjectures. For example, one can say that
+{{D3}}
+where $F_n$ is the $n$th term of the Fibonacci sequence. (Look at $a_{12}=169=13^2$!)
+
+We prove the first two claims by induction. For $n=1$ the claim is obvious. Suppose that the claim holds for $n$. Using the relation $a_n=a_{n-1}+a_{n-3}+a_{n-4}$, which has been proved, we have
+{{D4}}
+So the induction claim holds. For the second claim too the case $n=1$ is obvious, and if the claim holds for $n$, then we have
+{{D5}}
+So this claim holds as well.
+
+To prove the other two claims, however, we need some properties of the Fibonacci sequence. Note that once the third claim has been proved, the fourth can easily be deduced from it with the help of the second.
+
+= c2-04-005
++++ body
+Can you write down the explicit value of $a_n$ directly, without using its earlier values? Also, if the fourth claim is proved, we can easily deduce the third from it.
+
+= c2-04-006
++++ code
+%% «# همهٔ رشته‌ها را رقم به رقم واقعاً می‌سازد» => # really builds all the strings, digit by digit
+
+= c2-04-007
++++ text
+We shall come back to this example. For the moment we turn to a few results about the Fibonacci sequence.
+
+= c2-04-008
++++ text
+Consider the matrix $F=\begin{bmatrix}1&1\\1&0\end{bmatrix}$. We have
+{{D1}}
+We conjecture that $F^n=\begin{bmatrix}F_n&F_{n-1}\\F_{n-1}&F_{n-2}\end{bmatrix}$, and we prove this conjecture by induction.
+
+= c2-04-009
++++ body
+If you have not met matrices before, don't worry too much. It is enough to know that we call every $n\times m$ table of numbers an $n\times m$ *matrix*. Here we have to do only with $2\times 2$ matrices. The product of two $2\times2$ matrices is defined by
+{{D1}}
+Also, the *determinant* of the matrix $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$, denoted by $\det(A)$, is defined to be $ad-bc$. We know that $\det(AB)=\det(A)\det(B)$.
+
+= c2-04-010
++++ body
+Let $F=\begin{bmatrix}1&1\\1&0\end{bmatrix}$. Then
+{{D1}}
+where $F_n$ is the $n$th term of the Fibonacci sequence and $F_{-1}=0$.
+
+= c2-04-011
++++ body
+For $n=1$ the claim is obvious. Suppose that the claim holds for $n-1$. We have
+{{D1}}
+and so the claim holds.
+
+= c2-04-012
++++ body
+Do the same thing with other matrices, and try out other recurrence relations.
+
+= c2-04-013
++++ text
+This result brings the following interesting consequences with it.
+
+= c2-04-014
++++ body
+Let $F_n$ be the $n$th term of the Fibonacci sequence. Then for all $n$ and $m$ we have
+{{D1}}
+
+= c2-04-015
++++ body
+Since $F^nF^m=F^{n+m}$, we have
+{{D1}}
+Now if we look at the entry in the first row and the first column on the two sides of the equality, there is the claim before our eyes.
+
+= c2-04-016
++++ text
+We can also prove the above result by induction on $n$.
+
+= c2-04-017
++++ heading
+An inductive proof
++++ body
+For $n=1$ we have $F_1F_m+F_0F_{m-1}=F_m+F_{m-1}=F_{m+1}$. Now suppose that the claim holds for $n-1$ and *every* $m$. We have
+{{D1}}
+
+= c2-04-018
++++ body
+We recall that by doing this the claim has been completely proved, and there is no need to prove it once more, for arbitrary $n$, by induction on $m$. Notice that we applied the induction hypothesis to $m+1$; that is why the induction hypothesis has to be "for every $m$".
+
+= c2-04-019
++++ text
+The matrix trick yields another result as well. It is enough to take the determinant of the expression obtained for $F^n$. The advantage of this way of working is that the results show themselves to us, and we need not know them beforehand; whereas if we want to give an inductive proof of a result, we must know the statement that we wish to prove.
+
+= c2-04-020
++++ title
+[Cassini's identity]{.gls key=cassini}
++++ body
+If $F_n$ is the $n$th term of the Fibonacci sequence, then
+{{D1}}
+
+= c2-04-021
++++ body
+We have
+{{D1}}
+
+= c2-04-022
++++ body
+In algebra, *Brahmagupta's identity* (Brahmagupta, 598–670), which is sometimes also called Fibonacci's identity, states that
+{{D1}}
+By this identity, the set of numbers that can be expressed as a sum of two squares is closed under multiplication. This identity too comes from a determinant: the determinant of $\begin{bmatrix}a&-b\\b&a\end{bmatrix}$ is $a^2+b^2$!
+
+= c2-04-023
++++ body
+This identity was found in 1680 by Giovanni Domenico Cassini, the Italian-born astronomer of the Paris Observatory. It is famous for the part it plays in the "puzzle of the missing square": an $8\times8$ square is cut into four pieces, and these are put together in such a way that they seem to form a $13\times5$ rectangle; $64$ squares apparently turn into $65$ squares, because $13\cdot5-8^2=1$.
+
+= c2-04-024
++++ text
+These results have interesting consequences which, although they lie off our main road (that is, the proof of the third claim in @exm-digits134), are remarkable enough for us to mention them here.
+
+= c2-04-025
++++ body
+Consecutive terms of the Fibonacci sequence are coprime.
+
+= c2-04-026
++++ body
+Let $d$ be a common divisor of $F_{n-1}$ and $F_n$. Then $d$ is a divisor of $F_nF_{n-2}-F_{n-1}^2$, and since by the previous theorem this value is $(-1)^n$, $d$ is a divisor of $1$. Hence $d=1$.
+
+= c2-04-027
++++ text
+One can even prove the following more general result.
+
+= c2-04-028
++++ body
+Let $u_n=F_{n-1}$ for every $n\in\mathbb{N}$ (that is, $u_1=u_2=1$, $u_3=2$, $\ldots$). Then for all $n$ and $m$ we have
+{{D1}}
+where $\gcd$ means the greatest common divisor.
+
+= c2-04-029
++++ body
+By definition, the greatest common divisor of two natural numbers $a$ and $b$ is $d$ if and only if $d$ is a divisor of $a$ and $b$ and, for every other natural number $e$ with $e|a$ and $e|b$, we have $e\leqslant d$. But it is equivalent to say that $d$ is the greatest common divisor of $a$ and $b$ if $d|a$ and $d|b$ and, for every other $e$ with this property, we have $e|d$.
+
+= c2-04-030
++++ body
+By @thm-fib-add we have $u_{n+1}u_{m+1}+u_nu_m=u_{n+m+1}$, and changing $m$ to $m-1$ in this expression we get
+{{D1}}
+In the statement of the theorem we may assume that $m\leqslant n$, and since the claim is obvious for $m=n$, we assume that $m<n$. We prove the claim by strong induction on $n$. For $n=2$ the claim is obvious. Suppose that the claim holds for every number smaller than $n$. By $(*)$ we can write
+{{D2}}
+So $\gcd(u_{n-m},u_m)\,|\,u_n$. On the other hand, $\gcd(u_{n-m},u_m)\,|\,u_m$. Hence
+{{D3}}
+Again, by $(**)$ we have $u_n-u_{n-m+1}u_m=u_{n-m}u_{m-1}$. So $\gcd(u_n,u_m)\,|\,u_{n-m}u_{m-1}$. But $\gcd(u_n,u_m)$ is a factor of $u_m$, and since by the above theorem $u_m$ and $u_{m-1}$ are coprime, $\gcd(u_n,u_m)$ is coprime to $u_{m-1}$ too, and so $\gcd(u_n,u_m)\,|\,u_{n-m}$. Hence
+{{D4}}
+Now from $(\dagger)$ and $(\ddagger)$ it follows that $\gcd(u_{n-m},u_m)=\gcd(u_n,u_m)$. But $\max\{n-m,m\}<n$, and so by the strong induction hypothesis we conclude that $\gcd(u_{n-m},u_m)=u_{\gcd(n-m,m)}$. Consequently
+{{D5}}
+
+= c2-04-031
++++ text
+If you compare this proof with the Euclidean algorithm for finding the greatest common divisor, you will see the resemblance: the step $\gcd(n,m)=\gcd(n-m,m)$ in the indices is the very step $\gcd(u_n,u_m)=\gcd(u_{n-m},u_m)$ in the values. The program below tests this theorem and the earlier identities for large values.
+
+= c2-04-032
++++ code
+%% «# توان‌رسانی سریع: حدود log n ضرب» => # fast powers: about log n multiplications
+
+= c2-04-033
++++ text
+But the result that we need in order to continue the argument of @exm-digits134 is the following.
+
+= c2-04-034
++++ body
+Let $F_n$ be the $n$th term of the Fibonacci sequence. Then
+{{D1}}
+
+= c2-04-035
++++ body
+By @thm-cassini we have
+{{D1}}
+
+= c2-04-036
++++ text
+Now we turn to the proof of the third claim of @exm-digits134. The interesting thing is that, although the proof of the third claim will yield the fourth, we are nevertheless obliged to prove the third and the fourth claims of that example together, so that our induction step may go through. In other words, to make the argument *easier* we had better make the claim of the problem *harder*! This may seem strange, but in inductive proofs such a situation does sometimes arise. Since in an inductive argument the claim of the problem turns into the induction hypothesis, it sometimes pays to make the claim harder, because by doing so we have in fact made our hypothesis stronger. Look at the proof below, and remember it as a stratagem for solving inductive problems.
++++ voice
+Make the claim harder, and the proof becomes easier
+
+= c2-04-037
++++ body
+The trick that is used in proving the next theorem is very important. Do not forget it. (Pólya called it the *inventor's paradox*: the more ambitious plan may have more chances of success.)
+
+= c2-04-038
++++ body
+Let $a_n$ be the number of numbers that are made with all or some of the digits $1$, $3$ and $4$ and whose digits add up to $n$. Then $a_{2n}=F_n^2$, where $F_n$ is the $n$th term of the Fibonacci sequence.
+
+= c2-04-039
++++ body
+Can you generalise the statement of the theorem? If we had used other digits instead of $1$, $3$ and $4$, what results could we have proved? (The function `count_strings` in the above program has a parameter `digits`!)
+
+= c2-04-040
++++ body
+Instead, we take the following two claims together as the $P(n)$ of our inductive proof:
+{{D1}}
+$P(1)$ holds, because $a_2=1=F_1^2$ and $a_3=2=F_2^2-F_1^2+(-1)^1$. Suppose that $P(n)$ holds. By what was proved in @exm-digits134 we have
+{{D2}}
+Notice that it was by assuming the truth of the second claim of $P(n)$ that we were able to prove the first claim of $P(n+1)$. Also, by @thm-fib-3 we have
+{{D3}}
+Notice once more that it was by using the first claim of $P(n+1)$, which we had just proved, that we were able to prove the second claim of $P(n+1)$.
+
+= c2-04-041
++++ text
+Read this argument several times, and see how the claims contained in $P(n)$ come to each other's aid to yield $P(n+1)$. We cannot prove each of the claims contained in $P(n)$ separately by an inductive process.
+
+= c2-04-042
++++ body
+In a horse race it has been announced that the prize goes to the horse that reaches the finishing line last of all! What can we do to get the race run? On these terms everyone may well stand still where they are, so as to be last and collect the prize.
++++ more_label
+One way
++++ more
+Swap the riders round! Let each rider mount someone else's horse; now everyone wants the *others'* horse to get there sooner. 😉
+
+= c2-04-043
++++ text
+We still believe that it is seeing different examples that gives skill in solving problems; otherwise, learning proof by contradiction, induction and the rules of sum and product is not at all hard. So let us try our hand at more problems. As the most beautiful specimen of all, we solve the problem of *derangements*.
+
+= c2-04-044
++++ body
+Consider the people $1$ to $n$ and chairs that are numbered from $1$ to $n$. If the people sit on the chairs in such a way that nobody is sitting in their own place, then we say that we have a [derangement]{.gls key=derangement} of these people. (To derange is to throw into disorder, and derangement stands opposite arrangement.)
+
+= c2-04-045
++++ text
+In other words, a permutation is a derangement if all the numbers have appeared in its cycle notation. We recall that in cycle notation the numbers that were mapped to themselves did not appear; that is, if a number was going to stand all alone in a pair of brackets, we left it out. So, for example, for $n=7$ the permutation $(1~3~6)(2~5)(4~7)$ is a derangement, whereas the permutation $(1~4~2~5)(3~7)$ is not, because $6$ is sitting in its own place.
+
+= c2-04-046
++++ body
+In the problem of the number of derangements we want to write $n$ numbers in the form of several cycles, with at least two numbers in each cycle. If we were to write $n$ numbers as a union of several *sets*, with at least two numbers in each set, how many ways would there be?
+
+= c2-04-047
++++ text
+The problem of finding the number of derangements of $n$ letters is another interesting problem in whose solution the principle of induction and the rules of sum and product are used.
+
+= c2-04-048
++++ body
+Let $D_n$ be the number of derangements of $n$ letters. Then
+{{D1}}
++++ voice
+Derangements: a friend who swaps places
+
+= c2-04-049
++++ body
+Suppose that we have $n$ people with the numbers $1$ to $n$, and $n$ chairs with the numbers $1$ to $n$. Consider person number $1$. This person chooses a friend from among the other $n-1$ people (in $n-1$ ways) and sits on the friend's chair, **and** one of the following two things happens (we call the friend of $1$ by the name $i$):
+
+- $1$ says to $i$: I am sitting in your place, **and** you sit in mine, **and** let the others, $n-2$ people in number, sit in a deranged way (in $D_{n-2}$ ways);
+- **or** $1$ says to $i$: I am sitting in your place, but don't you sit in mine! In this case we leave $1$ and chair number $i$ out of the discussion, take the label off chair $1$, and stick the label $i$ on it (we can do such a thing, because chair $i$ is no longer in the discussion). Now $n-1$ people are left, and *nobody must sit in their own place*: for $i$ was not to sit on chair number $1$, and since the number of this chair is now $i$, we may say that $i$ must not sit on his *own* chair. So the $n-1$ people that we have must sit in a deranged way (in $D_{n-1}$ ways).
+
+So by the rule of product and the rule of sum we can say that $D_n$ is equal to $n-1$ (the number of ways of choosing $i$) **multiplied by** the sum of $D_{n-2}$ (the number of cases in which $1$ and $i$ swap places with each other) **and** $D_{n-1}$ (the number of cases that arise after person $1$ and chair $i$ have been put aside and the label $i$ has been stuck on chair $1$).
+
+= c2-04-050
++++ body
+Let $D_n$ be the number of derangements of $n$ letters. Then
+{{D1}}
+
+= c2-04-051
++++ body
+Notice that the number of all permutations, that is, $n!$, satisfies the relation $n!=n\cdot(n-1)!$. Isn't this similarity between $n!$ and $D_n$ interesting? Does this similarity imply that $D_n$ is only one unit less or more than $n!$?
++++ more_label
+Answer
++++ more
+No! The error of $\pm1$ at each step is multiplied by $n$ and piles up. In fact $D_n/n!$ tends to $1/e\approx0.3679$: about $37$ per cent of permutations are derangements, and $D_n$ is the integer nearest to $n!/e$.
+
+= c2-04-052
++++ body
+We prove the claim by induction. For $n=2$ it is obvious ($D_1=0$ and $D_2=1$). Suppose that the claim holds for $n-1$, that is, $D_{n-1}=(n-1)D_{n-2}+(-1)^{n-1}$. By the above theorem we have
+{{D1}}
+
+= c2-04-053
++++ body
+This problem was posed by Pierre Rémond de Montmort in his book *Essay d'analyse sur les jeux de hazard* (1708) under the name "problème des rencontres", the problem of coincidences: we turn up two packs of cards face to face, card by card; what is the probability that no two identical cards are turned up at the same time? Montmort and Nicolaus Bernoulli solved it about the year 1713, and Euler took it up again later.
+
+= c2-04-054
++++ title
+Deranged Chairs
++++ body
+Choose the number of people. Every time you press "New permutation", the people sit down at random on the chairs, and the cycle notation of the permutation is written out; those who are sitting in their own place are coloured. With "A hundred times" measure the proportion of derangements and compare it with $1/e$.
+
+= c2-04-055
++++ code
+%% «# همهٔ n! جایگشت را می‌گردد» => # goes through all n! permutations
+
+= c2-04-056
++++ text
+In Section 2.2, when we met the $m$-nomial expansion, we raised the question of the number of terms in this expansion. The question that really arises is in how many ways a natural number $n$ can be written as a sum of $k$ numbers. We take up this question and others like it, along with the consequences that can be drawn from their solutions, in the rest of this section. What we learn here is the alphabet of $9$ important counting questions, which we shall examine in the coming chapters.
+
+= c2-04-057
++++ body
+In a florist's shop there are $5$ different kinds of flowers. We want to buy $13$ flowers from this shop in such a way that we buy at least one flower of each kind. Suppose that there are as many flowers of each kind as we like. In how many ways can this be done?
++++ sol
+If we denote the number of flowers of the $i$th kind by $x_i$, then what we really want is to write $13$ in the form $x_1+x_2+x_3+x_4+x_5$, where the $x_i$ are natural numbers. Clearly the two answers $13=2+3+5+2+1$ and $13=2+3+5+1+2$, for example, are considered different, because in the first we buy $2$ flowers of the fourth kind and $1$ of the fifth, whereas in the second we buy $1$ flower of the fourth kind and $2$ of the fifth.
+
+So we must see in how many ways we can write $13$ as a sum of $5$ natural numbers. If we represent the number $13$ by $13$ identical balls, then the first answer above, for example, can be shown as
+{{D1}}
+while the second answer is given by
+{{D2}}
+Here the numbers of balls separated by the walls, which have the shape $|$, are equal, from left to right, to $x_1$ to $x_5$ (@fig-stars).
+
+So we can say that the number of ways of choosing the flowers is equal to the number of ways in which $4$ identical walls can be put between $13$ identical balls so that no two walls are side by side (and no wall is at either end). The number of walls is $4$ because the walls have in fact taken the places of the signs $+$ in the expression $x_1+x_2+x_3+x_4+x_5$, and the reason why no two walls are side by side is that no $x_i$ is equal to $0$.
+
+But in how many ways can $4$ walls be put between $13$ balls so that no two walls are side by side? In fact we can say that the number of places where a wall is allowed is $12$ (between $13$ balls we have $12$ gaps), and we want to choose $4$ different places from among them. The order does not matter, because the walls are taken to be identical. So the number of ways is the number of combinations of $12$ things taken $4$ at a time, that is, $\binom{12}4=495$.
+
+= c2-04-058
++++ caption
+Buying $13$ flowers of $5$ kinds: $2+3+5+2+1$. The walls have settled in $4$ of the $12$ gaps between the balls.
++++ alt
+Thirteen balls and four walls
+
+= c2-04-059
++++ body
+If one of the kinds of flowers has wilted and we do not want to buy any flower of that kind, how many ways are there?
++++ more_label
+Answer
++++ more
+$\binom{12}3=220$; the same problem with $4$ kinds of flowers.
+
+= c2-04-060
++++ text
+This can be generalised as follows.
+
+= c2-04-061
++++ body
+Let $n$ and $k$ be natural numbers. Then the number of solutions of the equation $n=x_1+\cdots+x_k$ in natural numbers is $\binom{n-1}{k-1}$.
+
+= c2-04-062
++++ body
+Suppose that we have $n$ identical balls and want to put $k-1$ walls between them. As we saw in the example above, the number of solutions of the equation $n=x_1+\cdots+x_k$ in natural numbers is exactly the number of ways of putting these $k-1$ walls between these $n$ balls. Between the balls we have $n-1$ places to choose from, out of which we want to choose $k-1$ places for the walls, and we note that the order does not matter. This number is $\binom{n-1}{k-1}$.
+
+= c2-04-063
++++ body
+If, under the same condition, we were to put down the walls first and then the balls, would the problem be solved just as easily? We must certainly arrive at the same answer either way.
+
+= c2-04-064
++++ text
+Now let us see how many ways are possible if we are allowed to choose no flower at all of some kinds.
+
+= c2-04-065
++++ body
+In a florist's shop there are $5$ different kinds of flowers. We want to buy $13$ flowers from this shop. Suppose that there are as many flowers of each kind as we like. In how many ways can this be done?
++++ sol
+If we proceed by the same method of balls and walls (known in other books as "stars and bars"), this time we must count the ways in which $4$ identical walls and $13$ identical balls can stand side by side (without the restriction that no two walls be next to each other).
+
+To count this number we can imagine that we have put $17$ chairs side by side, and that the balls are to choose $13$ places and sit down; the remaining chairs belong to the walls. The order in choosing $13$ places out of $17$ for the balls does not matter, because the balls are identical. So the number we want is $\binom{17}{13}=2380$. (Of course it makes no difference if we imagine that it is the walls that are to choose $4$ places; $\binom{17}4$ is the same $2380$.)
+
+= c2-04-066
++++ body
+Let $n$ and $k$ be natural numbers. Then the number of solutions of the equation $n=x_1+\cdots+x_k$ in whole numbers (that is, nonnegative integers) is
+{{D1}}
+
+= c2-04-067
++++ body
+If, in this theorem and the previous one, the order of writing the $x_i$ does not matter, how many ways are there? (This is the question of *partitions of integers*, and it has no simple answer. Wait for the coming chapters.)
+
+= c2-04-068
++++ body
+We want to put $n$ identical balls and $k-1$ identical walls side by side, where the walls may stand next to each other. If we take $n+k-1$ places and the balls choose $n$ places for themselves, then, since the balls are identical and the order does not matter, the answer is $\binom{n+k-1}n$.
+
+= c2-04-069
++++ text
+There is another trick for proving the above result, and it is an instructive one.
+
+= c2-04-070
++++ heading
+Second proof
++++ body
+Instead of writing $n$ as a sum of $k$ whole numbers, we can write $n+k$ as a sum of $k$ natural numbers in the form $y_1+\cdots+y_k$, and then take one unit away from each $y_i$, so that $n$ is written in the form $(y_1-1)+\cdots+(y_k-1)$. Now if we take $x_i$ to be $y_i-1$, we have found a solution of $n=x_1+\cdots+x_k$ in whole numbers, and this correspondence is one-to-one. So the number we want is equal to the number of solutions of the equation $n+k=y_1+\cdots+y_k$ in *natural* numbers. By @thm-natural we know that this number is $\binom{n+k-1}{k-1}$.
+
+= c2-04-071
++++ text
+And now the answer to the question of Section 2.2: the terms of the expansion of $(a_1+\cdots+a_m)^n$ are of the form $a_1^{k_1}\cdots a_m^{k_m}$ with $k_1+\cdots+k_m=n$, so their number is $\binom{n+m-1}{m-1}$. For $m=3$ and $n=4$ this number is $\binom62=15$, just what the program had shown.
+
+= c2-04-072
++++ text
+The second proof is important in that it gives us a trick for answering the following question.
+
+= c2-04-073
++++ body
+In a florist's shop there are $5$ different kinds of flowers. We want to buy $13$ flowers from this shop in such a way that we buy at least two flowers of the first kind, at least three of the fourth kind, and at least one of each of the other kinds. Suppose that there are as many flowers of each kind as we like. In how many ways can this be done?
++++ sol
+Let $y_1=x_1-1$, $y_2=x_2$, $y_3=x_3$, $y_4=x_4-2$ and $y_5=x_5$. Then the $y_i$ are natural numbers and we can write
+{{D1}}
+So if we find the number of solutions of $10=y_1+y_2+y_3+y_4+y_5$ in natural numbers, we have found the answer to the problem. This number is $\binom{10-1}{5-1}=\binom94=126$.
+
+= c2-04-074
++++ text
+But if there is an upper limit on buying flowers of some particular kind (say, if we stipulate that *at most* three flowers of the third kind are to be bought), what must we do?
+
+= c2-04-075
++++ body
+Don't be in a hurry. We shall get to the answer to this question too, but not in this chapter. To answer it we need another principle: the principle of inclusion and exclusion, the subject of the next chapter.
+
+= c2-04-076
++++ text
+What has been examined in these few results is called a [composition]{.gls key=composition} (or ordered partition) of a natural number $n$ into $k$ natural numbers. Two questions naturally arise here: if the order of writing does not matter, what is the answer? And what if the order does matter, but the number of the $x_i$ is not specified? For the moment we take up the second question. This delicious dish is not meant to be swallowed at one gulp!
+
+= c2-04-077
++++ text
+The question is in how many ways a natural number can be written as a sum of one or more natural numbers, where the order matters. At first you may think that this question is the same as asking for the number of ways of writing $n$ in the form $x_1+\cdots+x_n$ (notice that we have taken the number of variables to be $n$, not $k$), where the $x_i$ may also be zero. There is a subtle point here. Let us compare the two problems for $n=4$.
+
+= c2-04-078
++++ body
+Write down all the possible compositions of $4$ as a sum of natural numbers, and all the solutions of the equation $4=x_1+x_2+x_3+x_4$ in whole numbers.
++++ sol
+The compositions of $4$ are
+{{D1}}
+whereas the solutions of the equation $4=x_1+x_2+x_3+x_4$ in whole numbers are
+{{D2}}
+and all those obtained by interchanging the terms that appear in these. We know that the total number of these is
+{{D3}}
+The composition $1+2+1$ corresponds to all four of the solutions $1+2+1+0$, $1+2+0+1$, $1+0+2+1$ and $0+1+2+1$; the zeros create empty places which have no meaning in a composition. That is why $8\neq35$.
+
+= c2-04-079
++++ text
+This example shows the difference between the two questions, perhaps more clearly than any argument, and throws light on the subtle point we mentioned. Now we find the number of compositions by three methods.
+
+= c2-04-080
++++ body
+The number of ways of writing $n$ as a sum of one or more natural numbers, where the order matters, is $2^{n-1}$.
+
+= c2-04-081
++++ body
+And what if the order does not matter?
+
+= c2-04-082
++++ body
+If we want to write $n$ as a sum of one or more natural numbers, the number of these numbers can be $1$ **or** $2$ **or** $\ldots$ **or** $n$. The number of ways in which $n$ can be written as a sum of $k$ natural numbers is $\binom{n-1}{k-1}$. So by the rule of sum, the number we want is
+{{D1}}
+
+= c2-04-083
++++ text
+To be able to understand the above proof one must know the rule of sum, know the number of solutions of the equation $n=x_1+\cdots+x_k$ in natural numbers, be able to change the index of a sigma, and finally be familiar with the binomial expansion. Someone who has all these various facts at their command may well go for such a proof. But look at the second proof.
+
+= c2-04-084
++++ heading
+Second proof
++++ body
+Suppose that we have written $n$ in the form $x_1+\cdots+x_k$. We build an $n$-digit code which, starting from the left, has $x_1$ times $1$, $x_2$ times $0$, $x_3$ times $1$, and goes on in this way as far as $x_k$. (For example, for $13=2+3+5+2+1$ we build the code $1100011111001$.) So the number we want is equal to the number of ways in which we can build $n$-digit codes with the digits $0$ and $1$ whose leftmost digit is always $1$. The number of such codes is equal to the number of codes of length $n-1$ with the digits $0$ and $1$, because the leftmost digit is not for us to choose and is always $1$. But the number of codes of length $n-1$ with the digits $0$ and $1$ is $2^{n-1}$ (@exm-codes).
+
+= c2-04-085
++++ body
+Every proof has a beauty of its own. If you are learning or teaching something, try to learn all the ways of tackling it; but if you want to show your superiority over others in a contest, always use the most beautiful and the shortest way you know.
+
+= c2-04-086
++++ text
+For such a proof to occur to someone, they must be familiar with the problem of the number of $n$-digit codes, and must use the idea of turning a problem into a familiar one. But let us see what the third solution is like.
+
+= c2-04-087
++++ heading
+Third proof
++++ body
+To write $n$ as a sum of several natural numbers, we take $n$ identical balls and put walls between them. The number of walls can be anything from $0$ to $n-1$. So in each of the $n-1$ gaps between the balls we can **either** put a wall **or** not ($2$ cases), and since there are $n-1$ gaps between the balls, the number we want is $2^{n-1}$.
+
+= c2-04-088
++++ text
+This proof is for people who know nothing at all but the rule of product! Notice that not even the rule of sum has been used in any essential way in it. Do not forget that learning new tricks and new facts must not make you put aside the ways that are simple, short and inventive and that make no appeal to advanced theorems. Every solution has its own beauty. Even long proofs can be instructive, because they show another approach to the solution. What matters is that you learn from every proof a pattern for solving other problems. Whether solutions are short or long is not important. What is important is the golden key that lies hidden in the depths of every argument.
+
+= c2-04-089
++++ title
+Balls and Walls
++++ body
+Choose $n$ and $k$, and say whether the cells may be left empty or not. The lab shows all the arrangements of balls and walls one by one (or plays them automatically) and writes the corresponding sum beside each of them; at the end compare their number with $\binom{n-1}{k-1}$ or $\binom{n+k-1}{k-1}$.
+
+= c2-04-090
++++ code
+%% «# همهٔ جواب‌های x1+...+xk = n با xi >= low» => # all the solutions of x1+...+xk = n with xi >= low
+%% «# n و k را عوض کنید» => # change n and k
+
+= c2-04-091
++++ text
+The next example is about the computation of the Catalan numbers. We recall that *Catalan's problem* (@exm-catalan) asked for the number of ways in which $n$ different variables can be multiplied together and the expression showing their product can be bracketed.
+
+= c2-04-092
++++ title
+Computing the Catalan numbers
++++ body
+If in Catalan's problem all the variables are equal to one another, what is the number of different bracketings?
++++ sol
+When the number of variables is $n$, we denote this number by $C_{n-1}$ and call it a [Catalan number]{.gls key=catalan}. (In fact $C_n$ is the number of different bracketings of identical variables in which multiplication appears $n$ times.)
+
+As we saw in @exm-catalan, if we denote the number of different bracketings for $n$ different variables by $O_n$, then $O_{n+1}=2(2n-1)O_n$. But when the variables are taken to be the same, every $n!$ distinct cases (which differ only in the order in which the variables are written) turn into a single case, and so $C_{n-1}=\frac{O_n}{n!}$. We claim that
+{{D1}}
+We prove this claim by induction. For $n=1$ the claim is obvious. Suppose that the claim holds for $n-1$. We have
+{{D2}}
+
+= c2-04-093
++++ body
+From this relation it is not so clear that the $C_n$ are natural numbers. Prove that $C_n$ is equal to $\binom{2n}n-\binom{2n}{n-1}$, and conclude that the $C_n$ are natural numbers. Of course, from the definition of $C_n$ we knew beforehand that these numbers must be natural.
+
+= c2-04-094
++++ text
+The next example is another specimen of turning a problem into a familiar one. This example shows how, by a simple one-to-one correspondence, instead of counting the elements of one set we can find the number of elements of another set, which is easily computed.
+
+= c2-04-095
++++ body
+We have an $n\times m$ rectangle made up of $nm$ squares of size $1\times1$ ($n$ rows and $m$ columns). We have put a counter in the bottom left-hand corner square of this rectangle (we call this square $A$). We can move the counter square by square, to the right or upwards, until it reaches the top right-hand corner square of the rectangle (we call this square $B$). How many paths are there for getting to this point?
++++ sol
+In every path that we take from $A$ to $B$ there are a number of moves to the right and a number of moves upwards. To be more precise, $m-1$ steps to the right and $n-1$ steps upwards.
+
+If we denote a move to the right by $R$ and a move upwards by $U$, every path can be represented as a word with $m-1$ letters $R$ and $n-1$ letters $U$, where the letters $R$ and $U$ can come side by side in any order (@fig-grid). So we can count the sequences with $(m-1)+(n-1)$ terms that consist of $m-1$ times $R$ and $n-1$ times $U$. If we put out $m+n-2$ chairs and the letters $R$ choose $m-1$ places, without regard to order, this number will be $\binom{m+n-2}{m-1}$.
+
+= c2-04-096
++++ caption
+A path in a $4\times6$ rectangle from $A$ to $B$, and the word corresponding to it, $RRURRUUR$: five $R$s and three $U$s. The number of paths is $\binom85=56$.
++++ alt
+A four by six grid with a staircase path
+
+= c2-04-097
++++ body
+If moving diagonally, from bottom left to top right, is also allowed, how many ways are there? (These numbers are called the *Delannoy numbers*.)
+
+= c2-04-098
++++ text
+The total number of Dirichlet's publications is not large: jewels are not weighed on a grocery scale.
+
+= c2-04-099
++++ text
+In @exm-squares we counted the squares inside an $n\times n$ square, and we raised the question of the number of rectangles inside an $n\times m$ rectangle. Now we can answer this question.
+
+= c2-04-100
++++ body
+We have an $n\times m$ rectangle made up of $nm$ squares of size $1\times1$. How many rectangles are there in this rectangle?
++++ sol
+This rectangle is formed by horizontal and vertical lines. If we denote the horizontal lines, from top to bottom, by $0$, $1$, $\ldots$, $n$ and the vertical lines, from left to right, by $0$, $1$, $\ldots$, $m$, then to specify a rectangle it is enough to specify two horizontal lines and two vertical lines (without regard to order) and to thicken these four lines so that they show the border of a rectangle. But out of the $n+1$ horizontal lines two can be chosen in $\binom{n+1}2$ ways, **and** out of the $m+1$ vertical lines two can be chosen in $\binom{m+1}2$ ways. So the number of rectangles is $\binom{n+1}2\binom{m+1}2$. For example, a chessboard has $\binom92^2=1296$ rectangles.
+
+= c2-04-101
++++ code
+%% «# تعداد مسیرها تا خانهٔ (i, j)» => # the number of paths to the square (i, j)
+%% «# اندازهٔ مستطیل را عوض کنید» => # change the size of the rectangle
+%% «# همهٔ پرانتزگذاری‌های k متغیر یکسان» => # all the bracketings of k identical variables
+
+= c2-04-102
++++ text
+Now see how you can grapple with the exercises.

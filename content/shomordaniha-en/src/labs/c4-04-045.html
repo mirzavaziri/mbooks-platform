@@ -1,0 +1,198 @@
+<div class="lab" id="lab-c4-04-045">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>The Recurrence Solver</h3></div>
+<style>
+#lab-c4-04-045 [hidden]{display:none!important}
+#lab-c4-04-045 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-c4-04-045 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-c4-04-045 button:disabled{opacity:.45;cursor:default}
+#lab-c4-04-045 input,#lab-c4-04-045 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-c4-04-045 input[type=number]{width:4.5em}
+#lab-c4-04-045 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation}
+#lab-c4-04-045 svg[data-k] text{font-family:sans-serif;fill:var(--ink)}
+#lab-c4-04-045 .out,#lab-c4-04-045 input{font-variant-numeric:lining-nums tabular-nums}
+#lab-c4-04-045 .out{margin:.4rem 0}
+#lab-c4-04-045 .mono{font-family:ui-monospace,monospace;font-size:.85rem;max-height:15rem;overflow:auto;line-height:1.6}
+</style>
+<p>Enter the coefficients \(c_1\), \(c_2\), \(c_3\) and the constant term \(d\) in \(a_n=c_1a_{n-1}+c_2a_{n-2}+c_3a_{n-3}+d\) together with the initial values, or choose one of the examples (Fibonacci, the Tower of Hanoi, a determinant, a double root, \(2\times n\) tilings and so on). When \(d\neq0\), the lab adds the root \(1\) to the characteristic equation; why is this the right thing to do?</p>
+<style>
+#lab-c4-04-045 .eq{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;direction:ltr;margin:.5rem 0}
+#lab-c4-04-045 .eq span{white-space:nowrap}
+#lab-c4-04-045 .res{margin:.45rem 0;overflow-wrap:anywhere}
+</style>
+<div class="row"><label>Example: <select data-k="pre" style="max-width:100%"><option value="1,1,0,0|0,1">Fibonacci</option><option value="2,0,0,1|0">Tower of Hanoi</option><option value="3,-2,0,0|1,3">determinant (r = 3, s = 1)</option><option value="4,-4,0,0|1,4">double root (r = 4, s = 2)</option><option value="1,2,0,0|1,1">tilings of a 2×n rectangle</option><option value="3,0,0,1|0">three times and one more</option><option value="5,-6,0,0|1,4">roots 2 and 3</option><option value="1,1,1,0|1,2,4">sequences of 0 and 1 without 111</option><option value="1,-1,0,0|0,1">complex roots</option><option value="4,-1,0,0|1,3">domino tilings of a 3×2n rectangle</option></select></label></div>
+<div class="eq"><span><i>a<sub>n</sub></i> =</span><span><input data-k="c1" type="text" inputmode="text" autocomplete="off" style="width:2.8em"> <i>a</i><sub><i>n</i>−1</sub> +</span><span><input data-k="c2" type="text" inputmode="text" autocomplete="off" style="width:2.8em"> <i>a</i><sub><i>n</i>−2</sub> +</span><span><input data-k="c3" type="text" inputmode="text" autocomplete="off" style="width:2.8em"> <i>a</i><sub><i>n</i>−3</sub> +</span><input data-k="d" type="text" inputmode="text" autocomplete="off" style="width:3.2em"></div>
+<div class="eq"><span><i>a</i><sub>0</sub> = <input data-k="i0" type="text" inputmode="text" autocomplete="off" style="width:4em"></span><span><i>a</i><sub>1</sub> = <input data-k="i1" type="text" inputmode="text" autocomplete="off" style="width:4em"></span><span><i>a</i><sub>2</sub> = <input data-k="i2" type="text" inputmode="text" autocomplete="off" style="width:4em"></span><button type="button" data-k="go">Solve</button></div>
+<div class="out" data-k="msg" aria-live="polite"></div>
+<div data-k="out"></div>
+<script>
+(function(){
+var root=document.getElementById("lab-c4-04-045"); if(!root) return;
+var $=function(k){return root.querySelector("[data-k=\""+k+"\"]");};
+function lat(x){return String(x).replace(/[−–]/g,"-");}
+function MULT(m) { return " (" + (m === 2 ? "double" : "multiplicity " + m) + ")"; }
+  var msg = $("msg"), out = $("out");
+  // ---------- complex helpers
+  function C(re, im) { return { re: re, im: im || 0 }; }
+  function add(a, b) { return C(a.re + b.re, a.im + b.im); }
+  function sub(a, b) { return C(a.re - b.re, a.im - b.im); }
+  function mul(a, b) { return C(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re); }
+  function div(a, b) { var d = b.re * b.re + b.im * b.im; return C((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); }
+  function cabs(a) { return Math.hypot(a.re, a.im); }
+  function cpow(a, n) { var r = C(1); for (var i = 0; i < n; i++) r = mul(r, a); return r; }
+  // ---------- polynomial roots (monic, real integer coefficients, highest first)
+  function evalP(p, x) { var r = C(0); for (var i = 0; i < p.length; i++) r = add(mul(r, x), C(p[i])); return r; }
+  function rootsDK(p) {             // Durand–Kerner for monic p (degree >= 1)
+    var n = p.length - 1, z = [];
+    for (var i = 0; i < n; i++) z.push(cpow(C(0.4, 0.9), i));
+    for (var it = 0; it < 500; it++) {
+      for (var i2 = 0; i2 < n; i2++) {
+        var den = C(1);
+        for (var j = 0; j < n; j++) if (j !== i2) den = mul(den, sub(z[i2], z[j]));
+        z[i2] = sub(z[i2], div(evalP(p, z[i2]), den));
+      }
+    }
+    return z;
+  }
+  function deflate(p, r) { var q = [p[0]]; for (var i = 1; i < p.length - 1; i++) q.push(p[i] + r * q[i - 1]); return q; }
+  function roots(p) {               // returns [{z, m}] with integer roots found exactly first
+    var res = [], q = p.slice();
+    function addRoot(z) {
+      for (var i = 0; i < res.length; i++) if (cabs(sub(res[i].z, z)) < 1e-6) { res[i].m++; return; }
+      res.push({ z: z, m: 1 });
+    }
+    var again = true;
+    while (again && q.length > 1) {
+      again = false;
+      var c0 = Math.abs(q[q.length - 1]);
+      if (c0 === 0) { addRoot(C(0)); q = q.slice(0, -1); again = true; continue; }
+      for (var d = 1; d <= c0 && !again; d++) {
+        if (c0 % d) continue;
+        [d, -d].forEach(function (r) {
+          if (again) return;
+          var v = 0; for (var i = 0; i < q.length; i++) v = v * r + q[i];
+          if (v === 0) { addRoot(C(r)); q = deflate(q, r); again = true; }
+        });
+      }
+    }
+    if (q.length === 3) {             // quadratic formula
+      var b = q[1], c = q[2], D = b * b - 4 * c;
+      if (D >= 0) { addRoot(C((-b + Math.sqrt(D)) / 2)); addRoot(C((-b - Math.sqrt(D)) / 2)); }
+      else { addRoot(C(-b / 2, Math.sqrt(-D) / 2)); addRoot(C(-b / 2, -Math.sqrt(-D) / 2)); }
+    } else if (q.length > 3) rootsDK(q).forEach(addRoot);
+    else if (q.length === 2) addRoot(C(-q[1]));
+    res.forEach(function (r) { if (Math.abs(r.z.im) < 1e-9) r.z.im = 0; });
+    return res;
+  }
+  // ---------- linear solve (complex Gauss)
+  function solve(A, b) {
+    var n = b.length, M = A.map(function (row, i) { return row.concat([b[i]]); });
+    for (var c = 0; c < n; c++) {
+      var piv = c; for (var r = c + 1; r < n; r++) if (cabs(M[r][c]) > cabs(M[piv][c])) piv = r;
+      var t = M[c]; M[c] = M[piv]; M[piv] = t;
+      for (var r2 = 0; r2 < n; r2++) {
+        if (r2 === c) continue;
+        var f = div(M[r2][c], M[c][c]);
+        for (var k = c; k <= n; k++) M[r2][k] = sub(M[r2][k], mul(f, M[c][k]));
+      }
+    }
+    return M.map(function (row, i) { return div(row[n], row[i]); });
+  }
+  // ---------- pretty numbers
+  function frac(x) {
+    if (Math.abs(x - Math.round(x)) < 1e-9) return String(Math.round(x)).replace("-", "−");
+    for (var q = 2; q <= 24; q++) { var p = Math.round(x * q); if (Math.abs(x * q - p) < 1e-8) return (p < 0 ? "−" : "") + Math.abs(p) + "/" + q; }
+    return x.toFixed(4).replace("-", "−");
+  }
+  function cstr(z) {
+    if (z.im === 0) return frac(z.re);
+    var im = Math.abs(z.im);
+    return "(" + (Math.abs(z.re) < 1e-12 ? "" : frac(z.re) + " ") + (z.im < 0 ? "− " : (Math.abs(z.re) < 1e-12 ? "" : "+ ")) + (Math.abs(im - 1) < 1e-12 ? "" : frac(im) + "·") + "<i>i</i>)";
+  }
+  function pstr(coefs, high) {      // polynomial in x, coefficients lowest first; high = print highest power first
+    var s = [], idx = coefs.map(function (c, i) { return i; });
+    if (high) idx.reverse();
+    idx.forEach(function (i) { var c = coefs[i];
+      if (c === 0 || c === 0n) return;
+      var cc = typeof c === "bigint" ? c : BigInt(c), neg = cc < 0n, a = neg ? -cc : cc;
+      var term = (i === 0 ? String(a) : (a === 1n ? "" : String(a)) + (i === 1 ? "<i>x</i>" : "<i>x</i><sup>" + i + "</sup>"));
+      s.push((s.length ? (neg ? " − " : " + ") : (neg ? "−" : "")) + term);
+    });
+    return s.length ? s.join("") : "0";
+  }
+  function readInt(id, def) { var v = lat($(id).value).trim(); if (v === "") return def; if (!/^-?\d+$/.test(v)) throw new Error(id); return parseInt(v, 10); }
+  function go() {
+    var c, d, init;
+    try {
+      c = [readInt("c1", 0), readInt("c2", 0), readInt("c3", 0)]; d = readInt("d", 0);
+      init = [readInt("i0", 0), readInt("i1", 0), readInt("i2", 0)];
+    } catch (e) { out.innerHTML = ""; msg.textContent = "All the entries must be whole numbers."; return; }
+    var k = c[2] ? 3 : c[1] ? 2 : c[0] ? 1 : 0;
+    if (!k) { out.innerHTML = ""; msg.textContent = "At least one of the three coefficients must be different from zero."; return; }
+    if (c.some(function (x) { return Math.abs(x) > 50; }) || Math.abs(d) > 1000 || init.some(function (x) { return Math.abs(x) > 1e6; })) { out.innerHTML = ""; msg.textContent = "The coefficients must be between −50 and 50, the constant term between −1000 and 1000, and the initial values between −1000000 and 1000000."; return; }
+    // terms (BigInt)
+    var N = 16, a = [];
+    for (var i = 0; i < k; i++) a.push(BigInt(init[i]));
+    for (var n = k; n < N; n++) { var v = BigInt(d); for (var j = 1; j <= k; j++) v += BigInt(c[j - 1]) * a[n - j]; a.push(v); }
+    // homogeneous form: characteristic polynomial (monic, highest first)
+    var p = [1]; for (var j2 = 1; j2 <= k; j2++) p.push(-c[j2 - 1]);
+    if (d !== 0) { var q = [1]; for (var i3 = 1; i3 < p.length; i3++) q.push(p[i3] - p[i3 - 1]); q.push(-p[p.length - 1]); p = q; }
+    var m = p.length - 1;
+    if (p[p.length - 1] === 0) { msg.textContent = ""; return; }
+    var R = roots(p), basis = [];
+    R.forEach(function (r) { for (var e = 0; e < r.m; e++) basis.push({ z: r.z, e: e }); });
+    var A = [], b = [];
+    for (var n2 = 0; n2 < m; n2++) {
+      A.push(basis.map(function (B) { return mul(C(Math.pow(n2, B.e)), cpow(B.z, n2)); }));
+      b.push(C(Number(a[n2])));
+    }
+    var alpha = solve(A, b);
+    var ok = true, maxRel = 0;
+    for (var n3 = 0; n3 < N; n3++) {
+      var s = C(0);
+      basis.forEach(function (B, t) { s = add(s, mul(alpha[t], mul(C(Math.pow(n3, B.e)), cpow(B.z, n3)))); });
+      var tv = Number(a[n3]), err = Math.abs(s.re - tv) / Math.max(1, Math.abs(tv));
+      if (err > 1e-6 || Math.abs(s.im) > 1e-6 * Math.max(1, Math.abs(tv))) ok = false;
+      maxRel = Math.max(maxRel, err);
+    }
+    // closed form text
+    var terms = [];
+    basis.forEach(function (B, t) {
+      var al = alpha[t]; if (cabs(al) < 1e-12) return;
+      al = C(Math.abs(al.re) < 1e-10 ? 0 : al.re, Math.abs(al.im) < 1e-10 ? 0 : al.im);
+      var lam = B.z, one = lam.im === 0 && Math.abs(lam.re - 1) < 1e-12;
+      var rest = (B.e ? "<i>n</i>" + (B.e > 1 ? "<sup>" + B.e + "</sup>" : "") : "");
+      if (!one) rest += (rest ? "·" : "") + (lam.im === 0 && lam.re >= 0 ? cstr(lam) : "(" + cstr(lam).replace(/^\(|\)$/g, "") + ")") + "<sup><i>n</i></sup>";
+      var neg = al.im === 0 && al.re < 0, mag = neg ? C(-al.re) : al;
+      var cs = (mag.im === 0 && Math.abs(mag.re - 1) < 1e-12 && rest) ? "" : cstr(mag) + (rest ? "·" : "");
+      terms.push([neg, cs + rest]);
+    });
+    var form = terms.map(function (tm, i) { return (i ? (tm[0] ? " − " : " + ") : (tm[0] ? "−" : "")) + tm[1]; }).join("");
+    // generating function P(x)/Q(x): Q = 1 - c1 x - ... (times (1-x) if d != 0)
+    var Q = [1]; for (var j3 = 1; j3 <= k; j3++) Q.push(-c[j3 - 1]);
+    if (d !== 0) { var Q2 = [1]; for (var i4 = 1; i4 < Q.length; i4++) Q2.push(Q[i4] - Q[i4 - 1]); Q2.push(-Q[Q.length - 1]); Q = Q2; }
+    var P = [];
+    for (var i5 = 0; i5 < Q.length - 1; i5++) { var sv = 0n; for (var j4 = 0; j4 <= i5; j4++) sv += BigInt(Q[j4]) * a[i5 - j4]; P.push(sv); }
+    function row(label, f) { return "<div class='res'><b>" + label + ":</b> <bdi dir='ltr' data-r='" + (++rowNo) + "'>" + f + "</bdi></div>"; }
+    var lines = [], rowNo = 0;
+    lines.push(row("The first terms", a.map(function (x) { return String(x).replace("-", "−"); }).join(", ") + ", …"));
+    lines.push(row("Characteristic equation" + (d !== 0 ? " (multiplied by <i>x</i> − 1, to get rid of the constant term)" : ""), pstr(p.slice().reverse(), true) + " = 0"));
+    lines.push(row("Roots", R.map(function (r) { return cstr(r.z) + (r.m > 1 ? MULT(r.m) : ""); }).join(",   ")));
+    lines.push(row("Explicit answer", "<i>a<sub>n</sub></i> = " + (form || "0")));
+    lines.push(row("Generating function", "<i>f</i>(<i>x</i>) = (" + pstr(P) + ") / (" + pstr(Q) + ")"));
+    out.innerHTML = lines.join("");
+    
+    msg.textContent = ok ? "For n = 0 to 15 the explicit answer agrees with the terms found from the recurrence itself ✓" : "The explicit answer does not agree with the terms; probably the roots are so close together that approximate computation is not enough.";
+  }
+  function preset() {
+    var s = $("pre").value.split("|"), cs = s[0].split(","), is = s[1].split(",");
+    ["c1", "c2", "c3", "d"].forEach(function (id, i) { $(id).value = cs[i]; });
+    ["i0", "i1", "i2"].forEach(function (id, i) { $(id).value = is[i] || ""; });
+    go();
+  }
+  $("pre").addEventListener("change", preset);
+  $("go").addEventListener("click", go);
+  ["c1", "c2", "c3", "d", "i0", "i1", "i2"].forEach(function (id) { $(id).addEventListener("keydown", function (e) { if (e.key === "Enter") go(); }); });
+  preset();
+})();
+</script>
+</div>

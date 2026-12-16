@@ -1,0 +1,39 @@
+ok   couples built: 0 2 12 312 9600
+ok   n = 2..10 by gaps agree with the formula; n = 7: 416880
+ok   c3-02-042: the permutations with forbidden places are the same count
+ok   numbered chairs: 2n times, 3120 for five couples
+ok   both orders of the last display, and k = 0
+ok   alpha_k = 2 (n-k)!^2 (2n-k-1)!/(2n-2k)!
+ok   n = 3: the two seatings are mirror images
+ok   the four sets
+ok   an element of r sets is counted once
+ok   the principle on random sets
+ok   168 primes; 11 small ones; 2048 terms, 1895 of them zero
+ok   derangements
+ok   |A_1..A_k| = (n-k)!
+ok   error < 1/(n+1)!, nearest integer, 0.3679
+ok   horses and hats: a derangement exists for every n >= 2, none for 1
+ok   functions n^m, one-to-one P(n,m), onto
+ok   corollaries n! and 0
+ok   boys and girls
+ok   a queue of boys and girls, 2(n!)^2; round a circle n!(n-1)!
+ok   circles (n-1)!; the six for n = 4
+ok   multiples of r up to m, and from n to m
+ok   elementary symmetric sums (different indices, equal values allowed)
+ok   "distinct elements of the set" would fail for (x+2)^3
+ok   tau, sigma, sigma_2, sigma_3, phi, mu multiplicative
+ok   divisors of mn are the products, uniquely
+ok   formulas for tau, sigma, sigma_k, phi
+ok   phi(60) = 16; sigma_2(2) = 5 = 15/3, not 15
+ok   Euler's theorem
+ok   perfect numbers below 10000
+ok   220 and 284
+ok   sums of phi, mu, mu(d)/d
+ok   sorting by the gcd
+ok   inversion for an arbitrary f, with the steps of the proof
+ok   two multiplicative functions with value 0 at all prime powers
+ok   necklaces: formula, aperiodic ones, inversion
+ok   a_6 = 14 = (4+8+8+64)/6
+ok   rotations and mirror image of 001101
+
+ALL RIGHT

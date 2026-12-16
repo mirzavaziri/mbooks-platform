@@ -1,0 +1,48 @@
+<div class="lab" id="lab-c2-04-089">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>Balls and Walls</h3></div>
+<style>
+#lab-c2-04-089 [hidden]{display:none!important}
+#lab-c2-04-089 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-c2-04-089 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-c2-04-089 button:disabled{opacity:.45;cursor:default}
+#lab-c2-04-089 input,#lab-c2-04-089 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-c2-04-089 input[type=number]{width:4.5em}
+#lab-c2-04-089 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation}
+#lab-c2-04-089 svg[data-k] text{font-family:sans-serif;fill:var(--ink)}
+#lab-c2-04-089 .out,#lab-c2-04-089 input{font-variant-numeric:lining-nums tabular-nums}
+#lab-c2-04-089 .out{margin:.4rem 0}
+#lab-c2-04-089 .mono{font-family:ui-monospace,monospace;font-size:.85rem;max-height:15rem;overflow:auto;line-height:1.6}
+</style>
+<p>Choose \(n\) and \(k\), and say whether the cells may be left empty or not. The lab shows all the arrangements of balls and walls one by one (or plays them automatically) and writes the corresponding sum beside each of them; at the end compare their number with \(\binom{n-1}{k-1}\) or \(\binom{n+k-1}{k-1}\).</p>
+<div class="row"><label>Balls, n: <input type="number" min="1" max="13" value="5" data-k="n"></label><label>Cells, k: <input type="number" min="1" max="5" value="3" data-k="k"></label>
+<label>A cell: <select data-k="low"><option value="1">may not be empty</option><option value="0">may be empty</option></select></label></div>
+<div class="row"><button type="button" data-k="prev">Back</button><button type="button" data-k="next">Next</button><button type="button" data-k="play">Play</button><button type="button" data-k="end">Go to the end</button><button type="button" data-k="reset">Start again</button></div>
+<svg viewBox="0 0 560 70" data-k="svg" role="img" aria-label="Balls and walls in a row"></svg>
+<div class="out" data-k="msg" aria-live="polite"></div>
+<div class="mono" data-k="list"></div>
+<script>
+(function(){
+var root=document.getElementById("lab-c2-04-089"); if(!root) return;
+var $=function(k){return root.querySelector("[data-k=\""+k+"\"]");};
+var num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt($(k).value,10)||a)); $(k).value=v; return v;};
+var L=[],at=0,n=5,k=3,low=1,timer=null;
+function sols(n,k){if(k===1)return n>=low?[[n]]:[];var o=[];for(var x=low;x<=n;x++)sols(n-x,k-1).forEach(function(r){o.push([x].concat(r));});return o;}
+function choose(a,b){if(b<0||b>a)return 0;var r=1;for(var i=1;i<=b;i++)r=r*(a-b+i)/i;return r;}
+function stop(){if(timer)clearInterval(timer);timer=null;$("play").textContent="Play";}
+function setup(){stop();n=num("n",1,13);k=num("k",1,5);low=+$("low").value;L=sols(n,k);at=0;draw();}
+function draw(){var a=low?n-1:n+k-1,f=a+" choose "+(k-1)+" = "+choose(a,k-1),last=at>=L.length-1;
+ $("prev").disabled=!at;$("next").disabled=$("end").disabled=$("play").disabled=last;
+ if(!L.length){$("svg").innerHTML="";$("list").textContent="";$("msg").textContent="There is no arrangement: "+n+(n===1?" ball cannot":" balls cannot")+" fill "+k+" cells. And indeed "+f+".";return;}
+ var m=n+k-1,d=Math.min(38,540/m),x=280-d*(m-1)/2,s="";
+ L[at].forEach(function(c,i){if(i){s+='<rect data-w="1" x="'+(x-3)+'" y="8" width="6" height="54" fill="#c0792b"/>';x+=d;}for(var j=0;j<c;j++){s+='<circle cx="'+x+'" cy="35" r="'+d*.38+'" fill="#2f6f5e"/>';x+=d;}});
+ $("svg").innerHTML=s;
+ $("msg").textContent="Arrangement "+(at+1)+": "+n+" = "+L[at].join(" + ")+"."+(last?" That was the last one: "+L.length+(L.length===1?" arrangement":" arrangements")+" in all, and "+f+".":"");
+ $("list").textContent=L.slice(0,at+1).map(function(r){return r.join("+");}).join(",  ");$("list").scrollTop=1e6;}
+$("prev").onclick=function(){stop();if(at){at--;draw();}};$("next").onclick=function(){stop();if(at<L.length-1){at++;draw();}};
+$("end").onclick=function(){stop();at=L.length-1;draw();};
+$("reset").onclick=setup;$("n").onchange=$("k").onchange=$("low").onchange=setup;
+$("play").onclick=function(){if(timer){stop();return;}$("play").textContent="Pause";timer=setInterval(function(){if(at<L.length-1){at++;draw();}if(at>=L.length-1)stop();},600);};
+setup();
+})();
+</script>
+</div>

@@ -1,0 +1,542 @@
+## c1-05 | Infinite Descent
+
+= c1-05-000
++++ text
+If we mix the principle of strong induction with proof by contradiction, something arises that is called the [principle of infinite descent]{.gls key=descent}. Let $P(n)$ be a statement about the natural number $n$. To show that this statement is true for every $n$, we suppose, for contradiction, that there is an $n_1$ for which the statement is not true. Then we find an $n_2$ which is smaller than $n_1$ and for which the statement does not hold. Now for this $n_2$ too there must be found, in the same way, an $n_3$ which is smaller than $n_2$ and for which the statement does not hold. In this way we obtain a strictly decreasing sequence $n_1,n_2,n_3,\ldots$ of natural numbers. But by the principle of infinite descent such a sequence can never exist.
++++ voice
+Infinite descent: induction from top to bottom
+
+= c1-05-001
++++ text
+This is exactly equivalent to supposing that the statement $P(n)$ holds for all numbers less than $n_1$ and then proving that it holds for $n_1$ too.
+
+= c1-05-002
++++ title
+The principle of infinite descent
++++ body
+There is no infinite strictly decreasing sequence of natural numbers.
+
+= c1-05-003
++++ text
+This principle, and the trick of proving by means of it, is really nothing different from strong induction. Nevertheless it is used, because in some cases it makes the argument easier. We shall deal with only one example of its use, one which is of historical interest.
+
+= c1-05-004
++++ text
+We recall that [Fermat's Last Theorem]{.gls key=flt} says that the equation $x^n+y^n=z^n$ has no solution in nonzero integers for $n$ greater than or equal to $3$. The result below is something stronger than the case $n=4$ of this theorem, and the proof that will be given for it is attributed to Fermat himself.
+
+= c1-05-005
++++ body
+Fermat wrote in the margin of his copy of the *Arithmetica* of Diophantus that he had found a marvellous proof of this result which the margin of the book was too narrow to contain. More than 350 years later, in 1994, the result was proved by Andrew Wiles (with the help of Richard Taylor in the final part), and the proof was published in 1995.
+
+= c1-05-006
++++ text
+In proving this result we use the fact that the solutions of the equation $X^2+Y^2=Z^2$ in natural numbers, on condition that the greatest common divisor of $X$, $Y$ and $Z$ is $1$, are
+{{D1}}
+where $a>b>0$ are coprime integers and one of $a$ and $b$ is even (or the same values with $X$ and $Y$ interchanged). These solutions are called primitive [Pythagorean triples]{.gls key=pythagorean}.
+
+= c1-05-007
++++ body
+Try to show by the method of infinite descent that the equation
+{{D1}}
+has no solution in nonzero integers.
+
+= c1-05-008
++++ body
+The equation $x^4+y^4=z^2$ has no solution in nonzero integers.
+
+= c1-05-009
++++ body
+Let $(x,y,z)$ be a solution of this equation in which $z\in \mathbb{N}$ has the least possible value (if $z$ is not a natural number, we can consider $(x,y,-z)$; we may also assume that $x$ and $y$ are positive). We may assume that the greatest common divisor of $x$ and $y$ is $1$, because if $d>1$ is a common divisor of $x$ and $y$, then $d^4\mid x^4+y^4=z^2$ and so $d^2\mid z$. Then we can write
+{{D1}}
+So we have found the solution $(\frac{x}d,\frac{y}d,\frac{z}{d^2})$, in which $\frac{z}{d^2}$ is strictly smaller than $z$, and this contradicts our assumption about $z$.
+
+So $x^2$, $y^2$ and $z$ have no common factor other than $1$, and they form a solution of the equation $X^2+Y^2=Z^2$. Hence
+{{D2}}
+where $a$ and $b$ are coprime natural numbers with $0<b<a$, and one of the numbers $a$ and $b$ is even (or the same values with $x^2$ and $y^2$ interchanged; but since our original equation is symmetric in $x$ and $y$, we may assume that the values of $x^2$, $y^2$ and $z$ are of the above form).
+
+We claim that $a$ must be odd. For if we suppose, for contradiction, that $a$ is even, then, since $a$ and $b$ are coprime, $b$ must be odd, and so $y^2=a^2-b^2$ must leave the remainder $3$ on division by $4$, which is impossible.
+
+So $b$ is even and $b^2+y^2=a^2$, where $b$, $y$ and $a$ have no common factor other than $1$. Hence, again from the solutions of the equation $X^2+Y^2=Z^2$, we conclude that there are coprime integers $u$ and $v$ such that
+{{D3}}
+Now we have
+{{D4}}
+Since $u$ and $v$ are coprime, $u$ and $u^2+v^2$ are coprime, and so are $v$ and $u^2+v^2$. So any two of the three numbers $u$, $v$ and $u^2+v^2$ are coprime, and their product is the perfect square $(x/2)^2$; hence each of them must be a perfect square. That is, there are natural numbers $r$, $s$ and $t$ such that
+{{D5}}
+Thus $r^4+s^4=t^2$. So $(r,s,t)$ is a nonzero solution of the equation $x^4+y^4=z^2$ in which $0<t\leqslant t^2=a<a^2+b^2=z$. This contradicts the choice of $z$.
+
+= c1-05-010
++++ body
+Try to show by the method of infinite descent that $\sqrt2$ is irrational.
+
+= c1-05-011
++++ text
+The process that was used in the proof of the above theorem (finding a $t$ smaller than $z$) yields a strictly decreasing sequence of natural numbers, and so, without assuming that $z$ has the least value, we could regard the finding of this sequence as contradicting the principle of infinite descent. Whether we accept the existence of a *least natural $z$* among the $(x,y,z)$ that are solutions of the equation, or apply the principle of infinite descent, or use the principle of strong induction, makes no great difference to the argument. What matters is that these three facts are equivalent: the principle of mathematical induction, the principle of infinite descent, and the [well-ordering principle]{.gls key=well-ordering}.
+
+= c1-05-012
++++ title
+The well-ordering principle for the natural numbers
++++ body
+Every nonempty subset of the natural numbers has a least element.
+
+= c1-05-013
++++ text
+It is no bad thing to see together an example of the use of the above principle as well.
+
+= c1-05-014
++++ body
+Let $a$ and $b$ be two natural numbers. Then there are integers $r_0$ and $s_0$ such that $r_0a+s_0b$ is the greatest common divisor of $a$ and $b$. In other words, the greatest common divisor of $a$ and $b$ is a linear combination of these two numbers with integer coefficients.
+
+= c1-05-015
++++ body
+Let
+{{D1}}
+Then $A$ is a nonempty subset of the natural numbers (for example, $a\in A$), and by the well-ordering principle it has a least element, say $d$. We claim that $d$ is the greatest common divisor of $a$ and $b$. We note that, since $d$ is an element of $A$, it is of the form $r_0a+s_0b$ for some integers $r_0$ and $s_0$.
+
+Dividing $a$ by $d$, we can write $a=dq+r$ with $0\leqslant r<d$. So we have
+{{D2}}
+This shows that if $r>0$ then we have found in $A$ an element smaller than $d$, and so we conclude that $r$ must be $0$. Therefore $a=dq$, and so $d$ is a divisor of $a$.
+
+In the same way one can show that $d$ is a divisor of $b$ too.
+
+Now let $e$ be another common divisor of $a$ and $b$. Then {{D3}} This shows that $d$ is the greatest common divisor of $a$ and $b$.
+
+= c1-05-016
++++ body
+We have two hourglasses, one of which measures $7$ minutes and the other $11$ minutes. Can you measure with these two hourglasses the times of $15$ minutes, $1$ minute and $1386$ minutes?
+
+= c1-05-017
++++ text
+The proof above proves the existence of $r_0$ and $s_0$, but it shows no way of finding them. The [Euclidean algorithm]{.gls key=euclid} does this inductively: if $b=0$ then $\gcd(a,0)=a=1\cdot a+0\cdot b$; otherwise $\gcd(a,b)=\gcd(b,a\bmod b)$, and the coefficients of the smaller problem can be turned into the coefficients of the original one. This is another example of strong induction, this time on $b$.
+
+= c1-05-018
++++ code
+%% «# ضرایب اتحاد بزو با استقرای قوی» => # the coefficients of Bezout's identity by strong induction
+%% «# دو عدد دلخواه» => # any two numbers you like
+
+## c1-06 | Exercises
+
+= c1-06-000
++++ text
+What is the difference between method and device? A method is a device which you used twice.
+
+= c1-06-001
++++ text
+Some of the problems in this section are not necessarily solved by induction, and there may be another solution for them; but solving these problems by induction will help you to review what has been said in this chapter and to test your ability to solve inductive problems. The exercises that carry the label *new* were added in the 2026 edition.
+
+= c1-06-002
++++ title
+Principles and proof by contradiction
+
+= c1-06-003
++++ body
+Prove that there are infinitely many prime numbers. (Euclid knew this. The argument he gave for it was based on contradiction.)
++++ hints
+Suppose, for contradiction, that $p_1,\ldots,p_k$ are all the prime numbers, and think about the number $p_1p_2\cdots p_k+1$ and @thm-primes.
+
+= c1-06-004
++++ body
+Show that if the natural number $m$ is not a perfect $n$th power then $\sqrt[n]{m}$ is irrational.
++++ hints
+Suppose that $\sqrt[n]{m}=a/b$ with $\gcd(a,b)=1$. Then $a^n=mb^n$. If $b>1$, consider a prime factor of $b$.
+
+= c1-06-005
++++ body
+Prove that the sum of an irrational number and a rational number is irrational.
+
+= c1-06-006
++++ body
+Using the principle of mathematical induction, prove the validity of induction starting from $m$.
++++ hints
+Consider the statement $Q(n)=P(n+m-1)$.
+
+= c1-06-007
++++ body
+Using the principle of mathematical induction, prove the validity of strong induction.
++++ hints
+Apply the principle of ordinary induction to the statement $Q(n)$: "$P(1)$ and $P(2)$ and … and $P(n)$ are all true".
+
+= c1-06-008
++++ body
+Prove that the principle of mathematical induction and the principle of infinite descent are equivalent.
+
+= c1-06-009
++++ body
+Prove that the principle of mathematical induction and the well-ordering principle for the natural numbers are equivalent.
+
+= c1-06-010
++++ body
+Another form of induction, called *multiplicative induction*, is stated like this: let $P(n)$ be a statement about the natural number $n$; if we can prove, for every $1<n\in\mathbb{N}$, that the truth of $P(n)$ implies the truth of $P(pn)$ for every prime number $p$, and if moreover we can show that $P(p)$ is true for $p=1$ and for every prime number $p$, then $P(n)$ is true for every $n\in\mathbb{N}$. Prove that the principle of mathematical induction and the principle of multiplicative induction are equivalent.
++++ hints
+For one direction, do induction on the number of prime factors of $n$ (counted with repetition).
+
+= c1-06-011
++++ body
+Prove that for every integer $n\geqslant0$ the number $3^{2n+1}+2^{n+2}$ is divisible by $7$.
++++ hints
+If $a_n=3^{2n+1}+2^{n+2}$, then $a_{n+1}-2a_n=7\cdot3^{2n+1}$.
+
+= c1-06-012
++++ title
+The Tower of Hanoi
+
+= c1-06-013
++++ body
+Suppose that in @exm-hanoi (the Tower of Hanoi) the transfer of a ring from peg $A$ to peg $C$, and vice versa, is not allowed; that is, every move must go to or from the middle peg $B$. What is then the least number of moves needed for the game to be completed?
++++ hints
+To move the largest ring from $A$ to $B$ and then from $B$ to $C$, the other rings must travel the whole way $A\to C$ twice, and in between come back once from $C\to A$. Obtain a relation of the form $a_n=3a_{n-1}+2$.
+---
+The answer is $3^n-1$. (Interestingly, in this game all the $3^n$ possible positions are seen exactly once!)
++++ prompt
+The least number of moves for $n=5$:
+
+= c1-06-014
++++ body
+Let $Q_n$ be the least number of moves needed to transfer the rings from peg $A$ to $C$ in @exm-hanoi (the Tower of Hanoi) with the extra condition that transfers are allowed only from peg $A$ to $C$, from peg $C$ to $B$, and from peg $B$ to $A$. Also let $R_n$ be the least number of moves needed to bring the rings back from peg $C$ to $A$ under the same condition. Prove that
+{{D1}}
++++ hints
+With a program that searches all the positions (like the program in Section 1.2), check the values $Q_1,\ldots,Q_6=1,5,15,43,119,327$.
++++ prompt
+The value of $Q_5$:
+
+= c1-06-015
++++ body
+Can you give a similar result about the triple, or the $m$-fold, Tower of Hanoi?
+
+= c1-06-016
++++ body
+A *double Tower of Hanoi* contains $2n$ rings of $n$ different sizes, with $2$ rings of each size. If the rule of the game is the same as in @exm-hanoi, and if we suppose that two rings of the same size cannot be told apart, what is the least number of moves needed to transfer the rings from peg $A$ to peg $C$? If the two rings of the same size are of two different colours, what is the least number of moves needed to transfer the rings in such a way that their order is preserved?
++++ hints
+In the first case, replace each ring of the ordinary tower by two rings: $2(2^n-1)$.
+---
+In the second case the answer is $2^{n+2}-5$ for every $n\geqslant1$. Note that each time two rings of the same size are moved as a pair, their order is reversed.
++++ prompt
+The least number of moves in the first case for $n=10$:
+
+= c1-06-017
++++ body
+How many times does the function `hanoi` in the program of Section 1.2 call itself for $n$ rings (counting the first call and the calls with $n=0$)? Write a recurrence relation for this number and solve it.
++++ hints
+If $c_n$ is the number of calls, then $c_0=1$ and $c_n=1+2c_{n-1}$.
++++ prompt
+The number of calls for $n=10$:
+
+= c1-06-018
++++ body
+Consider the rule in the margin of Section 1.2: alternately, (1) move the smallest ring in a fixed cyclic direction ($A\to B\to C\to A$ for $n$ even and $A\to C\to B\to A$ for $n$ odd), and (2) make the only other legal move. Prove that this *non-recursive* algorithm produces exactly the same moves as the recursive one. Then write it as a program and compare it with the output of the function `hanoi`.
++++ hints
+In the recursive algorithm, ring $1$ moves in the odd-numbered moves. Show by induction that ring $k$ always moves in a fixed cyclic direction, which depends on whether $n-k$ is even or odd.
+
+= c1-06-019
++++ title
+Josephus
+
+= c1-06-020
++++ body
+Let $J_n$ be the sequence introduced in @exm-josephus (the Josephus problem). Find all $n$ for which $J_n=n$.
++++ hints
+Use @thm-josephus: when does rotating the binary digits leave a number unchanged?
+
+= c1-06-021
++++ body
+Let $J_n$ be the sequence introduced in @exm-josephus, and let the function $f:\mathbb{N}\to\mathbb{N}$ be defined by $f(n)=J_n$. Prove that for every $n$ there is a number $m$ such that $f^{m+1}(n)=f^m(n)$, where $f^k$ means the composition of $f$ with itself $k$ times.
++++ hints
+Show that $f(n)\leqslant n$ and that the number of digits $1$ in the binary representation does not change. If $f(n)<n$, apply the principle of infinite descent.
+
+= c1-06-022
++++ body
+Let the last person but one in @exm-josephus (the Josephus problem) be denoted by $I_n$. Determine the value of $I_n$ in terms of $n$.
++++ hints
+With the program of Section 1.2, print the values of $I_n$: $I_2,I_3,\ldots=2,1,3,5,1,3,5,7,9,11,1,\ldots$. Where does it come back to $1$?
+---
+For $n\geqslant3$ write $n=3\cdot2^m+k$ with $0\leqslant k<3\cdot2^m$; then $I_n=2k+1$. The proof is like the proof of $J_{2^m+k}=2k+1$.
++++ prompt
+The value of $I_{100}$:
+
+= c1-06-023
++++ body
+In other words, if Josephus is the $m$th person in a company of $n$ people, can he choose a number $q$ such that, when every $q$th person commits suicide, he himself is left alive at the end?
+
+= c1-06-024
++++ body
+If in @exm-josephus, instead of eliminating every second person, we eliminate every $q$th person, can one find, for every $n$ and every $m$, a suitable number $q$ such that in a company of $n$ people the person who remains at the end is number $m$?
++++ hints
+Experiment with a program: for all $n<30$ and all $m\leqslant n$ such a $q$ exists.
+
+= c1-06-025
++++ body
+In the Josephus problem with step $q$ (every $q$th person among those remaining is eliminated, and the counting starts from the first person), let $J(n,q)$ be the number of the survivor. Prove that
+{{D1}}
+and write an algorithm with $n$ steps for computing $J(n,q)$. (In the famous story Josephus played with $q=3$ and $41$ people.)
++++ hints
+After the $q$th person has been eliminated, start numbering from the next person; now we are faced with a problem for $n-1$ people whose numbers have been shifted by $q$.
++++ prompt
+The value of $J(41,3)$:
+
+= c1-06-026
++++ body
+**Project: Josephus with step three.** For $q=2$ we have an explicit formula. For $q=3$ the situation is very different.
+
+(a) With the recurrence relation of the previous exercise compute $J(n,3)$ for $n\leqslant100$ and show that, as in the case $q=2$, the sequence grows in "blocks", in steps of $3$, until it would exceed $n$, and then returns to a small number.
+
+(b) Let $n_0<n_1<n_2<\cdots$ be the values of $n$ at which a new block begins. Show that $n_{k+1}$ is approximately $\frac32 n_k$, and find an exact relation for it.
+
+(c) Conclude that $J(n,3)$ can be computed in $O(\log n)$ steps.
+
+(d) Odlyzko and Wilf (1991) showed that the survivor is given by a formula that contains a real constant $K(3)\approx1.6222705$ and the integer-part function. Is $K(3)$ a rational or an algebraic number? This question, as far as we know, is open.
++++ hints
+If $J=j$ at the beginning of a block, then, as long as $j+3t\leqslant n+t$, we have $J(n+t,3)=j+3t$.
+
+= c1-06-027
++++ title
+Olympiad and combinatorics
+
+= c1-06-028
++++ body
+We cut a pizza with a knife in such a way that any two different cuts cross each other and no three cuts pass through one point. How many pieces of pizza do we have after $n$ cuts? If we cut a three-dimensional body with $n$ planes, what is the greatest number of regions produced?
++++ hints
+The $n$th cut crosses the $n-1$ previous cuts at $n-1$ points, and so it is divided into $n$ segments. Each segment splits one region into two.
+---
+The answer for the plane is $1+n+\binom n2$, and the answer for space is $\binom n0+\binom n1+\binom n2+\binom n3$.
++++ prompt
+The number of pieces after 10 cuts:
+
+= c1-06-029
++++ body
+Although it may seem unnatural, in the pizza problem please suppose that your pizza is flat and that the cuts of the knife are lines! 🍕
+
+= c1-06-030
++++ body
+Let $A$ and $B$ be two finite disjoint sets of real numbers such that for every $x\in A\cup B$ we have $x+1\in A$ or $x-2\in B$. Prove that $|A|=2|B|$, that is, that $A$ has twice as many elements as $B$.
++++ hints
+Consider the map $x\mapsto x+1$ or $x\mapsto x-2$, and compute the sum of all the elements of $A\cup B$ in two ways.
+
+= c1-06-031
++++ body
+Let $A$ and $B$ be two finite disjoint sets of real numbers, and $a$ and $b$ two coprime natural numbers, such that for every $x\in A\cup B$ we have $x+a\in A$ or $x-b\in B$. Prove that $a|A|=b|B|$. Give an inductive algorithm for building such sets.
+
+= c1-06-032
++++ body
+Perhaps it is sometimes no bad idea to make a problem harder so that it gets solved! In inductive proofs this pays off now and then.
+
+= c1-06-033
++++ body
+We have coloured the natural numbers with the two colours black and white in such a way that the sum of two numbers of different colours is black and the product of two numbers of the same colour is white. Determine all the different possible colourings.
++++ hints
+Examine the colour of $1$: $1\cdot1=1$.
+---
+With a program that tries all the colourings of $\{1,\ldots,14\}$ you will see that only one colouring is possible. Now prove it.
+
+= c1-06-034
++++ body
+We take $n$ points with integer coordinates in the plane. We want to colour these points with the two colours blue and green so that in each row and each column the difference between the number of points coloured blue and the number of points coloured green is at most $1$. Is this possible?
++++ hints
+Induction on $n$: if there is a row or a column with two points, what happens? Try to remove two points together and put one "substitute" point in their place.
+
+= c1-06-035
++++ body
+Let $n$ be a natural number and $p$ an odd prime number. Prove that there is at most one natural $d$ such that $d\mid pn^2$ and $n^2+d$ is a perfect square. Determine this $d$ in terms of $n$ and $p$.
++++ hints
+As in @exm-d2n2, remove the prime factors other than $p$ by strong induction, until you get $d=p\cdot\bigl(\frac nk\bigr)^2$.
+---
+Answer: such a $d$ exists if and only if $\frac{p-1}2\mid n$, and then $d=p\bigl(\frac{2n}{p-1}\bigr)^2$. For example, for $n=2$ and $p=5$ we have $d=5$ and $4+5=9$.
+
+= c1-06-036
++++ body
+Find all functions $f:\mathbb{N}\to\mathbb{N}$ such that for all $n,m\in\mathbb{N}$ we have $f(n)+f(m)\mid n+m$.
++++ hints
+Putting $n=m$ gives $f(n)\mid n$, and so $f(1)=1$. Now show by strong induction that $f(n)=n$.
+
+= c1-06-037
++++ body
+To find the right pattern, it is no bad idea to write out the problem for yourself for a few small numbers. To learn to walk, we *must* get up and take a few steps.
+
+= c1-06-038
++++ body
+Let $n$ be a fixed natural number. Find all natural numbers $m$ for which there are natural numbers $a_1$, $\ldots$, $a_n$ such that
+{{D1}}
++++ hints
+The greatest possible value of $m$ is $1+2+\cdots+n$. Show by induction that all the numbers $1,2,\ldots,\frac{n(n+1)}2$ are obtained.
+
+= c1-06-039
++++ body
+Let $n$ be a natural number. How many triangles are there with sides $a$, $b$ and $c$, where $a,b,c\in\mathbb{N}$ and the perimeter is $n$? (Triangles that differ only in the order of their sides are counted as one.)
++++ hints
+Write a program that prints the values for $n\leqslant24$: $0,0,1,0,1,1,2,1,3,2,4,3,\ldots$. Guess a relation between $n$ and $n+3$.
+---
+The answer is the integer nearest to $\frac{n^2}{48}$ for $n$ even, and nearest to $\frac{(n+3)^2}{48}$ for $n$ odd (Alcuin's sequence).
++++ prompt
+The number of triangles for $n=100$:
+
+= c1-06-040
++++ body
+Prove that for every natural number $n$ the equation $x^2+y^2=z^n$ has a solution in $\mathbb{N}$.
++++ hints
+Go from $n$ to $n+2$: if $x^2+y^2=z^n$, then $(xz)^2+(yz)^2=z^{n+2}$. Check the first two cases separately.
+
+= c1-06-041
++++ body
+*Bertrand's postulate* says that for every $n>1$ there is a prime number between $n$ and $2n$. Using this theorem, prove that every natural number greater than $6$ can be written as a sum of *distinct* prime numbers.
++++ hints
+Strong induction starting from $7$: for large $n$, take a prime $p$ between $\frac n2$ and $n$, and write $n-p$. Check the small cases by hand (or by computer).
+
+= c1-06-042
++++ body
+Let $n$ and $m$ be natural numbers greater than $1$. Find all the solutions of the equation
+{{D1}}
++++ hints
+There are three solutions: $(n,m)=(2,3),(3,6),(4,10)$. To prove that there is no other solution, think about a prime number between $2n-1$ and $m$ (Bertrand's postulate).
+
+= c1-06-043
++++ body
+Prove that every amount of $n\geqslant8$ tomans can be paid with coins of $3$ and $5$ tomans only. Then find the greatest amount that *cannot* be paid with coins of $4$ and $7$ tomans.
++++ hints
+Strong induction starting from $8$: if $n-3$ can be paid, so can $n$. So it is enough to check $8$, $9$ and $10$.
+---
+For $4$ and $7$, find four consecutive amounts all of which can be paid.
++++ prompt
+The greatest amount that cannot be paid with 4 and 7:
+
+= c1-06-044
++++ body
+Prove that for every $n\geqslant6$ a square can be divided into $n$ squares (not necessarily of the same size). Is this also possible for $n=2,3,5$?
++++ hints
+Dividing one square into four squares increases the number by $3$. So it is enough to construct $6$, $7$ and $8$.
+
+= c1-06-045
++++ body
+One cell, any one we like, has been removed from a $2^n\times2^n$ chessboard. Prove that the rest of the board can be covered with L-shaped pieces of three cells (L *trominoes*). How many pieces are needed? Write a recursive algorithm for finding this covering.
++++ hints
+Divide the board into four quarters. Place one L piece at the centre of the board in such a way that it covers one cell of each of the three quarters that do not contain the removed cell.
++++ prompt
+The number of pieces for $n=5$:
+
+= c1-06-046
++++ body
+In @exm-coins we had ten coins. Show that if we had only the first three rows (six coins), the claim would not be true; that is, find an arrangement of six coins that has no equilateral triangle whose three vertices show the same side. Then prove that the claim is true for a triangle with more than four rows too.
++++ hints
+Among six coins there are only five equilateral triangles. Try the lab "The Triangle of Coins" with three rows.
+---
+In every larger triangle there is a four-row triangle.
+
+= c1-06-047
++++ title
+Series and identities
+
+= c1-06-048
++++ body
+Let $n$ be a natural number. Prove that
+{{D1}}
+
+= c1-06-049
++++ body
+Prove that the product of any $n$ consecutive numbers is a multiple of $n!$.
++++ hints
+If $f(n,m)=m(m+1)\cdots(m+n-1)$, then $f(n,m+1)-f(n,m)=n\cdot f(n-1,m+1)$. Induction on $n$ and then on $m$.
+
+= c1-06-050
++++ body
+Sometimes induction can be used backwards; that is, instead of getting from the $n$th stage to the $(n+1)$th, we can return from the $(n+1)$th stage to the $n$th! For example, let $P(n)$ be the following statement:
+{{D1}}
+This statement is true for $n=2$, and if $P(n)$ is true then $P(n-1)$ is true too (it is enough to put $\frac{x_1+\cdots+x_{n-1}}{n-1}$ in place of $x_n$). Also, the truth of $P(n)$ and $P(2)$ implies the truth of $P(2n)$ (why?). Explain why the statement will be proved in this way for every $n$.
+
+= c1-06-051
++++ body
+Some call this kind of induction *backward induction*. The proof is due to Cauchy.
+
+= c1-06-052
++++ body
+Prove that the equation $x^2-y^2=10$ has no solution in natural numbers.
++++ hints
+$x^2-y^2=(x-y)(x+y)$, and the two factors have the same parity.
+
+= c1-06-053
++++ title
+Graphs
+
+= c1-06-054
++++ body
+We have coloured the edges of the [complete graph]{.gls key=complete-graph} $K_n$ with the two colours blue and red. (We recall that a *graph* $G=(V,E)$ consists of a set $V$ of vertices and a set $E$ of edges, where each edge $e$ of $E$ lies between two vertices of $V$. Also, the *complete graph* $K_n$ consists of $n$ vertices $v_1$, $v_2$, $\ldots$, $v_n$, with one edge between any two of them.) Prove that we can name the vertices of $K_n$ as $u_1$, $u_2$, $\ldots$, $u_n$ in such a way that the edges between $u_1$ and $u_2$, $u_2$ and $u_3$, $\ldots$, $u_n$ and $u_1$ are either all blue, or all red, or consist of several blue edges followed by several red ones.
++++ hints
+Add the vertex $v_{n+1}$ to the cycle you have built for $n$ vertices: insert it between two consecutive vertices at the place where the colour of the edges changes.
+
+= c1-06-055
++++ body
+We want to colour the edges of $K_n$ in such a way that it contains no triangle whose three sides have different colours. What is the greatest number of colours that can be used?
++++ hints
+With $n-1$ colours it is possible: colour the edges from the vertex $v_k$ to the vertices $v_1,\ldots,v_{k-1}$ with colour $k-1$.
+---
+To prove that more is not possible, use induction on $n$: show that there is a vertex whose removal destroys at most one colour.
++++ prompt
+The greatest number of colours for $n=10$:
+
+= c1-06-056
++++ body
+For a graph $G=(V,E)$, its *complement*, denoted by $\overline{G}$, is the graph whose set of vertices is the same $V$, and there is an edge between two vertices of $V$ in $\overline{G}$ if and only if there is no edge between those two vertices in $G$. We call the graph $G$ *self-complementary* if we can renumber the vertices of $\overline{G}$ in such a way that $G$ and $\overline{G}$ become the same. (For example, the pentagon with vertices $1$, $2$, $3$, $4$ and $5$, which has edges between the vertices $1$ and $2$, the vertices $2$ and $3$, the vertices $3$ and $4$, the vertices $4$ and $5$, and finally between the vertices $5$ and $1$, is self-complementary. Why?) Prove that if $G$ is a self-complementary graph with $n$ vertices, then $n$ or $n-1$ is a multiple of $4$. Give an algorithm that builds self-complementary graphs with $4$, $5$, $8$, $9$, $12$, $13$, $\ldots$ vertices.
++++ hints
+$G$ and $\overline G$ divide the edges of $K_n$ into two halves, so $\binom n2$ is even.
+---
+From a self-complementary graph $G$ and the path $P_4$ (which is self-complementary) build a graph with $n+4$ vertices: join each of the two middle vertices of $P_4$ to all the vertices of $G$.
+
+= c1-06-057
++++ body
+If you have not yet properly learnt the trick of solving problems by induction, never go on to the next chapter! Try to find another collection of inductive problems in other books, and solve them.
+
+= c1-06-058
++++ title
+Code and informatics olympiad
+
+= c1-06-059
++++ body
+If we read each code in the list of codes of @thm-gray from right to left, we get the following list, which is known in engineering as the *reflected binary Gray code*:
+{{D1}}
+Prove that the $i$th code of this list (starting from $i=0$) is the binary representation of the number $i\oplus\lfloor i/2\rfloor$, where $\oplus$ is the digit-by-digit operation "exclusive or" (in Python, `i ^ (i >> 1)`). Write a program that checks this for $n\leqslant12$ and, conversely, recovers the number $i$ from the Gray code $g$.
++++ hints
+Use the reflected structure: the second half of the $n$-digit list is the same as the first half, reversed and with its most significant digit changed to $1$.
+
+= c1-06-060
++++ body
+Two people play the game in the margin of Section 1.4 with an $n\times m$ bar of chocolate: at his turn, each of them breaks one piece into two pieces along a line, and the one who makes the last break wins. Who is the winner?
++++ hints
+Use @exm-bar: the total number of breaks does not depend on the play.
++++ prompt
+For a $7\times9$ bar, does the first person win or the second? (1 or 2)
+
+= c1-06-061
++++ body
+In how many ways can a $2\times30$ rectangle be covered with pieces of sizes $1\times2$, $2\times1$ and $2\times2$? (The answer is less than one billion; compute it both with the formula of @thm-tetris and with a program that uses the relation $T_n=T_{n-1}+2T_{n-2}$. Why is a program that *builds* all the tilings not suitable for $n=30$?)
+
+= c1-06-062
++++ body
+$n$ people have pieces of news, and each telephone call, as in @exm-gossip, exchanges all the news of two people between them. Suppose that calls can be made *simultaneously*, provided that at any moment each person talks to only one other. If $n=2^k$, show that in $k$ rounds of simultaneous calls all the news is spread, and that fewer rounds are not enough.
++++ hints
+In each round the number of pieces of news that a person knows is at most doubled. For the construction, name the people with the $k$-digit binary numbers, and in round $i$ let everyone call the person who differs from him only in the $i$th digit (an edge of the hypercube!).
++++ prompt
+The number of rounds for $n=1024$:
+
+= c1-06-063
++++ title
+A research project
+
+= c1-06-064
++++ body
+**Project: the Tower of Hanoi with four pegs.** If instead of three pegs we have four, we denote the least number of moves for transferring $n$ rings by $h_4(n)$.
+
+(a) Consider the Frame–Stewart algorithm (1941): for a suitable $k$, take the top $k$ rings to an auxiliary peg, using all four pegs; then take the remaining $n-k$ rings to the destination using *three* pegs (that is, with $2^{n-k}-1$ moves); and then bring the $k$ rings onto them again. Show that this algorithm works with
+{{D1}}
+moves, and compute the values $1,3,5,9,13,17,25,33,41,49$ for $n=1,\ldots,10$.
+
+(b) With a program that searches all the positions of the game (like the program of Section 1.2, but with four pegs), show that $h_4(n)=FS(n)$ for $n\leqslant8$.
+
+(c) Show that $FS(n)-FS(n-1)$ is always a power of $2$, and that the power $2^j$ is repeated exactly $j+1$ times.
+
+(d) That the Frame–Stewart algorithm is optimal for four pegs was proved by Thierry Bousch in 2014. For five pegs or more this statement, as far as we know, is still a *conjecture*. By exhaustive search, check the optimality for five pegs and small $n$. Up to which $n$ can you go?
++++ hints
+In (b) the number of positions is $4^n$; for $n=8$ this is $65536$, which is no problem for breadth-first search.
+
+= c1-06-065
++++ title
+The Tower of Hanoi with several pegs
++++ body
+The problem of the Tower of Hanoi with four pegs was posed by Henry Dudeney in 1908 under the name "The Reve's Puzzle". In 1941 Frame and Stewart gave an algorithm for $p$ pegs, and for more than seventy years nobody could prove that it was optimal even for four pegs. In 2014 Bousch settled the case of four pegs. For $p\geqslant5$ pegs the optimality of the Frame–Stewart algorithm is still open, and the best evidence is computer calculations for small numbers of rings. A good first step: do the research exercise above, and see how far exhaustive search for five pegs can go.
++++ reading
+T. Bousch, *La quatrième tour de Hanoï*, Bull. Belg. Math. Soc. 21 (2014) 895–912 · A. M. Hinz et al., *The Tower of Hanoi – Myths and Maths*, 2nd edition, Birkhäuser 2018.

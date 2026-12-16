@@ -1,0 +1,321 @@
+# Chapter 4 · The Return
+
+## c4-00 | What You Will Read in This Chapter
+
+= c4-00-000
++++ text
+Mathematical discoveries, like springtime violets in the woods, have their season which no human can hasten or retard.
+
+= c4-00-001
++++ text
+As you may have noticed by now, it often happens in solving counting problems that the answer is determined by a recurrence relation. In fact, whenever we use mathematical induction to answer a counting question, we meet a recurrence relation. The process may go by ordinary induction or by strong induction. If we denote the answer to our counting question by $a_n$ and the question is solved by ordinary induction, then the relation that we obtain for determining $a_n$ will be a function of $a_{n-1}$ and $n$; in fact, knowing $a_{n-1}$, we can find the next term of the sequence, that is, $a_n$. But if we use strong induction, then to determine $a_n$ we have to use some or all of the previous terms, that is, $a_1$, $\ldots$, $a_{n-1}$.
++++ voice
+The return: why is the answer to so many counting problems built out of the terms that came before?
+
+= c4-00-002
++++ text
+So we meet sequences $a_n$ that satisfy a relation such as
+{{D1}}
+where $f$ is a function that tells how $a_n$ is connected with the previous terms of the sequence and with the number $n$. An expression of the above form is called a [recurrence relation]{.gls key=recurrence} or a *recurrence equation*. The use of the word *equation* implies that there is something here to be *solved*, and so when we meet a recurrence equation, the aim ought to be to find some unknown. But what is this unknown?
+
+= c4-00-003
++++ text
+By solving a recurrence equation we mean giving an *explicit* formula for the sequence $\{a_n\}$; a formula that yields the value of $a_n$ directly in terms of $n$, without regard to the previous values of $a_n$. The explicit answer that we find for a recurrence equation may itself hide some kind of recurrence in its computations. But even when that happens, we still call the answer an explicit solution of the equation.
+
+= c4-00-004
++++ body
+For instance, if we give the explicit solution of the equation in the form $a_n=n!$, is the value of $a_n$ really determined explicitly?
+
+= c4-00-005
++++ text
+Let us make things clear with an example. As we saw in @exm-hanoi, the number of moves needed to transfer $n$ rings from the first peg to the third in the Tower of Hanoi is obtained from the recurrence relation
+{{D1}}
+Knowing the first term of this sequence, which is $1$, we can find its next terms. We have
+{{D2}}
+But as we saw in @thm-hanoi, the value of $a_n$ is determined by the explicit formula $a_n=2^n-1$. This formula gives the value of $a_n$ without consulting its previous values, and for this reason it is called the explicit solution of the sequence. Of course, to determine $a_{10}$, say, we must compute $2^{10}-1$, and computing this number needs a kind of recurrent calculation; but, be that as it may, $a_n=2^n-1$ is called *an* explicit solution of the recurrence equation $a_n=2a_{n-1}+1$ with the condition $a_1=1$.
+
+= c4-00-006
++++ text
+The word *an* in the last sentence gives the impression that this equation may have other explicit solutions too, with the same condition $a_1=1$; but the truth is that it has not, and this is in fact the *only* possible solution of the equation. It is easily proved that with the condition $a_1=1$ the recurrence equation $a_n=2a_{n-1}+1$ has a unique solution: if $\{a_n\}$ and $\{b_n\}$ are two solutions, then $a_1=b_1$, and from $a_{n-1}=b_{n-1}$ it follows that $a_n=2a_{n-1}+1=2b_{n-1}+1=b_n$; so, by induction, the two solutions are equal.
+
+= c4-00-007
++++ body
+If we have no initial condition, is the solution unique?
++++ more_label
+Answer
++++ more
+No. Every sequence of the form $a_n=c\,2^n-1$ satisfies $a_n=2a_{n-1}+1$, and only the initial condition determines $c$ ($a_1=1$ means $c=1$).
+
+= c4-00-008
++++ text
+As we know, the answers to counting problems are not always sequences in one variable; we may meet a counting problem in which several variables are involved. As famous examples of this kind we can mention the nine problems that we dealt with in the last chapter. When we want to examine the number of ways of placing $r$ balls in $n$ boxes, we certainly meet an answer of the form $a_{r,n}$. For example, the Stirling numbers of the first and second kinds, that is, ${r\brack n}$ and ${r\brace n}$, are examples of sequences in two variables.
+
+= c4-00-009
++++ text
+In such cases the value of $a_{r,n}$ may be determined by the previous values $a_{r,1}$, $\ldots$, $a_{r,n-1}$, or the value of $a_{r,n}$ may be connected with the previous values $a_{1,n}$, $\ldots$, $a_{r-1,n}$. If this happens, we can in fact regard one of the variables as an arbitrary parameter and define a new sequence, which has one variable and is obtained recurrently. For instance, in the first case we can consider the sequence $b_n$ given by $b_n=a_{r,n}$ for an arbitrary but fixed parameter $r$, and in the second case we can define the sequence $c_r$ by $c_r=a_{r,n}$ for an arbitrary but fixed parameter $n$.
+
+= c4-00-010
++++ text
+In practice, however, we meet problems that are not so simple; that is, the value of $a_{r,n}$ is connected with the values $a_{r,1}$, $\ldots$, $a_{r,n-1}$ and the values $a_{1,n}$, $\ldots$, $a_{r-1,n}$, and even with values such as $a_{r-1,n-1}$ in which both variables have changed. For example, by @thm-stirling2-rec the sequence $a_{r,n}={r\brace n}$ satisfies the recurrence relation
+{{D1}}
+In any case, recurrence relations of this sort, too, are obtained by an inductive process when we answer a counting question.
+
+= c4-00-011
++++ text
+In solving counting problems by means of recurrence relations, three things are of special importance. The first is to be able to *guess* the recurrence relation. The second is to be able to *prove* the relation that we have guessed. And, most important of all, we should be able to find an *explicit solution* for it, if there is one. In this chapter we shall attend to all three.
+
+= c4-00-012
++++ body
+In the problem of the Tower of Hanoi, for instance, we came across all three.
+
+= c4-00-013
++++ text
+In this edition three labs have been added to this chapter: *Eulerian Numbers*, in which you build the triangle of Eulerian numbers and see the permutations of each cell with their signs of ascent and descent; *Catalan in Four Guises*, which shows one Catalan object at the same time as a bracketing, a triangulation, a path and the movements of wagons in a tunnel; and *The Recurrence Solver*, which, for any linear recurrence with constant coefficients, puts side by side the terms, the roots of the characteristic equation, the explicit solution and the generating function.
+
+## c4-01 | Finding Recurrence Relations
+
+= c4-01-000
++++ text
+One of the chief duties of a mathematician in acting as an advisor to scientists is to discourage them from expecting too much of mathematicians.
+
+= c4-01-001
++++ text
+We have already seen examples of counting problems that lead to recurrence relations: the Tower of Hanoi (@exm-hanoi), squares (@exm-squares), Catalan's problem (@exm-catalan), little Tetris (@thm-tetris), the Fibonacci sequence (@thm-fib-matrix), derangements (@thm-derangement), necklaces (@exm-necklace), partitions of integers (@thm-partition-rec) and the Stirling numbers (@thm-stirling2-rec and @thm-stirling1-rec). But it would do no harm to try our hand at a few more.
+
+= c4-01-002
++++ text
+Interesting examples of recurrence relations can be seen in finding the number of permutations of some special kind. As we saw in @thm-derangement, the problem of finding the number of derangements is an example of this sort. The interesting point in this example is how important the initial condition of the problem can be in determining the sequence. We saw that the number of derangements, $D_n$, satisfies the recurrence relation
+{{D1}}
+where the initial condition of the problem is $D_1=0$ and $D_2=1$. In this way the next terms of the sequence can be found. The first few values are
+{{D2}}
+
+= c4-01-003
++++ text
+On the other hand, the sequence $a_n=n!$ satisfies this very same recurrence relation! One easily sees that
+{{D1}}
+So $D_n$ and $n!$ both satisfy one recurrence relation, and what makes these two sequences so completely different from each other is their initial values. For $D_n$ we have $D_1=0$ and $D_2=1$, and for $a_n=n!$ we have $a_1=1$ and $a_2=2$. This shows that the initial values of a sequence can have a great effect on its shape. Here the sequence $a_n$ is determined by the explicit relation $a_n=n!$, and $D_n$ is given by the explicit formula
+{{D2}}
+
+= c4-01-004
++++ text
+Since $D_n$ and $n!$ both satisfy the same recurrence relation, $D_n$ is sometimes denoted by the symbol $n¡$ and called the [subfactorial]{.gls key=subfactorial} of the number $n$. Hence $n¡=(n-1)\bigl((n-1)¡+(n-2)¡\bigr)$, and its explicit value is given by $n¡=n!\sum_{k=0}^n\frac{(-1)^k}{k!}$.
+
+= c4-01-005
++++ body
+*When you come to the symbol ¡ there is no need to turn the book through 180 degrees. The sign has been printed correctly!* 🙃
+
+= c4-01-006
++++ text
+In @thm-partition-rec we found a recurrence relation for the number of partitions of $r$ into $n$ numbers, that is, $\Pi(r,n)$. Now we prove another recurrence relation for the same sequence.
+
+= c4-01-007
++++ body
+Let $r$ and $n$ be natural numbers with $r\geqslant n$. Then
+{{D1}}
+where, as in @thm-partition-rec, we put $\Pi(0,0)=1$, and $\Pi(r,0)=0$ for $r\geqslant1$, and $\Pi(r,n)=0$ for $n>r$.
+
+= c4-01-008
++++ body
+We know that $\Pi(r,n)$ is the number of ways of placing $r$ identical balls in $n$ identical boxes so that no box is empty. When $r$ balls are placed in $n$ boxes, two cases may occur; **either** there is a box that contains exactly $1$ ball **or** there are at least $2$ balls in every box.
+
+If there is a box containing exactly $1$ ball, then the rest of the balls must be placed in the rest of the boxes, which can be done in $\Pi(r-1,n-1)$ ways. And if there are to be at least $2$ balls in every box, then we put $1$ ball in each box and place the remaining $r-n$ balls in the boxes in such a way that every box gets at least $1$ ball. This can be done in $\Pi(r-n,n)$ ways. Hence, by the rule of sum, the claim follows.
+
+= c4-01-009
++++ body
+(2026 edition) In the earlier editions this result appeared under the title "A *false* recurrence relation proved by a *wrong* method", and the reader was asked to find the fault in the proof. But the result is true, and so is the proof! (Direct counting confirms the relation for all $r\leqslant30$.) The two cases "there is a box with exactly one ball" and "all the boxes have at least two balls" are disjoint and cover all the possibilities, and in both cases the correspondences are one-to-one. In its place we have put here a claim that really is false, with a proof that really is wrong.<br>
+
+*For all* $r$ *and* $n$ *we have* $\Pi(r,n)=\Pi(r-1,n-1)+\Pi(r-1,n)$. 😜
++++ why_label
+Where is the mistake?
++++ why
+The balls are identical; so "the $r$th ball" has no meaning, and this is the argument that was right for ${r\brace n}$ (with distinct balls). When we add a ball to "one of the boxes", for each arrangement we have several choices, which may lead to different partitions, and on the other hand one partition may be made from several different arrangements. For example, $\Pi(5,2)=2$ (namely $4+1$ and $3+2$), but $\Pi(4,1)+\Pi(4,2)=1+2=3$.
++++ more_label
+Proof
++++ more
+**Either** the $r$th ball is alone in a box, and then the others are arranged in $\Pi(r-1,n-1)$ ways, **or** it is in a box with other balls; in this case we arrange the other $r-1$ balls in $n$ boxes in $\Pi(r-1,n)$ ways and add the $r$th ball to one of the boxes.
+
+= c4-01-010
++++ body
+In how many ways can $r$ identical balls be placed in $n$ identical boxes so that there are at least $k$ balls in every box?
++++ more_label
+Answer
++++ more
+$\Pi\bigl(r-n(k-1),n\bigr)$: first put $k-1$ balls in each box.
+
+= c4-01-011
++++ text
+We saw that the number of partitions of a set with $r$ elements into $n$ nonempty sets is given by the Stirling numbers of the second kind, which are denoted by ${r\brace n}$, read "$r$ subset $n$". So one can say that the number of partitions of a set with $r$ elements (into $1$ **or** $2$ **or** $\ldots$ **or** $r$ sets) is $\sum_{n=1}^r{r\brace n}$. We denote this number by $B_r$. See the following definition.
+
+= c4-01-012
++++ body
+Let $r\in\mathbb{N}$. We denote the number of partitions of $\{1,2,\ldots,r\}$ by $B_r$. These numbers are called the [Bell numbers]{.gls key=bell-number}. We agree that $B_0=1$.
+
+= c4-01-013
++++ body
+Determine the value of $B_3$ and write down all the partitions of $\{1,2,3\}$.
++++ sol
+The number of partitions of a set with $3$ elements is $5$, and they are
+{{D1}}
+
+= c4-01-014
++++ caption
+The fifteen partitions of the set $\{1,2,3,4\}$, so $B_4=15$. Each number is a vertical line, and the lines of one part are joined at the top (in the style of the Genji symbols; see the history below). The partitions stand in four rows according to the number of their parts: ${4\brace1}=1$, ${4\brace2}=7$, ${4\brace3}=6$ and ${4\brace4}=1$.
++++ alt
+The fifteen partitions of a four-element set, the members of each part being joined by a line
+
+= c4-01-015
++++ text
+This number is equal to the number of [equivalence relations]{.gls key=equivalence-relation} on $\{1,2,\ldots,r\}$. An equivalence relation on a set $X$ is a relation that is *reflexive*, *symmetric* and *transitive*; in other words, a relation $\sim$ on $X$ is called an equivalence relation if for every $x\in X$ we have $x\sim x$ (it is reflexive); for all $x,y\in X$, if $x\sim y$ then $y\sim x$ (it is symmetric); and for all $x,y,z\in X$, if $x\sim y$ and $y\sim z$ then $x\sim z$ (it is transitive). For example, $=$ is an equivalence relation on the set of real numbers.
+
+= c4-01-016
++++ body
+Is the relation of being a brother, among human beings, a symmetric relation?
++++ more_label
+Answer
++++ more
+No! Ali is Zahra's brother, but just try calling Zahra Ali's brother. 😉 (The relation of being *siblings* is symmetric.)
+
+= c4-01-017
++++ text
+There is a one-to-one correspondence between the partitions of a set and the equivalence relations on it; for a partition $X_1$, $\ldots$, $X_n$ of the set $X$ it is enough to define the relation $\sim$ in this way: $x\sim y$ if and only if $x$ and $y$ both lie in one of the sets $X_i$. On the other hand, for a given equivalence relation $\sim$ on $X$, we can consider the sets $[x]_\sim=\{y\in X: y\sim x\}$. These sets form a partition of $X$.
+
+= c4-01-018
++++ text
+So the problem of finding the number of partitions of a set with $r$ elements, that is, of finding $B_r$, is equivalent to the problem of finding the number of equivalence relations on that set. As we said above, this number is
+{{D1}}
+But this sequence can also be computed by another recurrence relation.
+
+= c4-01-019
++++ body
+Let $r$ be a nonnegative integer. Then
+{{D1}}
+
+= c4-01-020
++++ body
+We consider the number $1$. In the partition this number may have come in one set with $n$ other elements of $\{1,2,\ldots,r+1\}$, where $n$ can be $0$ **or** $1$ **or** $\ldots$ **or** $r$.
+
+But for $1$ to come in one set with $n$ other elements, we must first choose $n$ elements from among the others (that is, $2$ to $r+1$) **and** partition the remaining elements. This can be done in $\binom rn$ **multiplied by** $B_{(r+1)-(n+1)}$ ways (because the number of remaining elements, which have to be partitioned, is $(r+1)-(n+1)$). So we have
+{{D1}}
+
+= c4-01-021
++++ text
+With this relation one can easily make the table of the Bell numbers:
+{{D1}}
+
+= c4-01-022
++++ body
+Before Eric Temple Bell wrote about these numbers in the 1930s, the courtiers of Japan in the Edo period had a game called *genji-ko* (the Genji incense game): five packets of incense were burnt, and the players had to guess which of the packets had had the same scent. Every answer is a partition of a set with five elements, and for each of them a symbol was drawn, made of five vertical lines joined at the top; $52$ symbols, that is, $B_5=52$, each of them called by the name of one of the chapters of *The Tale of Genji*. @fig-bell4 shows the same symbols for four packets.
+
+= c4-01-023
++++ code
+%% «# همهٔ افرازهای فهرست s» => # all the partitions of the list s
+%% «# first به یکی از بخش‌ها می‌پیوندد» => # first joins one of the parts
+%% «# یا بخش تازه‌ای می‌سازد» => # or it makes a new part
+
+= c4-01-024
++++ text
+Before we turn to more complicated recurrence relations, let us examine a few simple examples. We recall that, by the rule of product, the number of sequences of $r$ letters in which every letter can have $n$ different values is $n^r$. This is also the number of ways of placing $r$ distinct balls in $n$ distinct boxes.
+
+= c4-01-025
++++ body
+At most how many sequences of $r$ letters can be made with the letters $1$ to $n$ so that any two different sequences differ in at least two places?
++++ more_label
+Answer
++++ more
+$n^{r-1}$. If two sequences have the same first $r-1$ letters, they differ in one place only; so we have at most $n^{r-1}$ sequences. On the other hand, the $n^{r-1}$ sequences whose last letter is the remainder of the sum of the first $r-1$ letters on division by $n$ (plus $1$) satisfy the condition. This is the very idea of the *check digit* in identity numbers and bank card numbers.
+
+= c4-01-026
++++ body
+Find the number of sequences of $r$ digits with the digits $0$ and $1$ in which $00$ does not occur.
++++ sol
+For $r=1,2,3,4$ these sequences are
+{{D1}}
+If we want to write the suitable sequences of $5$ digits, we must put at their left end **either** $0$ **or** $1$. If we put $0$ at the left, then the digit after it must be $1$ (since $00$ must not occur), and so we must have $01$ at the left. Thus $3$ other digits remain, which, by the cases above, can be written in $5$ ways. But if we want to put $1$ at the left, then $4$ other digits remain, which can be written in $8$ ways. So the required sequences of $5$ digits are
+{{D2}}
+In general, the required sequences of $r$ digits are obtained by adding $01$ at the left of the suitable sequences of $r-2$ digits **or** by adding $1$ at the left of the suitable sequences of $r-1$ digits. So if $a_r$ is the answer to the problem, we have
+{{D3}}
+With $a_1=2$ and $a_2=3$, this is the Fibonacci sequence itself, two steps ahead.
+
+= c4-01-027
++++ text
+In the next example we put another condition on the sequences and find their number. The aim is that, with these examples, you should gain some experience in finding recurrence relations.
+
+= c4-01-028
++++ body
+Find the number of sequences of $r$ digits with the digits $0$, $1$ and $2$ in which no digit $0$ comes to the right of a digit $2$.
++++ sol
+The question means that if the digit $2$ occurs somewhere in the sequence, the digits after it (that is, all those that stand to the right of the digit $2$) cannot be $0$. To make the question clear, we list the various cases for $r=1,2,3$:
+{{D1}}
+To write a sequence of $4$ digits, the leftmost digit can be $0$ **or** $1$ **or** $2$. If the leftmost digit is $0$, then, by the cases written above, the other $3$ digits can be written in $20$ ways. Likewise, if the leftmost digit is $1$, we can write the other $3$ digits in $20$ ways. But if the leftmost digit is $2$, then no $0$ may occur after it, and so the following digits must be $1$ or $2$, which can be written in $2^3$ ways. Hence we have $20+20+8=48$ sequences of $4$ digits.
+
+In general, if we denote the answer to the problem by $a_r$, by the same argument about the leftmost digit we have
+{{D2}}
+But by another argument one can determine the value of $a_r$ explicitly. It is enough to look at the first occurrence of the number $2$. If the first occurrence of $2$ is in the $n$th digit, then the digits before it are $0$ **or** $1$ (since this is the first occurrence of $2$) and the digits after it are $1$ or $2$ (since after the occurrence of $2$ we must not have $0$). So each of the remaining digits (other than the $n$th digit) is determined in $2$ ways, and as a result we have $2^{r-1}$ cases. But $n$ can be $1$ **or** $2$ **or** $\ldots$ **or** $r$. So the number of these cases is $r\cdot2^{r-1}$. But we have forgotten something! It may be that $2$ has not occurred at all. The number of these cases is $2^r$. To sum up,
+{{D3}}
+
+= c4-01-029
++++ body
+In the same way, argue about the rightmost digit and find the recurrence relation. Check also that the explicit answer $(r+2)2^{r-1}$ satisfies the recurrence relation $a_r=2a_{r-1}+2^{r-1}$.
+
+= c4-01-030
++++ body
+If we use the digits $0$, $1$, $\ldots$, $n$, how many sequences are there with this condition (that is, with no $0$ to the right of an $n$)?
++++ more_label
+Answer
++++ more
+By the same argument of "the first $n$": $n^r+r\,n^{r-1}$; if the first $n$ is in the $k$th place, then each of the $k-1$ digits before it has $n$ possibilities (the digits $0$ to $n-1$) and each of the $r-k$ digits after it has $n$ possibilities (the digits $1$ to $n$).
+
+= c4-01-031
++++ text
+The next example is a little harder. But only a little!
+
+= c4-01-032
++++ body
+Find the number of sequences of $r$ digits with the digits $0$, $1$ and $2$ in which the digit $2$ occurs at least once and no digit $0$ comes to the right of the *last* occurrence of $2$.
++++ sol
+In other words, we want to find the number of sequences in which, when we move from left to right and arrive at the last occurrence of $2$, no $0$ is seen after it. For the first $3$ values of $r$ these sequences are
+{{D1}}
+If we want to write the suitable sequences of $r$ digits and we look at their leftmost digit, this digit is $0$ **or** $1$ **or** $2$. If the leftmost digit is $0$ or $1$, then the other $r-1$ digits can be written in $a_{r-1}$ ways. But if the leftmost digit is $2$, then besides the $a_{r-1}$ suitable sequences of $r-1$ digits we can also put after the $2$ the sequence that consists of $r-1$ times the digit $1$. As a result
+{{D2}}
+On the other hand, we can find another recurrence relation for the same sequence by considering the rightmost digit. This digit cannot be $0$, because the digit $2$ has certainly occurred in the sequence of $r-1$ digits to its left. If we take the rightmost digit to be $1$, then the $r-1$ digits before it are determined in $a_{r-1}$ ways, and if the rightmost digit is $2$, then the digits before it are determined in $3^{r-1}$ ways. So $a_r$ also satisfies the recurrence relation
+{{D3}}
+
+Then again, the value of $a_r$ can be determined by looking at the last occurrence of $2$. If the digit $2$ occurs for the last time in the $n$th place of the sequence, the digits before it can be $0$ **or** $1$ **or** $2$ **and** the digits after it must be $1$. So there are $3^{n-1}$ **multiplied by** $1$ possible cases. But $n$ can be $1$ **or** $2$ **or** $\ldots$ **or** $r$. As a result
+{{D4}}
+
+= c4-01-033
++++ body
+Can you find an explicit solution for the recurrence relation $a_r=3a_{r-1}+1$? What about $a_r=a_{r-1}+3^{r-1}$? (See Section 4.4.)
+
+= c4-01-034
++++ text
+Now that we have found the answer to this question explicitly, we can easily arrive at the same answer by a simpler argument. Before that, see the following example, so that you may discover in it the simpler argument that we claim to have.
+
+= c4-01-035
++++ body
+Write down all the sequences of $3$ digits with the digits $0$, $1$ and $2$.
++++ sol
+We use a method by which we can better recognise the sequences in which no $0$ occurs after the last $2$. For this purpose we write the sequences in the following form:
+{{D1}}
+Look at the right-hand column. All the sequences of the right-hand column, except the lonely one at the top, are wanted. In other words, if we put the sequence $111$ aside, then opposite every unwanted sequence there stands a wanted one. So the number of wanted sequences is $\frac{3^3-1}2$. Note that, in writing this one-to-one correspondence, we have replaced in the sequences on the left the digit $0$ by $2$ and the digit $2$ by $0$. There is just one sequence here whose head is left without a hat: the sequence all of whose digits are $1$.
+
+= c4-01-036
++++ body
+Let $r$ be a natural number. The number of sequences of $r$ digits with the digits $0$, $1$ and $2$ in which the number $2$ occurs at least once and no digit $0$ comes after the last occurrence of $2$ is $\frac{3^r-1}2$.
+
+= c4-01-037
++++ body
+We put aside the sequence whose $r$ digits are all $1$. For every other sequence, we make the corresponding sequence by putting $0$ in place of its $2$s and $2$ in place of its $0$s. In this way an arbitrary sequence is wanted if and only if the sequence corresponding to it is unwanted (why?). So among the $3^r-1$ sequences that we have in hand, the number of unwanted sequences is equal to the number of wanted ones, and hence half of them are wanted.
+
+= c4-01-038
++++ body
+Why? Look at the last digit that is not $1$!
++++ more_label
+Answer
++++ more
+In a sequence whose digits are not all $1$, the last digit other than $1$ is either $0$ or $2$. The sequence is wanted only when this digit is $2$ (after it only $1$s have come, and there is no $0$ after the last $2$; and if this digit is $0$, then either we have no $2$ at all or the last $2$ comes before this $0$). Interchanging $0$ and $2$ turns this very digit from $2$ into $0$ and vice versa.
+
+= c4-01-039
++++ body
+Generalise this result to the sequences of $r$ digits with the digits $0$, $1$, $\ldots$, $n$ in which $n$ occurs at least once and no digit $0$ comes after the last occurrence of $n$.
+

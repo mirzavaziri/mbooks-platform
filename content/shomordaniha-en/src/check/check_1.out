@@ -1,0 +1,74 @@
+ok   coins: 15 triangles, 5 in three rows
+ok   coins: two tilted
+ok   coins: triangles named in the proof
+ok   coins: no good colouring
+ok   six coins: a colouring exists
+ok   hanoi 2^n-1
+ok   through the middle peg 3^n-1, 242
+ok   cyclic Q,R
+ok   double hanoi 2(2^n-1)
+ok   double hanoi coloured 2^(n+2)-5 for n=1..4
+ok   FS values
+ok   FS differences: 2^j is repeated j+1 times
+ok   h4 = FS for n<=7
+ok   calls for n=10
+ok   non-recursive rule gives the same moves, n<=10
+ok   direction of ring k depends on the parity of n-k
+ok   room lists
+ok   gray codes
+ok   i xor i/2
+ok   squares 14, 204
+ok   sum formulas
+ok   the algebra of example sum2
+ok   order for 13
+ok   table J1..J15
+ok   J=2k+1 and rotation
+ok   J_n=n only for 2^m-1; f(n)<=n, ones kept
+ok   I_2.. and I_100=9
+ok   I_n formula
+ok   J(n,q) recurrence, J(41,3)=31
+ok   a q for every m<=n<30
+ok   q=3: blocks in steps of 3, ratio 3/2
+ok   q=3 hint
+ok   O_n
+ok   catalan 1,1,2,5,14,42
+ok   3^2-2^3
+ok   2^n>n^2
+ok   m! between (m/3)^m and (m/2)^m: from m = 6 on
+ok   gossip 1,3,4,6
+ok   bowls table, rows reachable in [10, 1, 5, 1, 1, 1, 1, 1] moves
+ok   bowls: the five moves
+ok   bowls: 1,2,3 in three bowls impossible; 1,2 always impossible
+ok   bowls: good n {3: [1, 2, 4, 5, 7, 8], 4: [1, 2, 4, 5, 6, 7, 8, 9], 5: [1, 2, 4, 5, 6, 7, 8, 9]}
+ok   T_n
+ok   breaks nm-1; 7x9 -> second
+ok   d | 2n^2
+ok   d | p n^2
+ok   x^4+y^4=z^2
+ok   x^2+y^2=3(z^2+w^2)
+ok   primitive triples
+ok   hourglasses: 15 from the start; 1 and 1386 as sums
+ok   7 | 3^(2n+1)+2^(n+2)
+ok   pizza 56
+ok   one colouring of 1..14 (all white)
+ok   triangles
+ok   m = sum k/a_k for n<=4
+ok   distinct primes: all n>6, not 6
+ok   1!3!..=m!
+ok   coins 3,5 from 8; 4,7 -> 17
+ok   trominoes 341
+ok   sum k/(k+1)!
+ok   f(n,m+1)-f(n,m)
+ok   x^2-y^2=10
+ok   cycle in two-coloured K_3..K_5
+ok   no rainbow triangle: n-1 colours (n<=5)
+ok   parallel gossip 10 rounds
+ok   self-complementary: pentagon, P4, the construction (5 and 8 vertices)
+ok   bezout
+ok   8 from 3 = 2^3+5: J(13)=11, 1101 -> 1011
+
+problems: none
+
+real	0m9.665s
+user	0m5.877s
+sys	0m0.168s

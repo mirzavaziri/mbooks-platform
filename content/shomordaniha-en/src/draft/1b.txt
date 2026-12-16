@@ -1,0 +1,534 @@
+## c1-02 | Mathematical Induction
+
+= c1-02-000
++++ text
+Suppose that a teacher wants to give his pupils an exam. The number of pupils is $N$. He tells them to stand in a queue, and he numbers them from $1$ to $N$. When he talks to each of them about the *problem* of taking the exam, he hears this answer: "If the person before me takes the exam, I shall take it too." So the $(n+1)$th person will take the exam provided that the $n$th person agrees to take it. What should we do so that everyone is obliged to take the exam?
++++ voice
+The exam queue and induction
+
+= c1-02-001
++++ text
+Clearly, if we can somehow persuade the first person to take the exam, then the second person, according to the promise he has given, *must* take it. And when the second person takes the exam, the third person must keep his promise too and take it. In this way all the $N$ people in the queue are obliged to take the exam, and so our *problem* is *solved*.
+
+= c1-02-002
++++ body
+If each of the people standing in a queue promises that, if he gets a smack on the head, he will pass it on to the next person, then it is enough to give the first person a smack on the head to start an uproar. In this case nobody will be left without his share!
+
+= c1-02-003
++++ text
+This simple process is the basis of a method of proof which rests on a principle called [mathematical induction]{.gls key=induction}. Before we state this principle precisely, let us examine a simple example.
+
+= c1-02-004
++++ body
+Prove that for every natural number $n$ we have
+{{D1}}
++++ sol
+The expression $P(n)$ that we have written beside the formula means that we have numbered our problems (like the pupils who were supposed to take the exam). So the above problem is really not one question but infinitely many questions, which have formed a queue one behind another as follows:
+{{D1}}
+This sequence $P(1)$, $P(2)$, $P(3)$, $\ldots$, $P(n)$, $P(n+1)$, $\ldots$ of problems is like our pupils whom we want to examine. There is just one difference, and it is not such a small one! Our pupils were finite in number (there were $N$ of them), but our problems are infinite. We are in fact now faced with infinitely many problems drawn up in battle array before us. But this does not matter much. We may suppose that we have $N$ problems before us and that we mean to solve them. But we note that $N$ can be *any* natural number whatever.
+
+If we can make our problems promise that whenever a problem, say the $n$th, is solved (a pupil takes the exam), then the $(n+1)$th problem will be solved too (the next pupil takes the exam as well), then one little job remains, and when that is done all our problems are solved. What is that job?
+
+Yes! We must somehow solve the first problem (make the first pupil take the exam). Then without doubt the second problem will be solved too (because the second problem had already promised us to be solved if the first one was). And since the second is solved, the third will be solved too; and so it goes on.
+
+So, to solve all our problems, we have two difficulties before us: getting promises from the problems, and solving the first problem.
+
+Solving the first problem is nothing to worry about. In fact $P(1)$ holds trivially. So let us turn to the other difficulty. That is, we must somehow be able to prove that if $P(n)$ is solved then $P(n+1)$ will be solved too. In other words, assuming $P(n)$ we must be able to prove $P(n+1)$. From the assumption $P(n)$ we have
+{{D2}}
+and so $P(n+1)$ holds. Thus, by mathematical induction, our problem is solved.
+
+(The reason for this long discussion of the example was that this may be your first meeting with mathematical induction. So we thought it better to perform this ceremony of introduction in full detail. Do not pass over it lightly, then. You may have to read it again and again, until your first acquaintance with this beautiful trick for solving problems is engraved in your memory!)
+
+= c1-02-005
++++ name
+Abū Bakr al-Karajī
++++ years
+953–c. 1029
++++ bio
+An Iranian mathematician who worked in Baghdad and wrote the books *al-Fakhrī* and *al-Badīʿ* on algebra. A form of induction appears in his arguments, although he gave no explicit description of the principle. He proved the result for $n=1$, then proved the case $n=2$ on the basis of the proof of the case $n=1$, and carried on in this way. Although this is not really induction, it is an important step towards the understanding of inductive proofs.
+
+= c1-02-006
++++ text
+Don't you think there is some trickery here? In order to *solve* the problem $P(n)$, we *assumed* it! This may make you think that the foundations of mathematical induction are weak and shaky. But it is not so at all. There is no trick involved. Although we assumed $P(n)$, we still had the new problem $P(n+1)$ before us.
+
+= c1-02-007
++++ body
+Of course, the wrong use of induction sometimes gives false results. This is not the fault of the principle of mathematical induction. There is usually some fine point that we have not noticed. We shall give some examples of false inductive proofs in the margin of the book.
+
+= c1-02-008
++++ text
+Now let us state mathematical induction in a more precise form.
+
+= c1-02-009
++++ title
+The principle of mathematical induction
++++ body
+Let $P(n)$ be a statement about the natural number $n$. If we can prove that the truth of $P(n)$ implies the truth of $P(n+1)$, and if moreover we can prove that $P(1)$ is true, then the statement $P(n)$ is true for every natural number $n$.
+
+= c1-02-010
++++ text
+Induction may appear in this book in three forms. In the first form we use it to *prove* a statement, of which you saw a sample in the example above. In the second form we use induction to define something *inductively*. The definition of a power is something of this kind. For example, to define $2^n$ one may say that $2^1=2$ and that, if we know the definition of $2^n$, then we can define $2^{n+1}$ to be $2\cdot2^n$. The third form in which induction appears is in doing a job by induction, which is usually called an [algorithm]{.gls key=algorithm}.
+
+= c1-02-011
++++ body
+*All natural numbers are equal!* 😜<br>
+
+(From now on let us agree to use such faces whenever there is an improper statement or a remark that is not serious. So you will have realised that the above statement is an example of a false statement which is proved by a faulty argument, apparently by the method of induction.)
++++ why_label
+Where is the mistake?
++++ why
+The statement $P(n)$ is about *natural* numbers $a$ and $b$. But if $a=1$ or $b=1$, then $a-1$ or $b-1$ is equal to $0$ and is no longer a natural number; so the induction hypothesis cannot be applied. For example, the passage from $P(1)$ to $P(2)$ fails for $a=1$ and $b=2$.
++++ more_label
+Proof
++++ more
+Let $P(n)$ be the statement that if $\max(a,b)=n$ then $a=b$. Assuming that $P(n)$ is true, suppose that $\max(a,b)$ is equal to $n+1$. Then the maximum of $a-1$ and $b-1$ is $n$, and so by the induction hypothesis we have $a-1=b-1$. Hence $a=b$. It is also obvious that $P(1)$ holds.
+
+= c1-02-012
++++ text
+The examples that follow make these three uses of induction clear.
+
+= c1-02-013
++++ title
+The Tower of Hanoi
++++ body
+We have three pegs called $A$, $B$ and $C$, and $n$ rings of sizes $1$, $2$, $\ldots$, $n$, placed on peg $A$. The largest ring is at the bottom, and the rings get smaller in order up to the top ring, which has size $1$ (@fig-hanoi). To give you an idea of the positions of the pegs and the rings, we represent them as
+{{D1}}
+where, in this notation, a ring to the left lies above a ring to the right. At the beginning the pegs $B$ and $C$ are empty (we have denoted an empty peg by $()$). We want to play a game with these rings. The rule of the game is that one may always take the top ring of a peg and transfer it to another peg, provided that a larger ring is never placed on a smaller one. Give an algorithm by which the rings can be transferred from peg $A$ to peg $C$ in the same order.
++++ sol
+The cases $n=1$ and $n=2$ are very simple. Let us examine the case $n=3$. We can proceed in the following order:
+{{D1}}
+As you see, for $n=3$ rings the transfer from peg $A$ to peg $C$ can be done in $7$ steps.
+
+Now we want to find, by induction, an algorithm for transferring the rings in the general case. Suppose that we can do this for $n$ rings (we call this assumption $P(n)$; it is usually called the *induction hypothesis*, and mathematical induction allows us to accept such an assumption). Now we must prove that the job can be done for $n+1$ rings too (we denote this claim by $P(n+1)$, and it is usually called the *induction claim*. In fact we must deduce the truth of $P(n+1)$ from the truth of $P(n)$).
+
+For $n+1$ rings we can now proceed in the following order:
+{{D2}}
+The sign $\ldots$ between the first line and the second shows that several steps have to be carried out in between. It is not clear how many these steps are, nor is it clear how they are to be carried out, because by the induction hypothesis we have in fact *accepted* that this can be done in some number of steps. So, by some unknown operations (which are possible by the induction hypothesis), we transfer the $n$ rings $1$ to $n$ to peg $B$. After that we take the $(n+1)$th ring to peg $C$ (this is all that we ourselves have to do to bring about the passage from the $n$th stage to the $(n+1)$th). Then, by steps of which again it is not clear how they are done, we transfer the rings $1$ to $n$ from peg $B$ to peg $C$.
+
+In this way we have proved that *if the transfer of $n$ rings is possible, then the transfer of $n+1$ rings is possible too*. So far nothing important has happened, because we know the solution of the next problem only on the assumption that the previous one has been solved. But if now we know the solution of the first problem (and trivially we do), then we find the solution of the second problem too, because by our method, once the operations of the previous stage are known, we can find the operations needed for the next one. In this way the problem can be solved for any number of rings.
++++ voice
+The Tower of Hanoi: an algorithm that calls itself
+
+= c1-02-014
++++ caption
+The Tower of Hanoi with four rings, in its starting position.
++++ alt
+Three pegs, with four rings on peg A
+
+= c1-02-015
++++ name
+Édouard Lucas
++++ bio
+A French mathematician known for his work on sequences (the Lucas numbers) and on testing Mersenne numbers for primality. He published the puzzle of the Tower of Hanoi in 1883 under the pseudonym "Professor N. Claus of Siam". There is a legend about it which says that in a temple in India there is a room in which $64$ golden rings have been placed, and that a Brahmin priest has the duty of transferring the rings according to the rule of the game. According to this legend, when the rings have been transferred, the world will come to an end.
+
+= c1-02-016
++++ text
+As we see, proofs by induction consist of two parts: first, proving that $P(n+1)$ is true on the assumption that $P(n)$ is true, and second, proving $P(1)$. In mathematical language one may say that
+{{D1}}
+implies the truth of $P(n)$ for every $n$.
+
+= c1-02-017
++++ text
+In the above expression we call the assumption $P(n)$ the *induction hypothesis*, the implication $\Longrightarrow$ the *induction step*, the statement $P(n+1)$ the *induction claim*, and $P(1)$ the *base case*. Clearly the hard part of an inductive proof is the induction step. The more examples you see, the more skilful you will become in this part. Of course you must not expect to learn all the tricks of proof by induction so soon.
+
+= c1-02-018
++++ name
+Augustus De Morgan
++++ bio
+An English mathematician and logician, and the first professor of mathematics at University College London. The term *mathematical induction* was introduced and defined by De Morgan in 1838, without its firm foundations being made clear. De Morgan's laws in logic and set theory are named after him.
+
+= c1-02-019
++++ text
+A question that arises about the example of the **Tower of Hanoi** is whether the algorithm we found uses the least number of steps. And if it does, what is this number?
+
+= c1-02-020
++++ body
+The least number of steps needed to transfer $n$ rings in the Tower of Hanoi is $2^n-1$, and this can be achieved by the algorithm given above.
+
+= c1-02-021
++++ body
+We call the statement of the theorem $P(n)$ and assume that $P(n)$ is true (induction hypothesis). Now suppose that $n+1$ rings have been placed on peg $A$. We can play with the ring $n+1$ only when there is no ring above it, and we can transfer this ring to another peg only if we have an empty peg, since the ring $n+1$ cannot be placed on any other ring. But by the induction hypothesis, to transfer the rings $1$ to $n$ to another peg so that one peg is left empty, at least $2^n-1$ moves are needed. So, by the induction hypothesis, we transfer the rings $1$ to $n$ to peg $B$ with $2^n-1$ moves. With one more move we transfer the ring $n+1$ to peg $C$. Now the rings $1$ to $n$ must be transferred to peg $C$, and again this can be done with $2^n-1$ moves (and with no fewer, for this time too all the $n$ rings have to go from one peg to another).
+
+So the number of moves needed to transfer $n+1$ rings is {{D1}} and this last number is equal to $2^{n+1}-1$. Thus $n+1$ rings can be transferred with $2^{n+1}-1$ moves and no fewer (induction claim). This completes the induction step. It now remains to prove the claim for $n=1$ (base case). But when we have $1$ ring, it is obvious that we can do the job with $1=2^1-1$ move.
+
+= c1-02-022
++++ body
+There are other methods of solving the puzzle of the Tower of Hanoi which do not look inductive. For example, one can follow these two instructions alternately:<br>
+
+1. Take the smallest ring to the peg on which it was not the last time.<br>
+2. Do what the rule of the game allows (in this situation nothing else is possible).<br>
+
+The lab below carries out both methods.
+
+= c1-02-023
++++ text
+The above theorem in fact shows all three different ways in which induction appears, and is therefore of special importance. The proof given for it is an *inductive proof*, the method introduced for transferring the rings is an *inductive algorithm*, and the number of steps needed is an example of an *inductive definition*. If we denote the number of steps needed to transfer $n$ rings by $a_n$, then, by what has been proved, $a_{n+1}=2a_n+1$.
+
+= c1-02-024
++++ text
+The inductive algorithm can be translated almost word for word into a computer program. To move $n$ rings, the function `hanoi` in the program below calls *itself* for $n-1$ rings; this is precisely the induction hypothesis. The program prints the moves for $n=3$ and then shows that the number of moves for $n=1,2,\ldots,10$ is indeed $2^n-1$. To make sure that fewer moves are not possible, the program also searches all the positions of the game by breadth-first search (BFS).
+
+= c1-02-025
++++ code
+%% «# انتقال حلقه‌ها با کمک میلهٔ میانی» => # transfer the rings with the help of the middle peg
+%% «# فرض استقرا» => # induction hypothesis
+%% «# جابه‌جایی بزرگ‌ترین حلقه» => # move the largest ring
+%% «# دوباره فرض استقرا» => # induction hypothesis again
+%% «# کمترین تعداد حرکت با جست‌وجوی همهٔ وضعیت‌ها» => # fewest moves, by searching all the positions
+%% «# میلهٔ هر حلقه» => # the peg of each ring
+
+= c1-02-026
++++ title
+The Tower of Hanoi
++++ body
+Choose the number of rings and watch the moves step by step or automatically. You can switch between the inductive algorithm and the "smallest ring" rule (in the margin) and see that both make exactly the same $2^n-1$ moves.
+
+= c1-02-027
++++ text
+Another interpretation of inductive reasoning is the following.
+
+= c1-02-028
++++ text
+Suppose that we have set up $N$ *dominoes* one behind another in such a way that each domino can knock the one after it (induction step). (Dominoes are pieces in the shape of a $1\times2$ rectangle, made up of two $1\times1$ squares, with which various games can be played.) Then, if we knock the first domino, the knock is passed on to the dominoes after it, and they all fall down (@fig-dominoes). If we think of each domino as one of the $P(n)$, then by setting them up one behind another we are in fact taking the induction steps, and by knocking the first domino (base case) all the dominoes fall, that is, all our problems $P(n)$ are solved. The important point is that we must set up these pieces one after another so artfully that we arrive beautifully at what we want. Don't worry. You will soon acquire this skill. Be sure of it!
+
+= c1-02-029
++++ caption
+Dominoes: each piece knocks over the next one (induction step), and it is enough to knock over the first (base case).
++++ alt
+A row of dominoes falling one after another
+
+= c1-02-030
++++ body
+If each of the moves in the Tower of Hanoi took just one second, how many seconds would be needed to transfer the $64$ golden rings of the Brahmin legend? In other words, how many years are left until the end of the world? 😱
+
+= c1-02-031
++++ title
+The doorkeeper of the room
++++ body
+$n$ people are standing outside a room. At first the room is empty. A doorkeeper stands at the door, and each time he opens it, either one person may enter the room or one person (if there is any) may leave it (but he cannot let one person in and another out at the same time). Prove that the doorkeeper can act in such a way that every possible state of the presence of the people in the room occurs exactly once.
++++ sol
+Let us first examine the problem for $n=3$. We denote the three people standing outside the room by $1$, $2$ and $3$. At first the room is empty, which we denote by the sign $\varnothing$. We have
+{{D1}}
+Now we can think about the case $n=4$ in two ways. The first way is to solve the problem for $4$ people from the very beginning, taking no notice of the result we obtained for $3$. Although this would solve the problem, it cannot help us to create an induction step. The second way is to use the problem already solved for $n=3$ in order to examine the problem for $n=4$. We choose the second way, so that our dominoes may line up one behind another.
+
+If $4$ people are standing outside the room, we can first consider $3$ of them and leave person number $4$ alone. Then we decide about the fourth person. In this way the following answer can be found.
+{{D2}}
+This answer suggests a way of proving the induction step. If we have written down the list of all the possible states at the $n$th stage, and the $(n+1)$th person joins the company, we can write the same list backwards and add the $(n+1)$th person to the room. Note that the states written in the second line of the above expression are the same as those of the first line, written in the opposite direction, with the number $4$ added to them.
+
+So we can give an inductive proof as follows. Suppose that the list of stages for $n$ people is
+{{D3}}
+(induction hypothesis). We claim that then the list of stages for $n+1$ people is
+{{D4}}
+(induction claim). To prove this claim we call on the induction hypothesis. By the induction hypothesis the doorkeeper has done his duty in the first line, and since the second line is the same as the first (in the opposite direction, with an extra $n+1$), the doorkeeper has done his duty in the second line too. We also note that from the last stage of the first line (that is, $S_{2^n-1}$) to the first stage of the second line (that is, $S_{2^n-1},n+1$) the doorkeeper's rule has been properly observed. Another point to be noted is that in the two lines above *all* the possible states have occurred exactly once, because by the induction hypothesis every state for $n$ people has occurred exactly once in the first line, and since the states of the presence of people in the room are of two kinds (without $n+1$ and with $n+1$), all the states with $n+1$ occur exactly once in the second line.
+
+Now that the induction step has been taken, it is enough to deal with the base case. Clearly, for $n=1$ we have the answer $\varnothing\to1$.
+
+And one more thing has been proved along the way! Namely, that the number of all states for $n$ people is $2^n$. This is just the number of subsets of the set of people, that is, of $\{1,2,\ldots,n\}$, and so our method is in fact a proof that the number of subsets of a set with $n$ elements is $2^n$. This too has an inductive proof: for $n=1$ the number of states is $2=2^1$, and in our method the number of stages doubles each time.
+
+= c1-02-032
++++ body
+In inductive proofs the important point is always to look for the pattern among the first few steps. If you can see this pattern, you have found everything you need for taking the induction step.
+
+= c1-02-033
++++ body
+Suppose that the number of subsets of every set with $n$ elements is $2^n$, and that an $(n+1)$-element set $X$ is given. We fix an element $a$ of $X$. The subsets of $X$ are of two kinds: either they contain $a$ or they do not. By the induction hypothesis there are $2^n$ of each kind, and so the number of all subsets is $2^{n+1}$. Moreover, it is obvious that every set with one element has two subsets.
+
+= c1-02-034
++++ name
+L. E. J. Brouwer
++++ bio
+A Dutch mathematician, the founder of intuitionism in the philosophy of mathematics, and the author of the Brouwer fixed-point theorem in topology.
++++ quote
+Beyond the natural numbers, addition, multiplication, and mathematical induction are intuitively clear.
+
+= c1-02-035
++++ text
+The above example is again a sample of an *inductive proof*, an *inductive algorithm* and an *inductive definition*. The following interesting result is a consequence of this example.
+
+= c1-02-036
++++ body
+Let $V$ be the set of all $n$-digit codes with the digits $0$ and $1$. The elements of $V$ can always be arranged in a list in such a way that any two consecutive codes in the list differ in exactly one place.
+
+= c1-02-037
++++ body
+Let $a_1a_2\ldots a_n$ be an arbitrary code. We consider the places $i$ at which the value of $a_i$ is $1$. Let these places be $i_1$, $i_2$, $\ldots$, $i_k$. Then we let the code $a_1a_2\ldots a_n$ correspond to the state in which the people $i_1$, $i_2$, $\ldots$, $i_k$ are present in the room. (For example, if $n=7$ and our code is $0010111$, then the places $3$, $5$, $6$ and $7$ are $1$. So we let the code $0010111$ correspond to the state in which the people $3$, $5$, $6$ and $7$ are present in the room.) Thus, if we write down the list of the stages of the presence of people in the room by the method of the above example, and list the corresponding codes, then any two consecutive codes differ in exactly one place, because either one person leaves the room (a place that is $1$ turns into $0$) or one person enters (a place that is $0$ turns into $1$).
+
+= c1-02-038
++++ text
+For example, if we take the list for three people,
+{{D1}}
+and write down the corresponding codes, we have
+{{D2}}
+Note that in our method the last state of the room is always the one in which only person $n$ is present. So the first code is $00\cdots 00$ and the last code is $00\cdots 01$. Hence the last code can be joined to the first one, and we can in fact write the elements of $V$ round a circle and put a sign $\to$ between any two consecutive elements.
+
+= c1-02-039
++++ body
+Those who are familiar with graph theory know that the set $V$ is in fact the set of vertices of the [hypercube]{.gls key=hypercube} graph $Q_n$, and what we have seen here proves that it is [Hamiltonian]{.gls key=hamiltonian} (@fig-cube).
+
+= c1-02-040
++++ caption
+The cube $Q_3$: eight three-digit codes, and the cycle that the doorkeeper's list (the thick arrows) makes on it.
++++ alt
+A cube with vertices 000 to 111 and a Hamiltonian cycle
+
+= c1-02-041
++++ text
+The list that we built in this theorem is known today as a [Gray code]{.gls key=gray-code}, after Frank Gray, an engineer at Bell Laboratories, who used it in 1947 to reduce errors in the conversion of analogue signals to digital ones. Today the Gray code is used in rotary encoders, in error correction, and in algorithms that run through all the subsets of a set with the least change.
+
+= c1-02-042
++++ code
+%% «# فهرست وضعیت‌های اتاق، دقیقاً مانند گام استقرا» => # the list of states of the room, exactly as in the induction step
+%% «# بررسی: هر حالت یک بار و هر بار فقط یک تغییر» => # check: every state once, and only one change each time
+
+= c1-02-043
++++ title
+The Doorkeeper of the Room
++++ body
+Choose the number of people. The lab builds the doorkeeper's list and lets the people in or out one by one; the code of zeros and ones for each state is written beside it.
+
+= c1-02-044
++++ text
+It still does no harm to try out some more examples.
+
+= c1-02-045
++++ body
+*Every odd number greater than $1$ is prime!* 😜 For $3$ is prime, $5$ is prime, $7$ is prime, $\ldots$
++++ why_label
+Where is the mistake?
++++ why
+This is not induction; only the first few cases have been checked, and there is no induction step. The first "domino" that does not fall is $9=3\times3$.
+
+= c1-02-046
++++ body
+We have an $n\times n$ square made up of $n^2$ squares of size $1\times1$. How many squares made up of $1\times1$ squares can be found in this square?
++++ sol
+Let us first see what happens for $n=3$. In a $3\times3$ square the number of $1\times1$ squares is $9$, the number of $2\times2$ squares is $4$, and the number of $3\times3$ squares is $1$. So the total number of squares is $14$.
+
+Now if we take a $4\times4$ square, how many *new* squares are added? The number of new $1\times1$ squares is $7$. In fact we have one extra column and one extra row, each of which has $4$ new squares, and since one square is common to this row and this column, we have $7$ new squares.
+
+But how can we count the total number of new squares? If for each new small square we count the squares in which it has been used, and add these up (taking care, of course, that no square is counted twice), then we can find the total number of new squares. Let us do this in the general case.
+
+So suppose that we know the number of squares in an $n\times n$ square, and that we want to find the total number of squares in an $(n+1)\times(n+1)$ square. We denote the number of squares at the $n$th stage by $a_n$ and at the $(n+1)$th stage by $a_{n+1}$.
+
+When we turn an $n\times n$ square into an $(n+1)\times(n+1)$ square, one column is added on the right and one row at the bottom. We denote the small squares of the right-hand column, from top to bottom, by $1$, $2$, $\ldots$, $n+1$, and the small squares of the bottom row, from left to right, by $1'$, $2'$, $\ldots$, $(n+1)'$ (@fig-squares). We note that the square $n+1$ is the same as the square $(n+1)'$.
+
+To count the new squares, we observe in how many new squares each of the numbered small squares appears. But to be sure that we do not count any new square twice, for each small square $i$ or $i'$ that we consider, we count only those squares in which it appears in the bottom right-hand corner.
+
+So the square $1$ produces only $1$ new square, the square $2$ gives rise to $2$ new squares, and in the same way the square $n+1$ produces $n+1$ new squares. Likewise, the square $1'$ produces only $1$ new square, the square $2'$ gives rise to $2$ new squares, and the square $n'$ yields $n$ new squares. We note that $(n+1)'$ is the same as $n+1$, whose new squares have already been counted.
+
+Therefore the total number of new squares is
+{{D1}}
+But by @exm-sum1 this is equal to
+{{D2}}
+Hence $a_{n+1}=a_n+(n+1)^2$. This relation defines the value of $a_n$ inductively, and since we know that $a_1=1$, we can find the later values of $a_n$. In fact we have
+{{D3}}
+This can be proved by induction. If the above expression for $a_n$ is right, then
+{{D4}}
+and since the base case is true, the claim holds.
+
+= c1-02-047
++++ caption
+Adding a column and a row to a $3\times3$ square. There are three new squares whose bottom right-hand corner is the cell $3$ (one of them has been coloured).
++++ alt
+A four-by-four grid with the new column and row numbered
+
+= c1-02-048
++++ body
+Can you count the rectangles in an $n\times m$ rectangle? Do not forget that our motto in this book is: *Count the countables!*
+
+= c1-02-049
++++ code
+%% «# اندازهٔ صفحه را عوض کنید» => # change the size of the board
+
+= c1-02-050
++++ text
+The program above counts the squares of an $8\times8$ chessboard one by one and arrives at $204$, which is precisely $1^2+2^2+\cdots+8^2$. It also counts the rectangles; can you predict the number it prints, without a computer?
+
+= c1-02-051
++++ body
+The method people use to find $\sum_{i=1}^ni^3$, for example, is to write $\sum_{i=1}^{n+1}i^4$ as $\sum_{i=0}^n(i+1)^4$. This trick can be useful for computing $\sum_{i=1}^ni^k$ inductively.
+
+= c1-02-052
++++ text
+The value of $a_n$ found in the example above can be given *explicitly*. See the next example.
+
+= c1-02-053
++++ body
+Prove that for every natural number $n$ we have
+{{D1}}
++++ sol
+We call the above statement $P(n)$ and assume that $P(n)$ holds (induction hypothesis). Then we have
+{{D1}}
+and this is precisely $P(n+1)$. So the induction step has been taken. Now it is obvious that $P(1)$ is true too (base case), and so the claim holds.
+
+= c1-02-054
++++ text
+The trouble with the above method is that we can prove a statement by induction only if we know what the statement is. For example, if the next question is what the value of
+{{D1}}
+is, we cannot answer it by the above method. But if the claim is stated as follows, it can be proved by induction.
+
+= c1-02-055
++++ body
+Prove that for every natural number $n$ we have
+{{D1}}
++++ sol
+It would be no bad thing for you to do this one yourself, as an exercise. By now you should find that you are able to do it.
+
+= c1-02-056
++++ text
+A computer cannot prove a statement for *all* $n$ in our place, but it can help us to find the statement. The following program computes the sums $1^k+2^k+\cdots+n^k$ for several values of $n$ and, with the SymPy library, finds the polynomial that passes through these points. This polynomial is only a *conjecture*; proving it is the job of induction.
+
+= c1-02-057
++++ code
+%% «# توان را عوض کنید» => # change the power
+
+= c1-02-058
++++ text
+There are so many interesting examples of induction that it would be a pity to leave them untold.
+
+= c1-02-059
++++ body
+Be careful! There is no need to carry out this problem in practice. It is quite enough to think about it in theory! 😬
+
+= c1-02-060
++++ title
+The Josephus problem
++++ body
+$n$ people are sitting round a circular table. They belong to a secret society, and they have found out that there is a traitor among them who has betrayed the society. So they all come to the conclusion that they must kill themselves! But since it is not clear who the traitor is, they agree that the ceremony of suicide should follow a definite rule. They number the people round the table in order, clockwise, from $1$ to $n$. It is agreed to begin with person number $2$. This person commits suicide, and the next one remains. Then the fourth person commits suicide, and the fifth remains. They go on in this way, each time doing away with every other person among those who remain. The question is how the number of the person who remains at the end is related to $n$.
++++ sol
+To make the problem clear, let us examine the case $n=13$ together (@fig-josephus).
+
+In the first round the people $2$, $4$, $6$, $8$, $10$ and $12$ are eliminated. Now the next person to be eliminated is number $1$. But the next person still alive is number $3$, and after him number $5$; and since it was agreed that every other person *among those who remain* should be eliminated, after $1$ it is the turn of $5$. In this way, after $5$ it is the turn of $9$, and after that the turn of $13$.
+
+Now the people $3$, $7$ and $11$ remain. So after $13$ it is the turn of $7$, and after that the turn of $3$. Hence the person who remains at the end is number $11$.
+
+If we denote the number of the person who remains at the end by $J_n$, then by a simple calculation we can find the first few values of $J_n$. For example, the first $15$ values of $J_n$ are
+
+{{T1}}
+
+What first strikes the eye is that $J_{2^m}=1$. We prove this conjecture by induction.
+
+Suppose that $J_{2^m}=1$ (induction hypothesis). Now if $2^{m+1}$ people are sitting round the table, then in the first round the even numbers are eliminated, and so half of the people, those with odd numbers, remain. So after the first round we have $2^m$ people at the table, and we are back at the place where we started. But by the induction hypothesis, if there are $2^m$ people at the table, the first person at the table remains. So if we continue, the first person must remain. Thus the induction step has been taken. Moreover, it is obvious that if we have $1$ person, then the first person remains (base case). So we have proved by induction that $J_{2^m}=1$.
+
+Now we solve the problem in the general case. Suppose that $n$ people are sitting round the table. We can write $n=2^m+k$ where $0\leqslant k<2^m$, that is, $m$ has the largest possible value (for example, for $n=13$ we can write $13=2^3+5$, that is, $m=3$ and $k=5$). Now we eliminate $k$ people. In this way the numbers $2$, $4$, $\ldots$, $2k$ are crossed out, and we have not yet reached the next round of the table, since $2k<n$. So the number of people remaining at the table is $n-k=2^m$, and we are at a place where, from our point of view, the first person is number $2k+1$. But by what we proved above, whenever there are $2^m$ people at the table, the first person (who from our point of view is number $2k+1$) will remain at the end. So we can say that $J_{2^m+k}=2k+1$.
++++ voice
+Guessing, before proving
+
+= c1-02-061
++++ caption
+The Josephus problem for $n=13$. The small number beside each person is the turn at which he is eliminated; person $11$ remains.
++++ alt
+Thirteen people round a table with the order of elimination
+
+= c1-02-062
++++ body
+Do you know a method by which you can guess the inductive statement you are after? Perhaps it is not a bad idea to take the first few steps of the problem in order to find an inductive statement. The computer is a good assistant in this: the following program computes the first hundred values of $J_n$ in a few milliseconds.
+
+= c1-02-063
++++ body
+This problem is named after Flavius Josephus, a Jewish historian of the first century AD. In his book *The Jewish War* he relates that in the siege of the town of Jotapata he was hiding in a cave with forty comrades, and they drew lots to be killed one by one; Josephus and one other man were the last survivors, and they surrendered to the Romans. The mathematical form of the problem took shape much later.
+
+= c1-02-064
++++ body
+Let $c_mc_{m-1}\ldots c_0$ be the representation of $n$ in base $2$, and let $J_n$ be the number of the person who remains at the end in the Josephus problem. Then the representation of $J_n$ in base $2$ is $c_{m-1}\ldots c_0c_m$.
+
+(For example, since $1101$ is the representation of $13$ in base $2$, by the theorem, to compute $J_{13}$ we must take the digit $1$ from the left of this number and carry it to the right. So $1011$ is the representation of $J_{13}$ in base $2$, that is, $J_{13}=11$.)
+
+= c1-02-065
++++ body
+If you know nothing about bases, pass over this theorem with an easy mind. You are not supposed to learn everything on your first journey through the book. But do not forget that some day you will have to come back to this theorem. So why should that day not be today?
+
+= c1-02-066
++++ body
+Since $c_mc_{m-1}\ldots c_0$ is the representation of $n$ in base $2$, $c_m$ is certainly $1$, and in fact $n=2^m+k$ where the representation of $k$ in base $2$ is $c_{m-1}\ldots c_0$. Now, by what was said in the example above, we have $J_n=2k+1$. But if $c_{m-1}\ldots c_0$ is the representation of $k$ in base $2$, then the representation of $2k$ is $c_{m-1}\ldots c_00$, and so the representation of $2k+1$ is $c_{m-1}\ldots c_01$. But, as we explained, $c_m=1$, and so $c_{m-1}\ldots c_01=c_{m-1}\ldots c_0c_m$.
+
+= c1-02-067
++++ code
+%% «# شبیه‌سازی حذف‌ها» => # simulate the eliminations
+%% «# تعداد افراد را عوض کنید» => # change the number of people
+%% «# رقم اول دودویی را به آخر ببر» => # carry the first binary digit to the end
+
+= c1-02-068
++++ title
+The Josephus Problem
++++ body
+Choose the number of people $n$ and the elimination step $q$ (in the text $q=2$). The people are eliminated one by one, and at the end the survivor and the binary representations of $n$ and $J_n$ are shown.
+
+= c1-02-069
++++ text
+The Josephus problem has interesting generalisations. For example, instead of eliminating every other person (that is, the second, the fourth, the sixth, $\ldots$), we can cross out every $q$th person (that is, the $q$th, the $2q$th, the $3q$th, $\ldots$). Also, instead of determining only the last person, we can determine the last but one, or the $\ell$th from the end. The solution of these problems again rests on mathematical induction; for the sake of brevity we leave them out. As a good exercise, you may think about questions of this kind.
+
+= c1-02-070
++++ name
+Eugène Charles Catalan
++++ bio
+A French and Belgian mathematician who taught in Liège. The Catalan numbers are named after him. Catalan is famous not only for his beautiful problem but also for an important conjecture that he put forward in 1844. This conjecture says that the only consecutive natural numbers that are perfect powers of natural numbers are $8$ and $9$. In other words, the equation $x^n-y^m=1$, with $n$ and $m$ natural numbers greater than $1$, has only one solution in natural numbers: $3^2-2^3=1$. The conjecture was finally proved in 2002 by Preda Mihăilescu.
+
+= c1-02-071
++++ title
+Catalan's problem
++++ body
+We have $n$ variables $a_1$, $a_2$, $\ldots$, $a_n$. We want to multiply these variables together. To show the multiplications we must put in brackets, because in each multiplication only two numbers or two expressions can be multiplied together. In how many ways can the brackets be put in? (The order in which the variables are written matters.)
++++ sol
+To make the problem clear, we examine the case $n=3$. If we have three variables $a_1$, $a_2$ and $a_3$, we can write the following:
+{{D1}}
+Now if a new variable $a_4$ is added, how many new bracketings arise? In general, one may ask: if we have the list of all the possible bracketings for $n$ variables, how many new bracketings do we get by adding the variable $a_{n+1}$? This question can also be put as follows:
+
+*How many new expressions in the $(n+1)$th list can be made from each of the expressions appearing in the $n$th list?*
+
+We take one of the expressions appearing in the $n$th list and denote it by $R$. A simple thing we can do to add $a_{n+1}$ is to put $a_{n+1}$ at the beginning or at the end of $R$; that is, to write the two expressions $a_{n+1}\cdot(R)$ and $(R)\cdot a_{n+1}$. But other new expressions can be made from the same $R$, because we can *insert* $a_{n+1}$ among the multiplications that appear in $R$. For this purpose we take one of the multiplications appearing in $R$. Suppose, say, that this multiplication stands between the two expressions $S$ and $T$, with $S$ to the left of $T$. ($S$ and $T$ may be two variables, or expressions composed of variables. For example, if $R$ is $((a_1\cdot a_3)\cdot a_2)\cdot a_4$ and we look at the second multiplication, this multiplication is between the expression $S=a_1\cdot a_3$ and the variable $T=a_2$.) Now we can insert $a_{n+1}$ in the following four ways:
+{{D2}}
+So from each multiplication appearing in $R$ we can make $4$ new expressions. Since $n-1$ multiplications appear in $R$, we may say that altogether $2+4(n-1)$ new expressions are made from $R$. This is true for every $R$ in the $n$th list. (Why is no expression made twice? If we delete $a_{n+1}$ from an expression in the $(n+1)$th list, then both $R$ and the place of the insertion are uniquely determined.) So if we denote the number of expressions in the $n$th list by $O_n$, we have
+{{D3}}
+Thus the value of $O_n$ is determined inductively, and since $O_1$ is trivially $1$, the later values can be found.
+
+= c1-02-072
++++ text
+We can also give the value of $O_n$ *explicitly*. Before that, look at an inductive definition.
+
+= c1-02-073
++++ body
+Let $n$ be a natural number. The [factorial]{.gls key=factorial} of $n$, denoted by $n!$, is defined inductively by
+{{D1}}
+Moreover, we agree that $0!=1$.
+
+= c1-02-074
++++ body
+Let $O_n$ be the number of different bracketings for multiplying the $n$ variables $a_1$, $a_2$, $\ldots$, $a_n$. Then
+{{D1}}
+
+= c1-02-075
++++ body
+We proceed by induction. Suppose that the claim holds for $n$ (induction hypothesis). For $n+1$, by what was proved in the example above, we have
+{{D1}}
+So the claim holds for $n+1$ too, and thus we have taken the induction step. It is obvious that $O_1=1=\frac{(2-2)!}{(1-1)!}$ (base case). Hence the claim holds.
+
+= c1-02-076
++++ body
+Consider a train with carriages $1$, $2$, $\ldots$, $n$. To the left of the track there is a tunnel which is a dead end; the train can go into it head first and come out of it tail first, and so get back on the main line. We can decide how many carriages go into the tunnel. Which orders of the carriages can we have at the exit? This question is related to Catalan's problem.
+
+= c1-02-077
++++ text
+If we keep the order of the variables fixed, that is, if we count only the bracketings of $a_1\cdot a_2\cdots a_n$, we must divide $O_n$ by the number of orders of the $n$ variables, that is, by $n!$, and we arrive at
+{{D1}}
+These are the [Catalan numbers]{.gls key=catalan}, which we shall meet again and again in the later chapters. The following program really builds all the bracketings and counts them.
+
+= c1-02-078
++++ code
+%% «# همهٔ پرانتزگذاری‌ها با ترتیب ثابت» => # all the bracketings in a fixed order
+
+= c1-02-079
++++ body
+*All horses are the same colour!* 😜
++++ why_label
+Where is the mistake?
++++ why
+The two groups $\{H_1,\ldots,H_n\}$ and $\{H_2,\ldots,H_{n+1}\}$ have a horse in common only when $n\geqslant2$. In passing from $n=1$ to $n=2$, the groups are $\{H_1\}$ and $\{H_2\}$, and they have no horse in common. One domino fails to knock over the next, and the whole chain breaks down at this very point.
++++ more_label
+Proof
++++ more
+Let $P(n)$ be the statement that any $n$ horses are the same colour. If $P(n)$ holds and we take any $n+1$ horses, then by the induction hypothesis the horses $H_1$, $H_2$, $\ldots$, $H_n$ are the same colour, and so are the horses $H_2$, $H_3$, $\ldots$ and $H_{n+1}$. But these two groups of $n$ horses cannot be of two different colours. So all the $n+1$ horses considered are of one colour. For $n=1$ the claim is trivially true.
+
+= c1-02-080
++++ text
+We shall return to the problems we have examined in this section, but for the moment we bring the discussion to an end here. It is no bad thing to see some other manifestations of induction as well.

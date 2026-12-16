@@ -57,10 +57,14 @@ export async function renderBookToHtml(bookId: string): Promise<PublishResult> {
     if (base) assetByBaseName.set(base, a.id);
   }
   // Imported books refer to images by file name; an image added in the
-  // studio is stored by its asset id instead, so accept either.
+  // studio is stored by its asset id instead, so accept either. The name may
+  // be written with its extension («local:polya.jpg»).
   const resolveAsset: AssetResolver = (ref) => {
     const key = ref.replace(/^local:/, '').toLowerCase();
-    const id = assetByBaseName.get(key) ?? (assetIds.has(key) ? key : undefined);
+    const id =
+      assetByBaseName.get(key) ??
+      (assetIds.has(key) ? key : undefined) ??
+      assetByBaseName.get(key.replace(/\.(jpe?g|png|svg|webp|gif)$/, ''));
     return id ? { url: `/_blob/${id}` } : null;
   };
 
@@ -153,6 +157,7 @@ export async function renderBookToHtml(bookId: string): Promise<PublishResult> {
       authors: settings.authors ?? [],
       affiliation: settings.affiliation,
       blockCrawlers: settings.crawlers === 'block',
+      otherEdition: settings.otherEdition,
       // an English novel is stored as textbook-en with settings.fiction
       fiction: book.type === 'fiction-fa' || settings.fiction === true,
       coverUrl: settings.coverInPage && settings.cover ? (resolveAsset(`local:${settings.cover}`)?.url ?? (await resolveAssetById(settings.cover)) ?? undefined) : undefined,

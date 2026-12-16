@@ -1,0 +1,1199 @@
+{
+ "slug": "shomordaniha",
+ "replace": [
+  {
+   "id": "c1-06-060",
+   "field": "prompt",
+   "old": "$7\times9$",
+   "new": "$7\\times9$",
+   "times": 1
+  },
+  {
+   "id": "c1-06-026",
+   "field": "hints",
+   "old": "$j+3(t)",
+   "new": "$j+3t",
+   "times": 1
+  },
+  {
+   "id": "c1-06-016",
+   "field": "hints",
+   "old": "پاسخ برای $n\\geqslant2$ برابر $2^{n+2}-5$ است (و برای $n=1$ برابر $3$).",
+   "new": "پاسخ برای هر $n$ برابر $2^{n+2}-5$ است.",
+   "times": 1
+  },
+  {
+   "id": "c1-03-012",
+   "field": "text",
+   "old": "پس دست‌کم برای این $n$ها از الگوریتم ما",
+   "new": "پس دست‌کم برای $n=4,5,6$ از الگوریتم ما",
+   "times": 1
+  },
+  {
+   "id": "c2-03-021",
+   "field": "body",
+   "old": "=\\sum_{i=0}^r\\binom r{k-i}",
+   "new": "=\\sum_{i=0}^k\\binom r{k-i}",
+   "times": 1
+  },
+  {
+   "id": "c2-03-068",
+   "field": "body",
+   "old": "=\\sum_{i=0}^r\\binom kiP(r,k-i)",
+   "new": "=\\sum_{i=0}^k\\binom kiP(r,k-i)",
+   "times": 1
+  },
+  {
+   "id": "c2-03-072",
+   "field": "text",
+   "old": "برنامهٔ زیر همهٔ اتحادهای این بخش را",
+   "new": "برنامهٔ زیر اتحادهای اصلی این بخش را",
+   "times": 1
+  },
+  {
+   "id": "c2-04-078",
+   "field": "sol",
+   "old": "با هر سه جواب $1+2+1+0$، $1+0+2+1$ و $0+1+2+1$",
+   "new": "با هر چهار جواب $1+2+1+0$، $1+2+0+1$، $1+0+2+1$ و $0+1+2+1$",
+   "times": 1
+  },
+  {
+   "id": "c2-05-009",
+   "field": "hints",
+   "old": "$i$، $j-i$، $k-j$ و $n-k$",
+   "new": "$i-1$، $j-i$، $k-j$ و $n-k$",
+   "times": 1
+  },
+  {
+   "id": "c2-05-014",
+   "field": "hints",
+   "old": "هر دسته یک ضریب دوجمله‌ای است.",
+   "new": "تعداد اعضای هر دسته با ضرایب دوجمله‌ای به دست می‌آید.",
+   "times": 1
+  },
+  {
+   "id": "c2-02-041",
+   "field": "qsource",
+   "old": "*اندیشه‌ها*",
+   "new": "اندیشه‌ها",
+   "times": 1
+  },
+  {
+   "id": "c3-03-018",
+   "field": "bio",
+   "old": "کمربندی را یک دور بپیچانید",
+   "new": "کمربندی را نیم دور بپیچانید",
+   "times": 1
+  },
+  {
+   "id": "c3-03-043",
+   "field": "body",
+   "old": "\\sum_{d':\\;d'|d|m}",
+   "new": "\\sum_{d:\\;d'|d|m}",
+   "times": 1
+  },
+  {
+   "id": "c3-02-059",
+   "field": "text",
+   "old": "با سه روش حساب می‌کند",
+   "new": "با دو روش حساب می‌کند",
+   "times": 1
+  },
+  {
+   "id": "c3-02-029",
+   "field": "text",
+   "old": "همهٔ حکم‌های این بخش تا اینجا را",
+   "new": "حکم‌های اصلی این بخش تا اینجا را",
+   "times": 1
+  },
+  {
+   "id": "c3-03-000",
+   "field": "text",
+   "old": "هر تابع ضربی توسط مقادیرش",
+   "new": "هر تابع ضربی (به جز تابعی که همه جا صفر است) توسط مقادیرش",
+   "times": 1
+  },
+  {
+   "id": "c3-02-047",
+   "field": "body",
+   "old": "مجموع حاصلضرب‌های $k$تایی از عناصر متمایز مجموعهٔ $\\{b_1,b_2,\\ldots,b_n\\}$",
+   "new": "مجموع حاصلضرب‌های $k$تایی از اعضای خانوادهٔ $\\{b_1,b_2,\\ldots,b_n\\}$ با اندیس‌های متمایز",
+   "times": 1
+  },
+  {
+   "id": "c3-02-047",
+   "field": "body",
+   "old": "$C_k$ مجموع حاصلضرب‌های $k$تایی از $c_i$ها باشد",
+   "new": "$C_k$ به همین معنی مجموع حاصلضرب‌های $k$تایی از $c_i$ها باشد",
+   "times": 1
+  },
+  {
+   "id": "c3-02-043",
+   "field": "code",
+   "old": "# زن i بین مرد i و مرد i+1 می‌نشیند",
+   "new": "# women[i] بین men[i] و men[i+1] می‌نشیند",
+   "times": 1
+  },
+  {
+   "id": "c3-03-008",
+   "field": "body",
+   "old": "همان طور که در برهان قبل دیدیم",
+   "new": "همان طور که در برهان مربوط به تعداد مقسوم‌علیه‌ها دیدیم",
+   "times": 1
+  },
+  {
+   "id": "c1-02-022",
+   "field": "body",
+   "old": "نبوده ببرید.\\\n",
+   "new": "نبوده ببرید.<br>",
+   "times": 1
+  },
+  {
+   "id": "c1-00-003",
+   "field": "text",
+   "old": "در او حیرانیم\\\n",
+   "new": "در او حیرانیم<br>",
+   "times": 1
+  },
+  {
+   "id": "c1-00-003",
+   "field": "text",
+   "old": "مثالی دانیم\\\n",
+   "new": "مثالی دانیم<br>",
+   "times": 1
+  },
+  {
+   "id": "c1-00-003",
+   "field": "text",
+   "old": "عالم فانوس\\\n",
+   "new": "عالم فانوس<br>",
+   "times": 1
+  },
+  {
+   "id": "pref1386-008",
+   "field": "text",
+   "old": "مجید میرزاوزیری\\\n",
+   "new": "مجید میرزاوزیری<br>",
+   "times": 1
+  },
+  {
+   "id": "pref1386-008",
+   "field": "text",
+   "old": "دانشگاه فردوسی مشهد\\\n",
+   "new": "دانشگاه فردوسی مشهد<br>",
+   "times": 1
+  },
+  {
+   "id": "pref1393-004",
+   "field": "text",
+   "old": "مجید میرزاوزیری\\\n",
+   "new": "مجید میرزاوزیری<br>",
+   "times": 1
+  },
+  {
+   "id": "pref1393-004",
+   "field": "text",
+   "old": "دانشگاه فردوسی مشهد\\\n",
+   "new": "دانشگاه فردوسی مشهد<br>",
+   "times": 1
+  },
+  {
+   "id": "pref2026-015",
+   "field": "text",
+   "old": "مجید میرزاوزیری\\\n",
+   "new": "مجید میرزاوزیری<br>",
+   "times": 1
+  },
+  {
+   "id": "pref2026-015",
+   "field": "text",
+   "old": "دانشگاه فردوسی مشهد\\\n",
+   "new": "دانشگاه فردوسی مشهد<br>",
+   "times": 1
+  },
+  {
+   "id": "c3-05-050",
+   "field": "body",
+   "old": "آخرین تمرین این فصل همین است",
+   "new": "تمرین یکی مانده به آخر این فصل همین است",
+   "times": 1
+  },
+  {
+   "id": "c3-06-000",
+   "field": "text",
+   "old": "در شش دسته آمده‌اند",
+   "new": "در پنج دسته آمده‌اند",
+   "times": 1
+  },
+  {
+   "id": "c3-05-051",
+   "field": "text",
+   "old": "و دو قضیهٔ اخیر را با ضرب کردن واقعی چندجمله‌ای‌ها می‌آزماید",
+   "new": "و قضیهٔ مربوط به توان‌های فاکتوریلی افزایشی را با ضرب کردن واقعی چندجمله‌ای‌ها می‌آزماید",
+   "times": 1
+  },
+  {
+   "id": "c3-06-016",
+   "field": "hints",
+   "old": "از دو تمرین قبل و تمرین",
+   "new": "از تمرین قبل و تمرین",
+   "times": 1
+  },
+  {
+   "id": "c3-05-012",
+   "field": "body",
+   "old": "تمرین ۲.۵ را ببینید",
+   "new": "تمرین‌های بخش ۲.۵ را ببینید",
+   "times": 1
+  },
+  {
+   "id": "refs-008",
+   "field": "text",
+   "old": "https://mathshistory.st-andrews.ac.uk/Quotations/<نام>/",
+   "new": "https://mathshistory.st-andrews.ac.uk/Biographies/<نام>/quotations/",
+   "times": 1
+  },
+  {
+   "id": "refs-002",
+   "field": "text",
+   "old": "نسخهٔ الکترونیکی رایگان آن را",
+   "new": "نسخهٔ الکترونیکی رایگان ویرایش دوم آن را",
+   "times": 1
+  },
+  {
+   "id": "c3-04-006",
+   "field": "text",
+   "old": "جواب این چهار سؤال را",
+   "new": "جواب چهار سؤال اول را",
+   "times": 1
+  },
+  {
+   "id": "c3-05-013",
+   "field": "text",
+   "old": "سطرهای $r=1$ تا $6$ این دو مثلث چنین‌اند",
+   "new": "سطرهای $r=1$ تا $6$ دو مثلث اخیر چنین‌اند",
+   "times": 1
+  },
+  {
+   "id": "c3-05-045",
+   "field": "body",
+   "old": "توان‌های معمولی متغیر $x$ را بر حسب توان‌های فاکتوریلی کاهشی اول تا ششم آن بنویسید.",
+   "new": "توان‌های معمولی اول تا ششم متغیر $x$ را بر حسب توان‌های فاکتوریلی کاهشی آن بنویسید.",
+   "times": 1
+  },
+  {
+   "id": "c3-06-030",
+   "field": "prompt",
+   "old": "تعداد رشته‌های نامتناوب ۱۲ رقمی",
+   "new": "تعداد رشته‌های نامتناوب ۱۲ رقمی از ۰ و ۱",
+   "times": 1
+  },
+  {
+   "id": "c4-03-019",
+   "field": "sol",
+   "old": "برای $111000$، $110100$ و $101100$ این اتفاق در آخرین رقم می‌افتد، یعنی وقتی که تعداد $1$ها و $0$ها برابر $3$ است. برای $110010$ در چهارمین رقم (تعداد $2$) و برای $101010$ در دومین رقم (تعداد $1$) رخ می‌دهد.",
+   "new": "برای $111000$ و $110100$ این اتفاق در آخرین رقم می‌افتد، یعنی وقتی که تعداد $1$ها و $0$ها برابر $3$ است. برای $110010$ در چهارمین رقم (تعداد $2$) و برای $101100$ و $101010$ در دومین رقم (تعداد $1$) رخ می‌دهد.",
+   "times": 1
+  },
+  {
+   "id": "c4-01-009",
+   "field": "body",
+   "old": "(برنامهٔ پایین بخش، رابطه را برای همهٔ $r\\leqslant30$ با شمارش مستقیم تحقیق می‌کند.)",
+   "new": "(شمارش مستقیم، رابطه را برای همهٔ $r\\leqslant30$ تأیید می‌کند.)",
+   "times": 1
+  },
+  {
+   "id": "c4-02-000",
+   "field": "text",
+   "old": "(@thm-pascal-p، با جای $r$ و $n$ که عوض شده است)",
+   "new": "(@thm-pascal-p، با حروف $r$ و $n$ به جای حروف آنجا)",
+   "times": 1
+  },
+  {
+   "id": "c4-06-007",
+   "field": "hints",
+   "old": "$a_i$ را تعداد $1$هایی بگیرید که پیش از $0$ام $i$ام نوشته می‌شوند.",
+   "new": "$a_i$ را تعداد $1$هایی بگیرید که بلافاصله پیش از $i$امین $0$، یعنی پس از صفر قبلی، نوشته می‌شوند.",
+   "times": 1
+  },
+  {
+   "id": "c4-05-069",
+   "field": "more",
+   "old": "چون سه جملهٔ آخر روی هم از $\\frac12$ کمترند",
+   "new": "چون قدر مطلق مجموع سه جملهٔ آخر از $\\frac12$ کمتر است",
+   "times": 1
+  },
+  {
+   "id": "c4-05-018",
+   "field": "body",
+   "old": "$\\{2^nn!\\}$",
+   "new": "$\\{\\frac{2^n}{n!}\\}$",
+   "times": 1
+  },
+  {
+   "id": "refs-002",
+   "field": "text",
+   "old": "*Concrete Mathematics*, Addison-Wesley, 1992.",
+   "new": "*Concrete Mathematics*, 2nd ed., Addison-Wesley, 1994.",
+   "times": 1
+  },
+  {
+   "id": "c4-04-036",
+   "field": "more",
+   "old": "هستند.\n\nارتباط با مثال بالا",
+   "new": "هستند.<br>\n\nارتباط با مثال بالا",
+   "times": 1
+  },
+  {
+   "id": "c4-05-012",
+   "field": "more",
+   "old": "جواب‌های این معادله در نزدیکی صفر رفتاری مانند $e^{-1/x}$ دارند.",
+   "new": "تفاضل جواب‌های این معادله در نزدیکی صفر رفتاری مانند $e^{-1/x}$ دارد و هیچ سری توانی آن را نشان نمی‌دهد.",
+   "times": 1
+  },
+  {
+   "id": "c4-05-043",
+   "field": "body",
+   "old": "بنابراین با $a=m+n-r$، ضریب",
+   "new": "(اگر $m+n<r$، همهٔ جمله‌های مجموعِ قضیه صفرند و چیزی برای اثبات نمی‌ماند؛ پس فرض کنیم $m+n\\geqslant r$.) بنابراین با $a=m+n-r$، ضریب",
+   "times": 1
+  },
+  {
+   "id": "c4-04-035",
+   "field": "sol",
+   "old": "ریشه‌های این معادله $r-s$ و $s$ هستند. اکنون دو حالت به وجود می‌آید.",
+   "new": "ریشه‌های این معادله $r-s$ و $s$ هستند. (اگر $(r-s)s=0$، رابطه همان $a_n=ra_{n-1}$ است و لذا $a_n=r^n$، که با نتیجهٔ پایین سازگار است؛ پس فرض کنیم $(r-s)s\\neq0$.) اکنون دو حالت به وجود می‌آید.",
+   "times": 1
+  },
+  {
+   "id": "c4-04-038",
+   "field": "body",
+   "old": "و اگر $\\mu$ ریشهٔ معادلهٔ مشخصه باشد، $\\gamma n\\mu^n$",
+   "new": "و اگر $\\mu$ ریشهٔ سادهٔ معادلهٔ مشخصه باشد، $\\gamma n\\mu^n$",
+   "times": 1
+  },
+  {
+   "id": "c4-05-066",
+   "field": "more",
+   "old": "دقیقاً بر $2^{k-1}$ بخش‌پذیرند و نه بر $2^k$",
+   "new": "بر $2^{k-1}$ بخش‌پذیرند ولی بر $2^k$ بخش‌پذیر نیستند",
+   "times": 1
+  },
+  {
+   "id": "c4-02-012",
+   "field": "body",
+   "old": "{r\\atopwithdelims\\langle\\rangle n}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{n}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-013",
+   "field": "body",
+   "old": "{r\\atopwithdelims\\langle\\rangle n}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{n}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-013",
+   "field": "body",
+   "old": "{r-1\\atopwithdelims\\langle\\rangle n-1}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r-1}{n-1}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-013",
+   "field": "body",
+   "old": "{r-1\\atopwithdelims\\langle\\rangle n}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r-1}{n}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-013",
+   "field": "body",
+   "old": "{r-1\\atopwithdelims\\langle\\rangle -1}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r-1}{-1}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-013",
+   "field": "body",
+   "old": "{r-1\\atopwithdelims\\langle\\rangle r-1}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r-1}{r-1}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-014",
+   "field": "body",
+   "old": "{r-1\\atopwithdelims\\langle\\rangle n}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r-1}{n}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-014",
+   "field": "body",
+   "old": "{r-1\\atopwithdelims\\langle\\rangle n-1}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r-1}{n-1}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-016",
+   "field": "text",
+   "old": "{r\\atopwithdelims\\langle\\rangle n}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{n}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-017",
+   "field": "body",
+   "old": "{r\\atopwithdelims\\langle\\rangle n}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{n}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-017",
+   "field": "body",
+   "old": "{r\\atopwithdelims\\langle\\rangle r-1-n}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{r-1-n}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-021",
+   "field": "body",
+   "old": "{r\\atopwithdelims\\langle\\rangle n}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{n}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-023",
+   "field": "text",
+   "old": "{r\\atopwithdelims\\langle\\rangle 0}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{0}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-023",
+   "field": "text",
+   "old": "{r\\atopwithdelims\\langle\\rangle r-1}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{r-1}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-025",
+   "field": "body",
+   "old": "{m\\atopwithdelims\\langle\\rangle n}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{m}{n}",
+   "times": 1
+  },
+  {
+   "id": "c4-06-028",
+   "field": "body",
+   "old": "{n\\atopwithdelims\\langle\\rangle m}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{n}{m}",
+   "times": 1
+  },
+  {
+   "id": "c4-06-028",
+   "field": "hints",
+   "old": "{m\\atopwithdelims\\langle\\rangle n}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{m}{n}",
+   "times": 1
+  },
+  {
+   "id": "c4-06-028",
+   "field": "hints",
+   "old": "{0\\atopwithdelims\\langle\\rangle 0}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{0}{0}",
+   "times": 1
+  },
+  {
+   "id": "c4-06-029",
+   "field": "more",
+   "old": "{n\\atopwithdelims\\langle\\rangle m}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{n}{m}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-060",
+   "field": "body",
+   "old": "{r\\atopwithdelims\\langle\\rangle n}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{n}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-063",
+   "field": "body",
+   "old": "{r\\atopwithdelims\\langle\\rangle n}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{n}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-063",
+   "field": "body",
+   "old": "{r-1\\atopwithdelims\\langle\\rangle n-1}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r-1}{n-1}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-063",
+   "field": "body",
+   "old": "{r-1\\atopwithdelims\\langle\\rangle n}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r-1}{n}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-065",
+   "field": "text",
+   "old": "{r\\atopwithdelims\\langle\\rangle r}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{r}",
+   "times": 1
+  },
+  {
+   "id": "c4-02-066",
+   "field": "body",
+   "old": "{r\\atopwithdelims\\langle\\rangle n}",
+   "new": "\\genfrac\\langle\\rangle{0pt}{}{r}{n}",
+   "times": 1
+  }
+ ],
+ "set": [
+  {
+   "id": "c3-01-000",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Alex Handy (۲۰۱۱)، CC BY-SA 2.0"
+  },
+  {
+   "id": "c3-04-000",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Michael Reeve (تندیس، موزه‌ی تاریخ طبیعی دانشگاه آکسفورد، ۲۰۰۴)، CC BY-SA 3.0"
+  },
+  {
+   "id": "c4-00-000",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Zsolt Halmágyi (نقش برجسته‌ی کاخ فرهنگ، Târgu Mureș، ۲۰۰۶)، CC BY-SA 4.0"
+  },
+  {
+   "id": "c4-01-000",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Konrad Jacobs, Oberwolfach Photo Collection، CC BY-SA 2.0 de"
+  },
+  {
+   "id": "c2-02-000",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Manuel (Paris)، مالکیت عمومی"
+  },
+  {
+   "id": "c2-00-000",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، George Bergman (۱۹۸۶)، CC BY-SA 4.0"
+  },
+  {
+   "id": "c4-04-000",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۸۶۰)، مالکیت عمومی"
+  },
+  {
+   "id": "c4-05-000",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Moritz Nähr (۱۹۳۰)، مالکیت عمومی"
+  },
+  {
+   "id": "pref1386-000",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، ETH-Bibliothek Zürich, Portr_13887-19-AL، مالکیت عمومی"
+  },
+  {
+   "id": "pref1386-003",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Kmhkmh (۱۹۹۲)، CC BY 3.0"
+  },
+  {
+   "id": "c3-00-004",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Stearn, The Illustrated London News (۱۹۰۵)، مالکیت عمومی"
+  },
+  {
+   "id": "c1-00-007",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۲۶)، مالکیت عمومی"
+  },
+  {
+   "id": "c1-02-015",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (قرن نوزدهم)، مالکیت عمومی"
+  },
+  {
+   "id": "c2-03-015",
+   "field": "html",
+   "value": "<div class=\"lab\" id=\"lab-c2-03-015\">\n<div class=\"lab-head\"><span class=\"lab-kicker\">آزمایشگاه تعاملی</span><h3>مثلث خیام</h3></div>\n<style>\n#lab-c2-03-015 [hidden]{display:none!important}\n#lab-c2-03-015 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}\n#lab-c2-03-015 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}\n#lab-c2-03-015 button:disabled{opacity:.45;cursor:default}\n#lab-c2-03-015 input,#lab-c2-03-015 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}\n#lab-c2-03-015 input.num{width:4.5em;direction:ltr}\n#lab-c2-03-015 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}\n#lab-c2-03-015 svg[data-k] text{font-family:inherit;fill:var(--ink)}\n#lab-c2-03-015 .out{margin:.4rem 0}\n#lab-c2-03-015 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}\n</style>\n<p>تعداد سطرها را انتخاب کنید و روی هر خانه بزنید تا دو عددی که آن را می‌سازند برجسته شوند. با انتخاب «رنگ بر حسب باقیماندهٔ تقسیم بر \\(m\\)» الگوهای شگفت‌انگیزی ظاهر می‌شوند؛ برای \\(m=2\\) مثلث سرپینسکی را خواهید دید.</p>\n<div data-lab-body>\n<div class=\"row\"><label>تعداد سطرها: <input type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" class=\"num\" value=\"۸\" data-k=\"n\"></label>\n<label><select data-k=\"how\" style=\"max-width:100%\"><option value=\"no\">بدون رنگ</option><option value=\"mod\">رنگ بر حسب باقیماندهٔ تقسیم بر m</option></select></label>\n<label><i>m</i>: <input type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" class=\"num\" value=\"۲\" data-k=\"m\"></label></div>\n<div class=\"out\" data-k=\"msg\" aria-live=\"polite\"></div>\n<svg data-k=\"pic\" role=\"img\" aria-label=\"مثلث خیام\"></svg>\n<div class=\"out\" data-k=\"key\"></div>\n<script>\n(function(){\nvar root=document.getElementById(\"lab-c2-03-015\"); if(!root) return;\nvar $=function(k){return root.querySelector(\"[data-k=\\\"\"+k+\"\\\"]\");};\nvar FAD=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}\nfunction lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,\"-\");}\nfunction ltr(s){return \"\\u2066\"+s+\"\\u2069\";}\nfunction dec(x){return x.toFixed(4).replace(\".\",\"٫\");}\nvar num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt(lat($(k).value),10)||a)); $(k).value=fa(v); return v;};\n/* the rows are made by addition only, as in the book; BigInt, because row 63 passes 2^53 */\nvar T=[[BigInt(1)]],sel=null,last=\"\";\nfor(var i=1;i<64;i++){T.push([]);for(var j=0;j<=i;j++)T[i].push(j===0||j===i?BigInt(1):T[i-1][j-1]+T[i-1][j]);}\nvar col=function(r,m){return r===0?\"var(--paper,#fff)\":\"hsl(\"+Math.round(18+(r-1)*360/(m-1))+\",52%,42%)\";};\nfunction tell(n,m){\n if(!sel)return \"روی یک خانه بزنید تا دو عددی را که آن را می‌سازند ببینید.\";\n var a=sel[0],b=sel[1],s=\"عدد شمارهٔ \"+b+\" در سطر \"+a+\" برابر <b>\"+T[a][b]+\"</b> است\";\n if(b>0&&b<a)s+=\" و از جمع دو عدد بالای آن به دست می‌آید: <bdi dir='ltr'>\"+T[a-1][b-1]+\" + \"+T[a-1][b]+\" = \"+T[a][b]+\"</bdi>.\";\n else s+=a===0?\" و مثلث با آن آغاز می‌شود.\":\". دو سر هر سطر برابر ۱ است.\";\n if(m)s+=\" باقیماندهٔ تقسیم آن بر \"+m+\" برابر \"+T[a][b]%BigInt(m)+\" است.\";\n return s;}\nfunction draw(){var n=num(\"n\",1,64),mod=$(\"how\").value===\"mod\",m=mod?num(\"m\",2,12):0,u=40,h=u*.87,W=n*u+4,s=\"\",top=\"\",zero=0,a,b;\n if(sel&&sel[0]>=n)sel=null;\n /* leaving a number box fires \"change\" in the middle of a tap; a needless redraw would lose that tap */\n var now=[n,m,sel].join();if(now===last)return;last=now;\n for(a=0;a<n;a++)for(b=0;b<=a;b++){\n  var x=2+(n-1-a)*u/2+b*u,y=2+a*h,r=m?Number(T[a][b]%BigInt(m)):0,on=sel&&sel[0]===a&&sel[1]===b,up=sel&&sel[1]>0&&sel[1]<sel[0]&&a===sel[0]-1&&(b===sel[1]||b===sel[1]-1);\n  if(m&&!r)zero++;\n  var fill=m?col(r,m):on?\"#c0792b\":up?\"#2f6f5e\":\"var(--paper,#fff)\",white=m?r:on||up;\n  var c='<g data-i=\"'+a+','+b+'\" style=\"cursor:pointer\"'+(on?' class=\"on\"':up?' class=\"up\"':'')+'><rect x=\"'+x+'\" y=\"'+y+'\" width=\"'+u+'\" height=\"'+h+'\" style=\"fill:'+fill+';stroke:'+(on||up?\"var(--ink,#222)\":\"var(--rule,#ccc)\")+';stroke-width:'+(on?Math.max(4,n/5):up?Math.max(3,n/7):1)+'\"/>'+(n<=14?'<text x=\"'+(x+u/2)+'\" y=\"'+(y+h/2+5)+'\" text-anchor=\"middle\" style=\"font-size:'+(T[a][b]>999?13:15)+'px'+(white?';fill:#fff':'')+'\">'+T[a][b]+'</text>':'')+'</g>';\n  if(on||up)top+=c;else s+=c;}\n $(\"pic\").setAttribute(\"viewBox\",\"0 0 \"+W+\" \"+(n*h+4));$(\"pic\").innerHTML=s+top;\n $(\"msg\").innerHTML=tell(n,m);\n var k=\"\";if(m){for(b=0;b<m;b++)k+='<span style=\"white-space:nowrap;margin-left:.7em\"><span style=\"display:inline-block;width:.8em;height:.8em;border:1px solid var(--rule,#ccc);background:'+col(b,m)+'\"></span> '+b+'</span>';k=\"باقیمانده‌ها: \"+k+\"<br>از این \"+n*(n+1)/2+\" عدد، \"+zero+\" عدد مضرب \"+m+\" است.\";}\n $(\"key\").innerHTML=k;}\n$(\"pic\").addEventListener(\"click\",function(e){var g=e.target.closest(\"g[data-i]\");if(!g)return;var t=g.getAttribute(\"data-i\").split(\",\").map(Number);sel=sel&&sel[0]===t[0]&&sel[1]===t[1]?null:t;draw();});\n/* the patterns need more rows than the eight of the opening picture; choosing m also turns the colours on */\nfunction colours(){if($(\"how\").value!==\"mod\"){$(\"how\").value=\"mod\";}if(parseInt(lat($(\"n\").value),10)<16)$(\"n\").value=32;draw();}\n$(\"n\").onchange=draw;$(\"n\").oninput=function(){if(+lat($(\"n\").value)>=1)draw();};\n$(\"m\").onchange=colours;$(\"m\").oninput=function(){if(+lat($(\"m\").value)>=2)colours();};\n$(\"how\").onchange=function(){if($(\"how\").value===\"mod\")colours();else draw();};\ndraw();\n})();\n</script>\n</div>\n<script>\n(function(){var r=document.querySelector(\"#lab-c2-03-015 [data-lab-body]\");if(!r)return;var F=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}\nfunction walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute(\"data-tex\"))return;\nvar a=n.getAttribute(\"aria-label\");if(a&&/[0-9]/.test(a))n.setAttribute(\"aria-label\",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}\nwalk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest(\"mjx-container,[data-tex]\"))return;if(m.type===\"characterData\")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();\n</script>\n</div>\n"
+  },
+  {
+   "id": "c3-03-018",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Adolf Neumann (گراوور)، مالکیت عمومی"
+  },
+  {
+   "id": "c1-02-018",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۸۶۰)، مالکیت عمومی"
+  },
+  {
+   "id": "c3-01-020",
+   "field": "html",
+   "value": "<div class=\"lab\" id=\"lab-c3-01-020\">\n<div class=\"lab-head\"><span class=\"lab-kicker\">آزمایشگاه تعاملی</span><h3>شمول و طرد</h3></div>\n<style>\n#lab-c3-01-020 [hidden]{display:none!important}\n#lab-c3-01-020 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}\n#lab-c3-01-020 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}\n#lab-c3-01-020 button:disabled{opacity:.45;cursor:default}\n#lab-c3-01-020 input,#lab-c3-01-020 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}\n#lab-c3-01-020 input.num{width:4.5em;direction:ltr}\n#lab-c3-01-020 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}\n#lab-c3-01-020 svg[data-k] text{font-family:inherit;fill:var(--ink)}\n#lab-c3-01-020 .out{margin:.4rem 0}\n#lab-c3-01-020 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}\n</style>\n<p>عدد \\(N\\) و سه عدد \\(a\\)، \\(b\\) و \\(c\\) را انتخاب کنید. آزمایشگاه اعداد \\(1\\) تا \\(N\\) را که بر \\(a\\)، \\(b\\) یا \\(c\\) بخش‌پذیرند در نمودار ون می‌شمارد و جمله‌های اصل شمول و طرد را یکی‌یکی کنار هم می‌گذارد. با \\(a=2\\)، \\(b=3\\) و \\(c=5\\) تعداد اعدادی که نسبت به \\(30\\) اول‌اند ظاهر می‌شود.</p>\n<div data-lab-body>\n<div class=\"row\"><label><i>N</i>: <input type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" class=\"num\" value=\"۶۰\" data-k=\"n\" style=\"width:7em\"></label>\n<label><i>a</i>: <input type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" class=\"num\" value=\"۲\" data-k=\"a\"></label>\n<label><i>b</i>: <input type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" class=\"num\" value=\"۳\" data-k=\"b\"></label>\n<label><i>c</i>: <input type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" class=\"num\" value=\"۵\" data-k=\"c\"></label>\n<button type=\"button\" data-k=\"go\">بشمار</button></div>\n<svg viewBox=\"0 0 440 306\" data-k=\"svg\" role=\"img\" aria-label=\"نمودار ون\" style=\"max-width:28rem\"></svg>\n<div class=\"out\" data-k=\"msg\" aria-live=\"polite\"></div>\n<div class=\"mono\" data-k=\"terms\" style=\"max-height:none\"></div>\n<script>\n(function(){\nvar root=document.getElementById(\"lab-c3-01-020\"); if(!root) return;\nvar $=function(k){return root.querySelector(\"[data-k=\\\"\"+k+\"\\\"]\");};\nvar FAD=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}\nfunction lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,\"-\");}\nfunction ltr(s){return \"\\u2066\"+s+\"\\u2069\";}\nfunction dec(x){return x.toFixed(4).replace(\".\",\"٫\");}\nvar num=function(k){var v=Math.max(1,Math.min(10000000,parseInt(lat($(k).value),10)||1)); $(k).value=fa(v); return v;};\nfunction gcd(x,y){while(y){var t=y;y=x%y;x=t;}return x;}\nfunction lcm(x,y){return x/gcd(x,y)*y;}\nvar KEYS=[\"A\",\"B\",\"C\",\"AB\",\"AC\",\"BC\",\"ABC\",\"none\"];\n/* every number from 1 to N goes into one region of the diagram; nothing is computed here, only counted */\nfunction regions(N,a,b,c){var r={},x,m,bin=[0,0,0,0,0,0,0,0];\n for(x=1;x<=N;x++){m=(x%a?0:1)+(x%b?0:2)+(x%c?0:4);bin[m]++;}\n r.none=bin[0];r.A=bin[1];r.B=bin[2];r.AB=bin[3];r.C=bin[4];r.AC=bin[5];r.BC=bin[6];r.ABC=bin[7];return r;}\nfunction go(){var N=num(\"n\"),a=num(\"a\"),b=num(\"b\"),c=num(\"c\"),r=regions(N,a,b,c),s=\"\";\n [[170,120,\"var(--clay,#a4472f)\"],[270,120,\"var(--slate,#3f5f8a)\"],[220,200,\"var(--moss,#2f6f5e)\"]].forEach(function(q){\n  s+='<circle cx=\"'+q[0]+'\" cy=\"'+q[1]+'\" r=\"82\" style=\"fill:'+q[2]+';fill-opacity:.1;stroke:'+q[2]+';stroke-width:2.2\"/>';});\n s+='<text x=\"140\" y=\"26\" text-anchor=\"middle\" style=\"direction:rtl;font-size:15px;fill:var(--clay,#a4472f)\">A: مضرب‌های '+a+'</text><text x=\"300\" y=\"26\" text-anchor=\"middle\" style=\"direction:rtl;font-size:15px;fill:var(--slate,#3f5f8a)\">B: مضرب‌های '+b+'</text><text x=\"220\" y=\"300\" text-anchor=\"middle\" style=\"direction:rtl;font-size:15px;fill:var(--moss,#2f6f5e)\">C: مضرب‌های '+c+'</text>';\n var P={A:[128,105],B:[312,105],C:[220,248],AB:[220,86],AC:[168,174],BC:[272,174],ABC:[220,146]};\n KEYS.slice(0,7).forEach(function(k){s+='<text data-r=\"'+k+'\" x=\"'+P[k][0]+'\" y=\"'+(P[k][1]+6)+'\" text-anchor=\"middle\" style=\"font-weight:700;font-size:'+(String(r[k]).length>5?14:17)+'px\">'+r[k]+'</text>';});\n s+='<text x=\"436\" y=\"246\" text-anchor=\"end\" style=\"font-size:14px\">بقیه</text><text data-r=\"none\" x=\"436\" y=\"265\" text-anchor=\"end\" style=\"font-weight:700;font-size:15px\">'+r.none+'</text>';\n $(\"svg\").innerHTML=s;\n var T=[[\"+\",\"|A|\",a],[\"+\",\"|B|\",b],[\"+\",\"|C|\",c],[\"−\",\"|A∩B|\",lcm(a,b)],[\"−\",\"|A∩C|\",lcm(a,c)],[\"−\",\"|B∩C|\",lcm(b,c)],[\"+\",\"|A∩B∩C|\",lcm(lcm(a,b),c)]],U=0,h=\"\",line=\"\";\n T.forEach(function(t,i){var v=Math.floor(N/t[2]);U+=t[0]===\"+\"?v:-v;line+=(i?\" \"+t[0]+\" \":\"\")+v;\n  h+=\"<br>\"+t[0]+\" \"+t[1]+\" = ⌊\"+N+\" / \"+(t[2]<9e15?t[2]:Number(t[2].toPrecision(4)).toLocaleString(\"en\",{maximumFractionDigits:0}))+\"⌋ = \"+v+\" &nbsp; (\"+U+\")\";});\n var direct=N-r.none;\n $(\"msg\").innerHTML=\"از عددهای ۱ تا \"+N+\"، <b>\"+direct+\"</b> عدد دست‌کم بر یکی از این سه عدد بخش‌پذیر است و بقیه، یعنی <b>\"+r.none+\"</b> عدد، بر هیچ کدام بخش‌پذیر نیست.\";\n $(\"terms\").innerHTML=\"|A∪B∪C| = |A| + |B| + |C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|<br>= \"+line+\" = <b>\"+U+\"</b> \"+(U===direct?\"✓\":\"✗\")+\"<div dir='rtl' style='text-align:right;font-family:inherit'>جمله‌ها یکی‌یکی در زیر آمده‌اند. عددی که بر دو تا از آنها بخش‌پذیر است مضرب کوچک‌ترین مضرب مشترک آنهاست. عدد داخل پرانتز حاصل تا همان سطر است.</div>\"+h.replace(\"<br>\",\"\");}\n$(\"go\").onclick=go;[\"n\",\"a\",\"b\",\"c\"].forEach(function(k){$(k).onchange=go;});\ngo();\n})();\n</script>\n</div>\n<script>\n(function(){var r=document.querySelector(\"#lab-c3-01-020 [data-lab-body]\");if(!r)return;var F=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}\nfunction walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute(\"data-tex\"))return;\nvar a=n.getAttribute(\"aria-label\");if(a&&/[0-9]/.test(a))n.setAttribute(\"aria-label\",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}\nwalk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest(\"mjx-container,[data-tex]\"))return;if(m.type===\"characterData\")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();\n</script>\n</div>\n"
+  },
+  {
+   "id": "c1-03-021",
+   "field": "html",
+   "value": "<div class=\"lab\" id=\"lab-c1-03-021\">\n<div class=\"lab-head\"><span class=\"lab-kicker\">آزمایشگاه تعاملی</span><h3>شکلات‌ها و ظرف‌ها</h3></div>\n<style>\n#lab-c1-03-021 [hidden]{display:none!important}\n#lab-c1-03-021 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}\n#lab-c1-03-021 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}\n#lab-c1-03-021 button:disabled{opacity:.45;cursor:default}\n#lab-c1-03-021 input,#lab-c1-03-021 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}\n#lab-c1-03-021 input.num{width:4.5em;direction:ltr}\n#lab-c1-03-021 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}\n#lab-c1-03-021 svg[data-k] text{font-family:inherit;fill:var(--ink)}\n#lab-c1-03-021 .out{margin:.4rem 0}\n#lab-c1-03-021 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}\n</style>\n<p>تعداد شکلات‌های هر ظرف را با فاصله وارد کنید (مثلاً «۱ ۷ ۰ ۵ ۲ ۶ ۰ ۱»). آزمایشگاه کوتاه‌ترین راه جمع کردن همهٔ شکلات‌ها در یک ظرف را نشان می‌دهد.</p>\n<div data-lab-body>\n<div class=\"row\"><label>ظرف‌ها: <input type=\"text\" data-k=\"in\" value=\"۱ ۷ ۰ ۵ ۲ ۶ ۰ ۱\" dir=\"ltr\" style=\"width:13em\" inputmode=\"numeric\" autocomplete=\"off\"></label>\n<button type=\"button\" data-k=\"go\">یافتن کوتاه‌ترین راه</button></div>\n<div class=\"out\" data-k=\"msg\" aria-live=\"polite\"></div>\n<div class=\"mono\" data-k=\"list\"></div>\n<script>\n(function(){\nvar root=document.getElementById(\"lab-c1-03-021\"); if(!root) return;\nvar $=function(k){return root.querySelector(\"[data-k=\\\"\"+k+\"\\\"]\");};\nvar FAD=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}\nfunction lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,\"-\");}\nfunction ltr(s){return \"\\u2066\"+s+\"\\u2069\";}\nfunction dec(x){return x.toFixed(4).replace(\".\",\"٫\");}\nvar num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt(lat($(k).value),10)||a)); $(k).value=fa(v); return v;};\nvar LIMIT=400000;\n/* bowls are interchangeable for the search, so states are sorted; this keeps it small */\nfunction key(s){return s.slice().sort(function(a,b){return b-a;}).join(\",\");}\nfunction moves(s,f){var m=s.length,i,j,k;for(i=0;i<m;i++)if(s[i])for(j=i+1;j<m;j++)if(s[j])for(k=0;k<m;k++)if(k!==i&&k!==j){var t=s.slice();t[i]--;t[j]--;t[k]+=2;if(f(t))return true;}return false;}\nfunction done(s){return s.filter(function(x){return x;}).length<=1;}\nfunction solve(s){var seen={},q=[s],at=0,prev=[-1],end=-1;seen[key(s)]=1;if(done(s))return [s];\n while(at<q.length&&end<0){if(q.length>LIMIT)return \"big\";var i=at++;moves(q[i],function(t){var k=key(t);if(!seen[k]){seen[k]=1;q.push(t);prev.push(i);if(done(t)){end=q.length-1;return true;}}});}\n if(end<0)return null;var p=[];while(end>=0){p.push(q[end]);end=prev[end];}return p.reverse();}\nfunction go(){var s=lat($(\"in\").value).trim().split(/[\\s,،]+/).map(Number),N=s.reduce(function(a,b){return a+b;},0);$(\"list\").textContent=\"\";\n if(s.length<2||s.length>10||N>40||s.some(function(x){return !(x>=0)||x%1;})){$(\"msg\").textContent=\"لطفاً ۲ تا ۱۰ عدد صحیح نامنفی را با فاصله وارد کنید. مجموع آنها باید حداکثر ۴۰ باشد.\";return;}\n $(\"msg\").textContent=\"در حال جستجو\";setTimeout(function(){var p=solve(s);\n if(p===\"big\"){$(\"msg\").textContent=\"تعداد وضعیت‌ها برای این صفحه زیاد است. با شکلات‌های کمتری امتحان کنید.\";return;}\n if(!p){$(\"msg\").textContent=\"این کار ممکن نیست. در هیچ یک از وضعیت‌هایی که می‌توان به آنها رسید همهٔ شکلات‌ها در یک ظرف نیستند.\";return;}\n $(\"msg\").textContent=\"این کار ممکن است. کوتاه‌ترین راه \"+(p.length-1)+\" حرکت دارد.\";\n $(\"list\").innerHTML=p.map(function(r,i){return \"<div>\"+(i<10?\"&nbsp;\":\"\")+i+\": &nbsp;\"+r.map(function(x){return (x<10?\"&nbsp;\":\"\")+x;}).join(\"&nbsp; \")+\"</div>\";}).join(\"\");},20);}\n$(\"go\").onclick=go;$(\"in\").addEventListener(\"keydown\",function(e){if(e.key===\"Enter\"){e.preventDefault();go();}});go();\n})();\n</script>\n</div>\n<script>\n(function(){var r=document.querySelector(\"#lab-c1-03-021 [data-lab-body]\");if(!r)return;var F=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}\nfunction walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute(\"data-tex\"))return;\nvar a=n.getAttribute(\"aria-label\");if(a&&/[0-9]/.test(a))n.setAttribute(\"aria-label\",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}\nwalk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest(\"mjx-container,[data-tex]\"))return;if(m.type===\"characterData\")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();\n</script>\n</div>\n"
+  },
+  {
+   "id": "c4-02-024",
+   "field": "html",
+   "value": "<div class=\"lab\" id=\"lab-c4-02-024\">\n<div class=\"lab-head\"><span class=\"lab-kicker\">آزمایشگاه تعاملی</span><h3>اعداد اویلری</h3></div>\n<style>\n#lab-c4-02-024 [hidden]{display:none!important}\n#lab-c4-02-024 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}\n#lab-c4-02-024 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}\n#lab-c4-02-024 button:disabled{opacity:.45;cursor:default}\n#lab-c4-02-024 input,#lab-c4-02-024 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}\n#lab-c4-02-024 input.num{width:4.5em;direction:ltr}\n#lab-c4-02-024 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}\n#lab-c4-02-024 svg[data-k] text{font-family:inherit;fill:var(--ink)}\n#lab-c4-02-024 .out{margin:.4rem 0}\n#lab-c4-02-024 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}\n</style>\n<p>\\(r\\) را انتخاب کنید تا مثلث اعداد اویلری تا سطر \\(r\\)ام ساخته شود. روی هر خانه بزنید: آزمایشگاه همهٔ جایگشت‌های آن خانه را با علامت‌های \\(\\uparrow\\) و \\(\\downarrow\\) فهرست می‌کند (برای \\(r\\leqslant6\\)) و نشان می‌دهد که عدد خانه چگونه از دو خانهٔ بالایی با ضرایب \\(r-n\\) و \\(n+1\\) ساخته می‌شود. گزینهٔ «مرتبهٔ دوم» همین کار را برای اعداد اویلری مرتبهٔ دوم (پایین‌تر در همین بخش) انجام می‌دهد.</p>\n<div data-lab-body>\n<div class=\"row\"><label>تعداد سطرها، <i>r</i>: <select data-k=\"r\"><option value=\"4\">۴</option><option value=\"5\">۵</option><option selected value=\"6\">۶</option><option value=\"7\">۷</option><option value=\"8\">۸</option><option value=\"9\">۹</option></select></label>\n<label>مرتبه: <select data-k=\"o\" style=\"max-width:100%\"><option value=\"1\" selected>مرتبهٔ اول (جایگشت‌ها)</option><option value=\"2\">مرتبهٔ دوم (جایگشت‌های خوب)</option></select></label></div>\n<div data-k=\"box\" style=\"overflow-x:auto\"><svg data-k=\"svg\" role=\"group\" aria-label=\"مثلث اعداد اویلری\"></svg></div>\n<div class=\"out\" data-k=\"msg\" aria-live=\"polite\"></div>\n<div class=\"out\" data-k=\"head\"></div>\n<div class=\"mono\" data-k=\"list\" tabindex=\"0\" aria-label=\"جایگشت‌های خانهٔ انتخاب‌شده\" style=\"display:flex;flex-wrap:wrap;gap:.1rem 1.1rem\"></div>\n<script>\n(function(){\nvar root=document.getElementById(\"lab-c4-02-024\"); if(!root) return;\nvar $=function(k){return root.querySelector(\"[data-k=\\\"\"+k+\"\\\"]\");};\nvar FAD=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}\nfunction lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,\"-\");}\nfunction ltr(s){return \"\\u2066\"+s+\"\\u2069\";}\nfunction dec(x){return x.toFixed(4).replace(\".\",\"٫\");}\nvar sel=[4,1];\nfunction table(R,o){var T=[[],[1]],r,n;for(r=2;r<=R;r++){T[r]=[];for(n=0;n<r;n++)T[r][n]=(o===1?r-n:2*r-1-n)*(n?T[r-1][n-1]:0)+(n+1)*(T[r-1][n]||0);}return T;}\n/* build by putting k (or kk) in every place of the earlier ones */\nfunction build(r,o){var cur=[[]],k;for(k=1;k<=r;k++){var nx=[];cur.forEach(function(p){for(var i=0;i<=p.length;i++)nx.push(p.slice(0,i).concat(o===1?[k]:[k,k],p.slice(i)));});cur=nx;}\n return cur.map(function(p){return p.join(\"\");}).sort();}\nfunction signs(p){var s=p[0],c=0,i;for(i=1;i<p.length;i++){if(p[i]>p[i-1]){s+=\"↑\";c++;}else if(p[i]<p[i-1])s+=\"↓\";s+=p[i];}return [s,c];}\nfunction draw(){var R=+$(\"r\").value,o=+$(\"o\").value,T=table(R,o),r,n,s=\"\",big=0;T[R].forEach(function(v){big=Math.max(big,String(v).length);});\n var w=Math.max(46,14+9*big),h=38,W=R*w;if(sel[0]>R)sel=[R,0];\n for(r=1;r<=R;r++)for(n=0;n<r;n++){var x=W/2+(n-(r-1)/2)*w,y=(r-1)*h+3,me=sel[0]===r&&sel[1]===n,up=sel[0]===r+1&&(n===sel[1]||n===sel[1]-1);\n  s+='<g data-cell=\"'+r+' '+n+'\" role=\"button\" tabindex=\"0\" aria-label=\"سطر '+r+'، '+n+' صعود: '+T[r][n]+'\" style=\"cursor:pointer\"><rect x=\"'+(x-w/2+2)+'\" y=\"'+y+'\" width=\"'+(w-4)+'\" height=\"'+(h-6)+'\" rx=\"4\" style=\"fill:'+(me?\"#c0792b55\":up?\"#2f6f5e33\":\"transparent\")+';stroke:'+(me?\"#c0792b\":up?\"#2f6f5e\":\"var(--rule,#ccc)\")+';stroke-width:1.5\"/><text x=\"'+x+'\" y=\"'+(y+h/2+2)+'\" text-anchor=\"middle\" font-size=\"14\">'+T[r][n]+'</text></g>';}\n var v=$(\"svg\"),H=R*h;v.setAttribute(\"viewBox\",\"0 0 \"+W+\" \"+H);v.style.maxWidth=W*1.15+\"px\";v.style.minWidth=W*.8+\"px\";v.innerHTML=s;\n r=sel[0];n=sel[1];var val=T[r][n],sum=T[r].reduce(function(a,b){return a+b;},0),m;\n if(r===1)m=\"سطر اول فقط یک عدد دارد، زیرا تنها جایگشتِ این سطر هیچ صعودی ندارد.\";\n else m=\"در سطر \"+r+\" تعداد جایگشت‌هایی که \"+n+\" صعود دارند برابر است با \"+ltr((o===1?r-n:2*r-1-n)+\" × \"+(n?T[r-1][n-1]:0)+\" + \"+(n+1)+\" × \"+(T[r-1][n]||0)+\" = \"+val)+\". مجموع عددهای این سطر \"+ltr((o===1?r+\"! = \":(r<5?Array.apply(null,Array(r)).map(function(_,i){return 2*i+1;}).join(\" × \"):\"1 × 3 × ... × \"+(2*r-1))+\" = \")+sum)+\" است.\";\n $(\"msg\").textContent=m;\n if(r>(o===1?6:5)){$(\"head\").textContent=\"فهرست جایگشت‌های هر خانه فقط تا سطر \"+(o===1?6:5)+\" نوشته می‌شود.\";$(\"list\").innerHTML=\"\";return;}\n var L=build(r,o).map(signs).filter(function(q){return q[1]===n;});\n $(\"head\").textContent=(L.length===1?\"تنها \":\"\")+(o===1?\"جایگشت\":\"جایگشت خوب\")+(L.length===1?\"ی\":\"‌های\")+(L.length===1?\" که \"+n+\" صعود دارد این است:\":\"ی که \"+n+\" صعود دارند این \"+L.length+\" جایگشت‌اند:\");\n if(r===1)$(\"head\").textContent=\"تنها جایگشت این سطر:\";\n $(\"list\").innerHTML=L.map(function(q){return \"<span>\"+q[0]+\"</span>\";}).join(\"\");$(\"list\").scrollTop=0;}\nfunction pick(e){var g=e.target.closest(\"[data-cell]\");if(!g)return;sel=g.getAttribute(\"data-cell\").split(\" \").map(Number);var b=$(\"box\"),x=b.scrollLeft;draw();b.scrollLeft=x;return true;}\n$(\"svg\").addEventListener(\"click\",pick);\n$(\"svg\").addEventListener(\"keydown\",function(e){if((e.key===\"Enter\"||e.key===\" \")&&pick(e)){e.preventDefault();$(\"svg\").querySelector('[data-cell=\"'+sel.join(\" \")+'\"]').focus();}});\nfunction all(){draw();var b=$(\"box\");b.scrollLeft=(b.scrollWidth-b.clientWidth)/2;}\n$(\"r\").onchange=all;$(\"o\").onchange=all;\nall();\n})();\n</script>\n</div>\n<script>\n(function(){var r=document.querySelector(\"#lab-c4-02-024 [data-lab-body]\");if(!r)return;var F=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}\nfunction walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute(\"data-tex\"))return;\nvar a=n.getAttribute(\"aria-label\");if(a&&/[0-9]/.test(a))n.setAttribute(\"aria-label\",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}\nwalk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest(\"mjx-container,[data-tex]\"))return;if(m.type===\"characterData\")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();\n</script>\n</div>\n"
+  },
+  {
+   "id": "c1-01-025",
+   "field": "html",
+   "value": "<div class=\"lab\" id=\"lab-c1-01-025\">\n<div class=\"lab-head\"><span class=\"lab-kicker\">آزمایشگاه تعاملی</span><h3>سکه‌های مثلثی</h3></div>\n<style>\n#lab-c1-01-025 [hidden]{display:none!important}\n#lab-c1-01-025 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}\n#lab-c1-01-025 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}\n#lab-c1-01-025 button:disabled{opacity:.45;cursor:default}\n#lab-c1-01-025 input,#lab-c1-01-025 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}\n#lab-c1-01-025 input.num{width:4.5em;direction:ltr}\n#lab-c1-01-025 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}\n#lab-c1-01-025 svg[data-k] text{font-family:inherit;fill:var(--ink)}\n#lab-c1-01-025 .out{margin:.4rem 0}\n#lab-c1-01-025 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}\n</style>\n<p>روی هر سکه بزنید تا برگردد. مثلث‌های متساوی‌الاضلاعی که هر سه رأسشان یک‌شکل است رنگی می‌شوند. سعی کنید آرایشی بسازید که هیچ مثلث یک‌رنگی نداشته باشد!</p>\n<div data-lab-body>\n<div class=\"row\"><label>تعداد سطرها: <input type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" class=\"num\" value=\"۴\" data-k=\"rows\"></label>\n<button type=\"button\" data-k=\"rnd\">آرایش تازه</button></div>\n<svg viewBox=\"0 0 400 350\" data-k=\"svg\" role=\"group\" aria-label=\"مثلثی از سکه‌ها\"></svg>\n<div class=\"out\" data-k=\"msg\" aria-live=\"polite\"></div>\n<script>\n(function(){\nvar root=document.getElementById(\"lab-c1-01-025\"); if(!root) return;\nvar $=function(k){return root.querySelector(\"[data-k=\\\"\"+k+\"\\\"]\");};\nvar FAD=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}\nfunction lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,\"-\");}\nfunction ltr(s){return \"\\u2066\"+s+\"\\u2069\";}\nfunction dec(x){return x.toFixed(4).replace(\".\",\"٫\");}\nvar num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt(lat($(k).value),10)||a)); $(k).value=fa(v); return v;};\nvar S=[],P=[],T=[];\nfunction d2(p,q){var a=p[0]-q[0],b=p[1]-q[1];return a*a-a*b+b*b;}\nfunction setup(rnd){var R=num(\"rows\",2,6),i,j,k;P=[];T=[];for(i=0;i<R;i++)for(j=0;j<=i;j++)P.push([i,j]);\n if(S.length!==P.length||rnd)S=P.map(function(){return Math.random()<.5?\"X\":\"O\";});\n for(i=0;i<P.length;i++)for(j=i+1;j<P.length;j++)for(k=j+1;k<P.length;k++){var a=d2(P[i],P[j]);if(a===d2(P[j],P[k])&&a===d2(P[i],P[k]))T.push([i,j,k]);}\n draw();}\nfunction xy(p){var g=62;return [200+(p[1]-p[0]/2)*g,34+p[0]*g*.866];}\nfunction draw(){var s=\"\",bad=T.filter(function(t){return S[t[0]]===S[t[1]]&&S[t[1]]===S[t[2]];});\n bad.forEach(function(t){s+='<polygon points=\"'+t.map(function(i){return xy(P[i]).join(\",\");}).join(\" \")+'\" fill=\"'+(S[t[0]]===\"X\"?\"#c0792b\":\"#2f6f5e\")+'\" fill-opacity=\".22\" stroke=\"'+(S[t[0]]===\"X\"?\"#c0792b\":\"#2f6f5e\")+'\" stroke-width=\"3\"/>';});\n P.forEach(function(p,i){var c=xy(p),n=i<26?String.fromCharCode(65+i):\"\";s+='<g data-i=\"'+i+'\" tabindex=\"0\" role=\"button\" aria-label=\"سکهٔ '+n+'، '+(S[i]===\"X\"?\"به رو\":\"به پشت\")+'\" style=\"cursor:pointer\"><circle cx=\"'+c[0]+'\" cy=\"'+c[1]+'\" r=\"21\" fill=\"'+(S[i]===\"X\"?\"#e7c27d\":\"#cfd8d4\")+'\" stroke=\"#6b6357\" stroke-width=\"2\"/><text x=\"'+c[0]+'\" y=\"'+(c[1]+6)+'\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" style=\"fill:#2b2620\">'+S[i]+'</text><text x=\"'+(c[0]+26)+'\" y=\"'+(c[1]-12)+'\" text-anchor=\"middle\" font-size=\"11\">'+n+'</text></g>';});\n $(\"svg\").setAttribute(\"viewBox\",\"0 0 400 \"+(68+(num(\"rows\",2,6)-1)*54));$(\"svg\").innerHTML=s;\n $(\"msg\").textContent=\"در مجموع \"+T.length+\" مثلث متساوی‌الاضلاع هست\"+(bad.length?\" و \"+bad.length+\" مثلث یک‌رنگ است.\":\" و هیچ مثلثی یک‌رنگ نیست. شما آرایشی بدون مثلث یک‌رنگ ساخته‌اید!\");}\nfunction flip(e){var g=e.target.closest(\"g[data-i]\");if(!g)return;var i=+g.getAttribute(\"data-i\");S[i]=S[i]===\"X\"?\"O\":\"X\";draw();var h=root.querySelector('g[data-i=\"'+i+'\"]');if(h&&e.type===\"keydown\")h.focus();}\n$(\"svg\").addEventListener(\"click\",flip);$(\"svg\").addEventListener(\"keydown\",function(e){if(e.key===\"Enter\"||e.key===\" \"){e.preventDefault();flip(e);}});\n$(\"rnd\").onclick=function(){setup(true);};$(\"rows\").onchange=function(){setup(true);};setup(true);\n})();\n</script>\n</div>\n<script>\n(function(){var r=document.querySelector(\"#lab-c1-01-025 [data-lab-body]\");if(!r)return;var F=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}\nfunction walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute(\"data-tex\"))return;\nvar a=n.getAttribute(\"aria-label\");if(a&&/[0-9]/.test(a))n.setAttribute(\"aria-label\",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}\nwalk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest(\"mjx-container,[data-tex]\"))return;if(m.type===\"characterData\")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();\n</script>\n</div>\n"
+  },
+  {
+   "id": "c1-04-025",
+   "field": "html",
+   "value": "<div class=\"lab\" id=\"lab-c1-04-025\">\n<div class=\"lab-head\"><span class=\"lab-kicker\">آزمایشگاه تعاملی</span><h3>تتریس کوچک</h3></div>\n<style>\n#lab-c1-04-025 [hidden]{display:none!important}\n#lab-c1-04-025 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}\n#lab-c1-04-025 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}\n#lab-c1-04-025 button:disabled{opacity:.45;cursor:default}\n#lab-c1-04-025 input,#lab-c1-04-025 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}\n#lab-c1-04-025 input.num{width:4.5em;direction:ltr}\n#lab-c1-04-025 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}\n#lab-c1-04-025 svg[data-k] text{font-family:inherit;fill:var(--ink)}\n#lab-c1-04-025 .out{margin:.4rem 0}\n#lab-c1-04-025 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}\n</style>\n<p>\\(n\\) را انتخاب کنید تا همهٔ روش‌های ساختن مستطیل \\(2\\times n\\) رسم شوند و تعداد آنها با فرمول \\(\\frac{2^{n+1}+(-1)^n}3\\) مقایسه شود.</p>\n<div data-lab-body>\n<div class=\"row\"><label><i>n</i>: <input type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" class=\"num\" value=\"۴\" data-k=\"n\"></label></div>\n<div class=\"out\" data-k=\"msg\" aria-live=\"polite\"></div>\n<div data-k=\"all\" style=\"display:flex;flex-wrap:wrap;gap:.6rem;max-height:24rem;overflow:auto\"></div>\n<script>\n(function(){\nvar root=document.getElementById(\"lab-c1-04-025\"); if(!root) return;\nvar $=function(k){return root.querySelector(\"[data-k=\\\"\"+k+\"\\\"]\");};\nvar FAD=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}\nfunction lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,\"-\");}\nfunction ltr(s){return \"\\u2066\"+s+\"\\u2069\";}\nfunction dec(x){return x.toFixed(4).replace(\".\",\"٫\");}\nvar num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt(lat($(k).value),10)||a)); $(k).value=fa(v); return v;};\nfunction til(n){if(!n)return [[]];var A=til(n-1).map(function(t){return t.concat(\"|\");});if(n>1)til(n-2).forEach(function(t){A.push(t.concat(\"=\"),t.concat(\"#\"));});return A;}\nfunction pic(t,n){var u=16,x=1,s=\"\",r=function(x,y,w,h,c){s+='<rect x=\"'+x+'\" y=\"'+y+'\" width=\"'+w+'\" height=\"'+h+'\" fill=\"'+c+'\" stroke=\"#fff\" stroke-width=\"1.5\"/>';};\n t.forEach(function(p){if(p===\"|\"){r(x,1,u,2*u,\"#2f6f5e\");x+=u;}else if(p===\"=\"){r(x,1,2*u,u,\"#c0792b\");r(x,1+u,2*u,u,\"#c0792b\");x+=2*u;}else{r(x,1,2*u,2*u,\"#5a7391\");x+=2*u;}});\n return '<svg viewBox=\"0 0 '+(n*u+2)+' '+(2*u+2)+'\" style=\"width:'+(n*u+2)+'px;margin:0\" aria-hidden=\"true\">'+s+'</svg>';}\nfunction draw(){var n=num(\"n\",1,8),A=til(n);$(\"msg\").innerHTML=\"همهٔ روش‌ها رسم شده‌اند و تعداد آنها <bdi dir='ltr'><i>T</i><sub>\"+n+\"</sub> = \"+A.length+\"</bdi> است. از فرمول هم <bdi dir='ltr'>(2<sup>\"+(n+1)+\"</sup>\"+(n%2?\" \\u2212 1\":\" + 1\")+\") / 3 = \"+((Math.pow(2,n+1)+(n%2?-1:1))/3)+\"</bdi> به دست می‌آید.\";$(\"all\").innerHTML=A.map(function(t){return pic(t,n);}).join(\"\");}\n$(\"n\").onchange=draw;$(\"n\").oninput=function(){if($(\"n\").value)draw();};draw();\n})();\n</script>\n</div>\n<script>\n(function(){var r=document.querySelector(\"#lab-c1-04-025 [data-lab-body]\");if(!r)return;var F=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}\nfunction walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute(\"data-tex\"))return;\nvar a=n.getAttribute(\"aria-label\");if(a&&/[0-9]/.test(a))n.setAttribute(\"aria-label\",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}\nwalk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest(\"mjx-container,[data-tex]\"))return;if(m.type===\"characterData\")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();\n</script>\n</div>\n"
+  },
+  {
+   "id": "c1-02-026",
+   "field": "html",
+   "value": "<div class=\"lab\" id=\"lab-c1-02-026\">\n<div class=\"lab-head\"><span class=\"lab-kicker\">آزمایشگاه تعاملی</span><h3>برج هانوی</h3></div>\n<style>\n#lab-c1-02-026 [hidden]{display:none!important}\n#lab-c1-02-026 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}\n#lab-c1-02-026 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}\n#lab-c1-02-026 button:disabled{opacity:.45;cursor:default}\n#lab-c1-02-026 input,#lab-c1-02-026 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}\n#lab-c1-02-026 input.num{width:4.5em;direction:ltr}\n#lab-c1-02-026 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}\n#lab-c1-02-026 svg[data-k] text{font-family:inherit;fill:var(--ink)}\n#lab-c1-02-026 .out{margin:.4rem 0}\n#lab-c1-02-026 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}\n</style>\n<p>تعداد حلقه‌ها را انتخاب کنید و حرکت‌ها را گام به گام یا خودکار ببینید. می‌توانید بین الگوریتم استقرایی و قاعدهٔ «کوچک‌ترین حلقه» (حاشیه) جابه‌جا شوید و ببینید که هر دو دقیقاً همان \\(2^n-1\\) حرکت را انجام می‌دهند.</p>\n<div data-lab-body>\n<div class=\"row\"><label>تعداد حلقه‌ها: <input type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" class=\"num\" value=\"۴\" data-k=\"n\"></label>\n<label>روش: <select data-k=\"how\"><option value=\"rec\">الگوریتم استقرایی</option><option value=\"itr\">قاعدهٔ «کوچک‌ترین حلقه»</option></select></label></div>\n<div class=\"row\"><button type=\"button\" data-k=\"prev\">قبلی</button><button type=\"button\" data-k=\"next\">حرکت بعدی</button><button type=\"button\" data-k=\"play\">پخش</button><button type=\"button\" data-k=\"reset\">از نو</button></div>\n<svg viewBox=\"0 0 560 230\" data-k=\"svg\" role=\"img\" aria-label=\"سه میله و حلقه‌ها\"></svg>\n<div class=\"out\" data-k=\"msg\" aria-live=\"polite\"></div>\n<div class=\"mono\" data-k=\"list\"></div>\n<script>\n(function(){\nvar root=document.getElementById(\"lab-c1-02-026\"); if(!root) return;\nvar $=function(k){return root.querySelector(\"[data-k=\\\"\"+k+\"\\\"]\");};\nvar FAD=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}\nfunction lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,\"-\");}\nfunction ltr(s){return \"\\u2066\"+s+\"\\u2069\";}\nfunction dec(x){return x.toFixed(4).replace(\".\",\"٫\");}\nvar num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt(lat($(k).value),10)||a)); $(k).value=fa(v); return v;};\nvar M=[],at=0,n=4,timer=null;\nfunction rec(n,a,b,c,o){if(n){rec(n-1,a,c,b,o);o.push([n,a,c]);rec(n-1,b,a,c,o);}return o;}\nfunction itr(n){var P=[[],[],[]],o=[],w=0,d=n%2?2:1,i;for(i=n;i;i--)P[0].push(i);\n while(P[2].length<n){if(o.length%2===0){var t=(w+d)%3;P[w].pop();P[t].push(1);o.push([1,w,t]);w=t;}\n  else{var x=(w+1)%3,y=(w+2)%3,a=P[x][P[x].length-1]||99,b=P[y][P[y].length-1]||99;if(a>b){var z=x;x=y;y=z;a=b;}P[x].pop();P[y].push(a);o.push([a,x,y]);}}\n return o;}\nfunction stop(){if(timer)clearInterval(timer);timer=null;$(\"play\").textContent=\"پخش\";}\nfunction setup(){stop();n=num(\"n\",1,8);M=$(\"how\").value===\"rec\"?rec(n,0,1,2,[]):itr(n);at=0;draw();}\nfunction draw(){var P=[[],[],[]],i,s='<rect x=\"10\" y=\"206\" width=\"540\" height=\"8\" fill=\"#8a8378\"/>';for(i=n;i;i--)P[0].push(i);\n for(i=0;i<at;i++)P[M[i][2]].push(P[M[i][1]].pop());\n for(i=0;i<3;i++){var x=100+180*i;s+='<rect x=\"'+(x-3)+'\" y=\"20\" width=\"6\" height=\"186\" fill=\"#8a8378\"/><text x=\"'+x+'\" y=\"228\" text-anchor=\"middle\" font-size=\"13\">'+\"ABC\"[i]+'</text>';\n  P[i].forEach(function(r,j){var w=34+r*(126/n),y=206-20*(j+1),hot=at&&M[at-1][0]===r;s+='<rect x=\"'+(x-w/2)+'\" y=\"'+y+'\" width=\"'+w+'\" height=\"18\" rx=\"7\" fill=\"'+(hot?\"#c0792b\":\"#2f6f5e\")+'\"/><text x=\"'+x+'\" y=\"'+(y+13.5)+'\" text-anchor=\"middle\" font-size=\"12\" style=\"fill:#fff\">'+r+'</text>';});}\n $(\"svg\").innerHTML=s;$(\"prev\").disabled=!at;$(\"next\").disabled=at===M.length;\n $(\"msg\").innerHTML=\"تعداد حرکت‌ها <bdi dir='ltr'>\"+M.length+\" = 2<sup>\"+n+\"</sup> \\u2212 1</bdi> است و تا اینجا \"+at+\" حرکت انجام شده است.\"+(at?\" حلقهٔ \"+M[at-1][0]+\" از میلهٔ \"+\"ABC\"[M[at-1][1]]+\" به میلهٔ \"+\"ABC\"[M[at-1][2]]+\" رفت.\":\"\")+(at===M.length?\" همهٔ حلقه‌ها منتقل شده‌اند.\":\"\");\n $(\"list\").textContent=M.slice(0,at).map(function(m){return m[0]+\":\"+\"ABC\"[m[1]]+\"\\u2192\"+\"ABC\"[m[2]];}).join(\"  \");}\n$(\"prev\").onclick=function(){stop();if(at){at--;draw();}};$(\"next\").onclick=function(){stop();if(at<M.length){at++;draw();}};\n$(\"reset\").onclick=setup;$(\"n\").onchange=setup;$(\"how\").onchange=setup;\n$(\"play\").onclick=function(){if(timer){stop();return;}if(at===M.length)at=0;$(\"play\").textContent=\"مکث\";timer=setInterval(function(){if(at<M.length){at++;draw();}if(at===M.length)stop();},n>6?180:420);};\nsetup();\n})();\n</script>\n</div>\n<script>\n(function(){var r=document.querySelector(\"#lab-c1-02-026 [data-lab-body]\");if(!r)return;var F=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}\nfunction walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute(\"data-tex\"))return;\nvar a=n.getAttribute(\"aria-label\");if(a&&/[0-9]/.test(a))n.setAttribute(\"aria-label\",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}\nwalk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest(\"mjx-container,[data-tex]\"))return;if(m.type===\"characterData\")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();\n</script>\n</div>\n"
+  },
+  {
+   "id": "c4-03-027",
+   "field": "html",
+   "value": "<div class=\"lab\" id=\"lab-c4-03-027\">\n<div class=\"lab-head\"><span class=\"lab-kicker\">آزمایشگاه تعاملی</span><h3>کاتالان در چهار جامه</h3></div>\n<style>\n#lab-c4-03-027 [hidden]{display:none!important}\n#lab-c4-03-027 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}\n#lab-c4-03-027 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}\n#lab-c4-03-027 button:disabled{opacity:.45;cursor:default}\n#lab-c4-03-027 input,#lab-c4-03-027 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}\n#lab-c4-03-027 input.num{width:4.5em;direction:ltr}\n#lab-c4-03-027 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}\n#lab-c4-03-027 svg[data-k] text{font-family:inherit;fill:var(--ink)}\n#lab-c4-03-027 .out{margin:.4rem 0}\n#lab-c4-03-027 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}\n</style>\n<p>\\(n\\) را انتخاب کنید و با دکمه‌های قبلی و بعدی (یا «تصادفی») یکی از \\(C_n\\) شیء را ببینید. هر شیء هم‌زمان به صورت یک دنبالهٔ جور از \\(1\\) و \\(0\\) (همان مسیر زیر قطر)، یک پرانتزگذاری حاصلضرب \\(n+1\\) عامل، یک مثلث‌بندی \\((n+2)\\)ضلعی و یک دنبالهٔ حرکت واگن‌ها در تونل با جایگشت خروجی آن نمایش داده می‌شود.</p>\n<div data-lab-body>\n<div class=\"row\"><label><i>n</i>: <select data-k=\"n\"><option value=\"1\">۱</option><option value=\"2\">۲</option><option value=\"3\">۳</option><option selected value=\"4\">۴</option><option value=\"5\">۵</option><option value=\"6\">۶</option></select></label>\n<button type=\"button\" data-k=\"prev\">قبلی</button><button type=\"button\" data-k=\"next\">بعدی</button><button type=\"button\" data-k=\"rand\">تصادفی</button></div>\n<div class=\"out\" data-k=\"msg\" aria-live=\"polite\"></div>\n<div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.6rem\">\n<div class=\"card\"><div class=\"cap\">دنبالهٔ جور و مسیر آن. رقم <b>۱</b> یک قدم به راست و رقم <b>۰</b> یک قدم به بالا است.</div><div class=\"big\" data-k=\"word\"></div><svg data-k=\"path\" viewBox=\"0 0 200 170\" role=\"img\" aria-label=\"مسیر زیر قطر\"></svg></div>\n<div class=\"card\"><div class=\"cap\" data-k=\"pcap\"></div><div class=\"big\" data-k=\"paren\"></div></div>\n<div class=\"card\"><div class=\"cap\" data-k=\"tcap\"></div><svg data-k=\"poly\" viewBox=\"0 0 200 200\" role=\"img\" aria-label=\"مثلث‌بندی\"></svg></div>\n<div class=\"card\"><div class=\"cap\">قطار و تونل. علامت ↓ ورود واگن به تونل و علامت ↑ خروج آن است.</div><div class=\"big\" data-k=\"moves\"></div><div class=\"cap\" style=\"margin-top:.5rem\">ترتیب واگن‌ها در خروجی، از چپ به راست:</div><div class=\"big\" data-k=\"outp\"></div></div>\n</div>\n<style>\n#lab-c4-03-027 .card{border:1px solid var(--rule,#ccc);border-radius:4px;padding:.5rem .6rem;min-width:0}\n#lab-c4-03-027 .cap{font-size:.85rem;line-height:1.4}\n#lab-c4-03-027 .big{direction:ltr;text-align:center;padding:.4rem 0;line-height:1.7;overflow-wrap:anywhere}\n#lab-c4-03-027 .big span{display:inline-block}\n#lab-c4-03-027 .first{color:#b0651a;font-weight:700}\n#lab-c4-03-027 .card svg[data-k]{max-width:230px;margin:.2rem auto}\n</style>\n<script>\n(function(){\nvar root=document.getElementById(\"lab-c4-03-027\"); if(!root) return;\nvar $=function(k){return root.querySelector(\"[data-k=\\\"\"+k+\"\\\"]\");};\nvar FAD=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}\nfunction lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,\"-\");}\nfunction ltr(s){return \"\\u2066\"+s+\"\\u2069\";}\nfunction dec(x){return x.toFixed(4).replace(\".\",\"٫\");}\nvar A=\"#c0792b\",G=\"#2f6f5e\",W=[],at=0;\nfunction words(n){var o=[];(function go(w,a,b){if(b===n){o.push(w);return;}if(a<n)go(w+\"1\",a+1,b);if(b<a)go(w+\"0\",a,b+1);})(\"\",0,0);return o;}\nfunction ret(w){var h=0,i;for(i=0;;i++){h+=w[i]===\"1\"?1:-1;if(!h)return i;}}               /* place of the first return */\nfunction tree(w){if(!w)return null;var i=ret(w);return {L:tree(w.slice(1,i)),R:tree(w.slice(i+1))};}\nfunction size(t){return t?size(t.L)+size(t.R):1;}\nfunction a(i){return \"a<sub>\"+i+\"</sub>\";}\nfunction par(t,i,top){if(!t)return a(i);var s=par(t.L,i)+\"·\"+par(t.R,i+size(t.L));return top?s:\"(\"+s+\")\";}\nfunction tris(t,i,o){if(!t)return o;var k=i+size(t.L),j=k+size(t.R);o.push([i,k,j]);tris(t.L,i,o);tris(t.R,k,o);return o;}   /* vertices; the sides i, ..., j-1 lie above i-j */\nfunction line(p,q,c,w){return '<line x1=\"'+p[0].toFixed(1)+'\" y1=\"'+p[1].toFixed(1)+'\" x2=\"'+q[0].toFixed(1)+'\" y2=\"'+q[1].toFixed(1)+'\" style=\"stroke:'+c+';stroke-width:'+w+';stroke-linecap:round\"/>';}\nfunction text(p,s,z,c){return '<text x=\"'+p[0].toFixed(1)+'\" y=\"'+(p[1]+z*.35).toFixed(1)+'\" text-anchor=\"middle\" font-size=\"'+z+'\"'+(c?' style=\"fill:'+c+'\"':'')+'>'+s+'</text>';}\nfunction draw(){var n=+$(\"n\").value,w=W[at],f=ret(w),t=tree(w),i,s,d=150/n,x=25,y=160,m=n+2,P=[],v;\n $(\"msg\").textContent=\"این شیء شمارهٔ \"+(at+1)+\" از \"+W.length+\" شیء است، زیرا عدد کاتالان برای \"+ltr(\"n = \"+n)+\" برابر \"+W.length+\" است. بخش نارنجی در هر چهار جامه یک چیز است: بخشی که به اولین بازگشت می‌رسد.\";\n $(\"word\").innerHTML='<span class=\"first\">'+w.slice(0,f+1)+\"</span><span>\"+w.slice(f+1)+\"</span>\";\n s=\"\";for(i=0;i<=n;i++)s+=line([25+i*d,160],[25+i*d,10],\"var(--rule,#ccc)\",.7)+line([25,160-i*d],[175,160-i*d],\"var(--rule,#ccc)\",.7);\n s+='<line x1=\"25\" y1=\"160\" x2=\"175\" y2=\"10\" style=\"stroke:var(--ink,#222);stroke-width:1;stroke-dasharray:4 4\"/>';\n for(i=0;i<w.length;i++){var q=w[i]===\"1\"?[x+d,y]:[x,y-d];s+=line([x,y],q,i<=f?A:G,4);x=q[0];y=q[1];}$(\"path\").innerHTML=s;\n var k=size(t.L);$(\"pcap\").textContent=\"پرانتزگذاری حاصلضرب \"+(n+1)+\" عامل. آخرین ضرب (×) بین دو رنگ ایستاده است.\";\n $(\"paren\").innerHTML='<span class=\"first\">'+par(t.L,1)+\"</span> × <span>\"+par(t.R,k+1)+\"</span>\";\n for(v=0;v<m;v++){var g=Math.PI/2+Math.PI/m+2*Math.PI*v/m;P.push([Math.cos(g),Math.sin(g)]);}\n var pt=function(v,r){return [100+r*P[v-1][0],100+r*P[v-1][1]];},T=tris(t,1,[]);\n $(\"tcap\").textContent=(m===3?\"در این حالت فقط یک مثلث داریم و قطری رسم نمی‌شود.\":\"مثلث‌بندی یک چندضلعی با \"+m+\" ضلع.\")+\" ضلع پایینی همان کل حاصلضرب است و مثلث روی آن آخرین ضرب را نشان می‌دهد.\";\n s='<polygon data-root=\"'+T[0].join(\" \")+'\" points=\"'+T[0].map(function(v){return pt(v,72).map(function(c){return c.toFixed(1);}).join(\",\");}).join(\" \")+'\" style=\"fill:#c0792b44\"/>';\n T.forEach(function(r){[[r[0],r[1]],[r[1],r[2]]].forEach(function(e){if(e[1]-e[0]>1)s+='<g data-d=\"'+e.join(\"-\")+'\">'+line(pt(e[0],72),pt(e[1],72),e[1]<=k+1?A:G,2)+\"</g>\";});});\n for(v=1;v<m;v++){s+=line(pt(v,72),pt(v+1,72),v<=k?A:G,3);var p=pt(v,72),u=pt(v+1,72),mx=(p[0]+u[0])/2-100,my=(p[1]+u[1])/2-100,l=Math.sqrt(mx*mx+my*my);\n  s+=text([100+mx*(l+11)/l,100+my*(l+11)/l],'a<tspan dy=\"3\" font-size=\"8\">'+v+'</tspan>',11);}\n s+=line(pt(m,72),pt(1,72),\"var(--ink,#222)\",3);for(v=1;v<=m;v++)s+=text(pt(v,86),v,10,\"#8a8378\");$(\"poly\").innerHTML=s;\n var st=[],nx=n,o=[],mv=[],c;for(i=0;i<w.length;i++){if(w[i]===\"1\"){c=nx--;st.push(c);}else{c=st.pop();o.unshift([c,i<=f]);}mv.push(\"<span\"+(i<=f?' class=\"first\"':\"\")+\">\"+c+(w[i]===\"1\"?\"↓\":\"↑\")+\"</span>\");}\n $(\"moves\").innerHTML=mv.join(\" \");$(\"outp\").innerHTML=o.map(function(q){return \"<span\"+(q[1]?' class=\"first\"':\"\")+\">\"+q[0]+\"</span>\";}).join(\", \");}\nfunction step(d){at=(at+d+W.length)%W.length;draw();}\nfunction setup(){W=words(+$(\"n\").value);at=0;draw();}\n$(\"n\").onchange=setup;$(\"prev\").onclick=function(){step(-1);};$(\"next\").onclick=function(){step(1);};\n$(\"rand\").onclick=function(){if(W.length>1)step(1+Math.floor(Math.random()*(W.length-1)));};\nsetup();\n})();\n</script>\n</div>\n<script>\n(function(){var r=document.querySelector(\"#lab-c4-03-027 [data-lab-body]\");if(!r)return;var F=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}\nfunction walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute(\"data-tex\"))return;\nvar a=n.getAttribute(\"aria-label\");if(a&&/[0-9]/.test(a))n.setAttribute(\"aria-label\",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}\nwalk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest(\"mjx-container,[data-tex]\"))return;if(m.type===\"characterData\")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();\n</script>\n</div>\n"
+  },
+  {
+   "id": "c1-04-031",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، نقاش ناشناس (چهره‌ی خیالی، پیش از ۱۹۰۵)، مالکیت عمومی"
+  },
+  {
+   "id": "c1-02-034",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Johannes Meiner (زوریخ، ۱۹۳۲)، مالکیت عمومی"
+  },
+  {
+   "id": "c3-03-037",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، copyright C. J. Mozzochi, Princeton N.J. (۲۰۰۵)، استفاده با ذکر نام آزاد است"
+  },
+  {
+   "id": "c3-02-037",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Nicolas de Largillière (قرن هجدهم)، مالکیت عمومی"
+  },
+  {
+   "id": "c1-04-038",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، نقاش ناشناس (قرن هفدهم)، مالکیت عمومی"
+  },
+  {
+   "id": "c4-06-040",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، نقاش ناشناس (پیش از ۱۸۵۹)، مالکیت عمومی"
+  },
+  {
+   "id": "c2-02-041",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، نقاش ناشناس (حدود ۱۶۹۰)، ورسای، مالکیت عمومی"
+  },
+  {
+   "id": "c4-06-042",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (۱۸۶۳)، مالکیت عمومی"
+  },
+  {
+   "id": "c3-04-042",
+   "field": "html",
+   "value": "<div class=\"lab\" id=\"lab-c3-04-042\">\n<div class=\"lab-head\"><span class=\"lab-kicker\">آزمایشگاه تعاملی</span><h3>هشت سؤال</h3></div>\n<style>\n#lab-c3-04-042 [hidden]{display:none!important}\n#lab-c3-04-042 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}\n#lab-c3-04-042 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}\n#lab-c3-04-042 button:disabled{opacity:.45;cursor:default}\n#lab-c3-04-042 input,#lab-c3-04-042 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}\n#lab-c3-04-042 input.num{width:4.5em;direction:ltr}\n#lab-c3-04-042 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}\n#lab-c3-04-042 svg[data-k] text{font-family:inherit;fill:var(--ink)}\n#lab-c3-04-042 .out{margin:.4rem 0}\n#lab-c3-04-042 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}\n</style>\n<p>\\(r\\) و \\(n\\) را انتخاب کنید. آزمایشگاه جدول بالا را برای عددهای شما پر می‌کند و برای عددهای کوچک، هر خانه را با ساختن واقعی همهٔ وضعیت‌ها هم می‌شمارد. زیر جدول چند نمونه از افرازهای \\(r\\) به \\(n\\) عدد نوشته می‌شود.</p>\n<div data-lab-body>\n<style>\n#lab-c3-04-042 table{display:table;width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.92em}\n#lab-c3-04-042 td,#lab-c3-04-042 th{border:1px solid var(--rule);padding:.35rem .3rem;text-align:center;font-weight:400}\n#lab-c3-04-042 td:first-child{text-align:right}\n#lab-c3-04-042 .val{font-weight:700;color:var(--clay);overflow-wrap:anywhere}\n</style>\n<div class=\"row\"><label>تعداد توپ‌ها، r: <input class=\"num\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" value=\"۸\" data-k=\"r\"></label><label>تعداد جعبه‌ها، n: <input class=\"num\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" value=\"۴\" data-k=\"n\"></label><button type=\"button\" data-k=\"go\">حساب کن</button></div>\n<table><tr><th></th><th>هیچ جعبه‌ای خالی نیست</th><th>جعبه‌ها می‌توانند خالی باشند</th></tr><tr><td>توپ‌های متمایز، جعبه‌های متمایز</td><td><span data-tex>\\(n!{r\\brace n}\\)</span><div class=\"val\" data-k=\"v0\" dir=\"ltr\"></div></td><td><span data-tex>\\(n^r\\)</span><div class=\"val\" data-k=\"v1\" dir=\"ltr\"></div></td></tr><tr><td>توپ‌های متمایز، جعبه‌های یکسان</td><td><span data-tex>\\({r\\brace n}\\)</span><div class=\"val\" data-k=\"v2\" dir=\"ltr\"></div></td><td><span data-tex>\\(\\sum_{k=1}^n{r\\brace k}\\)</span><div class=\"val\" data-k=\"v3\" dir=\"ltr\"></div></td></tr><tr><td>توپ‌های یکسان، جعبه‌های متمایز</td><td><span data-tex>\\(\\binom{r-1}{n-1}\\)</span><div class=\"val\" data-k=\"v4\" dir=\"ltr\"></div></td><td><span data-tex>\\(\\binom{r+n-1}r\\)</span><div class=\"val\" data-k=\"v5\" dir=\"ltr\"></div></td></tr><tr><td>توپ‌های یکسان، جعبه‌های یکسان</td><td><span data-tex>\\(\\Pi(r,n)\\)</span><div class=\"val\" data-k=\"v6\" dir=\"ltr\"></div></td><td><span data-tex>\\(\\Pi(r+n,n)\\)</span><div class=\"val\" data-k=\"v7\" dir=\"ltr\"></div></td></tr></table>\n<div class=\"out\" data-k=\"msg\" aria-live=\"polite\"></div>\n<div class=\"out\" data-k=\"ex\"></div>\n<script>\n(function(){\nvar root=document.getElementById(\"lab-c3-04-042\"); if(!root) return;\nvar $=function(k){return root.querySelector(\"[data-k=\\\"\"+k+\"\\\"]\");};\nvar FAD=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}\nfunction lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,\"-\");}\nfunction ltr(s){return \"\\u2066\"+s+\"\\u2069\";}\nfunction dec(x){return x.toFixed(4).replace(\".\",\"٫\");}\nfunction C(a, b) { if (b < 0 || b > a) return 0n; var r = 1n; for (var i = 1; i <= b; i++) r = r * BigInt(a - b + i) / BigInt(i); return r; }\n  function S2(r, n) { var T = []; for (var i = 0; i <= r; i++) { T.push([]); for (var j = 0; j <= n; j++) T[i].push(0n); } T[0][0] = 1n;\n    for (var i = 1; i <= r; i++) for (var j = 1; j <= n; j++) T[i][j] = T[i - 1][j - 1] + BigInt(j) * T[i - 1][j]; return T; }\n  function Pi(r, n) { var T = []; for (var i = 0; i <= r; i++) { T.push([]); for (var j = 0; j <= n; j++) T[i].push(0n); } T[0][0] = 1n;\n    for (var i = 1; i <= r; i++) for (var j = 1; j <= Math.min(i, n); j++) { var s = 0n; for (var k = 0; k <= j; k++) s += T[i - j][k]; T[i][j] = s; } return T; }\n  function fact(n) { var f = 1n; for (var i = 2; i <= n; i++) f *= BigInt(i); return f; }\n  function brute(r, n) {          // [dd-no, dd-any, ds-no, ds-any, sd-no, sd-any, ss-no, ss-any]\n    var res = [0, 0, {}, {}, {}, {}, {}, {}], total = Math.pow(n, r), f = new Array(r).fill(0);\n    for (var x = 0; x < total; x++) {\n      var y = x; for (var i = 0; i < r; i++) { f[i] = y % n; y = Math.floor(y / n); }\n      var boxes = []; for (var b = 0; b < n; b++) boxes.push([]);\n      for (var i = 0; i < r; i++) boxes[f[i]].push(i);\n      var full = boxes.every(function (B) { return B.length; });\n      var ds = boxes.map(function (B) { return B.join(\",\"); }).sort().join(\"|\");\n      var sd = boxes.map(function (B) { return B.length; }).join(\",\");\n      var ss = boxes.map(function (B) { return B.length; }).sort().join(\",\");\n      res[1]++; res[3][ds] = 1; res[5][sd] = 1; res[7][ss] = 1;\n      if (full) { res[0]++; res[2][ds] = 1; res[4][sd] = 1; res[6][ss] = 1; }\n    }\n    return res.map(function (v) { return typeof v === \"number\" ? v : Object.keys(v).length; });\n  }\n  function go() {\n    var r = parseInt(lat($(\"r\").value), 10), n = parseInt(lat($(\"n\").value), 10), msg = $(\"msg\");\n    if (!(r >= 1 && r <= 60 && n >= 1 && n <= 30)) { msg.textContent = \"تعداد توپ‌ها باید عددی از ۱ تا ۶۰ و تعداد جعبه‌ها باید عددی از ۱ تا ۳۰ باشد.\"; $(\"ex\").textContent = \"\"; for (var z = 0; z < 8; z++) $(\"v\" + z).textContent = \"\"; return; }\n    $(\"r\").value = fa(r); $(\"n\").value = fa(n);\n    var T = S2(r, n), P = Pi(r + n, n), sumS = 0n; for (var k = 1; k <= n; k++) sumS += T[r][k];\n    var v = [fact(n) * T[r][n], BigInt(n) ** BigInt(r), T[r][n], sumS, C(r - 1, n - 1), C(r + n - 1, r), (r >= n ? Pi(r, n)[r][n] : 0n), P[r + n][n]];\n    var small = Math.pow(n, r) <= 300000, b = small ? brute(r, n) : null;\n    v.forEach(function (val, i) { $(\"v\" + i).textContent = fa(val) + (b ? (BigInt(b[i]) === val ? \" ✓\" : \" ✗\") : \"\"); });\n    msg.textContent = small ? \"همهٔ \" + fa(Math.pow(n, r)) + \" تابع از توپ‌ها به جعبه‌ها ساخته و دسته‌بندی شدند. علامت ✓ یعنی شمارش مستقیم با فرمول می‌خواند.\" : \"این عددها فقط از فرمول‌ها به دست آمده‌اند. برای شمارش مستقیم، r و n کوچک‌تری انتخاب کنید.\";\n    var parts = [], cur = [];\n    (function rec(rest, maxp) { if (parts.length >= 12) return; if (cur.length === n) { if (rest === 0) parts.push(cur.join(\"+\")); return; }\n      for (var x = Math.min(rest - (n - cur.length - 1), maxp); x >= 1; x--) { cur.push(x); rec(rest - x, x); cur.pop(); } })(r, r);\n    $(\"ex\").textContent = r < n ? \"تعداد توپ‌ها از تعداد جعبه‌ها کمتر است، پس r را نمی‌توان به صورت مجموع n عدد طبیعی نوشت.\" : (Number(v[6]) > 12 ? \"چند افراز از r به n عدد: \" : \"همهٔ افرازهای r به n عدد: \") + parts.map(function (p) { return ltr(fa(p)); }).join(\"، \") + (Number(v[6]) > 12 ? \" و ...\" : \"\");\n  }\n  $(\"go\").onclick = go; $(\"r\").onchange = $(\"n\").onchange = go;\n  [\"r\", \"n\"].forEach(function (k) { $(k).addEventListener(\"keydown\", function (e) { if (e.key === \"Enter\") go(); }); });\n  go();\n})();\n</script>\n</div>\n<script>\n(function(){var r=document.querySelector(\"#lab-c3-04-042 [data-lab-body]\");if(!r)return;var F=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}\nfunction walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute(\"data-tex\"))return;\nvar a=n.getAttribute(\"aria-label\");if(a&&/[0-9]/.test(a))n.setAttribute(\"aria-label\",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}\nwalk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest(\"mjx-container,[data-tex]\"))return;if(m.type===\"characterData\")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();\n</script>\n</div>\n"
+  },
+  {
+   "id": "c1-02-043",
+   "field": "html",
+   "value": "<div class=\"lab\" id=\"lab-c1-02-043\">\n<div class=\"lab-head\"><span class=\"lab-kicker\">آزمایشگاه تعاملی</span><h3>نگهبان اتاق</h3></div>\n<style>\n#lab-c1-02-043 [hidden]{display:none!important}\n#lab-c1-02-043 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}\n#lab-c1-02-043 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}\n#lab-c1-02-043 button:disabled{opacity:.45;cursor:default}\n#lab-c1-02-043 input,#lab-c1-02-043 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}\n#lab-c1-02-043 input.num{width:4.5em;direction:ltr}\n#lab-c1-02-043 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}\n#lab-c1-02-043 svg[data-k] text{font-family:inherit;fill:var(--ink)}\n#lab-c1-02-043 .out{margin:.4rem 0}\n#lab-c1-02-043 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}\n</style>\n<p>تعداد افراد را انتخاب کنید. آزمایشگاه فهرست نگهبان را می‌سازد و افراد را یکی‌یکی وارد یا خارج می‌کند؛ کد صفر و یکی هر وضعیت هم کنار آن نوشته می‌شود.</p>\n<div data-lab-body>\n<div class=\"row\"><label>تعداد افراد: <input type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" class=\"num\" value=\"۳\" data-k=\"n\"></label>\n<button type=\"button\" data-k=\"prev\">قبلی</button><button type=\"button\" data-k=\"next\">باز کردن در</button><button type=\"button\" data-k=\"play\">پخش</button><button type=\"button\" data-k=\"reset\">از نو</button></div>\n<svg viewBox=\"0 0 560 190\" data-k=\"svg\" role=\"img\" aria-label=\"افراد بیرون و داخل اتاق\"></svg>\n<div class=\"out\" data-k=\"msg\" aria-live=\"polite\"></div>\n<div class=\"mono\" data-k=\"list\"></div>\n<script>\n(function(){\nvar root=document.getElementById(\"lab-c1-02-043\"); if(!root) return;\nvar $=function(k){return root.querySelector(\"[data-k=\\\"\"+k+\"\\\"]\");};\nvar FAD=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}\nfunction lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,\"-\");}\nfunction ltr(s){return \"\\u2066\"+s+\"\\u2069\";}\nfunction dec(x){return x.toFixed(4).replace(\".\",\"٫\");}\nvar num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt(lat($(k).value),10)||a)); $(k).value=fa(v); return v;};\nvar L=[],at=0,n=3,timer=null;\nfunction room(n){if(!n)return [[]];var A=room(n-1);return A.concat(A.slice().reverse().map(function(s){return s.concat([n]);}));}\nfunction code(s){var o=\"\";for(var i=1;i<=n;i++)o+=s.indexOf(i)>=0?\"1\":\"0\";return o;}\nfunction stop(){if(timer)clearInterval(timer);timer=null;$(\"play\").textContent=\"پخش\";}\nfunction setup(){stop();n=num(\"n\",1,6);L=room(n);at=0;draw();}\nfunction draw(){var s='<rect x=\"290\" y=\"14\" width=\"256\" height=\"150\" fill=\"none\" stroke=\"#8a8378\" stroke-width=\"4\"/><rect x=\"286\" y=\"70\" width=\"9\" height=\"46\" fill=\"#c0792b\"/><text x=\"418\" y=\"184\" text-anchor=\"middle\" font-size=\"13\">اتاق</text><text x=\"140\" y=\"184\" text-anchor=\"middle\" font-size=\"13\">بیرون</text>',c=L[at],i;\n for(i=1;i<=n;i++){var inn=c.indexOf(i)>=0,x=(inn?344:66)+((i-1)%3)*74,y=56+Math.floor((i-1)/3)*66;s+='<circle cx=\"'+x+'\" cy=\"'+y+'\" r=\"22\" fill=\"'+(inn?\"#2f6f5e\":\"#8a8378\")+'\"/><text x=\"'+x+'\" y=\"'+(y+6)+'\" text-anchor=\"middle\" font-size=\"17\" style=\"fill:#fff\">'+i+'</text>';}\n $(\"svg\").innerHTML=s;var m=\"وضعیت \"+(at+1)+\" از \"+L.length+\": \"+(c.length?\"افراد داخل اتاق \"+ltr(\"{\"+c.join(\", \")+\"}\")+\" هستند\":\"اتاق خالی است\")+\" و کد این وضعیت \"+ltr(code(c))+\" است.\";\n if(at){var p=L[at-1],x=c.length>p.length?c.filter(function(v){return p.indexOf(v)<0;})[0]:p.filter(function(v){return c.indexOf(v)<0;})[0];m+=\" نفر \"+x+(c.length>p.length?\" وارد شد.\":\" خارج شد.\");}\n if(at===L.length-1)m+=\" هر \"+L.length+\" وضعیت دیده شد و هر کدام دقیقاً یک بار.\";\n $(\"msg\").textContent=m;$(\"prev\").disabled=!at;$(\"next\").disabled=at===L.length-1;\n $(\"list\").textContent=L.slice(0,at+1).map(function(s){return (s.length?s.join(\"\"):\"\\u2205\")+\" \"+code(s);}).join(\"  \\u2192  \");}\n$(\"prev\").onclick=function(){stop();if(at){at--;draw();}};$(\"next\").onclick=function(){stop();if(at<L.length-1){at++;draw();}};\n$(\"reset\").onclick=setup;$(\"n\").onchange=setup;\n$(\"play\").onclick=function(){if(timer){stop();return;}if(at===L.length-1)at=0;$(\"play\").textContent=\"مکث\";timer=setInterval(function(){if(at<L.length-1){at++;draw();}if(at===L.length-1)stop();},600);};\nsetup();\n})();\n</script>\n</div>\n<script>\n(function(){var r=document.querySelector(\"#lab-c1-02-043 [data-lab-body]\");if(!r)return;var F=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}\nfunction walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute(\"data-tex\"))return;\nvar a=n.getAttribute(\"aria-label\");if(a&&/[0-9]/.test(a))n.setAttribute(\"aria-label\",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}\nwalk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest(\"mjx-container,[data-tex]\"))return;if(m.type===\"characterData\")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();\n</script>\n</div>\n"
+  },
+  {
+   "id": "c4-04-045",
+   "field": "html",
+   "value": "<div class=\"lab\" id=\"lab-c4-04-045\">\n<div class=\"lab-head\"><span class=\"lab-kicker\">آزمایشگاه تعاملی</span><h3>حل‌گر رابطهٔ بازگشتی</h3></div>\n<style>\n#lab-c4-04-045 [hidden]{display:none!important}\n#lab-c4-04-045 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}\n#lab-c4-04-045 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}\n#lab-c4-04-045 button:disabled{opacity:.45;cursor:default}\n#lab-c4-04-045 input,#lab-c4-04-045 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}\n#lab-c4-04-045 input.num{width:4.5em;direction:ltr}\n#lab-c4-04-045 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}\n#lab-c4-04-045 svg[data-k] text{font-family:inherit;fill:var(--ink)}\n#lab-c4-04-045 .out{margin:.4rem 0}\n#lab-c4-04-045 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}\n</style>\n<p>ضرایب \\(c_1\\)، \\(c_2\\)، \\(c_3\\) و جملهٔ ثابت \\(d\\) در \\(a_n=c_1a_{n-1}+c_2a_{n-2}+c_3a_{n-3}+d\\) و مقادیر اولیه را وارد کنید یا یکی از نمونه‌ها (فیبوناچی، برج هانوی، دترمینان، ریشهٔ مضاعف، کاشی‌کاری \\(2\\times n\\) و ...) را انتخاب کنید. وقتی \\(d\\neq0\\) است، آزمایشگاه ریشهٔ \\(1\\) را به معادلهٔ مشخصه اضافه می‌کند؛ چرا این کار درست است؟</p>\n<div data-lab-body>\n<style>\n#lab-c4-04-045 .eq{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;direction:ltr;margin:.5rem 0}\n#lab-c4-04-045 .eq span{white-space:nowrap}\n#lab-c4-04-045 .res{margin:.45rem 0;overflow-wrap:anywhere}\n</style>\n<div class=\"row\"><label>نمونه: <select data-k=\"pre\" style=\"max-width:100%\"><option value=\"1,1,0,0|0,1\">فیبوناچی</option><option value=\"2,0,0,1|0\">برج هانوی</option><option value=\"3,-2,0,0|1,3\">دترمینان (r = ۳ و s = ۱)</option><option value=\"4,-4,0,0|1,4\">ریشهٔ مضاعف (r = ۴ و s = ۲)</option><option value=\"1,2,0,0|1,1\">کاشی‌کاری مستطیل ۲×n</option><option value=\"3,0,0,1|0\">سه برابر به علاوهٔ ۱</option><option value=\"5,-6,0,0|1,4\">ریشه‌های ۲ و ۳</option><option value=\"1,1,1,0|1,2,4\">دنباله‌های ۰ و ۱ که ۱۱۱ ندارند</option><option value=\"1,-1,0,0|0,1\">ریشه‌های مختلط</option><option value=\"4,-1,0,0|1,3\">کاشی‌کاری مستطیل ۳×۲n با دومینو</option></select></label></div>\n<div class=\"eq\"><span><i>a<sub>n</sub></i> =</span><span><input data-k=\"c1\" type=\"text\" inputmode=\"text\" autocomplete=\"off\" style=\"width:2.8em\"> <i>a</i><sub><i>n</i>−۱</sub> +</span><span><input data-k=\"c2\" type=\"text\" inputmode=\"text\" autocomplete=\"off\" style=\"width:2.8em\"> <i>a</i><sub><i>n</i>−۲</sub> +</span><span><input data-k=\"c3\" type=\"text\" inputmode=\"text\" autocomplete=\"off\" style=\"width:2.8em\"> <i>a</i><sub><i>n</i>−۳</sub> +</span><input data-k=\"d\" type=\"text\" inputmode=\"text\" autocomplete=\"off\" style=\"width:3.2em\"></div>\n<div class=\"eq\"><span><i>a</i><sub>۰</sub> = <input data-k=\"i0\" type=\"text\" inputmode=\"text\" autocomplete=\"off\" style=\"width:4em\"></span><span><i>a</i><sub>۱</sub> = <input data-k=\"i1\" type=\"text\" inputmode=\"text\" autocomplete=\"off\" style=\"width:4em\"></span><span><i>a</i><sub>۲</sub> = <input data-k=\"i2\" type=\"text\" inputmode=\"text\" autocomplete=\"off\" style=\"width:4em\"></span><button type=\"button\" data-k=\"go\">حل کن</button></div>\n<div class=\"out\" data-k=\"msg\" aria-live=\"polite\"></div>\n<div data-k=\"out\"></div>\n<script>\n(function(){\nvar root=document.getElementById(\"lab-c4-04-045\"); if(!root) return;\nvar $=function(k){return root.querySelector(\"[data-k=\\\"\"+k+\"\\\"]\");};\nvar FAD=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}\nfunction lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,\"-\");}\nfunction ltr(s){return \"\\u2066\"+s+\"\\u2069\";}\nfunction dec(x){return x.toFixed(4).replace(\".\",\"٫\");}\nfunction MULT(m) { return \" (\" + (m === 2 ? \"مضاعف\" : \"با تکرار \" + fa(m)) + \")\"; }\n  var msg = $(\"msg\"), out = $(\"out\");\n  // ---------- complex helpers\n  function C(re, im) { return { re: re, im: im || 0 }; }\n  function add(a, b) { return C(a.re + b.re, a.im + b.im); }\n  function sub(a, b) { return C(a.re - b.re, a.im - b.im); }\n  function mul(a, b) { return C(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re); }\n  function div(a, b) { var d = b.re * b.re + b.im * b.im; return C((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); }\n  function cabs(a) { return Math.hypot(a.re, a.im); }\n  function cpow(a, n) { var r = C(1); for (var i = 0; i < n; i++) r = mul(r, a); return r; }\n  // ---------- polynomial roots (monic, real integer coefficients, highest first)\n  function evalP(p, x) { var r = C(0); for (var i = 0; i < p.length; i++) r = add(mul(r, x), C(p[i])); return r; }\n  function rootsDK(p) {             // Durand–Kerner for monic p (degree >= 1)\n    var n = p.length - 1, z = [];\n    for (var i = 0; i < n; i++) z.push(cpow(C(0.4, 0.9), i));\n    for (var it = 0; it < 500; it++) {\n      for (var i2 = 0; i2 < n; i2++) {\n        var den = C(1);\n        for (var j = 0; j < n; j++) if (j !== i2) den = mul(den, sub(z[i2], z[j]));\n        z[i2] = sub(z[i2], div(evalP(p, z[i2]), den));\n      }\n    }\n    return z;\n  }\n  function deflate(p, r) { var q = [p[0]]; for (var i = 1; i < p.length - 1; i++) q.push(p[i] + r * q[i - 1]); return q; }\n  function roots(p) {               // returns [{z, m}] with integer roots found exactly first\n    var res = [], q = p.slice();\n    function addRoot(z) {\n      for (var i = 0; i < res.length; i++) if (cabs(sub(res[i].z, z)) < 1e-6) { res[i].m++; return; }\n      res.push({ z: z, m: 1 });\n    }\n    var again = true;\n    while (again && q.length > 1) {\n      again = false;\n      var c0 = Math.abs(q[q.length - 1]);\n      if (c0 === 0) { addRoot(C(0)); q = q.slice(0, -1); again = true; continue; }\n      for (var d = 1; d <= c0 && !again; d++) {\n        if (c0 % d) continue;\n        [d, -d].forEach(function (r) {\n          if (again) return;\n          var v = 0; for (var i = 0; i < q.length; i++) v = v * r + q[i];\n          if (v === 0) { addRoot(C(r)); q = deflate(q, r); again = true; }\n        });\n      }\n    }\n    if (q.length === 3) {             // quadratic formula\n      var b = q[1], c = q[2], D = b * b - 4 * c;\n      if (D >= 0) { addRoot(C((-b + Math.sqrt(D)) / 2)); addRoot(C((-b - Math.sqrt(D)) / 2)); }\n      else { addRoot(C(-b / 2, Math.sqrt(-D) / 2)); addRoot(C(-b / 2, -Math.sqrt(-D) / 2)); }\n    } else if (q.length > 3) rootsDK(q).forEach(addRoot);\n    else if (q.length === 2) addRoot(C(-q[1]));\n    res.forEach(function (r) { if (Math.abs(r.z.im) < 1e-9) r.z.im = 0; });\n    return res;\n  }\n  // ---------- linear solve (complex Gauss)\n  function solve(A, b) {\n    var n = b.length, M = A.map(function (row, i) { return row.concat([b[i]]); });\n    for (var c = 0; c < n; c++) {\n      var piv = c; for (var r = c + 1; r < n; r++) if (cabs(M[r][c]) > cabs(M[piv][c])) piv = r;\n      var t = M[c]; M[c] = M[piv]; M[piv] = t;\n      for (var r2 = 0; r2 < n; r2++) {\n        if (r2 === c) continue;\n        var f = div(M[r2][c], M[c][c]);\n        for (var k = c; k <= n; k++) M[r2][k] = sub(M[r2][k], mul(f, M[c][k]));\n      }\n    }\n    return M.map(function (row, i) { return div(row[n], row[i]); });\n  }\n  // ---------- pretty numbers\n  function frac(x) {\n    if (Math.abs(x - Math.round(x)) < 1e-9) return String(Math.round(x)).replace(\"-\", \"−\");\n    for (var q = 2; q <= 24; q++) { var p = Math.round(x * q); if (Math.abs(x * q - p) < 1e-8) return (p < 0 ? \"−\" : \"\") + Math.abs(p) + \"/\" + q; }\n    return x.toFixed(4).replace(\"-\", \"−\").replace(\".\", \"٫\");\n  }\n  function cstr(z) {\n    if (z.im === 0) return frac(z.re);\n    var im = Math.abs(z.im);\n    return \"(\" + (Math.abs(z.re) < 1e-12 ? \"\" : frac(z.re) + \" \") + (z.im < 0 ? \"− \" : (Math.abs(z.re) < 1e-12 ? \"\" : \"+ \")) + (Math.abs(im - 1) < 1e-12 ? \"\" : frac(im) + \"·\") + \"<i>i</i>)\";\n  }\n  function pstr(coefs, high) {      // polynomial in x, coefficients lowest first; high = print highest power first\n    var s = [], idx = coefs.map(function (c, i) { return i; });\n    if (high) idx.reverse();\n    idx.forEach(function (i) { var c = coefs[i];\n      if (c === 0 || c === 0n) return;\n      var cc = typeof c === \"bigint\" ? c : BigInt(c), neg = cc < 0n, a = neg ? -cc : cc;\n      var term = (i === 0 ? String(a) : (a === 1n ? \"\" : String(a)) + (i === 1 ? \"<i>x</i>\" : \"<i>x</i><sup>\" + i + \"</sup>\"));\n      s.push((s.length ? (neg ? \" − \" : \" + \") : (neg ? \"−\" : \"\")) + term);\n    });\n    return s.length ? s.join(\"\") : \"0\";\n  }\n  function readInt(id, def) { var v = lat($(id).value).trim(); if (v === \"\") return def; if (!/^-?\\d+$/.test(v)) throw new Error(id); return parseInt(v, 10); }\n  function go() {\n    var c, d, init;\n    try {\n      c = [readInt(\"c1\", 0), readInt(\"c2\", 0), readInt(\"c3\", 0)]; d = readInt(\"d\", 0);\n      init = [readInt(\"i0\", 0), readInt(\"i1\", 0), readInt(\"i2\", 0)];\n    } catch (e) { out.innerHTML = \"\"; msg.textContent = \"همهٔ ورودی‌ها باید عدد صحیح باشند.\"; return; }\n    var k = c[2] ? 3 : c[1] ? 2 : c[0] ? 1 : 0;\n    if (!k) { out.innerHTML = \"\"; msg.textContent = \"دست‌کم یکی از سه ضریب باید ناصفر باشد.\"; return; }\n    if (c.some(function (x) { return Math.abs(x) > 50; }) || Math.abs(d) > 1000 || init.some(function (x) { return Math.abs(x) > 1e6; })) { out.innerHTML = \"\"; out.innerHTML = \"\"; msg.textContent = \"هر ضریب باید بین ۵۰− و ۵۰ باشد، قدر مطلق جملهٔ ثابت حداکثر ۱۰۰۰ و قدر مطلق مقادیر اولیه حداکثر ۱۰۰۰۰۰۰.\"; return; }\n    // terms (BigInt)\n    var N = 16, a = [];\n    for (var i = 0; i < k; i++) a.push(BigInt(init[i]));\n    for (var n = k; n < N; n++) { var v = BigInt(d); for (var j = 1; j <= k; j++) v += BigInt(c[j - 1]) * a[n - j]; a.push(v); }\n    // homogeneous form: characteristic polynomial (monic, highest first)\n    var p = [1]; for (var j2 = 1; j2 <= k; j2++) p.push(-c[j2 - 1]);\n    if (d !== 0) { var q = [1]; for (var i3 = 1; i3 < p.length; i3++) q.push(p[i3] - p[i3 - 1]); q.push(-p[p.length - 1]); p = q; }\n    var m = p.length - 1;\n    if (p[p.length - 1] === 0) { msg.textContent = \"\"; return; }\n    var R = roots(p), basis = [];\n    R.forEach(function (r) { for (var e = 0; e < r.m; e++) basis.push({ z: r.z, e: e }); });\n    var A = [], b = [];\n    for (var n2 = 0; n2 < m; n2++) {\n      A.push(basis.map(function (B) { return mul(C(Math.pow(n2, B.e)), cpow(B.z, n2)); }));\n      b.push(C(Number(a[n2])));\n    }\n    var alpha = solve(A, b);\n    var ok = true, maxRel = 0;\n    for (var n3 = 0; n3 < N; n3++) {\n      var s = C(0);\n      basis.forEach(function (B, t) { s = add(s, mul(alpha[t], mul(C(Math.pow(n3, B.e)), cpow(B.z, n3)))); });\n      var tv = Number(a[n3]), err = Math.abs(s.re - tv) / Math.max(1, Math.abs(tv));\n      if (err > 1e-6 || Math.abs(s.im) > 1e-6 * Math.max(1, Math.abs(tv))) ok = false;\n      maxRel = Math.max(maxRel, err);\n    }\n    // closed form text\n    var terms = [];\n    basis.forEach(function (B, t) {\n      var al = alpha[t]; if (cabs(al) < 1e-12) return;\n      al = C(Math.abs(al.re) < 1e-10 ? 0 : al.re, Math.abs(al.im) < 1e-10 ? 0 : al.im);\n      var lam = B.z, one = lam.im === 0 && Math.abs(lam.re - 1) < 1e-12;\n      var rest = (B.e ? \"<i>n</i>\" + (B.e > 1 ? \"<sup>\" + B.e + \"</sup>\" : \"\") : \"\");\n      if (!one) rest += (rest ? \"·\" : \"\") + (lam.im === 0 && lam.re >= 0 ? cstr(lam) : \"(\" + cstr(lam).replace(/^\\(|\\)$/g, \"\") + \")\") + \"<sup><i>n</i></sup>\";\n      var neg = al.im === 0 && al.re < 0, mag = neg ? C(-al.re) : al;\n      var cs = (mag.im === 0 && Math.abs(mag.re - 1) < 1e-12 && rest) ? \"\" : cstr(mag) + (rest ? \"·\" : \"\");\n      terms.push([neg, cs + rest]);\n    });\n    var form = terms.map(function (tm, i) { return (i ? (tm[0] ? \" − \" : \" + \") : (tm[0] ? \"−\" : \"\")) + tm[1]; }).join(\"\");\n    // generating function P(x)/Q(x): Q = 1 - c1 x - ... (times (1-x) if d != 0)\n    var Q = [1]; for (var j3 = 1; j3 <= k; j3++) Q.push(-c[j3 - 1]);\n    if (d !== 0) { var Q2 = [1]; for (var i4 = 1; i4 < Q.length; i4++) Q2.push(Q[i4] - Q[i4 - 1]); Q2.push(-Q[Q.length - 1]); Q = Q2; }\n    var P = [];\n    for (var i5 = 0; i5 < Q.length - 1; i5++) { var sv = 0n; for (var j4 = 0; j4 <= i5; j4++) sv += BigInt(Q[j4]) * a[i5 - j4]; P.push(sv); }\n    function row(label, f) { return \"<div class='res'><b>\" + label + \":</b> <bdi dir='ltr' data-r='\" + (++rowNo) + \"'>\" + fa(f).replace(/-/g, \"−\") + \"</bdi></div>\"; }\n    var lines = [], rowNo = 0;\n    lines.push(row(\"جمله‌های نخست\", a.map(function (x) { return String(x).replace(\"-\", \"−\"); }).join(\", \") + \", …\"));\n    lines.push(row(\"معادلهٔ مشخصه\" + (d !== 0 ? \" (که برای حذف جملهٔ ثابت در <bdi dir='ltr'><i>x</i> − ۱</bdi> ضرب شده است)\" : \"\"), pstr(p.slice().reverse(), true) + \" = 0\"));\n    lines.push(row(\"ریشه‌ها\", R.map(function (r) { return cstr(r.z) + (r.m > 1 ? MULT(r.m) : \"\"); }).join(\",   \")));\n    lines.push(row(\"پاسخ صریح\", \"<i>a<sub>n</sub></i> = \" + (form || \"0\")));\n    lines.push(row(\"تابع مولد\", \"<i>f</i>(<i>x</i>) = (\" + pstr(P) + \") / (\" + pstr(Q) + \")\"));\n    out.innerHTML = lines.join(\"\");\n    \n    msg.textContent = ok ? \"پاسخ صریح برای \" + ltr(\"n = ۰\") + \" تا ۱۵ با جمله‌هایی که از خود رابطه به دست آمده‌اند می‌خواند ✓\" : \"پاسخ صریح با جمله‌ها نمی‌خواند. احتمالاً ریشه‌ها چنان به هم نزدیک‌اند که محاسبهٔ تقریبی کافی نیست.\";\n  }\n  function preset() {\n    var s = $(\"pre\").value.split(\"|\"), cs = s[0].split(\",\"), is = s[1].split(\",\");\n    [\"c1\", \"c2\", \"c3\", \"d\"].forEach(function (id, i) { $(id).value = fa(cs[i]).replace(\"-\", \"−\"); });\n    [\"i0\", \"i1\", \"i2\"].forEach(function (id, i) { $(id).value = fa(is[i] || \"\"); });\n    go();\n  }\n  $(\"pre\").addEventListener(\"change\", preset);\n  $(\"go\").addEventListener(\"click\", go);\n  [\"c1\", \"c2\", \"c3\", \"d\", \"i0\", \"i1\", \"i2\"].forEach(function (id) { $(id).addEventListener(\"keydown\", function (e) { if (e.key === \"Enter\") go(); }); });\n  preset();\n})();\n</script>\n</div>\n<script>\n(function(){var r=document.querySelector(\"#lab-c4-04-045 [data-lab-body]\");if(!r)return;var F=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}\nfunction walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute(\"data-tex\"))return;\nvar a=n.getAttribute(\"aria-label\");if(a&&/[0-9]/.test(a))n.setAttribute(\"aria-label\",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}\nwalk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest(\"mjx-container,[data-tex]\"))return;if(m.type===\"characterData\")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();\n</script>\n</div>\n"
+  },
+  {
+   "id": "c2-03-051",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، آزمایشگاه ملی Los Alamos (حدود ۱۹۴۵)، مالکیت عمومی"
+  },
+  {
+   "id": "c2-04-054",
+   "field": "html",
+   "value": "<div class=\"lab\" id=\"lab-c2-04-054\">\n<div class=\"lab-head\"><span class=\"lab-kicker\">آزمایشگاه تعاملی</span><h3>صندلی‌های پریشان</h3></div>\n<style>\n#lab-c2-04-054 [hidden]{display:none!important}\n#lab-c2-04-054 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}\n#lab-c2-04-054 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}\n#lab-c2-04-054 button:disabled{opacity:.45;cursor:default}\n#lab-c2-04-054 input,#lab-c2-04-054 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}\n#lab-c2-04-054 input.num{width:4.5em;direction:ltr}\n#lab-c2-04-054 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}\n#lab-c2-04-054 svg[data-k] text{font-family:inherit;fill:var(--ink)}\n#lab-c2-04-054 .out{margin:.4rem 0}\n#lab-c2-04-054 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}\n</style>\n<p>تعداد افراد را انتخاب کنید. هر بار که «جایگشت تازه» را بزنید افراد به طور تصادفی روی صندلی‌ها می‌نشینند و نمایش دوری جایگشت نوشته می‌شود؛ کسانی که در جای خود نشسته‌اند رنگی می‌شوند. با «صد بار» نسبت جایگشت‌های پریش را بسنجید و با \\(1/e\\) مقایسه کنید.</p>\n<div data-lab-body>\n<div class=\"row\"><label>تعداد افراد: <input type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" class=\"num\" value=\"۷\" data-k=\"n\"></label>\n<button type=\"button\" data-k=\"one\">جایگشت تازه</button><button type=\"button\" data-k=\"many\">صد بار</button><button type=\"button\" data-k=\"reset\">از نو</button></div>\n<svg viewBox=\"0 0 560 190\" data-k=\"svg\" role=\"img\" aria-label=\"افرادی که روی صندلی‌های شماره‌دار نشسته‌اند\"></svg>\n<div class=\"out\" data-k=\"msg\" aria-live=\"polite\"></div>\n<div class=\"out\" data-k=\"stat\"></div>\n<script>\n(function(){\nvar root=document.getElementById(\"lab-c2-04-054\"); if(!root) return;\nvar $=function(k){return root.querySelector(\"[data-k=\\\"\"+k+\"\\\"]\");};\nvar FAD=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}\nfunction lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,\"-\");}\nfunction ltr(s){return \"\\u2066\"+s+\"\\u2069\";}\nfunction dec(x){return x.toFixed(4).replace(\".\",\"٫\");}\nvar num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt(lat($(k).value),10)||a)); $(k).value=fa(v); return v;};\nvar n=7,p=[],runs=0,der=0;\nfunction shuffle(){p=[];var i,j,t;for(i=0;i<n;i++)p.push(i);for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=p[i];p[i]=p[j];p[j]=t;}\n runs++;if(p.every(function(v,i){return v!==i;}))der++;}\nfunction cycles(){var seen=[],o=\"\",i,j,c;for(i=0;i<n;i++){if(seen[i])continue;c=[];j=i;while(!seen[j]){seen[j]=true;c.push(j+1);j=p[j];}if(c.length>1)o+=\"(\"+c.join(\" \")+\")\";}return o;}\nfunction exact(){var a=1,b=0,i,t,f=1;for(i=2;i<=n;i++){t=(i-1)*(a+b);a=b;b=t;}for(i=2;i<=n;i++)f*=i;return (n===1?0:b)/f;}\nfunction draw(){/* p[person] = chair */var at=[],i,s=\"\",w=Math.min(n,6);for(i=0;i<n;i++)at[p[i]]=i;\n for(i=0;i<n;i++){var x=280+((i%6)-(Math.min(w,i<6?w:n-6)-1)/2)*86,y=(n>6?12:50)+Math.floor(i/6)*90,f=at[i]===i;\n  s+='<path d=\"M'+(x-22)+' '+(y+2)+'v62M'+(x-22)+' '+(y+42)+'h44v22\" fill=\"none\" stroke=\"#8a8378\" stroke-width=\"4\"/><circle cx=\"'+(x+1)+'\" cy=\"'+(y+19)+'\" r=\"18\" fill=\"'+(f?\"#c0792b\":\"#2f6f5e\")+'\"'+(f?' data-fixed=\"1\"':'')+'/><text x=\"'+(x+1)+'\" y=\"'+(y+25)+'\" text-anchor=\"middle\" font-size=\"16\" style=\"fill:#fff\">'+(at[i]+1)+'</text><text x=\"'+x+'\" y=\"'+(y+60)+'\" text-anchor=\"middle\" font-size=\"13\">'+(i+1)+'</text>';}\n $(\"svg\").innerHTML=s;\n var fx=[];for(i=0;i<n;i++)if(p[i]===i)fx.push(i+1);var c=cycles();\n $(\"msg\").textContent=(c?\"نمایش دوری جایگشت \"+ltr(c)+\" است. \":\"همه در جای خود نشسته‌اند و دوری برای نوشتن نیست. \")+(fx.length?(c?(fx.length===1?\"نفر \":\"نفرات \")+fx.join(\"، \")+\" در جای خود \"+(fx.length===1?\"است\":\"هستند\")+\". \":\"\")+\"این جایگشت پریش نیست.\":\"هیچ کس در جای خود نیست. این یک جایگشت پریش است!\");\n $(\"stat\").textContent=\"تا اینجا \"+der+\" جایگشت از \"+runs+\" جایگشت پریش بوده است، یعنی نسبت \"+dec(der/runs)+\". نسبت دقیق برای \"+ltr(\"n = \"+n)+\" برابر \"+dec(exact())+\" است و داریم \"+ltr(\"1/e = 0٫3679\")+\".\";}\nfunction setup(){n=num(\"n\",1,12);runs=der=0;shuffle();draw();}\n$(\"one\").onclick=function(){shuffle();draw();};\n$(\"many\").onclick=function(){for(var i=0;i<100;i++)shuffle();draw();};\n$(\"reset\").onclick=setup;$(\"n\").onchange=setup;\nsetup();\n})();\n</script>\n</div>\n<script>\n(function(){var r=document.querySelector(\"#lab-c2-04-054 [data-lab-body]\");if(!r)return;var F=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}\nfunction walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute(\"data-tex\"))return;\nvar a=n.getAttribute(\"aria-label\");if(a&&/[0-9]/.test(a))n.setAttribute(\"aria-label\",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}\nwalk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest(\"mjx-container,[data-tex]\"))return;if(m.type===\"characterData\")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();\n</script>\n</div>\n"
+  },
+  {
+   "id": "c3-03-054",
+   "field": "html",
+   "value": "<div class=\"lab\" id=\"lab-c3-03-054\">\n<div class=\"lab-head\"><span class=\"lab-kicker\">آزمایشگاه تعاملی</span><h3>گردنبندها</h3></div>\n<style>\n#lab-c3-03-054 [hidden]{display:none!important}\n#lab-c3-03-054 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}\n#lab-c3-03-054 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}\n#lab-c3-03-054 button:disabled{opacity:.45;cursor:default}\n#lab-c3-03-054 input,#lab-c3-03-054 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}\n#lab-c3-03-054 input.num{width:4.5em;direction:ltr}\n#lab-c3-03-054 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}\n#lab-c3-03-054 svg[data-k] text{font-family:inherit;fill:var(--ink)}\n#lab-c3-03-054 .out{margin:.4rem 0}\n#lab-c3-03-054 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}\n</style>\n<p>تعداد مهره‌ها \\(m\\) و تعداد رنگ‌ها را انتخاب کنید. آزمایشگاه همهٔ گردنبندهای متمایز (تحت چرخش) را رسم می‌کند، کنار هر کدام تعداد رشته‌هایی را که به آن تبدیل می‌شوند می‌نویسد و در پایان تعداد را با فرمول \\(\\frac1m\\sum_{d|m}\\varphi(\\frac md)k^d\\) مقایسه می‌کند.</p>\n<div data-lab-body>\n<div class=\"row\"><label>تعداد مهره‌ها <i>m</i>: <select data-k=\"m\"><option value=\"3\">۳</option><option value=\"4\">۴</option><option value=\"5\">۵</option><option selected value=\"6\">۶</option><option value=\"7\">۷</option><option value=\"8\">۸</option><option value=\"9\">۹</option><option value=\"10\">۱۰</option><option value=\"12\">۱۲</option></select></label>\n<label>تعداد رنگ‌ها <i>k</i>: <select data-k=\"k\"><option selected value=\"2\">۲</option><option value=\"3\">۳</option></select></label></div>\n<div class=\"out\" data-k=\"msg\" aria-live=\"polite\"></div>\n<div data-k=\"grid\" style=\"display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;max-height:26rem;overflow:auto\"></div>\n<div class=\"mono\" data-k=\"formula\" style=\"overflow-wrap:anywhere\"></div>\n<script>\n(function(){\nvar root=document.getElementById(\"lab-c3-03-054\"); if(!root) return;\nvar $=function(k){return root.querySelector(\"[data-k=\\\"\"+k+\"\\\"]\");};\nvar FAD=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}\nfunction lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,\"-\");}\nfunction ltr(s){return \"\\u2066\"+s+\"\\u2069\";}\nfunction dec(x){return x.toFixed(4).replace(\".\",\"٫\");}\nfunction gcd(x,y){while(y){var t=y;y=x%y;x=t;}return x;}\nfunction phi(n){var c=0,i;for(i=1;i<=n;i++)if(gcd(i,n)===1)c++;return c;}\nvar COL=[\"#1d1a16\",\"#fff\",\"#c0792b\"];\n/* a string of beads is a number in base k; its necklace is known by the smallest of its rotations */\nfunction draw(){var m=+$(\"m\").value,k=+$(\"k\").value,total=Math.pow(k,m),top=total/k,seen={},list=[],x,y,r,best,i,d;\n for(x=0;x<total;x++){best=y=x;for(r=1;r<m;r++){y=y%top*k+Math.floor(y/top);if(y<best)best=y;}\n  if(seen[best]===undefined){seen[best]=0;list.push(best);}seen[best]++;}\n var show=list.length<=400,h=\"\",R=24,f=0,parts=[];\n if(show)list.forEach(function(v){var w=v.toString(k);while(w.length<m)w=\"0\"+w;\n  h+='<svg viewBox=\"0 0 70 84\" width=\"62\" height=\"74\" role=\"img\" aria-label=\"گردنبند '+w+' با '+seen[v]+' رشته\" data-w=\"'+w+'\" data-c=\"'+seen[v]+'\"><circle cx=\"35\" cy=\"33\" r=\"'+R+'\" style=\"fill:none;stroke:var(--rule,#ccc);stroke-width:1.2\"/>';\n  for(i=0;i<m;i++){var a=-Math.PI/2+2*Math.PI*i/m;h+='<circle cx=\"'+(35+R*Math.cos(a)).toFixed(2)+'\" cy=\"'+(33+R*Math.sin(a)).toFixed(2)+'\" r=\"'+Math.min(7,70/m).toFixed(2)+'\" style=\"fill:'+COL[+w[i]]+';stroke:var(--ink,#222);stroke-width:1.2\"/>';}\n  h+='<text x=\"35\" y=\"79\" text-anchor=\"middle\" style=\"fill:var(--ink,#222);font-size:12px;font-family:sans-serif\">×'+seen[v]+'</text></svg>';});\n $(\"grid\").innerHTML=h;$(\"grid\").scrollTop=0;\n for(d=1;d<=m;d++)if(m%d===0){f+=phi(m/d)*Math.pow(k,d);parts.push(\"φ(\"+m/d+\")·\"+k+\"<sup>\"+d+\"</sup>\");}\n $(\"msg\").textContent=total+\" رشته داریم که \"+list.length+\" گردنبند متمایز می‌سازند. \"+(show?\"عدد زیر هر گردنبند تعداد رشته‌هایی است که با چرخش به آن تبدیل می‌شوند.\":\"این تعداد برای رسم کردن زیاد است.\");\n $(\"formula\").innerHTML=\"<div dir='rtl' style='text-align:right;font-family:inherit'>از فرمول به دست می‌آید:</div>(1/\"+m+\")·(\"+parts.join(\" + \")+\") = \"+f+\"/\"+m+\" = <b>\"+f/m+\"</b> \"+(f/m===list.length?\"✓\":\"✗\");}\n$(\"m\").onchange=draw;$(\"k\").onchange=draw;\ndraw();\n})();\n</script>\n</div>\n<script>\n(function(){var r=document.querySelector(\"#lab-c3-03-054 [data-lab-body]\");if(!r)return;var F=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}\nfunction walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute(\"data-tex\"))return;\nvar a=n.getAttribute(\"aria-label\");if(a&&/[0-9]/.test(a))n.setAttribute(\"aria-label\",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}\nwalk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest(\"mjx-container,[data-tex]\"))return;if(m.type===\"characterData\")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();\n</script>\n</div>\n"
+  },
+  {
+   "id": "c3-02-056",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Jakob Emanuel Handmann (۱۷۵۳)، مالکیت عمومی"
+  },
+  {
+   "id": "c1-02-068",
+   "field": "html",
+   "value": "<div class=\"lab\" id=\"lab-c1-02-068\">\n<div class=\"lab-head\"><span class=\"lab-kicker\">آزمایشگاه تعاملی</span><h3>مسألهٔ ژوزفوس</h3></div>\n<style>\n#lab-c1-02-068 [hidden]{display:none!important}\n#lab-c1-02-068 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}\n#lab-c1-02-068 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}\n#lab-c1-02-068 button:disabled{opacity:.45;cursor:default}\n#lab-c1-02-068 input,#lab-c1-02-068 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}\n#lab-c1-02-068 input.num{width:4.5em;direction:ltr}\n#lab-c1-02-068 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}\n#lab-c1-02-068 svg[data-k] text{font-family:inherit;fill:var(--ink)}\n#lab-c1-02-068 .out{margin:.4rem 0}\n#lab-c1-02-068 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}\n</style>\n<p>تعداد افراد \\(n\\) و گام حذف \\(q\\) را انتخاب کنید (در متن \\(q=2\\) است). افراد یکی‌یکی حذف می‌شوند و در پایان بازمانده و نمایش دودویی \\(n\\) و \\(J_n\\) نشان داده می‌شود.</p>\n<div data-lab-body>\n<div class=\"row\"><label>تعداد افراد <i>n</i>: <input type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" class=\"num\" value=\"۱۳\" data-k=\"n\"></label><label>گام حذف <i>q</i>: <input type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" class=\"num\" value=\"۲\" data-k=\"q\"></label></div>\n<div class=\"row\"><button type=\"button\" data-k=\"next\">حذف نفر بعدی</button><button type=\"button\" data-k=\"play\">پخش</button><button type=\"button\" data-k=\"reset\">از نو</button></div>\n<svg viewBox=\"0 0 400 400\" data-k=\"svg\" role=\"img\" aria-label=\"افراد دور میز\"></svg>\n<div class=\"out\" data-k=\"msg\" aria-live=\"polite\"></div>\n<div class=\"mono\" data-k=\"list\"></div>\n<script>\n(function(){\nvar root=document.getElementById(\"lab-c1-02-068\"); if(!root) return;\nvar $=function(k){return root.querySelector(\"[data-k=\\\"\"+k+\"\\\"]\");};\nvar FAD=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}\nfunction lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,\"-\");}\nfunction ltr(s){return \"\\u2066\"+s+\"\\u2069\";}\nfunction dec(x){return x.toFixed(4).replace(\".\",\"٫\");}\nvar num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt(lat($(k).value),10)||a)); $(k).value=fa(v); return v;};\nvar O=[],last=1,at=0,n=13,q=2,timer=null;\nfunction stop(){if(timer)clearInterval(timer);timer=null;$(\"play\").textContent=\"پخش\";}\nfunction setup(){stop();n=num(\"n\",1,60);q=num(\"q\",1,60);var P=[],i=0;O=[];for(var k=1;k<=n;k++)P.push(k);while(P.length>1){i=(i+q-1)%P.length;O.push(P.splice(i,1)[0]);}last=P[0];at=0;draw();}\nfunction draw(){var s='<circle cx=\"200\" cy=\"200\" r=\"108\" fill=\"none\" stroke=\"#8a8378\" stroke-width=\"3\"/>',r=n>36?11:n>20?14:18,i;\n for(i=1;i<=n;i++){var a=-Math.PI/2+2*Math.PI*(i-1)/n,c=Math.cos(a),d=Math.sin(a),t=O.indexOf(i),out=t>=0&&t<at,win=at===O.length&&i===last;\n  s+='<circle cx=\"'+(200+158*c)+'\" cy=\"'+(200+158*d)+'\" r=\"'+r+'\" fill=\"'+(win?\"#c0792b\":out?\"#d9d3c8\":\"#2f6f5e\")+'\"/><text x=\"'+(200+158*c)+'\" y=\"'+(204+158*d)+'\" text-anchor=\"middle\" font-size=\"'+(r>14?14:11)+'\" style=\"fill:'+(out?\"#8a8378\":\"#fff\")+'\">'+i+'</text>';\n  if(out)s+='<text x=\"'+(200+124*c)+'\" y=\"'+(204+124*d)+'\" text-anchor=\"middle\" font-size=\"11\">'+(t+1)+'</text>';}\n $(\"svg\").innerHTML=s;$(\"next\").disabled=at===O.length;\n $(\"msg\").innerHTML=at<O.length?\"تا اینجا \"+at+\" نفر از \"+O.length+\" نفر حذف شده‌اند. عدد کوچک، نوبت حذف است.\":\"نفر \"+last+\" باقی می‌ماند. در مبنای ۲ داریم <bdi dir='ltr'><i>n</i> = \"+n.toString(2)+\"</bdi> و \"+(q===2?\"<bdi dir='ltr'><i>J<sub>n</sub></i> = \"+last.toString(2)+\"</bdi>.\":\"شمارهٔ بازمانده <bdi dir='ltr'>\"+last.toString(2)+\"</bdi> است.\")+(q===2?\" رقم اول به انتها رفته است\"+(last.toString(2).length<n.toString(2).length?\" (صفرهای ابتدای عدد نوشته نمی‌شوند)\":\"\")+\".\":\"\");\n $(\"list\").textContent=O.slice(0,at).join(\", \");}\n$(\"next\").onclick=function(){stop();if(at<O.length){at++;draw();}};$(\"reset\").onclick=setup;$(\"n\").onchange=setup;$(\"q\").onchange=setup;\n$(\"play\").onclick=function(){if(timer){stop();return;}if(at===O.length)at=0;draw();if(!O.length)return;$(\"play\").textContent=\"مکث\";timer=setInterval(function(){if(at<O.length){at++;draw();}if(at===O.length)stop();},n>25?180:450);};\nsetup();\n})();\n</script>\n</div>\n<script>\n(function(){var r=document.querySelector(\"#lab-c1-02-068 [data-lab-body]\");if(!r)return;var F=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}\nfunction walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute(\"data-tex\"))return;\nvar a=n.getAttribute(\"aria-label\");if(a&&/[0-9]/.test(a))n.setAttribute(\"aria-label\",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}\nwalk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest(\"mjx-container,[data-tex]\"))return;if(m.type===\"characterData\")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();\n</script>\n</div>\n"
+  },
+  {
+   "id": "c1-02-070",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Émile Delperée (نقاشی، ۱۸۸۴)، مالکیت عمومی"
+  },
+  {
+   "id": "c4-05-078",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Herbert Barraud (پیش از ۱۸۸۳)، مالکیت عمومی"
+  },
+  {
+   "id": "c2-04-089",
+   "field": "html",
+   "value": "<div class=\"lab\" id=\"lab-c2-04-089\">\n<div class=\"lab-head\"><span class=\"lab-kicker\">آزمایشگاه تعاملی</span><h3>توپ‌ها و دیوارها</h3></div>\n<style>\n#lab-c2-04-089 [hidden]{display:none!important}\n#lab-c2-04-089 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}\n#lab-c2-04-089 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}\n#lab-c2-04-089 button:disabled{opacity:.45;cursor:default}\n#lab-c2-04-089 input,#lab-c2-04-089 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}\n#lab-c2-04-089 input.num{width:4.5em;direction:ltr}\n#lab-c2-04-089 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}\n#lab-c2-04-089 svg[data-k] text{font-family:inherit;fill:var(--ink)}\n#lab-c2-04-089 .out{margin:.4rem 0}\n#lab-c2-04-089 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}\n</style>\n<p>\\(n\\) و \\(k\\) را انتخاب کنید و مشخص کنید که خانه‌ها می‌توانند خالی بمانند یا نه. آزمایشگاه همهٔ چیدمان‌های توپ و دیوار را یکی‌یکی (یا با پخش خودکار) نشان می‌دهد و در کنار هر کدام مجموع متناظر را می‌نویسد؛ در پایان تعداد آنها را با \\(\\binom{n-1}{k-1}\\) یا \\(\\binom{n+k-1}{k-1}\\) مقایسه کنید.</p>\n<div data-lab-body>\n<div class=\"row\"><label>تعداد توپ‌ها، n: <input type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" class=\"num\" value=\"۵\" data-k=\"n\"></label><label>تعداد خانه‌ها، k: <input type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" class=\"num\" value=\"۳\" data-k=\"k\"></label>\n<label>هر خانه: <select data-k=\"low\"><option value=\"1\">نمی‌تواند خالی باشد</option><option value=\"0\">می‌تواند خالی باشد</option></select></label></div>\n<div class=\"row\"><button type=\"button\" data-k=\"prev\">قبلی</button><button type=\"button\" data-k=\"next\">بعدی</button><button type=\"button\" data-k=\"play\">پخش</button><button type=\"button\" data-k=\"end\">رفتن به آخر</button><button type=\"button\" data-k=\"reset\">از نو</button></div>\n<svg viewBox=\"0 0 560 70\" data-k=\"svg\" role=\"img\" aria-label=\"توپ‌ها و دیوارها در یک ردیف\"></svg>\n<div class=\"out\" data-k=\"msg\" aria-live=\"polite\"></div>\n<div class=\"mono\" data-k=\"list\"></div>\n<script>\n(function(){\nvar root=document.getElementById(\"lab-c2-04-089\"); if(!root) return;\nvar $=function(k){return root.querySelector(\"[data-k=\\\"\"+k+\"\\\"]\");};\nvar FAD=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}\nfunction lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,\"-\");}\nfunction ltr(s){return \"\\u2066\"+s+\"\\u2069\";}\nfunction dec(x){return x.toFixed(4).replace(\".\",\"٫\");}\nvar num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt(lat($(k).value),10)||a)); $(k).value=fa(v); return v;};\nvar L=[],at=0,n=5,k=3,low=1,timer=null;\nfunction sols(n,k){if(k===1)return n>=low?[[n]]:[];var o=[];for(var x=low;x<=n;x++)sols(n-x,k-1).forEach(function(r){o.push([x].concat(r));});return o;}\nfunction choose(a,b){if(b<0||b>a)return 0;var r=1;for(var i=1;i<=b;i++)r=r*(a-b+i)/i;return r;}\nfunction stop(){if(timer)clearInterval(timer);timer=null;$(\"play\").textContent=\"پخش\";}\nfunction setup(){stop();n=num(\"n\",1,13);k=num(\"k\",1,5);low=+$(\"low\").value;L=sols(n,k);at=0;draw();}\nfunction draw(){var a=low?n-1:n+k-1,f=\"انتخاب \"+(k-1)+\" از \"+a+\" برابر \"+choose(a,k-1)+\" است\",last=at>=L.length-1;\n $(\"prev\").disabled=!at;$(\"next\").disabled=$(\"end\").disabled=$(\"play\").disabled=last;\n if(!L.length){$(\"svg\").innerHTML=\"\";$(\"list\").textContent=\"\";$(\"msg\").textContent=\"هیچ چیدمانی وجود ندارد، زیرا \"+n+\" توپ نمی‌تواند \"+k+\" خانه را پر کند. در واقع \"+f+\".\";return;}\n var m=n+k-1,d=Math.min(38,540/m),x=280-d*(m-1)/2,s=\"\";\n L[at].forEach(function(c,i){if(i){s+='<rect data-w=\"1\" x=\"'+(x-3)+'\" y=\"8\" width=\"6\" height=\"54\" fill=\"#c0792b\"/>';x+=d;}for(var j=0;j<c;j++){s+='<circle cx=\"'+x+'\" cy=\"35\" r=\"'+d*.38+'\" fill=\"#2f6f5e\"/>';x+=d;}});\n $(\"svg\").innerHTML=s;\n $(\"msg\").textContent=\"چیدمان \"+(at+1)+\" متناظر با \"+ltr(n+\" = \"+L[at].join(\" + \"))+\" است.\"+(last?\" این آخرین چیدمان بود. در مجموع \"+L.length+\" چیدمان هست و \"+f+\".\":\"\");\n $(\"list\").textContent=L.slice(0,at+1).map(function(r){return r.join(\"+\");}).join(\",  \");$(\"list\").scrollTop=1e6;}\n$(\"prev\").onclick=function(){stop();if(at){at--;draw();}};$(\"next\").onclick=function(){stop();if(at<L.length-1){at++;draw();}};\n$(\"end\").onclick=function(){stop();at=L.length-1;draw();};\n$(\"reset\").onclick=setup;$(\"n\").onchange=$(\"k\").onchange=$(\"low\").onchange=setup;\n$(\"play\").onclick=function(){if(timer){stop();return;}$(\"play\").textContent=\"مکث\";timer=setInterval(function(){if(at<L.length-1){at++;draw();}if(at>=L.length-1)stop();},600);};\nsetup();\n})();\n</script>\n</div>\n<script>\n(function(){var r=document.querySelector(\"#lab-c2-04-089 [data-lab-body]\");if(!r)return;var F=\"۰۱۲۳۴۵۶۷۸۹\";\nfunction c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}\nfunction walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute(\"data-tex\"))return;\nvar a=n.getAttribute(\"aria-label\");if(a&&/[0-9]/.test(a))n.setAttribute(\"aria-label\",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}\nwalk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest(\"mjx-container,[data-tex]\"))return;if(m.type===\"characterData\")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();\n</script>\n</div>\n"
+  },
+  {
+   "id": "c2-04-098",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Christian Albrecht Jensen (۱۸۴۰)، مالکیت عمومی"
+  }
+ ],
+ "settings": {
+  "glossary": [
+   {
+    "key": "contradiction",
+    "term": "برهان خلف",
+    "def": "روشی برای اثبات: فرض می‌کنیم حکم نادرست است و نشان می‌دهیم این فرض به تناقض می‌انجامد.",
+    "wiki": "https://en.wikipedia.org/wiki/Proof_by_contradiction",
+    "mathworld": "https://mathworld.wolfram.com/ReductioadAbsurdum.html"
+   },
+   {
+    "key": "induction",
+    "term": "استقرای ریاضی",
+    "def": "اگر \\(P(1)\\) درست باشد و درستی \\(P(n)\\) درستی \\(P(n+1)\\) را نتیجه دهد، آنگاه \\(P(n)\\) برای هر عدد طبیعی \\(n\\) درست است.",
+    "wiki": "https://en.wikipedia.org/wiki/Mathematical_induction",
+    "mathworld": "https://mathworld.wolfram.com/PrincipleofMathematicalInduction.html"
+   },
+   {
+    "key": "strong-induction",
+    "term": "استقرای قوی",
+    "def": "صورتی از استقرا که در گام استقرا درستی \\(P(1),\\ldots,P(n)\\) همگی فرض می‌شوند تا \\(P(n+1)\\) ثابت شود.",
+    "wiki": "https://en.wikipedia.org/wiki/Mathematical_induction#Complete_(strong)_induction",
+    "mathworld": ""
+   },
+   {
+    "key": "algorithm",
+    "term": "الگوریتم",
+    "def": "دستورالعملی متناهی و دقیق، گام به گام، برای حل یک مسأله؛ نام آن از محمد بن موسی خوارزمی گرفته شده است.",
+    "wiki": "https://en.wikipedia.org/wiki/Algorithm",
+    "mathworld": "https://mathworld.wolfram.com/Algorithm.html"
+   },
+   {
+    "key": "hypercube",
+    "term": "ابرمکعب",
+    "def": "گراف \\(Q_n\\) که رئوس آن رشته‌های \\(n\\) رقمی صفر و یکی‌اند و دو رأس وقتی مجاورند که دقیقاً در یک رقم تفاوت داشته باشند.",
+    "wiki": "https://en.wikipedia.org/wiki/Hypercube_graph",
+    "mathworld": "https://mathworld.wolfram.com/HypercubeGraph.html"
+   },
+   {
+    "key": "hamiltonian",
+    "term": "همیلتونی",
+    "def": "گرافی که دوری دارد که از هر رأس دقیقاً یک بار می‌گذرد (دور همیلتونی).",
+    "wiki": "https://en.wikipedia.org/wiki/Hamiltonian_path",
+    "mathworld": "https://mathworld.wolfram.com/HamiltonianCycle.html"
+   },
+   {
+    "key": "gray-code",
+    "term": "کد گری",
+    "def": "ترتیبی از همهٔ رشته‌های \\(n\\) رقمی صفر و یکی که در آن هر دو رشتهٔ متوالی دقیقاً در یک رقم تفاوت دارند.",
+    "wiki": "https://en.wikipedia.org/wiki/Gray_code",
+    "mathworld": "https://mathworld.wolfram.com/GrayCode.html"
+   },
+   {
+    "key": "factorial",
+    "term": "فاکتوریل",
+    "def": "\\(n!=1\\cdot2\\cdots n\\) و \\(0!=1\\)؛ تعداد ترتیب‌های مختلف \\(n\\) شیء.",
+    "wiki": "https://en.wikipedia.org/wiki/Factorial",
+    "mathworld": "https://mathworld.wolfram.com/Factorial.html"
+   },
+   {
+    "key": "catalan",
+    "term": "اعداد کاتالان",
+    "def": "\\(C_n=\\frac1{n+1}\\binom{2n}n\\): \\(1,1,2,5,14,42,\\ldots\\)؛ تعداد پرانتزگذاری‌های یک حاصلضرب، مسیرهای دایک و بسیاری اشیای دیگر.",
+    "wiki": "https://en.wikipedia.org/wiki/Catalan_number",
+    "mathworld": "https://mathworld.wolfram.com/CatalanNumber.html"
+   },
+   {
+    "key": "tetromino",
+    "term": "چهارمینو",
+    "def": "شکلی که از چهار مربع واحد که ضلع به ضلع به هم چسبیده‌اند ساخته می‌شود؛ پنج چهارمینوی آزاد وجود دارد.",
+    "wiki": "https://en.wikipedia.org/wiki/Tetromino",
+    "mathworld": "https://mathworld.wolfram.com/Tetromino.html"
+   },
+   {
+    "key": "fibonacci",
+    "term": "دنبالهٔ فیبوناچی",
+    "def": "دنباله‌ای که هر جمله‌اش مجموع دو جملهٔ قبلی است: \\(1,1,2,3,5,8,13,\\ldots\\)",
+    "wiki": "https://en.wikipedia.org/wiki/Fibonacci_sequence",
+    "mathworld": "https://mathworld.wolfram.com/FibonacciNumber.html"
+   },
+   {
+    "key": "zeckendorf",
+    "term": "قضیهٔ زکندورف",
+    "def": "هر عدد طبیعی به طور یکتا مجموع جمله‌های متمایز و غیرمتوالی دنبالهٔ فیبوناچی است.",
+    "wiki": "https://en.wikipedia.org/wiki/Zeckendorf%27s_theorem",
+    "mathworld": "https://mathworld.wolfram.com/ZeckendorfsTheorem.html"
+   },
+   {
+    "key": "descent",
+    "term": "نزول نامتناهی",
+    "def": "روش اثباتی که نشان می‌دهد از هر جواب می‌توان جوابی «کوچک‌تر» ساخت؛ چون دنبالهٔ اکیداً نزولی نامتناهی از اعداد طبیعی وجود ندارد، جوابی در کار نیست.",
+    "wiki": "https://en.wikipedia.org/wiki/Proof_by_infinite_descent",
+    "mathworld": "https://mathworld.wolfram.com/InfiniteDescent.html"
+   },
+   {
+    "key": "flt",
+    "term": "قضیهٔ آخر فرما",
+    "def": "معادلهٔ \\(x^n+y^n=z^n\\) برای \\(n\\geqslant3\\) جوابی در اعداد صحیح ناصفر ندارد؛ اثبات‌شده توسط اندرو وایلز (۱۹۹۴).",
+    "wiki": "https://en.wikipedia.org/wiki/Fermat%27s_Last_Theorem",
+    "mathworld": "https://mathworld.wolfram.com/FermatsLastTheorem.html"
+   },
+   {
+    "key": "pythagorean",
+    "term": "سه‌تایی فیثاغورسی",
+    "def": "سه عدد طبیعی \\(X,Y,Z\\) با \\(X^2+Y^2=Z^2\\)؛ اگر بزرگ‌ترین مقسوم‌علیه مشترکشان \\(1\\) باشد، سه‌تایی اولیه نامیده می‌شود.",
+    "wiki": "https://en.wikipedia.org/wiki/Pythagorean_triple",
+    "mathworld": "https://mathworld.wolfram.com/PythagoreanTriple.html"
+   },
+   {
+    "key": "well-ordering",
+    "term": "اصل خوش‌ترتیبی",
+    "def": "هر زیرمجموعهٔ ناتهی از اعداد طبیعی کوچک‌ترین عضو دارد.",
+    "wiki": "https://en.wikipedia.org/wiki/Well-ordering_principle",
+    "mathworld": "https://mathworld.wolfram.com/WellOrderingPrinciple.html"
+   },
+   {
+    "key": "euclid",
+    "term": "الگوریتم اقلیدس",
+    "def": "روش محاسبهٔ بزرگ‌ترین مقسوم‌علیه مشترک با تکرار \\(\\gcd(a,b)=\\gcd(b,a\\bmod b)\\)؛ صورت گسترش‌یافتهٔ آن ضرایب اتحاد بزو را هم می‌دهد.",
+    "wiki": "https://en.wikipedia.org/wiki/Euclidean_algorithm",
+    "mathworld": "https://mathworld.wolfram.com/EuclideanAlgorithm.html"
+   },
+   {
+    "key": "complete-graph",
+    "term": "گراف کامل",
+    "def": "گراف \\(K_n\\) با \\(n\\) رأس که هر دو رأس آن با یک یال به هم وصل‌اند؛ \\(\\binom n2\\) یال دارد.",
+    "wiki": "https://en.wikipedia.org/wiki/Complete_graph",
+    "mathworld": "https://mathworld.wolfram.com/CompleteGraph.html"
+   },
+   {
+    "key": "rule-of-sum",
+    "term": "اصل جمع",
+    "def": "اگر کاری به یکی از دو روشِ جدا از هم انجام شود و روش اول \\(n\\) حالت و روش دوم \\(m\\) حالت داشته باشد، کار به \\(n+m\\) حالت انجام می‌شود: «یا» یعنی جمع.",
+    "wiki": "https://en.wikipedia.org/wiki/Rule_of_sum",
+    "mathworld": ""
+   },
+   {
+    "key": "rule-of-product",
+    "term": "اصل ضرب",
+    "def": "اگر کاری از دو مرحله تشکیل شده باشد که مرحلهٔ اول \\(n\\) حالت و مرحلهٔ دوم (به ازای هر حالت اول) \\(m\\) حالت داشته باشد، کار به \\(nm\\) حالت انجام می‌شود: «و» یعنی ضرب.",
+    "wiki": "https://en.wikipedia.org/wiki/Rule_of_product",
+    "mathworld": ""
+   },
+   {
+    "key": "permutation",
+    "term": "جایگشت",
+    "def": "چیدن \\(n\\) شیء متمایز در یک ردیف؛ یا تابعی یک به یک و پوشا از یک مجموعه به خودش. تعداد جایگشت‌های \\(n\\) شیء \\(n!\\) است.",
+    "wiki": "https://en.wikipedia.org/wiki/Permutation",
+    "mathworld": "https://mathworld.wolfram.com/Permutation.html"
+   },
+   {
+    "key": "combination",
+    "term": "ترکیب",
+    "def": "انتخاب \\(k\\) شیء از \\(n\\) شیء بدون توجه به ترتیب؛ همان زیرمجموعهٔ \\(k\\) عضوی. تعداد آنها \\(\\binom nk\\) است.",
+    "wiki": "https://en.wikipedia.org/wiki/Combination",
+    "mathworld": "https://mathworld.wolfram.com/Combination.html"
+   },
+   {
+    "key": "double-counting",
+    "term": "دوبار شمار",
+    "def": "شمردن یک مجموعه به دو روش مختلف و برابر قرار دادن دو پاسخ؛ ابزاری برای اثبات اتحادهای ترکیبیاتی.",
+    "wiki": "https://en.wikipedia.org/wiki/Double_counting_(proof_technique)",
+    "mathworld": ""
+   },
+   {
+    "key": "binomial-theorem",
+    "term": "بسط دوجمله‌ای",
+    "def": "\\((a+b)^n=\\sum_{k=0}^n\\binom nka^kb^{n-k}\\).",
+    "wiki": "https://en.wikipedia.org/wiki/Binomial_theorem",
+    "mathworld": "https://mathworld.wolfram.com/BinomialTheorem.html"
+   },
+   {
+    "key": "binomial-coefficient",
+    "term": "ضرایب دوجمله‌ای",
+    "def": "\\(\\binom nk=\\frac{n!}{k!(n-k)!}\\)، تعداد زیرمجموعه‌های \\(k\\) عضوی یک مجموعهٔ \\(n\\) عضوی و ضریب \\(a^kb^{n-k}\\) در \\((a+b)^n\\).",
+    "wiki": "https://en.wikipedia.org/wiki/Binomial_coefficient",
+    "mathworld": "https://mathworld.wolfram.com/BinomialCoefficient.html"
+   },
+   {
+    "key": "multinomial",
+    "term": "بسط چندجمله‌ای",
+    "def": "ضریب \\(a_1^{k_1}\\cdots a_m^{k_m}\\) در \\((a_1+\\cdots+a_m)^n\\) برابر \\(\\frac{n!}{k_1!\\cdots k_m!}\\) است.",
+    "wiki": "https://en.wikipedia.org/wiki/Multinomial_theorem",
+    "mathworld": "https://mathworld.wolfram.com/MultinomialCoefficient.html"
+   },
+   {
+    "key": "pascal-triangle",
+    "term": "مثلث خیام (پاسکال)",
+    "def": "آرایهٔ مثلثی ضرایب دوجمله‌ای که در آن هر عدد مجموع دو عدد بالای خود است.",
+    "wiki": "https://en.wikipedia.org/wiki/Pascal%27s_triangle",
+    "mathworld": "https://mathworld.wolfram.com/PascalsTriangle.html"
+   },
+   {
+    "key": "vandermonde",
+    "term": "اتحاد واندرموند",
+    "def": "\\(\\binom{m+n}k=\\sum_i\\binom mi\\binom n{k-i}\\): انتخاب تیمی از دختران و پسران.",
+    "wiki": "https://en.wikipedia.org/wiki/Vandermonde%27s_identity",
+    "mathworld": "https://mathworld.wolfram.com/Chu-VandermondeIdentity.html"
+   },
+   {
+    "key": "hockey-stick",
+    "term": "اتحاد چوب هاکی",
+    "def": "\\(\\sum_{k=r}^n\\binom kr=\\binom{n+1}{r+1}\\)؛ مجموع یک قطر مثلث خیام.",
+    "wiki": "https://en.wikipedia.org/wiki/Hockey-stick_identity",
+    "mathworld": ""
+   },
+   {
+    "key": "cassini",
+    "term": "اتحاد کاسینی",
+    "def": "\\(F_{n+1}F_{n-1}-F_n^2=\\pm1\\) برای اعداد فیبوناچی؛ دترمینان توان‌های ماتریس \\(\\begin{bmatrix}1&1\\\\1&0\\end{bmatrix}\\).",
+    "wiki": "https://en.wikipedia.org/wiki/Cassini_and_Catalan_identities",
+    "mathworld": "https://mathworld.wolfram.com/CassinisIdentity.html"
+   },
+   {
+    "key": "derangement",
+    "term": "جایگشت پریش",
+    "def": "جایگشتی که هیچ عضوی را سر جای خود نمی‌گذارد. تعداد آنها \\(D_n\\) نزدیک‌ترین عدد صحیح به \\(n!/e\\) است.",
+    "wiki": "https://en.wikipedia.org/wiki/Derangement",
+    "mathworld": "https://mathworld.wolfram.com/Derangement.html"
+   },
+   {
+    "key": "composition",
+    "term": "افراز مرتب",
+    "def": "نوشتن \\(n\\) به صورت مجموع اعداد طبیعی با در نظر گرفتن ترتیب جمع‌وندها. تعداد آنها \\(2^{n-1}\\) است.",
+    "wiki": "https://en.wikipedia.org/wiki/Composition_(combinatorics)",
+    "mathworld": "https://mathworld.wolfram.com/Composition.html"
+   },
+   {
+    "key": "inclusion-exclusion",
+    "term": "اصل شمول و طرد",
+    "def": "\\(|A_1\\cup\\cdots\\cup A_n|\\) برابر است با مجموع اندازهٔ مجموعه‌ها، منهای اشتراک‌های دوتایی، به اضافهٔ سه‌تایی‌ها و الی آخر.",
+    "wiki": "https://en.wikipedia.org/wiki/Inclusion%E2%80%93exclusion_principle",
+    "mathworld": "https://mathworld.wolfram.com/Inclusion-ExclusionPrinciple.html"
+   },
+   {
+    "key": "menage",
+    "term": "مسألهٔ زوج‌های ازدواج کرده",
+    "def": "شمردن نشستن‌های \\(n\\) زوج دور میز گرد، یکی در میان زن و مرد، که هیچ زنی کنار شوهرش نباشد (مسألهٔ مِناژ، لوکا ۱۸۹۱).",
+    "wiki": "https://en.wikipedia.org/wiki/M%C3%A9nage_problem",
+    "mathworld": "https://mathworld.wolfram.com/MarriedCouplesProblem.html"
+   },
+   {
+    "key": "surjection",
+    "term": "تابع پوشا",
+    "def": "تابعی که هر عضو مجموعهٔ مقصد را دست‌کم یک بار می‌گیرد. تعداد توابع پوشا از \\(m\\) عضو به \\(n\\) عضو \\(\\sum_k(-1)^k\\binom nk(n-k)^m\\) است.",
+    "wiki": "https://en.wikipedia.org/wiki/Surjective_function",
+    "mathworld": "https://mathworld.wolfram.com/Surjection.html"
+   },
+   {
+    "key": "multiplicative",
+    "term": "تابع ضربی",
+    "def": "تابع حسابی \\(f\\) با \\(f(mn)=f(m)f(n)\\) برای هر \\(m\\) و \\(n\\) نسبت به هم اول؛ چنین تابعی با مقدارهایش روی توان‌های اعداد اول تعیین می‌شود.",
+    "wiki": "https://en.wikipedia.org/wiki/Multiplicative_function",
+    "mathworld": "https://mathworld.wolfram.com/MultiplicativeFunction.html"
+   },
+   {
+    "key": "euler-phi",
+    "term": "تابع \\(\\varphi\\)-اویلر",
+    "def": "\\(\\varphi(m)\\) تعداد اعداد \\(1\\leqslant k\\leqslant m\\) است که نسبت به \\(m\\) اول‌اند؛ \\(\\varphi(m)=m\\prod_{p|m}(1-\\frac1p)\\).",
+    "wiki": "https://en.wikipedia.org/wiki/Euler%27s_totient_function",
+    "mathworld": "https://mathworld.wolfram.com/TotientFunction.html"
+   },
+   {
+    "key": "mobius",
+    "term": "تابع موبیوس",
+    "def": "\\(\\mu(1)=1\\)، \\(\\mu(m)=0\\) اگر \\(m\\) بر مربع عددی اول بخش‌پذیر باشد و \\(\\mu(p_1\\cdots p_r)=(-1)^r\\).",
+    "wiki": "https://en.wikipedia.org/wiki/M%C3%B6bius_function",
+    "mathworld": "https://mathworld.wolfram.com/MoebiusFunction.html"
+   },
+   {
+    "key": "mobius-inversion",
+    "term": "دستور عکس موبیوس",
+    "def": "اگر \\(F(m)=\\sum_{d|m}f(d)\\) آنگاه \\(f(m)=\\sum_{d|m}\\mu(d)F(m/d)\\).",
+    "wiki": "https://en.wikipedia.org/wiki/M%C3%B6bius_inversion_formula",
+    "mathworld": "https://mathworld.wolfram.com/MoebiusInversionFormula.html"
+   },
+   {
+    "key": "perfect-number",
+    "term": "عدد تام",
+    "def": "عددی که برابر مجموع مقسوم‌علیه‌های سرهٔ خود است، مانند \\(6\\) و \\(28\\)؛ یعنی \\(\\sigma(n)=2n\\).",
+    "wiki": "https://en.wikipedia.org/wiki/Perfect_number",
+    "mathworld": "https://mathworld.wolfram.com/PerfectNumber.html"
+   },
+   {
+    "key": "necklace",
+    "term": "گردنبند",
+    "def": "کلاس رشته‌هایی که با چرخش به هم تبدیل می‌شوند؛ تعداد گردنبندهای \\(m\\) مهره‌ای با \\(k\\) رنگ \\(\\frac1m\\sum_{d|m}\\varphi(\\frac md)k^d\\) است.",
+    "wiki": "https://en.wikipedia.org/wiki/Necklace_(combinatorics)",
+    "mathworld": "https://mathworld.wolfram.com/Necklace.html"
+   },
+   {
+    "key": "stirling2",
+    "term": "اعداد استرلینگ نوع دوم",
+    "def": "\\({r\\brace n}\\): تعداد افرازهای یک مجموعهٔ \\(r\\) عضوی به \\(n\\) قطعهٔ ناتهی.",
+    "wiki": "https://en.wikipedia.org/wiki/Stirling_numbers_of_the_second_kind",
+    "mathworld": "https://mathworld.wolfram.com/StirlingNumberoftheSecondKind.html"
+   },
+   {
+    "key": "stirling1",
+    "term": "اعداد استرلینگ نوع اول",
+    "def": "\\({r\\brack n}\\): تعداد جایگشت‌های \\(r\\) شیء که دقیقاً \\(n\\) دور دارند.",
+    "wiki": "https://en.wikipedia.org/wiki/Stirling_numbers_of_the_first_kind",
+    "mathworld": "https://mathworld.wolfram.com/StirlingNumberoftheFirstKind.html"
+   },
+   {
+    "key": "integer-partition",
+    "term": "افراز عدد",
+    "def": "نوشتن عدد طبیعی به صورت مجموع اعداد طبیعی بدون توجه به ترتیب؛ مثلاً \\(4=3+1=2+2=2+1+1=1+1+1+1\\).",
+    "wiki": "https://en.wikipedia.org/wiki/Integer_partition",
+    "mathworld": "https://mathworld.wolfram.com/Partition.html"
+   },
+   {
+    "key": "falling-factorial",
+    "term": "توان فاکتوریلی",
+    "def": "\\(x^{\\underline r}=x(x-1)\\cdots(x-r+1)\\) و \\(x^{\\overline r}=x(x+1)\\cdots(x+r-1)\\).",
+    "wiki": "https://en.wikipedia.org/wiki/Falling_and_rising_factorials",
+    "mathworld": "https://mathworld.wolfram.com/FallingFactorial.html"
+   },
+   {
+    "key": "recurrence",
+    "term": "رابطهٔ بازگشتی",
+    "def": "رابطه‌ای که هر جملهٔ یک دنباله را بر حسب جمله‌های قبلی (و شمارهٔ جمله) بیان می‌کند؛ با چند مقدار اولیه، دنباله را به طور یکتا مشخص می‌کند.",
+    "wiki": "https://en.wikipedia.org/wiki/Recurrence_relation",
+    "mathworld": "https://mathworld.wolfram.com/RecurrenceRelation.html"
+   },
+   {
+    "key": "subfactorial",
+    "term": "زیرفاکتوریل",
+    "def": "تعداد جایگشت‌های پریش \\(n\\) شیء، که با \\(n¡\\) یا \\(!n\\) نمایش داده می‌شود: \\(n¡=n!\\sum_{k=0}^n\\frac{(-1)^k}{k!}\\).",
+    "wiki": "https://en.wikipedia.org/wiki/Derangement",
+    "mathworld": "https://mathworld.wolfram.com/Subfactorial.html"
+   },
+   {
+    "key": "bell-number",
+    "term": "اعداد بل",
+    "def": "\\(B_r\\) تعداد افرازهای یک مجموعهٔ \\(r\\) عضوی به زیرمجموعه‌های ناتهی است: \\(1,1,2,5,15,52,203,\\ldots\\) و \\(B_{r+1}=\\sum_n\\binom rnB_n\\).",
+    "wiki": "https://en.wikipedia.org/wiki/Bell_number",
+    "mathworld": "https://mathworld.wolfram.com/BellNumber.html"
+   },
+   {
+    "key": "equivalence-relation",
+    "term": "رابطهٔ هم‌ارزی",
+    "def": "رابطه‌ای روی یک مجموعه که منعکس، متقارن و متعدی است. رابطه‌های هم‌ارزی روی یک مجموعه با افرازهای آن در تناظر یک به یک‌اند.",
+    "wiki": "https://en.wikipedia.org/wiki/Equivalence_relation",
+    "mathworld": "https://mathworld.wolfram.com/EquivalenceRelation.html"
+   },
+   {
+    "key": "eulerian-number",
+    "term": "اعداد اویلری",
+    "def": "\\(\\genfrac\\langle\\rangle{0pt}{}{r}{n}\\) تعداد جایگشت‌های \\(1,\\ldots,r\\) با دقیقاً \\(n\\) صعود است؛ مثلث این اعداد متقارن است و مجموع سطر \\(r\\)ام برابر \\(r!\\).",
+    "wiki": "https://en.wikipedia.org/wiki/Eulerian_number",
+    "mathworld": "https://mathworld.wolfram.com/EulerianNumber.html"
+   },
+   {
+    "key": "alternating-permutation",
+    "term": "جایگشت متناوب",
+    "def": "جایگشتی که در آن صعودها و نزول‌ها یکی در میان می‌آیند، مانند \\(1\\,3\\,2\\,5\\,4\\). تعداد آنها اعداد زیگزاگی (آندره) است: \\(1,1,2,5,16,61,\\ldots\\).",
+    "wiki": "https://en.wikipedia.org/wiki/Alternating_permutation",
+    "mathworld": "https://mathworld.wolfram.com/AlternatingPermutation.html"
+   },
+   {
+    "key": "multiset",
+    "term": "مجموعهٔ چندگانه",
+    "def": "گردایه‌ای مانند مجموعه که عضوهایش می‌توانند تکراری باشند؛ با تابع درجهٔ تکرار \\(m(x)\\) مشخص می‌شود.",
+    "wiki": "https://en.wikipedia.org/wiki/Multiset",
+    "mathworld": "https://mathworld.wolfram.com/Multiset.html"
+   },
+   {
+    "key": "triangulation",
+    "term": "مثلث‌بندی چندضلعی",
+    "def": "تقسیم یک چندضلعی محدب به مثلث‌ها با قطرهای غیرمتقاطع. یک \\(r\\)ضلعی به \\(C_{r-2}\\) طریق مثلث‌بندی می‌شود.",
+    "wiki": "https://en.wikipedia.org/wiki/Polygon_triangulation",
+    "mathworld": "https://mathworld.wolfram.com/Triangulation.html"
+   },
+   {
+    "key": "characteristic-polynomial",
+    "term": "معادلهٔ مشخصه",
+    "def": "برای رابطهٔ خطی \\(c_0a_n+\\cdots+c_ma_{n-m}=0\\)، معادلهٔ \\(c_0x^m+\\cdots+c_m=0\\)؛ ریشه‌های آن پایه‌های نمایی جواب صریح‌اند.",
+    "wiki": "https://en.wikipedia.org/wiki/Linear_recurrence_with_constant_coefficients",
+    "mathworld": "https://mathworld.wolfram.com/LinearRecurrenceEquation.html"
+   },
+   {
+    "key": "generating-function",
+    "term": "تابع مولد",
+    "def": "سری توانی \\(\\sum_na_nx^n\\) که دنبالهٔ \\(\\{a_n\\}\\) را در ضرایب خود نگه می‌دارد؛ عمل‌های جبری روی آن با عمل‌های ترکیبیاتی روی دنباله متناظرند.",
+    "wiki": "https://en.wikipedia.org/wiki/Generating_function",
+    "mathworld": "https://mathworld.wolfram.com/GeneratingFunction.html"
+   },
+   {
+    "key": "cauchy-product",
+    "term": "حاصلضرب کوشی",
+    "def": "دنبالهٔ \\(c_n=\\sum_{i=0}^na_ib_{n-i}\\)؛ ضرایب حاصلضرب دو سری توانی.",
+    "wiki": "https://en.wikipedia.org/wiki/Cauchy_product",
+    "mathworld": "https://mathworld.wolfram.com/CauchyProduct.html"
+   },
+   {
+    "key": "maclaurin",
+    "term": "بسط مکلورن",
+    "def": "نمایش یک تابع به صورت سری توانی حول صفر: \\(f(x)=\\sum_n\\frac{f^{(n)}(0)}{n!}x^n\\).",
+    "wiki": "https://en.wikipedia.org/wiki/Taylor_series",
+    "mathworld": "https://mathworld.wolfram.com/MaclaurinSeries.html"
+   },
+   {
+    "key": "egf",
+    "term": "تابع مولد نمایی",
+    "def": "سری \\(\\sum_na_n\\frac{x^n}{n!}\\)؛ برای شمردن ساختارهای برچسب‌دار (جایگشت‌ها، افرازهای مجموعه‌ها و ...) مناسب است.",
+    "wiki": "https://en.wikipedia.org/wiki/Generating_function#Exponential_generating_function_(EGF)",
+    "mathworld": "https://mathworld.wolfram.com/ExponentialGeneratingFunction.html"
+   },
+   {
+    "key": "dirichlet-series",
+    "term": "تابع مولد دیریکله",
+    "def": "سری \\(\\sum_{n\\geqslant1}\\frac{a_n}{n^x}\\)؛ حاصلضرب دو سری دیریکله با حاصلضرب دیریکلهٔ \\(\\sum_{d\\mid n}a_db_{n/d}\\) متناظر است.",
+    "wiki": "https://en.wikipedia.org/wiki/Dirichlet_series",
+    "mathworld": "https://mathworld.wolfram.com/DirichletGeneratingFunction.html"
+   },
+   {
+    "key": "riemann-zeta",
+    "term": "تابع زتای ریمان",
+    "def": "\\(\\zeta(x)=\\sum_{n\\geqslant1}\\frac1{n^x}=\\prod_p\\frac1{1-p^{-x}}\\)؛ مهم‌ترین تابع در نظریهٔ تحلیلی اعداد.",
+    "wiki": "https://en.wikipedia.org/wiki/Riemann_zeta_function",
+    "mathworld": "https://mathworld.wolfram.com/RiemannZetaFunction.html"
+   }
+  ]
+ }
+}

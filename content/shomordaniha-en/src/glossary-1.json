@@ -1,0 +1,20 @@
+[
+{"key":"contradiction","term":"proof by contradiction","def":"A way of proving a claim: suppose that it is false and reason until you reach something impossible; so the claim must be true.","wiki":"https://en.wikipedia.org/wiki/Proof_by_contradiction"},
+{"key":"induction","term":"mathematical induction","def":"If a statement about natural numbers is true for 1, and its truth for n always implies its truth for n+1, then it is true for every natural number.","wiki":"https://en.wikipedia.org/wiki/Mathematical_induction"},
+{"key":"algorithm","term":"algorithm","def":"A finite list of exact instructions that leads, step by step, to the result.","wiki":"https://en.wikipedia.org/wiki/Algorithm"},
+{"key":"hypercube","term":"hypercube","def":"The graph whose vertices are the strings of n zeros and ones, two of them being joined if they differ in exactly one digit. For n = 3 it is the ordinary cube.","wiki":"https://en.wikipedia.org/wiki/Hypercube_graph"},
+{"key":"hamiltonian","term":"Hamiltonian cycle or path","def":"A cycle or path in a graph that passes through every vertex exactly once.","wiki":"https://en.wikipedia.org/wiki/Hamiltonian_path"},
+{"key":"gray-code","term":"Gray code","def":"A list of all the strings of n zeros and ones in which any two consecutive strings differ in only one digit.","wiki":"https://en.wikipedia.org/wiki/Gray_code"},
+{"key":"factorial","term":"factorial","def":"n! is the product of the natural numbers from 1 to n, and 0! = 1.","wiki":"https://en.wikipedia.org/wiki/Factorial"},
+{"key":"catalan","term":"Catalan numbers","def":"The sequence 1, 1, 2, 5, 14, 42, ..., which counts, among many other things, the bracketings of a product.","wiki":"https://en.wikipedia.org/wiki/Catalan_number"},
+{"key":"strong-induction","term":"strong induction","def":"The form of induction in which, to prove a statement for n+1, we may use its truth for all the numbers from 1 to n.","wiki":"https://en.wikipedia.org/wiki/Mathematical_induction#Complete_(strong)_induction"},
+{"key":"tetromino","term":"tetromino","def":"A figure made of four equal squares joined edge to edge.","wiki":"https://en.wikipedia.org/wiki/Tetromino"},
+{"key":"fibonacci","term":"Fibonacci sequence","def":"The sequence 1, 1, 2, 3, 5, 8, ..., in which every term from the third on is the sum of the two terms before it.","wiki":"https://en.wikipedia.org/wiki/Fibonacci_sequence"},
+{"key":"zeckendorf","term":"Zeckendorf's theorem","def":"Every natural number is, in exactly one way, a sum of distinct Fibonacci numbers no two of which are consecutive.","wiki":"https://en.wikipedia.org/wiki/Zeckendorf%27s_theorem"},
+{"key":"descent","term":"infinite descent","def":"A way of proof that rests on the fact that natural numbers cannot go on decreasing for ever.","wiki":"https://en.wikipedia.org/wiki/Proof_by_infinite_descent"},
+{"key":"flt","term":"Fermat's Last Theorem","def":"For n greater than 2, no three natural numbers x, y, z satisfy xⁿ + yⁿ = zⁿ. Proved by Andrew Wiles in 1994.","wiki":"https://en.wikipedia.org/wiki/Fermat%27s_Last_Theorem"},
+{"key":"pythagorean","term":"Pythagorean triple","def":"Three natural numbers that can be the sides of a right-angled triangle, such as 3, 4, 5.","wiki":"https://en.wikipedia.org/wiki/Pythagorean_triple"},
+{"key":"well-ordering","term":"well-ordering principle","def":"Every nonempty set of natural numbers has a least element.","wiki":"https://en.wikipedia.org/wiki/Well-ordering_principle"},
+{"key":"euclid","term":"Euclidean algorithm","def":"A fast way of finding the greatest common divisor of two numbers by repeated division with remainder.","wiki":"https://en.wikipedia.org/wiki/Euclidean_algorithm"},
+{"key":"complete-graph","term":"complete graph","def":"A graph in which every two vertices are joined by an edge.","wiki":"https://en.wikipedia.org/wiki/Complete_graph"}
+]

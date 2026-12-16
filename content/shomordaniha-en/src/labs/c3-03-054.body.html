@@ -1,0 +1,29 @@
+<div class="row"><label>Number of beads <i>m</i>: <select data-k="m"><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>12</option></select></label>
+<label>Number of colours <i>k</i>: <select data-k="k"><option selected>2</option><option>3</option></select></label></div>
+<div class="out" data-k="msg" aria-live="polite"></div>
+<div data-k="grid" style="display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;max-height:26rem;overflow:auto"></div>
+<div class="mono" data-k="formula" style="overflow-wrap:anywhere"></div>
+<script>
+(function(){
+var root=document.getElementById("LAB_ID"); if(!root) return;
+var $=function(k){return root.querySelector("[data-k=\""+k+"\"]");};
+function gcd(x,y){while(y){var t=y;y=x%y;x=t;}return x;}
+function phi(n){var c=0,i;for(i=1;i<=n;i++)if(gcd(i,n)===1)c++;return c;}
+var COL=["#1d1a16","#fff","#c0792b"];
+/* a string of beads is a number in base k; its necklace is known by the smallest of its rotations */
+function draw(){var m=+$("m").value,k=+$("k").value,total=Math.pow(k,m),top=total/k,seen={},list=[],x,y,r,best,i,d;
+ for(x=0;x<total;x++){best=y=x;for(r=1;r<m;r++){y=y%top*k+Math.floor(y/top);if(y<best)best=y;}
+  if(seen[best]===undefined){seen[best]=0;list.push(best);}seen[best]++;}
+ var show=list.length<=400,h="",R=24,f=0,parts=[];
+ if(show)list.forEach(function(v){var w=v.toString(k);while(w.length<m)w="0"+w;
+  h+='<svg viewBox="0 0 70 84" width="62" height="74" role="img" aria-label="'+w+', '+seen[v]+' strings" data-w="'+w+'" data-c="'+seen[v]+'"><circle cx="35" cy="33" r="'+R+'" style="fill:none;stroke:var(--rule,#ccc);stroke-width:1.2"/>';
+  for(i=0;i<m;i++){var a=-Math.PI/2+2*Math.PI*i/m;h+='<circle cx="'+(35+R*Math.cos(a)).toFixed(2)+'" cy="'+(33+R*Math.sin(a)).toFixed(2)+'" r="'+Math.min(7,70/m).toFixed(2)+'" style="fill:'+COL[+w[i]]+';stroke:var(--ink,#222);stroke-width:1.2"/>';}
+  h+='<text x="35" y="79" text-anchor="middle" style="fill:var(--ink,#222);font-size:12px;font-family:sans-serif">×'+seen[v]+'</text></svg>';});
+ $("grid").innerHTML=h;$("grid").scrollTop=0;
+ for(d=1;d<=m;d++)if(m%d===0){f+=phi(m/d)*Math.pow(k,d);parts.push("φ("+m/d+")·"+k+"<sup>"+d+"</sup>");}
+ $("msg").textContent=list.length+" different necklaces out of "+total+" strings"+(show?". The number under each necklace is the number of strings that turn into it by rotation.":". These are too many to draw.");
+ $("formula").innerHTML="By the formula: (1/"+m+")·("+parts.join(" + ")+") = "+f+"/"+m+" = <b>"+f/m+"</b> "+(f/m===list.length?"✓":"✗");}
+$("m").onchange=draw;$("k").onchange=draw;
+draw();
+})();
+</script>

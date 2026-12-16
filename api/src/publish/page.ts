@@ -18,6 +18,8 @@ export type PageMeta = {
   affiliation?: string;
   // book_settings.crawlers === 'block': ask search engines and AI tools not to index or reuse the page
   blockCrawlers?: boolean;
+  // the same book in the other language (book_settings.otherEdition): a link under the name of the library
+  otherEdition?: { url: string; title: string };
   // fiction-fa: illustrations are decorative, drawn smaller than figures
   fiction?: boolean;
   fonts?: PageFont[];
@@ -229,6 +231,13 @@ function fontFaceCss(fonts: PageFont[] | undefined): string {
     .join('\n');
 }
 
+function otherEditionHtml(meta: PageMeta): string {
+  const o = meta.otherEdition;
+  if (!o || !/^https:\/\/[^"<>\s]+$/.test(o.url) || !o.title) return '';
+  const [lang, dir, words] = meta.lang === 'fa' ? ['en', 'ltr', 'English edition: '] : ['fa', 'rtl', 'نسخهٔ فارسی: '];
+  return `\n<a class="other-edition" hreflang="${lang}" lang="${lang}" dir="${dir}" href="${o.url}" style="order:-2;justify-self:start;font-family:var(--f-label);font-size:.85rem;color:var(--moss);margin-bottom:.6rem">${words}${escapeHtml(o.title)}</a>`;
+}
+
 export function renderPage(meta: PageMeta, tocHtml: string, bodyHtml: string, footerJs: string): string {
   const dirAttr = meta.direction;
   const googleFonts =
@@ -259,7 +268,7 @@ ${meta.blockCrawlers ? '<meta name="robots" content="noindex, nofollow, noarchiv
 <div id="dir-root" dir="${dirAttr}">
 <header id="title-block-header">
 <div id="mb-account" class="mb-account"></div>
-<a class="home-link" href="https://arith.land/library${meta.lang === 'fa' ? '' : '#english'}">${meta.lang === 'fa' ? 'کتابخانه‌ی آریث‌لند' : 'Arithland Library'}</a>
+<a class="home-link" href="https://arith.land/library${meta.lang === 'fa' ? '' : '#english'}">${meta.lang === 'fa' ? 'کتابخانه‌ی آریث‌لند' : 'Arithland Library'}</a>${otherEditionHtml(meta)}
 <h1 class="title">${escapeHtml(meta.title)}</h1>
 ${meta.subtitle ? `<p class="subtitle">${escapeHtml(meta.subtitle)}</p>` : ''}
 ${authorsHtml}
@@ -269,7 +278,7 @@ ${meta.affiliation ? `<p class="affiliation">${escapeHtml(meta.affiliation)}</p>
 <div class="contents" id="contents">${tocHtml}</div>
 ${bodyHtml}
 </div>
-<script>${CLIENT_JS}</script>
+<script>${CLIENT_JS}</script>${bodyHtml.includes("late-math") ? `\n<script>${LATE_MATH_JS}</script>` : ""}
 <script>${ACCOUNT_JS}</script>
 <script>${footerJs}</script>
 </body></html>`;
@@ -304,6 +313,24 @@ function escapeHtml(s: string): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 }
+
+// Only for pages that have folded solutions of examples (class late-math, see
+// blocks.ts): the formulas inside are typeset when the reader opens one.
+export const LATE_MATH_JS = `
+document.querySelectorAll("details.late-math").forEach(function (d) {
+  d.addEventListener("toggle", function () {
+    if (!d.open || !d.classList.contains("mathjax_ignore")) return;
+    d.classList.remove("mathjax_ignore");
+    if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) return; // not loaded yet: the first typesetting will take it
+    MathJax.startup.promise.then(function () { return MathJax.typesetPromise([d]); }).then(function () {
+      d.querySelectorAll('mjx-container:not([display="true"])').forEach(function (m) {
+        var host = m.parentElement && m.parentElement.closest("p, li, td, th, div, details, summary");
+        if (host && m.getBoundingClientRect().width > host.clientWidth) m.classList.add("mjx-wide");
+      });
+    }).catch(function () {});
+  });
+});
+`;
 
 // Generic client behavior, unchanged from the hand-built reference page:
 // code-window expand/copy/run-externally, exercise answer-check forms,

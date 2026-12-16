@@ -1,0 +1,55 @@
+<div class="lab" id="lab-c3-01-020">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>Inclusion and Exclusion</h3></div>
+<style>
+#lab-c3-01-020 [hidden]{display:none!important}
+#lab-c3-01-020 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-c3-01-020 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-c3-01-020 button:disabled{opacity:.45;cursor:default}
+#lab-c3-01-020 input,#lab-c3-01-020 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-c3-01-020 input[type=number]{width:4.5em}
+#lab-c3-01-020 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation}
+#lab-c3-01-020 svg[data-k] text{font-family:sans-serif;fill:var(--ink)}
+#lab-c3-01-020 .out,#lab-c3-01-020 input{font-variant-numeric:lining-nums tabular-nums}
+#lab-c3-01-020 .out{margin:.4rem 0}
+#lab-c3-01-020 .mono{font-family:ui-monospace,monospace;font-size:.85rem;max-height:15rem;overflow:auto;line-height:1.6}
+</style>
+<p>Choose the number \(N\) and three numbers \(a\), \(b\) and \(c\). The lab counts, in a Venn diagram, the numbers from \(1\) to \(N\) that are divisible by \(a\), \(b\) or \(c\), and puts the terms of the principle of inclusion and exclusion side by side, one by one. With \(a=2\), \(b=3\) and \(c=5\), the number of numbers coprime to \(30\) appears.</p>
+<div class="row"><label><i>N</i>: <input type="number" min="1" max="10000000" value="60" data-k="n" style="width:7em"></label>
+<label><i>a</i>: <input type="number" min="1" max="10000000" value="2" data-k="a"></label>
+<label><i>b</i>: <input type="number" min="1" max="10000000" value="3" data-k="b"></label>
+<label><i>c</i>: <input type="number" min="1" max="10000000" value="5" data-k="c"></label>
+<button type="button" data-k="go">Count</button></div>
+<svg viewBox="0 0 440 306" data-k="svg" role="img" aria-label="Venn diagram" style="max-width:28rem"></svg>
+<div class="out" data-k="msg" aria-live="polite"></div>
+<div class="mono" data-k="terms" style="max-height:none"></div>
+<script>
+(function(){
+var root=document.getElementById("lab-c3-01-020"); if(!root) return;
+var $=function(k){return root.querySelector("[data-k=\""+k+"\"]");};
+var num=function(k){var v=Math.max(1,Math.min(10000000,parseInt($(k).value,10)||1)); $(k).value=v; return v;};
+function gcd(x,y){while(y){var t=y;y=x%y;x=t;}return x;}
+function lcm(x,y){return x/gcd(x,y)*y;}
+var KEYS=["A","B","C","AB","AC","BC","ABC","none"];
+/* every number from 1 to N goes into one region of the diagram; nothing is computed here, only counted */
+function regions(N,a,b,c){var r={},x,m,bin=[0,0,0,0,0,0,0,0];
+ for(x=1;x<=N;x++){m=(x%a?0:1)+(x%b?0:2)+(x%c?0:4);bin[m]++;}
+ r.none=bin[0];r.A=bin[1];r.B=bin[2];r.AB=bin[3];r.C=bin[4];r.AC=bin[5];r.BC=bin[6];r.ABC=bin[7];return r;}
+function go(){var N=num("n"),a=num("a"),b=num("b"),c=num("c"),r=regions(N,a,b,c),s="";
+ [[170,120,"var(--clay,#a4472f)"],[270,120,"var(--slate,#3f5f8a)"],[220,200,"var(--moss,#2f6f5e)"]].forEach(function(q){
+  s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="82" style="fill:'+q[2]+';fill-opacity:.1;stroke:'+q[2]+';stroke-width:2.2"/>';});
+ s+='<text x="140" y="26" text-anchor="middle" style="font-size:15px;fill:var(--clay,#a4472f)">A: multiples of '+a+'</text><text x="300" y="26" text-anchor="middle" style="font-size:15px;fill:var(--slate,#3f5f8a)">B: multiples of '+b+'</text><text x="220" y="300" text-anchor="middle" style="font-size:15px;fill:var(--moss,#2f6f5e)">C: multiples of '+c+'</text>';
+ var P={A:[128,105],B:[312,105],C:[220,248],AB:[220,86],AC:[168,174],BC:[272,174],ABC:[220,146]};
+ KEYS.slice(0,7).forEach(function(k){s+='<text data-r="'+k+'" x="'+P[k][0]+'" y="'+(P[k][1]+6)+'" text-anchor="middle" style="font-weight:700;font-size:'+(String(r[k]).length>5?14:17)+'px">'+r[k]+'</text>';});
+ s+='<text x="436" y="246" text-anchor="end" style="font-size:14px">outside:</text><text data-r="none" x="436" y="265" text-anchor="end" style="font-weight:700;font-size:15px">'+r.none+'</text>';
+ $("svg").innerHTML=s;
+ var T=[["+","|A|",a],["+","|B|",b],["+","|C|",c],["−","|A∩B|",lcm(a,b)],["−","|A∩C|",lcm(a,c)],["−","|B∩C|",lcm(b,c)],["+","|A∩B∩C|",lcm(lcm(a,b),c)]],U=0,h="",line="";
+ T.forEach(function(t,i){var v=Math.floor(N/t[2]);U+=t[0]==="+"?v:-v;line+=(i?" "+t[0]+" ":"")+v;
+  h+="<br>"+t[0]+" "+t[1]+" = ⌊"+N+" / "+(t[2]<9e15?t[2]:t[2].toExponential(3))+"⌋ = "+v+" &nbsp; (so far "+U+")";});
+ var direct=N-r.none;
+ $("msg").innerHTML="Numbers from 1 to "+N+" that are divisible by at least one of the three: <b>"+direct+"</b>. The rest, divisible by none of them: <b>"+r.none+"</b>.";
+ $("terms").innerHTML="|A∪B∪C| = |A| + |B| + |C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|<br>= "+line+" = <b>"+U+"</b> "+(U===direct?"✓":"✗")+"<br>The terms one by one (a number divisible by two of them is a multiple of their least common multiple):"+h;}
+$("go").onclick=go;["n","a","b","c"].forEach(function(k){$(k).onchange=go;});
+go();
+})();
+</script>
+</div>

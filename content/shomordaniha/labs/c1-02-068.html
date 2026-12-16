@@ -1,0 +1,55 @@
+<div class="lab" id="lab-c1-02-068">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>مسألهٔ ژوزفوس</h3></div>
+<style>
+#lab-c1-02-068 [hidden]{display:none!important}
+#lab-c1-02-068 .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-c1-02-068 button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-c1-02-068 button:disabled{opacity:.45;cursor:default}
+#lab-c1-02-068 input,#lab-c1-02-068 select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-c1-02-068 input.num{width:4.5em;direction:ltr}
+#lab-c1-02-068 svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-c1-02-068 svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-c1-02-068 .out{margin:.4rem 0}
+#lab-c1-02-068 .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+</style>
+<p>تعداد افراد \(n\) و گام حذف \(q\) را انتخاب کنید (در متن \(q=2\) است). افراد یکی‌یکی حذف می‌شوند و در پایان بازمانده و نمایش دودویی \(n\) و \(J_n\) نشان داده می‌شود.</p>
+<div data-lab-body>
+<div class="row"><label>تعداد افراد <i>n</i>: <input type="text" inputmode="numeric" autocomplete="off" class="num" value="۱۳" data-k="n"></label><label>گام حذف <i>q</i>: <input type="text" inputmode="numeric" autocomplete="off" class="num" value="۲" data-k="q"></label></div>
+<div class="row"><button type="button" data-k="next">حذف نفر بعدی</button><button type="button" data-k="play">پخش</button><button type="button" data-k="reset">از نو</button></div>
+<svg viewBox="0 0 400 400" data-k="svg" role="img" aria-label="افراد دور میز"></svg>
+<div class="out" data-k="msg" aria-live="polite"></div>
+<div class="mono" data-k="list"></div>
+<script>
+(function(){
+var root=document.getElementById("lab-c1-02-068"); if(!root) return;
+var $=function(k){return root.querySelector("[data-k=\""+k+"\"]");};
+var FAD="۰۱۲۳۴۵۶۷۸۹";
+function fa(x){return String(x).replace(/[0-9]/g,function(d){return FAD[+d];});}
+function lat(x){return String(x).replace(/[۰-۹]/g,function(d){return FAD.indexOf(d);}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[−–]/g,"-");}
+function ltr(s){return "\u2066"+s+"\u2069";}
+function dec(x){return x.toFixed(4).replace(".","٫");}
+var num=function(k,a,b){var v=Math.max(a,Math.min(b,parseInt(lat($(k).value),10)||a)); $(k).value=fa(v); return v;};
+var O=[],last=1,at=0,n=13,q=2,timer=null;
+function stop(){if(timer)clearInterval(timer);timer=null;$("play").textContent="پخش";}
+function setup(){stop();n=num("n",1,60);q=num("q",1,60);var P=[],i=0;O=[];for(var k=1;k<=n;k++)P.push(k);while(P.length>1){i=(i+q-1)%P.length;O.push(P.splice(i,1)[0]);}last=P[0];at=0;draw();}
+function draw(){var s='<circle cx="200" cy="200" r="108" fill="none" stroke="#8a8378" stroke-width="3"/>',r=n>36?11:n>20?14:18,i;
+ for(i=1;i<=n;i++){var a=-Math.PI/2+2*Math.PI*(i-1)/n,c=Math.cos(a),d=Math.sin(a),t=O.indexOf(i),out=t>=0&&t<at,win=at===O.length&&i===last;
+  s+='<circle cx="'+(200+158*c)+'" cy="'+(200+158*d)+'" r="'+r+'" fill="'+(win?"#c0792b":out?"#d9d3c8":"#2f6f5e")+'"/><text x="'+(200+158*c)+'" y="'+(204+158*d)+'" text-anchor="middle" font-size="'+(r>14?14:11)+'" style="fill:'+(out?"#8a8378":"#fff")+'">'+i+'</text>';
+  if(out)s+='<text x="'+(200+124*c)+'" y="'+(204+124*d)+'" text-anchor="middle" font-size="11">'+(t+1)+'</text>';}
+ $("svg").innerHTML=s;$("next").disabled=at===O.length;
+ $("msg").innerHTML=at<O.length?"تا اینجا "+at+" نفر از "+O.length+" نفر حذف شده‌اند. عدد کوچک، نوبت حذف است.":"نفر "+last+" باقی می‌ماند. در مبنای ۲ داریم <bdi dir='ltr'><i>n</i> = "+n.toString(2)+"</bdi> و "+(q===2?"<bdi dir='ltr'><i>J<sub>n</sub></i> = "+last.toString(2)+"</bdi>.":"شمارهٔ بازمانده <bdi dir='ltr'>"+last.toString(2)+"</bdi> است.")+(q===2?" رقم اول به انتها رفته است"+(last.toString(2).length<n.toString(2).length?" (صفرهای ابتدای عدد نوشته نمی‌شوند)":"")+".":"");
+ $("list").textContent=O.slice(0,at).join(", ");}
+$("next").onclick=function(){stop();if(at<O.length){at++;draw();}};$("reset").onclick=setup;$("n").onchange=setup;$("q").onchange=setup;
+$("play").onclick=function(){if(timer){stop();return;}if(at===O.length)at=0;draw();if(!O.length)return;$("play").textContent="مکث";timer=setInterval(function(){if(at<O.length){at++;draw();}if(at===O.length)stop();},n>25?180:450);};
+setup();
+})();
+</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-c1-02-068 [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>
