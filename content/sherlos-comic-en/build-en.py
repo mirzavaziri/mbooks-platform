@@ -113,8 +113,9 @@ LETTERED = {
     'scm-07-05a': [('', 'Sherlos lay down on the floor and brought his eye level with the surface of the room. Then suddenly he leapt towards one of the corners and pulled up a ring handle: a hidden hatch!')],
 }
 
-# image versions: a changed caption gets a new file name, so no cache shows the old one
-VERSION = {'scm-01-03a': 2, 'scm-02-01a': 2, 'scm-02-05a': 2, 'scm-07-04a': 2, 'scm-07-05a': 2}
+# image versions: a changed caption or picture gets a new file name, so no cache shows the old one
+VERSION = {'scm-01-03a': 2, 'scm-01-04a': 2, 'scm-02-01a': 2, 'scm-02-03a': 2,
+           'scm-02-05a': 2, 'scm-07-04a': 2, 'scm-07-05a': 2}
 
 
 def main():

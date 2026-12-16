@@ -37,6 +37,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = '/root/EducationMarket/backend/database/seeders/data/sherlos_images'
+REPAIRED = os.path.join(HERE, 'repaired')  # panels redrawn to agree with the puzzle (repair-panels.py); used first
 SPEC = SPEC or os.path.join(HERE, 'spec.json')
 OUT = ARGS[0] if ARGS else os.path.join(os.path.dirname(SPEC), '..', 'figures')
 if LANG == 'fa':
@@ -204,7 +205,10 @@ def stamp_bubble(img, box, tail):
 
 
 def letter(p):
-    img = Image.open(os.path.join(SRC, p['src'])).convert('RGB')
+    src = os.path.join(REPAIRED, p['src'])
+    if not os.path.exists(src):
+        src = os.path.join(SRC, p['src'])
+    img = Image.open(src).convert('RGB')
     W, H = img.size
     caps = p['captions']
     report = []
