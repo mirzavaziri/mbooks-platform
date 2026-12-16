@@ -1,0 +1,727 @@
+[
+ {
+  "src": "ep0-p1.png",
+  "out": "scm-00-p1-lettered-en-v1.jpg",
+  "anchor": "scm-00-01a",
+  "captions": [
+   {
+    "speaker": "",
+    "text": "Before you step into the case files, you had better meet the two people who are going to cause a great deal of trouble; not for us, of course, but for the criminals. If their names feel somehow familiar, that is no accident: Sherlos is a mathematician, and mathematicians are no strangers to swapping things round. He thinks differently from most detectives, too: the others look for fingerprints; Sherlos looks for logical patterns."
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     12,
+     8,
+     1436,
+     92
+    ],
+    "pos": "top",
+    "caps": [
+     0
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep0-p3.png",
+  "out": "scm-00-p3-lettered-en-v1.jpg",
+  "anchor": "scm-00-03a",
+  "captions": [
+   {
+    "speaker": "",
+    "text": "There are always a few things on his desk: a little blackboard with half-finished formulae, a few logic puzzles, a half-solved Rubik’s cube, some dice, a magnifying glass and a box of chalk. When he thinks, he does not pace; he counts."
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     12,
+     8,
+     1437,
+     93
+    ],
+    "pos": "top",
+    "caps": [
+     0
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep0-p4.png",
+  "out": "scm-00-p4-lettered-en-v1.jpg",
+  "anchor": "scm-00-04a",
+  "captions": [
+   {
+    "speaker": "",
+    "text": "Dr Wohn Jatson is a doctor: friendly, sociable and, unlike Sherlos, more interested in people than in numbers. Sometimes he understands nothing of what Sherlos is saying, and asks exactly the question that is on the reader’s mind."
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     14,
+     946,
+     1434,
+     1073
+    ],
+    "pos": "bottom",
+    "caps": [
+     0
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep1-p3.png",
+  "out": "scm-01-p3-lettered-en-v2.jpg",
+  "anchor": "scm-01-03a",
+  "captions": [
+   {
+    "speaker": "",
+    "text": "They went to the auction. The piece up for sale was called Leonard. The reserve price was 5 million, and the first bidder raised it by 100,000."
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     12,
+     8,
+     1436,
+     91
+    ],
+    "pos": "top",
+    "caps": [
+     0
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep1-p4.png",
+  "out": "scm-01-p4-lettered-en-v1.jpg",
+  "anchor": "scm-01-04a",
+  "captions": [
+   {
+    "speaker": "Jatson",
+    "text": "On what grounds do you say that?"
+   },
+   {
+    "speaker": "Sherlos",
+    "text": "On the grounds of graph theory. Look closely at the crossing point of the lines right at the north-east of the piece. Count the number of lines that meet at that point."
+   }
+  ],
+  "strips": [],
+  "bubbles": [
+   {
+    "cap": 0,
+    "body": [
+     30,
+     20,
+     278,
+     150
+    ],
+    "tip": [
+     190,
+     178
+    ],
+    "tailx": 182,
+    "aspect": 1.2
+   },
+   {
+    "cap": 1,
+    "body": [
+     652,
+     5,
+     908,
+     122
+    ],
+    "tip": [
+     728,
+     168
+    ],
+    "tailx": 762,
+    "cx": 720,
+    "aspect": 1.7
+   }
+  ]
+ },
+ {
+  "src": "ep1-p6.png",
+  "out": "scm-01-p6-lettered-en-v1.jpg",
+  "anchor": "scm-01-06a",
+  "captions": [
+   {
+    "speaker": "Sherlos",
+    "text": "We had better get out of here quickly, before we are taken for a ride. Ring the police; this is a fraud worth millions."
+   }
+  ],
+  "strips": [],
+  "bubbles": [
+   {
+    "cap": 0,
+    "body": [
+     755,
+     25,
+     965,
+     140
+    ],
+    "tip": [
+     872,
+     175
+    ],
+    "tailx": 857
+   }
+  ]
+ },
+ {
+  "src": "ep2-p1.png",
+  "out": "scm-02-p1-lettered-en-v2.jpg",
+  "anchor": "scm-02-01a",
+  "captions": [
+   {
+    "speaker": "",
+    "text": "The lady who rushed into Sherlos’s office that day said, “My child was with the school group that had gone to the cinema right up to the last moment, but went missing just as everyone was getting off the bus. The school’s security cameras show nothing at all.”"
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     13,
+     8,
+     1436,
+     91
+    ],
+    "pos": "top",
+    "caps": [
+     0
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep2-p3.png",
+  "out": "scm-02-p3-lettered-en-v1.jpg",
+  "anchor": "scm-02-03a",
+  "captions": [
+   {
+    "speaker": "",
+    "text": "When they went into the cinema, Sherlos looked at the auditorium very carefully. It was a small, triangular cinema with 5 rows of seats, starting with 6 seats at the front; each row had one seat more than the row in front of it, ending with 10 seats at the back."
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     14,
+     8,
+     1435,
+     90
+    ],
+    "pos": "top",
+    "caps": [
+     0
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep2-p4.png",
+  "out": "scm-02-p4-lettered-en-v1.jpg",
+  "anchor": "scm-02-04a",
+  "captions": [
+   {
+    "speaker": "Sherlos",
+    "text": "Were you in the cinema yourself, and did you watch the film?"
+   },
+   {
+    "speaker": "Supervisor",
+    "text": "You know, Mr… I was in the back row so that I could keep an eye on all the children…"
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     13,
+     8,
+     1434,
+     90
+    ],
+    "pos": "top",
+    "caps": [
+     0,
+     1
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep2-p5.png",
+  "out": "scm-02-p5-lettered-en-v2.jpg",
+  "anchor": "scm-02-05a",
+  "captions": [
+   {
+    "speaker": "Sherlos",
+    "text": "That is impossible, madam. The name is Sherlos Holmeck. The cinema has 6+7+8+9+10, that is 40 seats, but the full bus carried 41 people, not counting the driver. That contradicts the pigeonhole principle; unless two people sat on one seat, which is impossible."
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     14,
+     9,
+     1435,
+     169
+    ],
+    "pos": "top",
+    "caps": [
+     0
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep3-p1.png",
+  "out": "scm-03-p1-lettered-en-v1.jpg",
+  "anchor": "scm-03-01a",
+  "captions": [
+   {
+    "speaker": "Jatson",
+    "text": "Have you heard what’s happened, Sherlos?"
+   },
+   {
+    "speaker": "Sherlos",
+    "text": "Yes. As a rule I ought to be able to guess. For several days you have been following the news about the Sigma stores, because you pay a membership fee every month. You have probably just read the news of their bankruptcy."
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     20,
+     8,
+     1434,
+     88
+    ],
+    "pos": "top",
+    "caps": [
+     0,
+     1
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep3-p2.png",
+  "out": "scm-03-p2-lettered-en-v1.jpg",
+  "anchor": "scm-03-02a",
+  "captions": [
+   {
+    "speaker": "Jatson",
+    "text": "Confound you! That’s exactly it. But how does a company with 50 branches, where every member pays a membership fee of 100,000 a month, go bankrupt?"
+   },
+   {
+    "speaker": "Sherlos",
+    "text": "The Sigma accountant says each branch has at least 5,000 customers, and for 50 branches he has counted 5,000 × 50 customers. That makes 25 billion a month, which has to be paid to the members’ association."
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     20,
+     8,
+     1434,
+     89
+    ],
+    "pos": "top",
+    "caps": [
+     1
+    ],
+    "move": "bottom"
+   }
+  ],
+  "bubbles": [
+   {
+    "cap": 0,
+    "body": [
+     288,
+     130,
+     512,
+     213
+    ],
+    "tip": [
+     375,
+     232
+    ],
+    "tailx": 375
+   }
+  ]
+ },
+ {
+  "src": "ep3-p3.png",
+  "out": "scm-03-p3-lettered-en-v1.jpg",
+  "anchor": "scm-03-03a",
+  "captions": [
+   {
+    "speaker": "Sherlos",
+    "text": "If I shop at 5 branches today, how many customers does the company gain?"
+   },
+   {
+    "speaker": "Jatson",
+    "text": "Just one."
+   },
+   {
+    "speaker": "Sherlos",
+    "text": "Then why does the accountant count me as five people?"
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     15,
+     944,
+     1433,
+     1069
+    ],
+    "pos": "bottom",
+    "caps": [
+     0,
+     1,
+     2
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep3-p4.png",
+  "out": "scm-03-p4-lettered-en-v1.jpg",
+  "anchor": "scm-03-04a",
+  "captions": [
+   {
+    "speaker": "Sherlos",
+    "text": "The accountant has deliberately made an old mistake: he has counted some people several times. That extra money never came into the company from the members’ pockets; it is exactly the money that disappears. Mathematicians have a principle for avoiding this mistake. It is called inclusion–exclusion."
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     16,
+     8,
+     1433,
+     177
+    ],
+    "pos": "top",
+    "caps": [
+     0
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep4-p1.png",
+  "out": "scm-04-p1-lettered-en-v1.jpg",
+  "anchor": "scm-04-01a",
+  "captions": [
+   {
+    "speaker": "",
+    "text": "That morning a gentleman wearing rimless spectacles, a studious and logical sort of person, came into Sherlos’s office: “I have come here to uncover a great crime.”"
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     16,
+     8,
+     1433,
+     131
+    ],
+    "pos": "top",
+    "caps": [
+     0
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep4-p4.png",
+  "out": "scm-04-p4-lettered-en-v1.jpg",
+  "anchor": "scm-04-04a",
+  "captions": [
+   {
+    "speaker": "",
+    "text": "When they went to that house, they found that Sherlos had guessed right. Under the soil of the garden, the body of a child had been buried."
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     17,
+     8,
+     1433,
+     160
+    ],
+    "pos": "top",
+    "caps": [
+     0
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep4-p5.png",
+  "out": "scm-04-p5-lettered-en-v1.jpg",
+  "anchor": "scm-04-05a",
+  "captions": [
+   {
+    "speaker": "Jatson",
+    "text": "How did you know, Sherlos?"
+   },
+   {
+    "speaker": "Sherlos",
+    "text": "Counting matters. Every coming-in must be paired with a going-out; so the total of comings-in and goings-out must be even, or, to put it another way, their difference must be zero."
+   },
+   {
+    "speaker": "Sherlos",
+    "text": "That is the parity principle. We owe the solving of this case to a careful, logical and studious neighbour."
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     17,
+     8,
+     1432,
+     148
+    ],
+    "pos": "top",
+    "caps": [
+     0,
+     1,
+     2
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep5-p2.png",
+  "out": "scm-05-p2-lettered-en-v1.jpg",
+  "anchor": "scm-05-02a",
+  "captions": [
+   {
+    "speaker": "",
+    "text": "That day three witnesses were in court. The case concerned the murder of a young woman at Antecedent bus station. The first witness said that only he, the murderer and the victim had been there. The other two said that they had been there and had seen each other, but had not seen the first witness."
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     18,
+     13,
+     1431,
+     152
+    ],
+    "pos": "top",
+    "caps": [
+     0
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep5-p4.png",
+  "out": "scm-05-p4-lettered-en-v1.jpg",
+  "anchor": "scm-05-04a",
+  "captions": [
+   {
+    "speaker": "Sherlos",
+    "text": "That is right. But since every murderer runs away, if someone does not run away, he was not the murderer. The other two witnesses did not run away; so they were not the murderer. Now count: the cameras recorded 4 people; the victim and the three witnesses."
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     18,
+     10,
+     1434,
+     174
+    ],
+    "pos": "top",
+    "caps": [
+     0
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep6-p1.png",
+  "out": "scm-06-p1-lettered-en-v1.jpg",
+  "anchor": "scm-06-01a",
+  "captions": [
+   {
+    "speaker": "",
+    "text": "One night, an anonymous call: “Hello. They’ve killed them all. All 7 of them. Please, get yourselves to number 73, Egypfrac Street.”"
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     15,
+     9,
+     1434,
+     147
+    ],
+    "pos": "top",
+    "caps": [
+     0
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep6-p3.png",
+  "out": "scm-06-p3-lettered-en-v1.jpg",
+  "anchor": "scm-06-03a",
+  "captions": [
+   {
+    "speaker": "",
+    "text": "The stranger who had telephoned was waiting for them: “There was a party tonight, and I had told them beforehand that I couldn’t come. They had got the food and drink ready for the seven of them. When I arrived, they were all dead.”"
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     16,
+     14,
+     1433,
+     149
+    ],
+    "pos": "top",
+    "caps": [
+     0
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep6-p4.png",
+  "out": "scm-06-p4-lettered-en-v1.jpg",
+  "anchor": "scm-06-04a",
+  "captions": [
+   {
+    "speaker": "",
+    "text": "Sherlos glanced at the dining table. There were three pizzas on it: two cut into 4 slices and one into 8, but the plates were empty. Without a word of explanation, Sherlos snapped his handcuffs on the stranger."
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     7,
+     14,
+     1433,
+     148
+    ],
+    "pos": "top",
+    "caps": [
+     0
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep7-p2.png",
+  "out": "scm-07-p2-lettered-en-v1.jpg",
+  "anchor": "scm-07-02a",
+  "captions": [
+   {
+    "speaker": "",
+    "text": "The problem that has arisen is the prisoners escaping. Up to now 8 people have escaped the same way."
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     17,
+     15,
+     1431,
+     149
+    ],
+    "pos": "top",
+    "caps": [
+     0
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep7-p4.png",
+  "out": "scm-07-p4-lettered-en-v2.jpg",
+  "anchor": "scm-07-04a",
+  "captions": [
+   {
+    "speaker": "",
+    "text": "The floor tiles, as in the other rooms, were L-shaped, made of 3 squares. Sherlos said, “Then the name of Triominos Prison will have to change!”"
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     16,
+     15,
+     1431,
+     147
+    ],
+    "pos": "top",
+    "caps": [
+     0
+    ]
+   }
+  ],
+  "bubbles": []
+ },
+ {
+  "src": "ep7-p5.png",
+  "out": "scm-07-p5-lettered-en-v2.jpg",
+  "anchor": "scm-07-05a",
+  "captions": [
+   {
+    "speaker": "",
+    "text": "Sherlos lay down on the floor and brought his eye level with the surface of the room. Then suddenly he leapt towards one of the corners and pulled up a ring handle: a hidden hatch!"
+   }
+  ],
+  "strips": [
+   {
+    "box": [
+     16,
+     15,
+     1433,
+     145
+    ],
+    "pos": "top",
+    "caps": [
+     0
+    ]
+   }
+  ],
+  "bubbles": []
+ }
+]

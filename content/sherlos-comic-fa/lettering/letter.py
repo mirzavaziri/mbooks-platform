@@ -3,14 +3,18 @@
 caption strip(s) and speech bubble(s), and writes new image files (the originals stay as
 they are).
 
-usage: letter.py [<out dir>]   (default: ../figures)
+usage: letter.py [--lang en --spec <spec.json>] [<out dir>] [<panel src name>...]
+       (default: this folder's spec.json, Persian, out dir ../figures; with --spec the
+       default out dir is <spec dir>/../figures)
 
 spec.json lists, per panel: the original image (bazaar seeder sherlos_images), the output
 name, the captions (speaker, text), the strips (interior box in original pixels, which
 captions go in it) and the bubbles (body box, tail tip, which caption).
 
 Text is shaped by Pillow's raqm layout (harfbuzz + fribidi), font Yekan Bakh SemiCondensed
-(licensed, see FontLicense.txt next to the site fonts). A strip that is too small for its
+(licensed, see FontLicense.txt next to the site fonts). The English edition
+(sherlos-comic-en, --lang en) uses EB Garamond (SIL Open Font License, the body font of the
+English mbooks editions), set left to right. A strip that is too small for its
 text is made taller: the rows under it are pushed down, nothing of the picture is covered.
 A bubble that is too small is redrawn larger around the old one, keeping its tail tip;
 where there is no room in the picture its upper part rises into a band above the panel
@@ -20,17 +24,39 @@ import json
 import os
 import sys
 
+ARGS = sys.argv[1:]
+LANG, SPEC = 'fa', None
+while ARGS and ARGS[0] in ('--lang', '--spec'):
+    if ARGS[0] == '--lang':
+        LANG = ARGS[1]
+    else:
+        SPEC = os.path.abspath(ARGS[1])
+    ARGS = ARGS[2:]
+
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = '/root/EducationMarket/backend/database/seeders/data/sherlos_images'
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'figures')
-FONT_DIR = os.path.expanduser('~/.local/share/fonts')
-REG = os.path.join(FONT_DIR, 'YekanBakh-Regular.ttf')
-BOLD = os.path.join(FONT_DIR, 'YekanBakh-Bold.ttf')
+SPEC = SPEC or os.path.join(HERE, 'spec.json')
+OUT = ARGS[0] if ARGS else os.path.join(os.path.dirname(SPEC), '..', 'figures')
+if LANG == 'fa':
+    FONT_DIR = os.path.expanduser('~/.local/share/fonts')
+    REG = os.path.join(FONT_DIR, 'YekanBakh-Regular.ttf')
+    BOLD = os.path.join(FONT_DIR, 'YekanBakh-Bold.ttf')
+    DIRECTION, LINE_STRIP, LINE_BUBBLE = 'rtl', 1.62, 1.5
+else:
+    # EB Garamond, the same face as the English books' woff2 body font (OFL)
+    FONT_DIR = '/root/review-s1/sherlos-en/fonts'
+    if not os.path.exists(os.path.join(FONT_DIR, 'EBGaramond-Regular.ttf')):
+        FONT_DIR = os.path.join(os.path.dirname(SPEC), 'fonts')
+    REG = os.path.join(FONT_DIR, 'EBGaramond-Regular.ttf')
+    BOLD = os.path.join(FONT_DIR, 'EBGaramond-Bold.ttf')
+    DIRECTION, LINE_STRIP, LINE_BUBBLE = 'ltr', 1.34, 1.24
 OUT_W = 1200            # final width (originals are 1448 wide)
 STRIP_PX = 50           # strip text size at 1448 wide (about 12px on a phone)
 BUBBLE_PX = 46
+if LANG != 'fa':
+    STRIP_PX, BUBBLE_PX = 54, 50  # Garamond is smaller on the body than Yekan Bakh
 INK = (34, 26, 18)
 LINE = (12, 10, 8)
 PAGE = (251, 248, 241)  # .bookfig img background in the mbooks reader
@@ -48,7 +74,17 @@ def font(path, size):
 
 
 def tlen(word, f):
+    if DIRECTION == 'ltr':
+        return f.getlength(word, direction='ltr', language='en')
     return f.getlength(word, direction='rtl', language='fa')
+
+
+def put(d, x, base, word, f):
+    """One word; x is its right edge (rtl) or its left edge (ltr)."""
+    if DIRECTION == 'ltr':
+        d.text((x, base), word, font=f, fill=INK, anchor='ls', direction='ltr', language='en')
+    else:
+        d.text((x, base), word, font=f, fill=INK, anchor='rs', direction='rtl', language='fa')
 
 
 def tokens(cap, size, label):
@@ -82,7 +118,10 @@ def line_width(line):
 
 
 def draw_lines(d, paras, right, top, width, lh, align):
-    """paras: list of wrapped lines lists; RTL, words placed right to left."""
+    """paras: list of wrapped lines lists; RTL, words placed right to left from `right`
+    (LTR: left to right from right - width)."""
+    if DIRECTION == 'ltr':
+        return draw_lines_ltr(d, paras, right - width, top, width, lh, align)
     y = top
     for pi, lines in enumerate(paras):
         for li, line in enumerate(lines):
@@ -100,6 +139,28 @@ def draw_lines(d, paras, right, top, width, lh, align):
             for t in line:
                 d.text((x, base), t[0], font=t[1], fill=INK, anchor='rs', direction='rtl', language='fa')
                 x -= tlen(*t) + tlen(' ', t[1]) + gap_extra
+            y += lh
+        if pi < len(paras) - 1:
+            y += lh * 0.25
+    return y
+
+
+def draw_lines_ltr(d, paras, left, top, width, lh, align):
+    y = top
+    for pi, lines in enumerate(paras):
+        for li, line in enumerate(lines):
+            lw = line_width(line)
+            last = li == len(lines) - 1
+            gap_extra = 0
+            x = left
+            if align == 'justify' and not last and len(line) > 1:
+                gap_extra = (width - lw) / (len(line) - 1)
+            elif align == 'center':
+                x = left + (width - lw) / 2
+            base = y + lh * 0.74
+            for t in line:
+                put(d, x, base, t[0], t[1])
+                x += tlen(*t) + tlen(' ', t[1]) + gap_extra
             y += lh
         if pi < len(paras) - 1:
             y += lh * 0.25
@@ -157,7 +218,7 @@ def letter(p):
         x0, y0, x1, y1 = st['box']
         size = STRIP_PX
         padx, pady = 34, 22
-        lh = size * 1.62
+        lh = size * LINE_STRIP
         paras = [wrap(tokens(caps[i], size, True), x1 - x0 - 2 * padx) for i in st['caps']]
         need = layout_height(paras, lh) + 2 * pady
         cur = y1 - y0 + 1
@@ -206,7 +267,7 @@ def letter(p):
         bub = []
         for b in p['bubbles']:
             size = BUBBLE_PX
-            lh = size * 1.5
+            lh = size * LINE_BUBBLE
             bx0, by0, bx1, by1 = b['body']
             toks = tokens(caps[b['cap']], size, False)
             ow = bx1 - bx0
@@ -260,8 +321,8 @@ def letter(p):
 
 
 if __name__ == '__main__':
-    spec = json.load(open(os.path.join(HERE, 'spec.json'), encoding='utf8'))
-    only = set(sys.argv[2:])
+    spec = json.load(open(SPEC, encoding='utf8'))
+    only = set(ARGS[1:])
     for p in spec:
         if only and p['src'][:-4] not in only:
             continue

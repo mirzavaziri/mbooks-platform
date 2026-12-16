@@ -1,0 +1,19 @@
+--- a/homepage/src/lib/library.js	2026-12-16 09:13:21.939505422 +0000
++++ b/homepage/src/lib/library.js	2026-12-16 09:13:21.964505294 +0000
+@@ -20,7 +20,7 @@
+   'her-majesty-the-queen', 'three-hundred-eleven-en', 'journey-to-arithland-en', 'past-that-is-coming-en', 'murder-at-the-lighthouse-en',
+   'return-to-the-destination-en', 'day-i-saw-the-sounds-en', 'second-turn-en', 'c-star-galaxy-en', 'second-hand-of-the-clock-en',
+   // library-family covers (2026-12-10) and the printed covers of «منطق» and «شمردنی‌ها را بشمار!»
+-  'sherlos-fa', 'sherlos-en', 'sherlos-comic-fa', 'gereh', 'single-digit-puzzles', 'olympiad-tricks', 'shomordaniha', 'tabiee-bash',
++  'sherlos-fa', 'sherlos-en', 'sherlos-comic-fa', 'sherlos-comic-en', 'gereh', 'single-digit-puzzles', 'olympiad-tricks', 'shomordaniha', 'tabiee-bash',
+   'behtar-biamooz', 'girihbench', 'illustrated-math-encyclopedia', 'logic-root', 'logic-root-en',
+   'the-professors-memory-fa', 'the-professors-memory-en', 'eyes-that-love-fa', 'eyes-that-love-en',
+   'with-a-particle-fa', 'with-a-particle-en',
+@@ -99,6 +99,7 @@
+       { title: 'A Journey to Arithland', text: 'A journey to Arithland, where problems are money and solutions are wealth. Illustrated.', who: 'Ages 11 and up', book: 'journey-to-arithland-en', open: true },
+       { title: 'The Past That Is Coming', text: 'Five stories, each in its own way caught up with the question of time. The first, Cannibal Island, is illustrated.', who: 'Ages 11 and up', book: 'past-that-is-coming-en', open: true },
+       { title: 'The Adventures of Sherlos Holmeck', text: 'Mathematical mystery cases, with Dr Wohn Jatson.', who: 'Ages 10 and up', book: 'sherlos-en', open: true },
++      { title: 'The Adventures of Sherlos Holmeck: The Comic', text: 'The eight cases of Sherlos Holmeck and Dr Wohn Jatson, told as a comic.', who: 'Ages 10 and up', book: 'sherlos-comic-en', open: true },
+       { title: 'Murder at the Lighthouse', text: 'A detective story whose riddle is solved with propositional logic.', who: 'Ages 14 and up', book: 'murder-at-the-lighthouse-en', open: true },
+       { title: 'Return to the Destination', text: 'Dcad and his son Badab journey from the zeroth stage to the seventh through the paradoxes of mathematical logic.', who: 'Teenagers and adults', book: 'return-to-the-destination-en', open: true },
+       { title: 'The Day I Saw the Sounds', text: 'A true and miraculous event, told in numbers and colours.', who: 'Teenagers and adults', book: 'day-i-saw-the-sounds-en', open: true },

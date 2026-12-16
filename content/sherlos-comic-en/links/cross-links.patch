@@ -1,0 +1,47 @@
+--- a/importer/sherlos-md-to-export.py
++++ b/importer/sherlos-md-to-export.py
+@@ -26,7 +26,8 @@
+ text = open(SRC, encoding='utf8').read()
+ text = re.sub(r'\[یادداشت برای بارگذاری‌کننده.*?\[پایان یادداشت\]\n', '', text, flags=re.S)
+ 
+-# case start anchor -> comic episode anchor (content/sherlos-comic-fa/comic-map.json)
++# case start anchor -> comic episode anchor (content/sherlos-comic-fa/comic-map.json; the
++# English comic sherlos-comic-en uses the same ids)
+ _cm = os.path.join(CONTENT, 'sherlos-comic-fa', 'comic-map.json')
+ COMIC = json.load(open(_cm, encoding='utf8')) if os.path.exists(_cm) else {}
+ 
+@@ -75,9 +76,9 @@
+         if aid == 'sh-00-001':
+             label = 'این کتاب به انگلیسی' if LANG == 'fa' else 'This book in Persian'
+         add_block(sid, 'paragraph', {'text': '*[%s](%s/%s/#%s)*' % (label, HOST, OTHER, aid)})
+-        if aid in COMIC:  # the same case in the comic edition (Persian only)
+-            clabel = 'این پرونده به زبان کمیک' if LANG == 'fa' else 'This case as a comic (in Persian)'
+-            add_block(sid, 'paragraph', {'text': '*[%s](%s/sherlos-comic-fa/#%s)*' % (clabel, HOST, COMIC[aid])})
++        if aid in COMIC:  # the same case in the comic edition of the same language
++            clabel = 'این پرونده به زبان کمیک' if LANG == 'fa' else 'This case as a comic'
++            add_block(sid, 'paragraph', {'text': '*[%s](%s/sherlos-comic-%s/#%s)*' % (clabel, HOST, LANG, COMIC[aid])})
+         first_anchor_pending = None
+     add_block(sid, 'paragraph', {'text': body, 'anchor': aid})
+ 
+--- a/importer/sherlos-comic-to-md.py
++++ b/importer/sherlos-comic-to-md.py
+@@ -49,6 +49,6 @@
+ open(C+'/figures.tsv','w').write('\n'.join(fig)+'\n')
+ json.dump({'title':'ماجراهای شرلوز هلمک، کمیک','subtitle':'به همراه دکتر وان جاتسون','authors':['مجید میرزاوزیری'],
+  'description':'کمیک ماجراهای شرلوز هلمک به همراه دکتر وان جاتسون: هشت قسمت مصور از پرونده‌های معمایی ریاضی، نوشته‌ی مجید میرزاوزیری. خواندن آن رایگان است.',
+- 'lang':'fa','direction':'rtl','open':True,'_figures':'figures.tsv','_cover':'cover/sherlos-comic-fa-cover-v1.jpg','cover':'sherlos-comic-fa-cover-v1','coverInPage':True},open(C+'/settings.json','w'),ensure_ascii=False,indent=1)
++ 'lang':'fa','direction':'rtl','open':True,'_figures':'figures.tsv','_cover':'cover/sherlos-comic-fa-cover-v1.jpg','cover':'sherlos-comic-fa-cover-v1','coverInPage':True,'_other':'sherlos-comic-en','_otherLabel':'این قسمت به انگلیسی'},open(C+'/settings.json','w'),ensure_ascii=False,indent=1)
+ json.dump(comicmap,open(C+'/comic-map.json','w'),ensure_ascii=False,indent=1)
+ print(len(fig),'panels',comicmap)
+--- a/content/sherlos-comic-fa/settings.json
++++ b/content/sherlos-comic-fa/settings.json
+@@ -11,5 +11,7 @@
+  "_figures": "figures.tsv",
+  "_cover": "cover/sherlos-comic-fa-cover-v1.jpg",
+  "cover": "sherlos-comic-fa-cover-v1",
+- "coverInPage": true
++ "coverInPage": true,
++ "_other": "sherlos-comic-en",
++ "_otherLabel": "این قسمت به انگلیسی"
+ }
+\ No newline at end of file
