@@ -119,6 +119,22 @@ def m_truth(d, cx, cy, r, ink, acc, lang):
             d.rounded_rectangle([x - s * .44, y - s * .44, x + s * .44, y + s * .44], 10, fill=(acc if (ch == 'T' and i == 3) else (ink if ch == 'T' else None)), outline=ink, width=4)
             d.text((x, y), ch, font=font('en', 'b', int(s * .6)), anchor='mm', fill='#ffffff' if ch == 'T' else ink)
 
+def m_mirror101(d, cx, cy, r, ink, acc):
+    """English «Single-Digit Puzzles»: 101 in tiles standing before a mirror (cover puzzle 0.2: 45 = 101101 in base 2)."""
+    s = r * .32; step = s * 1.14; mx = cx
+    im = d._image
+    fnt = ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf', int(s * .74))  # lining figures
+    for k, ch in enumerate('101'):
+        t = Image.new('RGBA', (int(s), int(s)), (0, 0, 0, 0)); td = ImageDraw.Draw(t)
+        td.rounded_rectangle([2, 2, s - 3, s - 3], 18, fill=acc if ch == '1' else ink)
+        td.text((s / 2, s / 2 - 4), ch, font=fnt, anchor='mm', fill='#ffffff')
+        x = mx - s * .3 - step * (2 - k) - s / 2          # centre of tile k, left of the mirror
+        im.paste(t, (int(x - s / 2), int(cy - s / 2)), t)
+        f = t.transpose(Image.FLIP_LEFT_RIGHT); f.putalpha(f.split()[3].point(lambda v: int(v * .4)))
+        im.paste(f, (int(2 * mx - x - s / 2), int(cy - s / 2)), f)
+    d.rectangle([mx - 6, cy - r * .62, mx + 6, cy + r * .62], fill=ink)
+    d.line([(mx + 16, cy - r * .5), (mx + 16, cy - r * .2)], fill=acc, width=5)
+
 BOOKS = {
     # slug: lang, colour, ink, accent, title, subtitle, author, motif
     'sherlos-fa': ('fa', '#f3ead7', '#1f2a44', '#c8553d', 'ماجراهای شرلوز هلمک', 'به همراه دکتر وان جاتسون', 'مجید میرزاوزیری', lambda d, *a: m_magnifier(d, *a)),
@@ -133,6 +149,7 @@ BOOKS = {
     'behtar-biamooz': ('fa', '#fff4e6', '#5c3d2e', '#2a9d8f', 'بهتر بیاموز!', 'مجموعه کارگاه‌های ده‌گانه آموزش اثربخش', 'مجید میرزاوزیری', m_steps),
     'girihbench': ('fa', '#eef2f7', '#1d3557', '#e76f51', 'مجموعه سؤالات گره', 'مسئله‌هایی تازه برای سنجش استدلال هوش مصنوعی', 'مجید میرزاوزیری', m_girih),
     'girihbench-en': ('en', '#eef2f7', '#1d3557', '#e76f51', 'The GirihBench Problems', 'New problems for evaluating reasoning in AI', 'Madjid Mirzavaziri', m_girih),
+    'single-digit-puzzles-en': ('en', '#fdf0d5', '#3a3a5e', '#e63946', 'Single-Digit Puzzles', '45 puzzles with single-digit numbers', 'Madjid Mirzavaziri', m_mirror101),
     'logic-root-en': ('en', '#ece7dc', '#2b2d42', '#d4a017', 'Logic', 'The Root Series · Volume 1', 'Madjid Mirzavaziri', lambda d, *a: m_truth(d, *a, 'en')),
 }
 
