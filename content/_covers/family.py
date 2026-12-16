@@ -119,15 +119,16 @@ def m_truth(d, cx, cy, r, ink, acc, lang):
             d.rounded_rectangle([x - s * .44, y - s * .44, x + s * .44, y + s * .44], 10, fill=(acc if (ch == 'T' and i == 3) else (ink if ch == 'T' else None)), outline=ink, width=4)
             d.text((x, y), ch, font=font('en', 'b', int(s * .6)), anchor='mm', fill='#ffffff' if ch == 'T' else ink)
 
-def m_mirror101(d, cx, cy, r, ink, acc):
+def m_mirror101(d, cx, cy, r, ink, acc, lang='en'):
     """English «Single-Digit Puzzles»: 101 in tiles standing before a mirror (cover puzzle 0.2: 45 = 101101 in base 2)."""
     s = r * .32; step = s * 1.14; mx = cx
     im = d._image
-    fnt = ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf', int(s * .74))  # lining figures
+    fnt = font('fa', 'b', int(s * .95)) if lang == 'fa' else ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf', int(s * .74))  # lining figures
     for k, ch in enumerate('101'):
+        shown = fa(ch) if lang == 'fa' else ch  # puzzle 0.2 in Persian says «۱۰۱»
         t = Image.new('RGBA', (int(s), int(s)), (0, 0, 0, 0)); td = ImageDraw.Draw(t)
         td.rounded_rectangle([2, 2, s - 3, s - 3], 18, fill=acc if ch == '1' else ink)
-        td.text((s / 2, s / 2 - 4), ch, font=fnt, anchor='mm', fill='#ffffff')
+        td.text((s / 2, s / 2 + (s * .06 if lang == 'fa' else -4)), shown, font=fnt, anchor='mm', fill='#ffffff')
         x = mx - s * .3 - step * (2 - k) - s / 2          # centre of tile k, left of the mirror
         im.paste(t, (int(x - s / 2), int(cy - s / 2)), t)
         f = t.transpose(Image.FLIP_LEFT_RIGHT); f.putalpha(f.split()[3].point(lambda v: int(v * .4)))
@@ -141,7 +142,7 @@ BOOKS = {
     'sherlos-en': ('en', '#f3ead7', '#1f2a44', '#c8553d', 'The Adventures of Sherlos Holmeck', 'with Dr Wohn Jatson', 'Madjid Mirzavaziri', lambda d, *a: m_magnifier(d, *a)),
     'sherlos-comic-fa': ('fa', '#ffd166', '#1f2a44', '#c8553d', 'شرلوز هلمک، کمیک', 'به همراه دکتر وان جاتسون', 'مجید میرزاوزیری', lambda d, *a: m_magnifier(d, *a, comic=True)),
     'gereh': ('fa', '#e9f1f7', '#16324f', '#e07a5f', 'حکایت گره', 'ماجرای استخدام نیما و نگار در ۱۱۲٫۵ سال نوری دورتر', 'مجید میرزاوزیری', m_knot),
-    'single-digit-puzzles': ('fa', '#fdf0d5', '#3a3a5e', '#e63946', 'معماهای یک‌رقمی', '۴۵ معما با عددهای یک‌رقمی', 'مجید میرزاوزیری', lambda d, *a: m_digits(d, *a, 'fa')),
+    'single-digit-puzzles': ('fa', '#fdf0d5', '#3a3a5e', '#e63946', 'معماهای یک‌رقمی', '۴۵ معما با عددهای یک‌رقمی', 'مجید میرزاوزیری', lambda d, *a: m_mirror101(d, *a, 'fa')),  # 2026-12-16 owner: 101 before a mirror, as puzzle 0.2 says (was m_digits)
     'olympiad-tricks': ('fa', '#e8f5e9', '#1b4332', '#f4a261', 'شش ترفند سی‌ثانیه‌ای', 'شش مبحث المپیاد در دوازده جلسه', 'مجید میرزاوزیری', m_stopwatch),
     # shomordaniha uses its printed cover (_covers/shomordaniha-cover-print.jpg, owner 2026-12-10)
     'shomordaniha': ('fa', '#f1ecfa', '#3c2a6b', '#f28482', 'شمردنی‌ها را بشمار!', 'ترکیبیات شمارشی', 'مجید میرزاوزیری', m_pascal),
