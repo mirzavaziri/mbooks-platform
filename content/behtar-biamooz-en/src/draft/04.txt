@@ -1,0 +1,259 @@
+# Workshop Four: Through Concepts
+## s4-1 | The Treasure Chest of Mathematics
+= b0239
++++ text
+Teaching may aim at presenting facts, but for this the concepts must have been introduced beforehand, because facts can be understood only when the concepts used in the scientific statements are familiar to us.
+= b0240
++++ text
+Think of mathematics as a chest of jewels that we are going to give to our pupils. Which precious stone should we put into the chest first?
+= b0241
++++ text
+You may suppose that numbers are the first of our mathematical gifts, in the sense that without numbers mathematics would lose its meaning, and it would be useless to speak of mathematical facts and formulas.
+= b0242
++++ text
+But this is not necessarily so. Although many problems of mathematics deal with numbers, one can pose questions in mathematics that need no knowledge of numbers.
+= b0243
++++ text
+Perhaps you imagine that shapes are the first things needed for posing a mathematical problem or fact, but this is not necessarily right either.
+= b0244
++++ text
+What we need at the beginning changes according to the part of mathematics we are in and what we intend to teach. To teach counting and the basic operations, for example, we need numbers; to teach geometry we need shapes, sizes and angles; to teach operations on sets we need concepts such as set, member, belonging, union and intersection; and to teach concepts related to reasoning we need statements, logic and deduction.
+= b0245
++++ text
+So, although one cannot really determine what the most fundamental item in our chest must be, we can say that the primitive concepts of the part we have in mind are the most important thing we need.
+= b0246
++++ text
+After we have put our primitive concepts into the chest, such as numbers and operations in arithmetic; points, lines, circles, geometric shapes, sizes and angles in geometry; set, belonging and member in set theory; statement and reasoning in logic, the next matter is which facts we must accept without proof. Such facts are called axioms, and they are in fact our foundation stones for proving mathematical statements in that branch.
+= b0247
++++ text
+Once the primitive concepts and the axioms are fixed, we can pose a problem that our pupil is able to understand and has a starting point for solving. But this is not enough for proving mathematical statements and solving problems. We must also have rules of inference, on the basis of which we prove our statements and solve our problems.
+= b0248
++++ text
+So the primitive concepts, the axioms and the rules of inference are the most precious stones in our chest of mathematics, and they are the capital with which we enter the world of mathematics.
+= b0249
++++ body
+About 300 BC Euclid built his book "Elements" with exactly these three jewels: definitions (such as "a point is that which has no part"), postulates (such as "a straight line can be drawn from any point to any point") and rules of inference. Until the nineteenth century this book was the model of mathematics by reasoning, and it is among the most widely read textbooks in history.
+
+*Picture: A fragment of an ancient copy of the "Elements". Wikimedia Commons, Oxyrhynchus Papyrus 29, Public domain.*
+= b0250
++++ text
+Let us examine a simple topic. Suppose, for example, that I ask my pupil to give a reason for the following statement:
+= b0251
++++ title
+21 people on 20 chairs
++++ body
+21 people do not fit on 20 chairs; that is, if we want to seat 21 people on 20 chairs, more than one person will sit on at least one of the chairs. Give a reason for this statement.
+= b0252
++++ text
+My pupil may not know the numbers 20 and 21. So first of all I must teach the numbers, for my question to be understood. After that, my pupil may not know what "less" and "greater" mean, and I may have to explain these concepts too.
+= b0253
++++ text
+Now my pupil intends to give me a reason why 21 people do not fit on 20 chairs. For this one needs to know the words for giving reasons, such as "since", "because", "in this case", "therefore" and so on. One must also know how, by saying several statements one after another, a chain can be made in which each statement follows from another, until the main statement is reached. And finally, one must know some fact that has already been accepted, in order to appeal to it.
+= b0254
++++ text
+Our conversation may go like this, for example:
+= b0255
++++ text
+My pupil: Well, it is obviously impossible, because 21 is more than 20.
+= b0256
++++ text
+I: Why is 21 more than 20?
+= b0257
++++ text
+My pupil: Because 21 equals 20 plus 1, and when we add one to a number it becomes greater.
+= b0258
++++ text
+I: All right, I accept that 21 is greater than 20, but why do 21 people not fit on 20 chairs?
+= b0259
++++ text
+My pupil: Well, that is very clear. I do not know how to explain it.
+= b0260
++++ text
+I: There are things in mathematics which we have accepted, and which are so evident that we give no reason for them, but everybody accepts them. In mathematics there is, for example, something called the "pigeonhole principle". It says that if there are more pigeons than holes, and the pigeons want to settle in the holes, then at least one hole has more than one pigeon.
+= b0261
++++ text
+My pupil: Oh, I see! So we 21 people are the pigeons, and those 20 chairs are the holes.
+= b0262
++++ title
+[The pigeonhole principle]{.gls key=g-5}
++++ body
+If $n+1$ or more pigeons settle in $n$ holes, at least one hole has more than one pigeon.
+= b0263
++++ name
+Peter Gustav Lejeune Dirichlet
++++ bio
+German mathematician who did fundamental work in number theory and analysis. He used the pigeonhole principle in his proofs, and for this reason it is called "Dirichlet's principle" or "the drawer principle" in many languages. The names "pigeon" and "hole" became common later, in English.
+## s4-2 | Discovering a Concept
+= b0264
++++ text
+To enter the process of teaching we need a starting point. If the starting point is a game, teaching through play takes shape, and if it is a story, teaching through stories. You may begin by posing a problem, and then we have problem-based teaching. But if your aim is to teach a concept, you can proceed in two ways: teach the concept directly, or put your pupils in a situation in which they come to understand the concept by themselves.
+= b0265
++++ text
+Even for a concept as simple as the one-digit numbers, if without any introduction we begin to teach one, two, three, ... to somebody who knows nothing about counting, it may seem astonishing and incomprehensible.
+= b0266
++++ text
+We know that the numbers grow one by one and that this never comes to an end. We know that there is a concept called infinity, and that growing one by one goes on to infinity. We know that from some place on the names of the numbers are made by combining earlier names (as "twenty-one" is made of "twenty" and "one"). We know many things, and this knowledge has made such things evident and comprehensible to us. But must children be aware of such facts by nature? Why should the mind of a child be able to imagine counting that goes on to infinity, and to grasp it?
+= b0267
++++ text
+That is why teaching concepts directly may be intangible and incomprehensible to our pupils. The higher the level of a concept, the deeper this becomes. If, for example, we teach the concepts of limit, continuity, derivative and integral directly, we have led our pupil into a dim, vague, incomprehensible and abstract world.
+= b0268
++++ text
+On the other hand, putting learners in a situation in which they come to understand the concept by themselves can be more effective and more attractive. Concept-based teaching means that you do not teach the concept directly, but prepare a situation in which your pupils feel the need for the concept and talk about it with you. Then you have the opportunity to teach them the "scientific term" for the concept that they have discovered.
+= b0269
++++ text
+Let us look at another example together. Suppose my pupils know the one-digit numbers and the concept of addition, but I have not yet taught them subtraction. The first way is to enter the class and say: "Well, children, today I want to teach you subtraction." The second way is to put them in a situation in which they come to understand the concept of subtraction by themselves. If I have the second way in mind, I am in fact looking for concept-based teaching. But how can I create a situation for understanding subtraction?
+= b0270
++++ title
+7 pupils and 4 chairs
++++ body
+There are 4 chairs in the classroom and 7 pupils come in. How many more chairs are needed so that everybody can sit down? (Suppose that the pupils know addition but do not yet know subtraction.)
+= b0271
++++ text
+4 pupils may sit down on the 4 chairs, and the others, who are standing, go and look for chairs. They need 3 more. We know this easily, because we understand the concept of subtraction. But notice that they know only addition and have heard nothing about subtraction.
+= b0272
++++ text
+At this moment let us ask them to explain why 3 chairs are missing. If we are lucky, or if we can lead the discussion so that one of the answers is "because 4 plus 3 is 7", then we are in a good position to introduce taking away as the opposite of adding. The answer says nothing about taking away, because they did not know of it, but in fact it is a suitable starting point for understanding this concept.
+= b0273
++++ text
+Now there is a very good opportunity to guide the conversation so that the children talk about putting aside 4 of the 7 people and seating them on the chairs. This can be a good setting for introducing the word "subtraction" alongside "addition". Notice that teaching the "concept" of subtraction is very different from mentioning the "word" subtraction. The concept of taking away is something that they have understood by themselves; the word "subtraction" only announces an agreement to use a certain word for this concept. We tell them that the thing they have discovered had already been given a name, and that the word chosen for it is "subtraction".
+= b0274
++++ text
+Another clear example is perhaps the concept of "pain". Before a small child learns to speak and gets to know words, he or she understands the concept of pain in different situations (having a stomach ache, or falling down). After we teach the word "pain", the child learns of the agreement that people use this word when they suffer. If the child had never felt pain, teaching the word would be meaningless.
+= b0275
++++ text
+Let us examine a concept of a higher level together.
+## s4-3 | Regarding as the Same
+= b0276
++++ body
+**Is 20 equal to 8?** We all know that 20 and 8 are two different numbers. But is there a place where we regard them as equal and nobody objects?
+= b0277
++++ text
+In everyday conversation it happens that you say to a friend: "I shall come to see you tonight at 20:00", and your friend answers: "Yes. I shall be expecting you at 8 o'clock."
+= b0278
++++ text
+What has happened here? Is 20 really equal to 8? Why does nobody object? Is this consistent with the mathematics we know?
+= b0279
++++ text
+In fact it is perfectly consistent, because by an earlier agreement we have accepted that 20:00 is the same as 8 o'clock in the evening. In other words, according to our agreement about telling the time, these two numbers are really equal. This is not the only place where we "regard as the same" two things that are not entirely the same. The important point is that if we had not accepted such an agreement, who knows how many digits we should need by now to tell the time. Since clocks go round in 12 or 24 hours, we start from zero again after 12 or 24 hours have passed.
+= b0280
++++ text
+There is such an agreement in geometry too. We draw a triangle in the plane, copy it, draw it again somewhere else in the plane, and regard these two triangles as the same, although they are not really the same. So that this is not confused with real equality, we sometimes use the word "congruent": the two triangles are in two different places in the plane and are not really one, but for us they have the same nature, and in solving geometric problems we can regard them as the same. The important thing is that in geometry our purpose is served by this. In geography, for example, it is not so. A triangle whose vertices are three particular cities in Europe is never the same as another triangle in Asia (with sides of the same lengths and angles of the same sizes), because in geography the place of the triangle matters very much to us.
+= b0281
++++ name
+Carl Friedrich Gauss
++++ bio
+German mathematician who published the book "Disquisitiones Arithmeticae" (1801) at the age of 24. In this book he used the symbol $a \equiv b \pmod{m}$ for "$a$ and $b$ have the same remainder on division by $m$". With this symbol the point of the present section can be put in one line: $20 \equiv 8 \pmod{12}$.
+= b0282
++++ text
+Our aim in solving a problem (which may belong to geometry or to geography) affects the way we define the concept of equality or congruence.
+= b0283
++++ text
+In the example of the hours of the day, too, what matters is the remainder of the number on division by 12 or by 24, and therefore in this particular example the two numbers 20 and 8 are regarded as the same.
+= b0284
++++ text
+So, beside "being the same", we can define another concept, "regarding as the same", which has an entirely mathematical basis and which, if it is defined correctly, rests on an entirely logical foundation. Which basic properties of "being the same" do you think could give us a clue for defining "regarding as the same"?
+= b0285
++++ text
+Being the same has three main properties, "reflexivity", "symmetry" and "transitivity". This means that everything is equal to itself; if A is equal to B, then B is equal to A; and if A is equal to B and B is equal to C, then A is equal to C.
+= b0286
++++ text
+We can take these three as the main properties of "being the same" or of "regarding as the same", and define the new concept of "equivalence". When we have a particular aim in a particular problem, this concept helps us to reduce the examination of all the cases to fewer cases. For instance, if our problem is concerned only with whether a positive integer is even or odd, we can regard all the even positive integers as the same, and all the odd positive integers as the same. So it is enough to examine the problem for one arbitrary even number and one arbitrary odd number, and we avoid examining infinitely many positive integers one by one.
+= b0287
++++ body
+A relation $\sim$ on a set is called an **[equivalence relation]{.gls key=g-6}** if for all members $a$, $b$ and $c$ of that set:
+
+-   (reflexivity) $a \sim a$;
+-   (symmetry) if $a \sim b$ then $b \sim a$;
+-   (transitivity) if $a \sim b$ and $b \sim c$ then $a \sim c$.
+= b0288
++++ text
+Now let us examine a problem that we often meet in modern life.
+## s4-4 | Taxicab Geometry
+= b0289
++++ title
+[Taxicab geometry]{.gls key=g-7}
++++ body
+In a city whose streets form a regular grid of horizontal and vertical lines, we measure the distance between two points not with a ruler but with the meter of a taxi. What does a "circle" look like in such a city?
+= b0290
++++ text
+Suppose that the streets of a city form a grid of parallel lines in two directions, horizontal and vertical, and that you are standing in the centre of the city.
+= b0291
++++ caption
+The grid of the city streets; the distance between any two neighbouring crossings is 100 metres, and we are standing at the red point in the middle of the city.
++++ alt
+The grid of the city streets; the distance between any two neighbouring crossings is 100 metres, and we are standing at the red point in the middle of the city.
+= b0292
++++ text
+You want to take a taxi and get to a distance of 1 kilometre from where you are. If the distance between any two neighbouring points of this grid is 100 metres, to which points can you go?
+= b0293
++++ text
+A very simple geometric way is to put the needle of a pair of compasses on the central point, open it to 1 kilometre on this map (the length of 10 edges) and draw a circle of radius 1 kilometre. But in the real world this is not possible, because the meter of the taxi works with the distance actually travelled, and you cannot draw a slanting line, pass through houses and shops and so get to a distance of 1 kilometre.
+= b0294
++++ text
+You can go the length of 10 edges to the right, to the left, up or down. You can also go, for example, 9 edges to the right and 1 edge up, or 8 edges to the right and 2 edges up. I have marked the points you can reach in the figure. As you see, the shape is not a circle at all; it is a square standing on one of its corners.
+= b0295
++++ caption
+The crossings whose taxi distance from the central point is exactly 1 kilometre lie on a square standing on its corner. The ordinary circle of radius 1 kilometre is drawn with a dashed line.
++++ alt
+The crossings whose taxi distance from the central point is exactly 1 kilometre lie on a square standing on its corner. The ordinary circle of radius 1 kilometre is drawn with a dashed line.
+= b0296
++++ text
+If we call this way of measuring distance "taxicab geometry", then in this geometry circles are squares standing on a corner, and other things may happen too that differ from our ordinary geometry in the plane. Navigation apps find distances on this basis. In such a geometry the shortest distance between two points is not the length of the straight line between them, and so many of the concepts and statements that we knew before will change.
+= b0297
++++ name
+Hermann Minkowski
++++ bio
+German mathematician and a teacher of Albert Einstein in Zurich. At the end of the nineteenth century he studied geometries with various distances, of which taxicab geometry is one. The name "taxicab geometry" was given to it by Karl Menger in 1952. Later, by constructing the four-dimensional "space-time", Minkowski provided the mathematical language of the theory of relativity.
+= b0298
++++ text
+It can be an interesting exercise for you to see whether you can guess the concepts you need in this new geometry. What these concepts are called is not so important, because with further reading you can find the names that mathematicians have chosen for them. The important thing is to discover by yourself which concepts of ordinary geometry change here, which statements remain true, and which new statements may be provable.
+= b0299
+= b0300
++++ body
+Use @prn-pigeonhole to prove that in every gathering of 13 people at least two were born in the same month of the year. Is this also true of every gathering of 12 people?
++++ solution
+The months of the year are 12 "holes" and the people are 13 "pigeons". Since $13 > 12$, by the pigeonhole principle at least one month has more than one person. But in a gathering of 12 people each may have been born in a different month; so the statement is not true for 12 people.
+= b0301
++++ body
+It is 20:00. What time will a 24-hour clock on the wall show 100 hours later? (Write midnight as 0.)
++++ hints
+Every 24 hours the hands return to the same place.
++++ solution
+We must find the remainder of $20 + 100 = 120$ on division by 24. Since $120 = 5 \times 24$, the remainder is zero; that is, the clock shows exactly midnight.
++++ prompt
+Hour
+= b0302
++++ body
+On the integers we define the relation $a \sim b$ as follows: "$a$ and $b$ have the same remainder on division by 12". Prove that, according to @def-equivalence, this is an equivalence relation. Then show that the relation "the difference of $a$ and $b$ is less than 2" is not an equivalence relation.
++++ hints
+"The same remainder on division by 12" means that 12 divides $a - b$.
++++ solution
+Since 12 divides $a - a = 0$, the relation is reflexive. If 12 divides $a - b$, it also divides $b - a = -(a-b)$; so the relation is symmetric. If 12 divides both $a - b$ and $b - c$, it also divides their sum, which is $a - c$; so transitivity holds too. The second relation is reflexive and symmetric but not transitive: the difference of 0 and 1 is less than 2, and so is that of 1 and 2, but the difference of 0 and 2 is not less than 2.
+= b0303
++++ body
+In taxicab geometry the distance between two points $(x_1, y_1)$ and $(x_2, y_2)$ is $|x_1 - x_2| + |y_1 - y_2|$. How many points with both coordinates integers are there whose taxi distance from the origin is exactly 10?
++++ hints
+In the first quadrant count the points $(10, 0)$, $(9, 1)$, ..., $(1, 9)$.
++++ solution
+The points of this "circle" form a square standing on its corner. In each quadrant, not counting the point on the vertical axis, we have 10 points: $(10,0), (9,1), \dots, (1,9)$. If we rotate these 10 points into the four quadrants, every point of the square is counted exactly once. So we have $4 \times 10 = 40$ points. The ordinary circle of radius 10, by contrast, has only 12 points with integer coordinates!
++++ prompt
+Number of points
+= b0304
++++ body
+In taxicab geometry, how many crossings (points with integer coordinates) are there whose taxi distance from the origin is at most 10?
++++ hints
+Add up the numbers of points at distance exactly $k$ for $k = 0, 1, \dots, 10$.
++++ solution
+At distance 0 there is only the origin itself, and for each $k \ge 1$ we have exactly $4k$ points. So the answer is $1 + 4(1 + 2 + \dots + 10) = 1 + 4 \times 55 = 221$.
++++ prompt
+Number of crossings
+= b0305
++++ body
+In ordinary geometry the points that are equally distant from two points $A$ and $B$ lie on a straight line (the perpendicular bisector). In taxicab geometry, draw this set on squared paper for $A = (0,0)$ and the three cases $B = (4,0)$, $B = (4,2)$ and $B = (4,4)$. What strange thing do you see in the third case? Guess what the shape of this set depends on.
++++ hints
+Work out the two distances for each crossing, and mark it if they are equal.
++++ solution
+In the first case the set is the vertical line $x = 2$, as in ordinary geometry. In the second case it is a broken line, a part of which is slanting. In the third case the set contains, besides a slanting segment, two whole regions (two quarter-planes); that is, the "perpendicular bisector" is no longer a line. The shape of the set depends on whether the difference of the first coordinates of the two points equals the difference of their second coordinates or not.
+= b0306
++++ body
+Choose a concept from your own subject (such as fraction, angle, probability or function) and design a situation in which the pupils, before hearing the name of the concept, feel the need for it and talk about it. Write down with which words of their own you expect the pupils to describe the concept, and at what moment you will tell them the scientific term.

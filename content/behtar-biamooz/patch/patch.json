@@ -1,0 +1,416 @@
+{
+ "slug": "behtar-biamooz",
+ "replace": [
+  {
+   "id": "b0049",
+   "field": "body",
+   "old": "معادله‌ی x² + □x + □ = 0□ نوشته",
+   "new": "معادله‌ی $\\square x^2 + \\square x + \\square = 0$ نوشته",
+   "times": 1,
+   "why": "fix: the first box was thrown to the end of the line by the direction of the text"
+  },
+  {
+   "id": "b0049",
+   "field": "body",
+   "old": "نوشته شده است. نفر اول یکی",
+   "new": "نوشته شده است. ضریب‌ها را به ترتیب a و b و c می‌نامیم؛ یعنی a خانه‌ی اول، b خانه‌ی دوم و c خانه‌ی سوم است. نفر اول یکی",
+   "times": 1,
+   "why": "clear: the letters were never introduced"
+  },
+  {
+   "id": "b0050",
+   "field": "text",
+   "old": "دومی b = 1 می‌گذارد تا معادله خطی و ریشه‌دار شود.",
+   "new": "دومی b = 1 می‌گذارد تا معادله خطی و ریشه‌دار شود. و اگر اولی c = 0 بگذارد، x = 0 خودبه‌خود ریشه است و هر حرکتی کافی است.",
+   "times": 1,
+   "why": "clear: a missing case"
+  },
+  {
+   "id": "b0050",
+   "field": "text",
+   "old": "ریشه‌ی صحیح باید عددی منفی باشد که c بر آن بخش‌پذیر است.",
+   "new": "ریشه‌ی صحیح باید عددی منفی باشد که c بر آن بخش‌پذیر است. راهنمایی: اگر نفر اول با a یا c شروع کند، نفر دوم b = 1 می‌گذارد و اگر با b شروع کند، نفر دوم a = 9 می‌گذارد. چرا این روش همیشه جواب می‌دهد؟",
+   "times": 1,
+   "why": "clear: the strategy was not given (checked by trying all the games)"
+  },
+  {
+   "id": "b0149",
+   "field": "text",
+   "old": "متوجه می‌شویم که هر دو در روز ششم سالم خواهند بود.",
+   "new": "آنگاه ب در روزهای ۱، ۶، ۱۱ و ... سالم است و آ در روزهای ۳، ۶، ۹ و ... . پس هر دو در روز ششم سالم خواهند بود.",
+   "times": 1,
+   "why": "clear: the days written out"
+  },
+  {
+   "id": "b0149",
+   "field": "text",
+   "old": "واکسن زده باشد آنگاه",
+   "new": "واکسن زده باشد، آنگاه",
+   "times": 1,
+   "why": "fix: comma"
+  },
+  {
+   "id": "b0184",
+   "field": "text",
+   "old": "ما به زمان ۱۵ دقیقه رسیده‌ایم.",
+   "new": "ما به زمان ۱۵ = ۱۱ + ۴ دقیقه رسیده‌ایم.",
+   "times": 1,
+   "why": "clear: the sum"
+  },
+  {
+   "id": "b0218",
+   "field": "text",
+   "old": "در تناظر است. اکنون",
+   "new": "در تناظر است؛ زیرا دیوارها ردیف توپ‌ها را به دسته‌های ۲، ۱، ۴ و ۳ تایی تقسیم می‌کنند. اکنون",
+   "times": 1,
+   "why": "clear: how the walls give the numbers"
+  },
+  {
+   "id": "b0218",
+   "field": "text",
+   "old": "واضح است که پاسخ آن «ترکیب ۳ تا دیوار از ۹ مکان بین توپ‌ها» است.",
+   "new": "بین ۱۰ توپ ۹ جای خالی هست و پاسخ برابر است با تعداد روش‌های انتخاب ۳ جا از این ۹ جا برای دیوارها.",
+   "times": 1,
+   "why": "clear: plainer wording"
+  },
+  {
+   "id": "b0224",
+   "field": "text",
+   "old": "که رقم سمت چپ برای سوارکار اول، رقم وسط برای سوارکار دوم و رقم سمت راست برای سوارکار سوم در نظر گرفته شده است.",
+   "new": "که در آن رقم سمت چپ شماره‌ی اسب سوارکار اول، رقم وسط شماره‌ی اسب سوارکار دوم و رقم سمت راست شماره‌ی اسب سوارکار سوم است.",
+   "times": 1,
+   "why": "clear: what the digits mean"
+  },
+  {
+   "id": "b0224",
+   "field": "text",
+   "old": "به طوری هیچ کسی",
+   "new": "به طوری که هیچ کسی",
+   "times": 1,
+   "why": "fix: missing word"
+  },
+  {
+   "id": "b0235",
+   "field": "body",
+   "old": "سپس نسبت $n!/D_n$ را چاپ کنید.",
+   "new": "سپس برای $n$ از ۲ به بعد، نسبت $n!/D_n$ را چاپ کنید (برای $n=1$ هیچ جایگشت پریشی وجود ندارد و این نسبت معنا ندارد).",
+   "times": 1,
+   "why": "fix: D_1 = 0"
+  },
+  {
+   "id": "b0283",
+   "field": "text",
+   "old": "هم آنچه مهم است باقی‌مانده تقسیم عدد بر ۱۲ یا بر ۲۴ اهمیت دارد و از این رو",
+   "new": "هم آنچه اهمیت دارد، باقی‌مانده‌ی تقسیم عدد بر ۱۲ یا بر ۲۴ است و از این رو",
+   "times": 1,
+   "why": "fix: two sentences mixed together"
+  },
+  {
+   "id": "b0363",
+   "field": "text",
+   "old": "مثال نقضی برای این حدس وجود داشته باشد، باید عددی اول باشد",
+   "new": "مثال نقضی برای این حدس وجود داشته باشد، کوچک‌ترین مثال نقض باید عددی اول باشد",
+   "times": 1,
+   "why": "clear: a multiple of a counterexample need not be prime"
+  },
+  {
+   "id": "b0366",
+   "field": "body",
+   "old": "با فاصله بین دو علامت اندازه بگیریم.",
+   "new": "با فاصله بین دو علامت اندازه بگیریم. (ابتدا و انتهای خط‌کش هم علامت به حساب می‌آیند.)",
+   "times": 1,
+   "why": "clear: the ends count"
+  },
+  {
+   "id": "b0416",
+   "field": "text",
+   "old": "دقیقاً یکی از این جفت‌های برعکس را درست می‌کند",
+   "new": "حداکثر یکی از این جفت‌های برعکس را درست می‌کند",
+   "times": 1,
+   "why": "fix: an exchange may also make a pair wrong"
+  },
+  {
+   "id": "b0417",
+   "field": "text",
+   "old": "این همان ایده‌ای است که در کارگاه بعد با نام «ناوردا» بیشتر با آن آشنا خواهیم شد.",
+   "new": "خویشاوند نزدیک این ایده، کمیتی است که اصلاً تغییر نمی‌کند. چنین کمیتی را «ناوردا» می‌نامند و در کارگاه بعد بیشتر با آن آشنا خواهیم شد.",
+   "times": 1,
+   "why": "fix: an invariant is a quantity that does not change"
+  },
+  {
+   "id": "b0431",
+   "field": "solution",
+   "old": "ظرف ۵ لیتری را پر می‌کنیم (۰، ۵)، آن را",
+   "new": "در هر جفت، عدد اول مقدار آب ظرف ۳ لیتری است. ظرف ۵ لیتری را پر می‌کنیم (۰، ۵)، آن را",
+   "times": 1,
+   "why": "clear: which number is which jug"
+  },
+  {
+   "id": "b0460",
+   "field": "text",
+   "old": "بقیه بچه‌ها کمتر از تعدادشان تیر به یکدیگر زده‌اند و طبق اصل لانه کبوتری یکی از آنها خشک می‌ماند.",
+   "new": "دست‌کم ۳ تیر به این دو نفر خورده است. پس تعداد تیرهایی که به بقیه‌ی بچه‌ها می‌رسد از تعداد خودشان کمتر است و طبق اصل لانه کبوتری یکی از آنها خشک می‌ماند. مثلاً اگر ۷ نفر باشند، برای ۵ نفر دیگر حداکثر ۴ تیر باقی می‌ماند.",
+   "times": 1,
+   "why": "clear: the count of the shots"
+  },
+  {
+   "id": "b0157",
+   "field": "body",
+   "old": "ت، اما هر «قفل ریاضی» چنین خاصیتی ندارد.",
+   "new": "ت، اما هر «قفل ریاضی» چنین خاصیتی ندارد.\n\n*تصویر: ویتفیلد دیفی. ویکی‌مدیا کامنز، Duncan Hull (۲۰۱۷)، CC BY-SA 4.0.*",
+   "times": 1,
+   "why": "clear: credit of the new picture"
+  },
+  {
+   "id": "b0249",
+   "field": "body",
+   "old": " پرخواننده‌ترین کتاب‌های درسی تاریخ است.",
+   "new": " پرخواننده‌ترین کتاب‌های درسی تاریخ است.\n\n*تصویر: پاره‌ای از یک نسخه‌ی باستانی «اصول». ویکی‌مدیا کامنز، پاپیروس اکسی‌رینخوس ۲۹، مالکیت عمومی.*",
+   "times": 1,
+   "why": "clear: credit of the new picture"
+  },
+  {
+   "id": "b0335",
+   "field": "body",
+   "old": "سه و تقسیم نان و آبجو میان کارگران دارد.",
+   "new": "سه و تقسیم نان و آبجو میان کارگران دارد.\n\n*تصویر: بخشی از پاپیروس ریند. ویکی‌مدیا کامنز، موزه‌ی بریتانیا، مالکیت عمومی.*",
+   "times": 1,
+   "why": "clear: credit of the new picture"
+  },
+  {
+   "id": "b0398",
+   "field": "body",
+   "old": "اندن، نوشتن و حساب به بچه‌ها آموخته شود.",
+   "new": "اندن، نوشتن و حساب به بچه‌ها آموخته شود.\n\n*تصویر: ژانت وینگ. ویکی‌مدیا کامنز، World Economic Forum (۲۰۱۳)، CC BY-SA 2.0.*",
+   "times": 1,
+   "why": "clear: credit of the new picture"
+  },
+  {
+   "id": "b0409",
+   "field": "body",
+   "old": " کشاورز یک گرگ، یک بز و یک سبد کلم دارد.",
+   "new": " کشاورز یک گرگ، یک بز و یک سبد کلم دارد.\n\n*تصویر: آلکوین، نفر وسط، همراه شاگردش. ویکی‌مدیا کامنز، نسخه‌ی خطی قرن نهم، شهر فولدا، مالکیت عمومی.*",
+   "times": 1,
+   "why": "clear: credit of the new picture"
+  },
+  {
+   "id": "b0419",
+   "field": "body",
+   "old": "دوره‌های گذشته در وبگاه آن در دسترس است.",
+   "new": "دوره‌های گذشته در وبگاه آن در دسترس است.\n\n*تصویر: سگ آبی. ویکی‌مدیا کامنز، Steve (۲۰۰۸)، CC BY-SA 2.0.*",
+   "times": 1,
+   "why": "clear: credit of the new picture"
+  },
+  {
+   "id": "b0556",
+   "field": "body",
+   "old": "س، همان امید ریاضی امروز، تعریف شده است.",
+   "new": "س، همان امید ریاضی امروز، تعریف شده است.\n\n*تصویر: کریستیان هویگنس. ویکی‌مدیا کامنز، Caspar Netscher (۱۶۷۱)، مالکیت عمومی.*",
+   "times": 1,
+   "why": "clear: credit of the new picture"
+  }
+ ],
+ "set": [
+  {
+   "id": "b0019",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۴۰)، مالکیت عمومی"
+  },
+  {
+   "id": "b0043",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Indisch Thee en Familiearchief، مالکیت عمومی"
+  },
+  {
+   "id": "b0105",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، George Bergman (۱۹۸۶)، CC BY-SA 4.0"
+  },
+  {
+   "id": "b0136",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Peter Badge (دهه‌ی ۲۰۰۰)، CC BY-SA 3.0"
+  },
+  {
+   "id": "b0157",
+   "field": "image",
+   "value": "local:bb-diffie"
+  },
+  {
+   "id": "b0187",
+   "field": "image",
+   "value": "local:bb-bezout"
+  },
+  {
+   "id": "b0187",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، نقاش ناشناس (قرن هجدهم)، مالکیت عمومی"
+  },
+  {
+   "id": "b0228",
+   "field": "image",
+   "value": "local:bb-montmort"
+  },
+  {
+   "id": "b0228",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Alexis Simon Belle (حدود ۱۷۱۵)، مالکیت عمومی"
+  },
+  {
+   "id": "b0249",
+   "field": "image",
+   "value": "local:bb-euclid-papyrus"
+  },
+  {
+   "id": "b0263",
+   "field": "image",
+   "value": "local:bb-dirichlet"
+  },
+  {
+   "id": "b0263",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، نقاش ناشناس (پیش از ۱۸۵۹)، مالکیت عمومی"
+  },
+  {
+   "id": "b0281",
+   "field": "image",
+   "value": "local:bb-gauss"
+  },
+  {
+   "id": "b0281",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Christian Albrecht Jensen (۱۸۴۰)، مالکیت عمومی"
+  },
+  {
+   "id": "b0297",
+   "field": "image",
+   "value": "local:bb-minkowski"
+  },
+  {
+   "id": "b0297",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (پیش از ۱۹۰۹)، مالکیت عمومی"
+  },
+  {
+   "id": "b0324",
+   "field": "image",
+   "value": "local:bb-newton"
+  },
+  {
+   "id": "b0324",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Godfrey Kneller (۱۶۸۹)، مالکیت عمومی"
+  },
+  {
+   "id": "b0335",
+   "field": "image",
+   "value": "local:bb-rhind"
+  },
+  {
+   "id": "b0341",
+   "field": "image",
+   "value": "local:bb-fibonacci"
+  },
+  {
+   "id": "b0341",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، نقاش ناشناس (چهره‌ی خیالی، پیش از ۱۹۰۵)، مالکیت عمومی"
+  },
+  {
+   "id": "b0354",
+   "field": "image",
+   "value": "local:bb-erdos"
+  },
+  {
+   "id": "b0354",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Kmhkmh (۱۹۹۲)، CC BY 3.0"
+  },
+  {
+   "id": "b0372",
+   "field": "image",
+   "value": "local:bb-golomb"
+  },
+  {
+   "id": "b0372",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، National Science Foundation (حدود ۲۰۱۱)، مالکیت عمومی"
+  },
+  {
+   "id": "b0396",
+   "field": "image",
+   "value": "local:bb-lovelace"
+  },
+  {
+   "id": "b0396",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Alfred Edward Chalon (حدود ۱۸۴۰)، مالکیت عمومی"
+  },
+  {
+   "id": "b0398",
+   "field": "image",
+   "value": "local:bb-wing"
+  },
+  {
+   "id": "b0409",
+   "field": "image",
+   "value": "local:bb-alcuin"
+  },
+  {
+   "id": "b0419",
+   "field": "image",
+   "value": "local:bb-beaver"
+  },
+  {
+   "id": "b0440",
+   "field": "image",
+   "value": "local:bb-polya"
+  },
+  {
+   "id": "b0440",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، ETH-Bibliothek Zürich, Portr_13887-19-AL، مالکیت عمومی"
+  },
+  {
+   "id": "b0476",
+   "field": "image",
+   "value": "local:bb-simon"
+  },
+  {
+   "id": "b0476",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Rochester Institute of Technology (۱۹۸۱)، مالکیت عمومی"
+  },
+  {
+   "id": "b0494",
+   "field": "image",
+   "value": "local:bb-cardano"
+  },
+  {
+   "id": "b0494",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، نقاش ناشناس، مالکیت عمومی"
+  },
+  {
+   "id": "b0529",
+   "field": "image",
+   "value": "local:bb-strathern"
+  },
+  {
+   "id": "b0529",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، SOAS University of London (۲۰۱۶)، CC BY 3.0"
+  },
+  {
+   "id": "b0556",
+   "field": "image",
+   "value": "local:bb-huygens"
+  }
+ ],
+ "settings": {
+  "otherEdition": {
+   "url": "https://mbooks.arith.land/behtar-biamooz-en/",
+   "title": "Teach Better, Learn Better!"
+  }
+ }
+}

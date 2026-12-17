@@ -1,0 +1,216 @@
+# Workshop Six: Through Code
+## s6-1 | The Servant Who Does Not Think
+= b0393
++++ text
+In the preface we mentioned a question that we often hear from our pupils these days: "When artificial intelligence solves everything, why should we learn?" Perhaps the answer is hidden in a simple tale.
+= b0394
++++ text
+Suppose you have a servant who is very fast, very precise and perfectly obedient, but has no thoughts of his or her own. You say: "Bring me some tea." The servant goes to the kitchen, picks up the empty teapot and brings it to you. You had not said that the water was to be boiled, the tea brewed and then poured into a glass. The servant did exactly what you had asked, not what you had in mind.
+= b0395
++++ text
+The computer is this servant. Artificial intelligence is perhaps a cleverer servant, one that guesses what you mean, but sometimes the guess is wrong, and the empty teapot is put in front of you with complete confidence. Those who can state what they want exactly, step by step and without ambiguity, and who can tell whether the answer they have received is right, are the masters of this servant. Those who do not have such a skill will become, like it or not, the servant's servants.
+= b0396
++++ name
+Ada Lovelace
++++ bio
+English mathematician and the daughter of the famous poet Lord Byron. In 1843, in her notes on Charles Babbage's "Analytical Engine", she wrote a step-by-step method for computing the Bernoulli numbers, which is regarded as the first published computer program. Of this machine she wrote that it does not originate anything and only does whatever we know how to order it to perform: the very servant who does not think of this workshop.
+= b0397
++++ text
+This skill is called "computational thinking". Notice that computational thinking is not the same as programming. Programming means writing instructions in a language that the computer understands; computational thinking means thinking in a way that can be turned into instructions. This way of thinking can be taught even without a computer, with paper and pencil, a few cards or a few pebbles.
+= b0398
++++ body
+The term "[computational thinking]{.gls key=g-11}" was made popular by the computer scientist Jeannette Wing in a short paper in 2006. She claimed that this way of thinking is a basic skill for everybody, not only for computer specialists, and that it should be taught to children alongside reading, writing and arithmetic.
+
+*Picture: Jeannette Wing. Wikimedia Commons, World Economic Forum (2013), CC BY-SA 2.0.*
+= b0399
++++ text
+Computational thinking is usually said to rest on four pillars:
+= b0400
++++ text
+- **Decomposition:** breaking a large problem into smaller ones, each of which can be solved by itself.
+- **Pattern recognition:** finding the similarities and regularities that are repeated in different problems.
+- **Abstraction:** putting aside unimportant details and keeping what really plays a part in solving the problem.
+- **Algorithm:** writing step-by-step instructions such that anyone who carries them out, even without thinking, arrives at the answer.
+= b0401
++++ text
+You have probably noticed that these four pillars are nothing new to us mathematicians. For years we have been decomposing problems, looking for patterns and abstracting from details. The only difference is that in computational thinking the final product is a "set of instructions" that even the servant who does not think can carry out. Let us look at some examples together.
+## s6-2 | Three Puzzles from a Computational Point of View
+= b0402
++++ title
+Guess the number
++++ body
+I have a number from 1 to 100 in mind. You may ask me questions whose answer is "yes" or "no". What is the smallest number of questions with which you can be certain of finding my number?
+= b0403
++++ text
+Our pupils usually begin with questions such as "Is it 37?", and soon notice that in this way they may need as many as 99 questions. A little later one of them asks: "Is the number greater than 50?", and suddenly everybody sees that a good question removes half of the cases.
+= b0404
++++ text
+If we halve the remaining cases every time, the number of cases goes from 100 to 50, 25, 13, 7, 4, 2 and 1. So 7 questions are enough. But are 6 questions not enough too? Here we meet a familiar argument again. 6 yes-or-no questions make at most 2 to the power 6, that is 64, different strings of answers. Since we have 100 numbers and only 64 strings, two different numbers are bound to meet the same string of answers, and we cannot tell them apart.
+= b0405
++++ text
+This simple game teaches an algorithm called "binary search", which is used every day in search engines, dictionaries and databases. Besides, without our having mentioned logarithms, our pupil has understood that "how many times must we halve until we reach 1?" is an important question. On meeting logarithms to base 2 in later years, he or she will no longer ask what they are good for.
+= b0406
++++ title
+Guess the number
++++ body
+**Input:** the range of the numbers (from 1 to $N$, with $N$ between 10 and 1000). In each turn the reader guesses a number.
+
+**Output:** the computer chooses a hidden number and answers each guess with "it is greater", "it is smaller" or "correct". The reader's guesses are counted, and at the end they are compared with the smallest number of guesses that is always enough, that is, the smallest $k$ with $2^k \ge N$. There is also a second mode, in which the roles are exchanged: the reader has a number in mind and the computer finds it by binary search, showing the remaining range after every question.
+
+**Picture:** a horizontal strip from 1 to $N$, the removed part of which turns grey after each answer.
+= b0407
++++ title
+The wolf, the goat and the cabbage
++++ body
+A farmer wants to take a wolf, a goat and a cabbage across a river in a small boat. The boat has room only for the farmer and one of these three. If the farmer is not present, the wolf eats the goat and the goat eats the cabbage. How can the farmer take everything safely to the other side?
+= b0408
++++ text
+This puzzle has been told for centuries, and most people find its answer by trial and error. But we can look at it from a computational point of view and use it to teach all four pillars of computational thinking.
+= b0409
++++ body
+The oldest written version of the puzzle of the wolf, the goat and the cabbage is in a Latin collection called "Problems to Sharpen the Young", attributed to Alcuin of York (about 735–804), a teacher at the court of Charlemagne. In that version the farmer has a wolf, a goat and a basket of cabbages.
+
+*Picture: Alcuin, in the middle, with his pupil. Wikimedia Commons, a manuscript of the 9th century, Fulda, Public domain.*
+= b0410
++++ text
+The first step is abstraction. The colour of the boat, the width of the river and even the fact that the passengers are a wolf, a goat and a cabbage do not matter. The only thing that matters is on which side of the river each of the four passengers (counting the farmer) is. So every "state" can be written with four letters. Since each passenger is on one of two sides, we have 2 to the power 4, that is 16, states. A little checking shows that 6 of them are forbidden and 10 allowed states remain.
+= b0411
++++ text
+The next step is to draw each state as a point on paper and to join two states by a line if one can be reached from the other by one crossing of the boat. Now the puzzle has become a simple question: is there a path from the point "all on this side" to the point "all on the other side"? Following the lines, our pupil easily finds a path with 7 crossings: take the goat, come back, take the wolf, bring back the goat, take the cabbage, come back, and finally take the goat.
+= b0412
++++ caption
+The ten allowed states of the puzzle of the wolf, the goat and the cabbage. Each state shows who is on the starting bank (F: farmer, W: wolf, G: goat, C: cabbage), and each line is one crossing of the boat. There are two shortest paths from "all on this side" to "all on the other side", both with 7 crossings.
++++ alt
+The ten allowed states of the puzzle of the wolf, the goat and the cabbage. Each state shows who is on the starting bank (F: farmer, W: wolf, G: goat, C: cabbage), and each line is one crossing of the boat. There are two shortest paths from "all on this side" to "all on the other side", both with 7 crossings.
+= b0413
++++ text
+What makes this example valuable is not its answer but the method by which we reached it. This method, turning states into points and moves into lines, can be used for almost every puzzle of "moving": the puzzle of the water jugs, the Tower of Hanoi, even Rubik's cube. Without having heard of "graph theory" or "state-space search", our pupil has learnt a tool on which route finders and many programs of artificial intelligence are based.
+= b0414
++++ title
+The shuffled cards
++++ body
+Several numbered cards are laid out in a row in disorder. In each move you may only exchange two neighbouring cards. What is the smallest number of moves with which you can arrange the cards from the smallest to the largest?
+= b0415
++++ text
+Suppose the cards are in the order 3, 1, 4, 2. After a few attempts our pupils conclude that 3 moves are needed. But why 3?
+= b0416
++++ text
+If we ask them to count all the pairs of cards that are "the wrong way round", that is, with the larger card before the smaller one, they find three pairs: 3 and 1, 3 and 2, 4 and 2. Now somebody may notice that exchanging two neighbouring cards can put right at most one of these pairs, and does not touch the others. So the smallest number of moves equals the number of pairs that are the wrong way round.
+= b0417
++++ text
+This example teaches two lessons together. The first is a sorting algorithm which in computer science is called "bubble sort". The second is a deep mathematical idea: to prove that something needs at least a certain number of steps, find a quantity that changes by at most one unit in each step. With this idea our pupil can easily see that the worst case for n cards is when they are laid out in completely reversed order, and that n(n−1)/2 moves are then needed. A close relative of this idea, a quantity that does not change at all, is called an "invariant", and we shall get to know it better in the next workshop.
+= b0418
++++ text
+All three examples above can be carried out without a computer. An international contest called "Bebras" is built on exactly this basis, and presents concepts of computer science to primary and secondary school pupils in the form of short, illustrated puzzles. Its questions are a very good source for teachers who want to bring computational thinking into their classes.
+= b0419
++++ body
+The "Bebras" contest was founded in Lithuania by Valentina Dagienė, and its first round was held in 2004. "Bebras" is the Lithuanian word for "beaver", an animal that is hard-working and a builder. Today dozens of countries take part every year, and the questions of past years are available on its website.
+
+*Picture: A beaver. Wikimedia Commons, Steve (2008), CC BY-SA 2.0.*
+## s6-3 | Artificial Intelligence: Teacher or Answering Machine?
+= b0420
++++ text
+But the workshop "Through Code" has a second part, which is perhaps more important today than the first: the use of artificial intelligence as a teaching assistant.
+= b0421
++++ text
+The main difficulty of our classes is that one teacher faces thirty pupils, each with a different speed, taste and weakness. Artificial intelligence has made it possible for every pupil to have a private tutor, one who does not get tired, is not annoyed by a repeated question, and answers even at midnight. But this private tutor has one great fault: left alone, it gives the answer straight to the pupil and takes away the pleasure of discovery. A pupil who gets the answer from artificial intelligence is like somebody who, in order to strengthen his or her muscles, asks another person to lift the weights.
+= b0422
++++ text
+So it is the teacher's duty to teach pupils how to ask this assistant to be a teacher and not an answering machine. For example, pupils can be asked to write the following to the artificial intelligence before they pose any question:
+= b0423
++++ title
+A suggested text for beginning a conversation with artificial intelligence
++++ body
+"I am a pupil in the eighth grade and I want to solve this problem by myself. Do not tell me the answer. Only help me with one short question, so that I find the next step myself. If I write my solution for you, tell me where it is wrong, but do not correct it yourself."
+= b0424
++++ text
+Another interesting activity is to do the opposite: present to the class a solution that artificial intelligence has written for a problem, and ask the pupils to find the mistake in it. Artificial intelligence sometimes writes arguments that look very confident and elegant, with an error hidden in one of the steps. Finding such an error is a skill which in the age of artificial intelligence has become more important than solving the problem itself; for our trouble is no longer the lack of answers but the abundance of answers of which we do not know which one is right.
+= b0425
++++ text
+In this way the sixth workshop has two sides that really pursue one goal: our pupils must think precisely enough to give instructions to a machine, and precisely enough to judge the machine's answers.
+= b0426
++++ text
+Each of the algorithms we saw in this workshop was a set of instructions for solving one particular kind of problem. But what should we do when we face an entirely new problem, for which no instructions have been written? Are there more general methods that come to our help in various problems? This question takes us to the next workshop.
+= b0427
+= b0428
++++ body
+I have a number from 1 to 1000 in mind, and you only ask questions whose answer is "yes" or "no". What is the smallest number of questions with which you can always find my number?
++++ hints
+$k$ yes-or-no questions make at most $2^k$ different strings of answers.
++++ solution
+Since $2^9 = 512 < 1000$, with 9 questions two different numbers are bound to get the same string of answers and cannot be told apart. On the other hand $2^{10} = 1024 \ge 1000$, and if we halve the range with every question, only one number is left after 10 questions. So the answer is 10.
++++ prompt
+Number of questions
+= b0429
++++ body
+Cards with the numbers 4, 1, 3, 5, 2 are laid out in a row in this order. In each move only two neighbouring cards may be exchanged. What is the smallest number of moves with which the cards can be arranged from the smallest to the largest?
++++ hints
+Count the pairs in which the larger card comes before the smaller one.
++++ solution
+The pairs that are the wrong way round are (4, 1), (4, 3), (4, 2), (3, 2) and (5, 2), that is, 5 pairs. Every exchange of two neighbouring cards makes the number of such pairs exactly one less or one more; so at least 5 moves are needed. On the other hand, as long as the cards are not in order, there are two neighbouring cards that are the wrong way round, and exchanging them removes one such pair; so 5 moves are enough.
++++ prompt
+Smallest number of moves
+= b0430
++++ body
+6 cards with the numbers 1 to 6 are laid out in a row, and in each move only two neighbouring cards may be exchanged. For the worst arrangement, how many moves at least are needed to arrange the cards from the smallest to the largest?
++++ hints
+Which arrangement has the largest number of pairs that are the wrong way round?
++++ solution
+The smallest number of moves equals the number of pairs that are the wrong way round. This number is largest when the cards are in completely reversed order, that is, 6, 5, 4, 3, 2, 1; then all the $\binom{6}{2} = 15$ pairs are the wrong way round.
++++ prompt
+Number of moves
+= b0431
++++ body
+We have an empty 3-litre jug, an empty 5-litre jug and a water tap. In each move we may fill a jug from the tap, empty a jug completely, or pour water from one jug into the other until the first is empty or the second is full. What is the smallest number of moves after which there can be exactly 4 litres of water in one of the jugs?
++++ hints
+As in the puzzle of the wolf, the goat and the cabbage, write each state with two numbers (the amounts of water in the two jugs) and think of the moves as lines between the states.
+
+---
+
+Start from the state (0, 0) and write down, layer by layer, the states that can be reached with 1, 2, 3, ... moves.
++++ solution
+In each pair the first number is the water in the 3-litre jug. We fill the 5-litre jug (0, 5), pour from it into the 3-litre jug (3, 2), empty the 3-litre jug (0, 2), pour the 2 litres into the 3-litre jug (2, 0), fill the 5-litre jug (2, 5), and from it fill up the 3-litre jug (3, 4). These are 6 moves. Examining the states layer by layer, which the program at the end of the workshop does too, shows that 4 litres cannot be reached in 5 moves or fewer.
++++ prompt
+Smallest number of moves
+= b0432
++++ body
+In the puzzle of the wolf, the goat and the cabbage, each state is determined by the side of the river on which each of the four passengers (farmer, wolf, goat and cabbage) is. Prove that of the 16 possible states exactly 6 are forbidden.
++++ hints
+A state is forbidden if the farmer is on one side, and on the other side either the wolf and the goat are together, or the goat and the cabbage.
++++ solution
+Consider the side on which the farmer is not. This side must contain the goat together with the wolf or the cabbage. The subsets of {wolf, goat, cabbage} that are of this kind are {wolf, goat}, {goat, cabbage} and {wolf, goat, cabbage}, that is, 3 cases. The farmer can be on either of the two sides; so we have $3 \times 2 = 6$ forbidden states and $16 - 6 = 10$ allowed ones.
+= b0433
++++ body
+An artificial intelligence has written the following "proof" with complete confidence. Find its mistake.
+
+"Claim: all horses are of the same colour. We prove by induction that in every group of $n$ horses all are of the same colour. For $n = 1$ the statement is obvious. Suppose the statement is true for every group of $n$ horses, and take a group of $n+1$ horses. If we put the first horse aside, the remaining $n$ horses are of the same colour by the assumption. If we put the last horse aside, the remaining $n$ horses are again of the same colour. Since these two groups have horses in common, all $n+1$ horses are of the same colour."
++++ hints
+Carry out the argument step by step for going from $n = 1$ to $n = 2$.
++++ solution
+The sentence "these two groups have horses in common" is true only when $n \ge 2$. When $n + 1 = 2$, the first group is only the second horse and the second group is only the first horse; these two groups have no horse in common, and we cannot conclude that the two horses are of the same colour. So the chain of induction breaks at its very first link. This example shows that an error can hide in a sentence that seems "obvious".
+= b0434
++++ body
+Give a problem from the textbook to an artificial intelligence assistant and save the solution it writes. Then go on asking it for other solutions until you get one with a mistake in it. Present this solution to the class and ask the pupils to find the error. Note how long it took until somebody suspected the error, and what reason he or she had for the suspicion.
+= b0435
++++ text
+By searching layer by layer (breadth-first search) this program finds the shortest solutions of the puzzle of the wolf, the goat and the cabbage and of the puzzle of the two water jugs. By giving it another function in place of `moves` you can solve other puzzles too.
+= b0436
++++ code
+%% «# جستجوی لایه به لایه: اول همه‌ی وضعیت‌های با ۱ حرکت، بعد با ۲ حرکت و ...» => # searching layer by layer: first all states after 1 move, then after 2 moves, and so on
+%% «# معمای گرگ، بز و کلم: وضعیت = (کشاورز، گرگ، بز، کلم)؛ ۰ یعنی این سو و ۱ یعنی آن سو» => # the wolf, the goat and the cabbage: state = (farmer, wolf, goat, cabbage); 0 is this side, 1 is the other side
+%% «# i = 0 یعنی کشاورز تنها می‌رود» => # i = 0 means that the farmer goes alone
+%% «تعداد وضعیت‌های مجاز:» => number of allowed states:
+%% «# معمای دو ظرف آب: ظرف‌های A و B لیتری، هدف T لیتر» => # the two water jugs: jugs of A and B litres, the aim is T litres
+%% «تعداد حرکت‌ها:» => number of moves:
+%% «k, g, b, l = s» => f, w, g, c = s
+%% «((g == b != k) or (b == l != k))» => ((w == g != f) or (g == c != f))
+%% «kootah_tarin» => shortest
+%% «harakat_qayegh» => boat_moves
+%% «harakat_zarf» => jug_moves
+%% «harakat_ha» => moves
+%% «shoroo» => start
+%% «hadaf» => is_goal
+%% «ghabli» => previous
+%% «masir» => path
+%% «mojaz» => allowed
+%% «saf» => queue

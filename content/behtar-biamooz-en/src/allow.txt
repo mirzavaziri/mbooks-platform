@@ -1,0 +1,10 @@
+b0033 | paragraphs | the credit of the picture, which differs from the one in the Persian book
+b0234 | math | the solution says for which n it speaks
+b0123 | code | the transliterated names are in English; both programs print the same numbers
+b0167 | code | the transliterated names are in English; both programs print the same numbers
+b0238 | code | the transliterated names are in English; both programs print the same numbers
+b0392 | code | the transliterated names are in English; both programs print the same numbers
+b0436 | code | the transliterated names are in English; both programs print the same numbers
+b0474 | code | the transliterated names are in English; both programs print the same numbers
+b0513 | code | the transliterated names are in English; both programs print the same numbers
+b0573 | code | the transliterated names are in English; both programs print the same numbers

@@ -1,0 +1,98 @@
+[
+ {
+  "def": "The number $\\varphi = \\frac{1+\\sqrt5}{2} \\approx 1.618$, for which the ratio of the whole to the larger part equals the ratio of the larger part to the smaller part.",
+  "key": "g-1",
+  "term": "Golden ratio",
+  "wiki": "https://en.wikipedia.org/wiki/Golden_ratio"
+ },
+ {
+  "def": "If no two of the moduli have a common divisor greater than 1, there is always a number that leaves any chosen remainders on division by them.",
+  "key": "g-2",
+  "term": "Chinese remainder theorem",
+  "wiki": "https://en.wikipedia.org/wiki/Chinese_remainder_theorem"
+ },
+ {
+  "def": "A way of sending secret messages without the two sides having exchanged a common key beforehand.",
+  "key": "g-3",
+  "term": "Public-key cryptography",
+  "wiki": "https://en.wikipedia.org/wiki/Public-key_cryptography"
+ },
+ {
+  "def": "A permutation in which no object is in its original place.",
+  "key": "g-4",
+  "term": "Derangement",
+  "wiki": "https://en.wikipedia.org/wiki/Derangement"
+ },
+ {
+  "def": "If there are more pigeons than holes, at least one hole contains more than one pigeon.",
+  "key": "g-5",
+  "term": "Pigeonhole principle",
+  "wiki": "https://en.wikipedia.org/wiki/Pigeonhole_principle"
+ },
+ {
+  "def": "A relation that is reflexive, symmetric and transitive; in other words, \"regarding as the same\" in exact language.",
+  "key": "g-6",
+  "term": "Equivalence relation",
+  "wiki": "https://en.wikipedia.org/wiki/Equivalence_relation"
+ },
+ {
+  "def": "A geometry in which the distance between two points is the sum of the differences of their two coordinates, taken as positive numbers.",
+  "key": "g-7",
+  "term": "Taxicab geometry",
+  "wiki": "https://en.wikipedia.org/wiki/Taxicab_geometry"
+ },
+ {
+  "def": "A fraction whose numerator is 1 and whose denominator is a positive integer.",
+  "key": "g-8",
+  "term": "Unit fraction",
+  "wiki": "https://en.wikipedia.org/wiki/Unit_fraction"
+ },
+ {
+  "def": "A method that at each step makes the choice that is best at that moment, without looking at the later steps.",
+  "key": "g-9",
+  "term": "Greedy algorithm",
+  "wiki": "https://en.wikipedia.org/wiki/Greedy_algorithm_for_Egyptian_fractions"
+ },
+ {
+  "def": "A numbering of the vertices of a graph such that the differences between the numbers at the two ends of the edges are all distinct and run from 1 to the number of edges.",
+  "key": "g-10",
+  "term": "Graceful labelling",
+  "wiki": "https://en.wikipedia.org/wiki/Graceful_labeling"
+ },
+ {
+  "def": "Thinking in such a way that the result is a step-by-step set of instructions without ambiguity.",
+  "key": "g-11",
+  "term": "Computational thinking",
+  "wiki": "https://en.wikipedia.org/wiki/Computational_thinking"
+ },
+ {
+  "def": "A quantity that stays the same under every allowed move or change in a problem.",
+  "key": "g-12",
+  "term": "Invariant",
+  "wiki": "https://en.wikipedia.org/wiki/Invariant_(mathematics)"
+ },
+ {
+  "def": "A cycle of empathising, defining the problem, finding ideas, making a prototype and testing, for solving real problems.",
+  "key": "g-13",
+  "term": "Design thinking",
+  "wiki": "https://en.wikipedia.org/wiki/Design_thinking"
+ },
+ {
+  "def": "The use of elements of games, such as points, levels and badges, in an activity that is not itself a game.",
+  "key": "g-14",
+  "term": "Gamification",
+  "wiki": "https://en.wikipedia.org/wiki/Gamification"
+ },
+ {
+  "def": "When a measure becomes a target, it ceases to be a good measure.",
+  "key": "g-15",
+  "term": "Goodhart's law",
+  "wiki": "https://en.wikipedia.org/wiki/Goodhart%27s_law"
+ },
+ {
+  "def": "The weighted average of the possible results of a random action, with the probability of each result as its weight.",
+  "key": "g-16",
+  "term": "Expected value",
+  "wiki": "https://en.wikipedia.org/wiki/Expected_value"
+ }
+]

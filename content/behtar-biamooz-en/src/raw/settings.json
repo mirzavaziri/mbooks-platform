@@ -1,0 +1,110 @@
+{
+ "lang": "fa",
+ "cover": "49624995-5264-410e-ac1e-e940dcb871a9",
+ "title": "بهتر بیاموز!",
+ "authors": [
+  "مجید میرزاوزیری"
+ ],
+ "glossary": [
+  {
+   "def": "عدد $\\varphi = \\frac{1+\\sqrt5}{2} \\approx 1.618$ که در آن نسبت کل به بخش بزرگ‌تر با نسبت بخش بزرگ‌تر به بخش کوچک‌تر برابر است.",
+   "key": "g-1",
+   "term": "نسبت طلایی",
+   "wiki": "https://en.wikipedia.org/wiki/Golden_ratio"
+  },
+  {
+   "def": "اگر پیمانه‌ها دوبه‌دو نسبت به هم اول باشند، همیشه عددی با باقی‌مانده‌های دلخواه بر آنها وجود دارد.",
+   "key": "g-2",
+   "term": "قضیه‌ی باقی‌مانده‌ی چینی",
+   "wiki": "https://en.wikipedia.org/wiki/Chinese_remainder_theorem"
+  },
+  {
+   "def": "روشی برای فرستادن پیام سری بدون این که دو طرف از پیش کلید مشترکی رد و بدل کرده باشند.",
+   "key": "g-3",
+   "term": "رمزنگاری کلید عمومی",
+   "wiki": "https://en.wikipedia.org/wiki/Public-key_cryptography"
+  },
+  {
+   "def": "جایگشتی که در آن هیچ عضوی در جای اولیه‌ی خودش نیست.",
+   "key": "g-4",
+   "term": "جایگشت پریش",
+   "wiki": "https://en.wikipedia.org/wiki/Derangement"
+  },
+  {
+   "def": "اگر تعداد کبوترها از لانه‌ها بیشتر باشد، دست‌کم یک لانه بیش از یک کبوتر دارد.",
+   "key": "g-5",
+   "term": "اصل لانه کبوتری",
+   "wiki": "https://en.wikipedia.org/wiki/Pigeonhole_principle"
+  },
+  {
+   "def": "رابطه‌ای که انعکاسی، تقارنی و متعدی است؛ یعنی «یکی تلقی کردن» به زبان دقیق.",
+   "key": "g-6",
+   "term": "رابطه‌ی هم‌ارزی",
+   "wiki": "https://en.wikipedia.org/wiki/Equivalence_relation"
+  },
+  {
+   "def": "هندسه‌ای که در آن فاصله‌ی دو نقطه مجموع اختلاف طول‌ها و اختلاف عرض‌هاست.",
+   "key": "g-7",
+   "term": "هندسه‌ی تاکسی",
+   "wiki": "https://en.wikipedia.org/wiki/Taxicab_geometry"
+  },
+  {
+   "def": "کسری که صورتش ۱ و مخرجش عددی طبیعی است.",
+   "key": "g-8",
+   "term": "کسر واحد",
+   "wiki": "https://en.wikipedia.org/wiki/Unit_fraction"
+  },
+  {
+   "def": "روشی که در هر گام بهترین انتخاب همان لحظه را می‌کند، بی‌آن که به گام‌های بعد نگاه کند.",
+   "key": "g-9",
+   "term": "الگوریتم حریصانه",
+   "wiki": "https://en.wikipedia.org/wiki/Greedy_algorithm_for_Egyptian_fractions"
+  },
+  {
+   "def": "شماره‌گذاری رأس‌های یک گراف به طوری که اختلاف شماره‌ی دو سر یال‌ها همه متفاوت و از ۱ تا تعداد یال‌ها باشند.",
+   "key": "g-10",
+   "term": "برچسب‌گذاری برازنده",
+   "wiki": "https://en.wikipedia.org/wiki/Graceful_labeling"
+  },
+  {
+   "def": "فکر کردن به شیوه‌ای که حاصلش دستورالعملی گام‌به‌گام و بی‌ابهام باشد.",
+   "key": "g-11",
+   "term": "تفکر رایانشی",
+   "wiki": "https://en.wikipedia.org/wiki/Computational_thinking"
+  },
+  {
+   "def": "کمیتی که با هر حرکت یا تغییر مجاز در مسأله ثابت می‌ماند.",
+   "key": "g-12",
+   "term": "ناوردا",
+   "wiki": "https://en.wikipedia.org/wiki/Invariant_(mathematics)"
+  },
+  {
+   "def": "شیوه‌ای چرخه‌ای از همدلی، تعریف مسأله، ایده‌پردازی، نمونه‌سازی و آزمون برای حل مسأله‌های واقعی.",
+   "key": "g-13",
+   "term": "تفکر طراحی",
+   "wiki": "https://en.wikipedia.org/wiki/Design_thinking"
+  },
+  {
+   "def": "به کار بردن عناصر بازی، مثل امتیاز، سطح و نشان، در فعالیتی که خودش بازی نیست.",
+   "key": "g-14",
+   "term": "بازی‌وارسازی",
+   "wiki": "https://en.wikipedia.org/wiki/Gamification"
+  },
+  {
+   "def": "وقتی یک معیار به هدف تبدیل شود، دیگر معیار خوبی نیست.",
+   "key": "g-15",
+   "term": "قانون گودهارت",
+   "wiki": "https://en.wikipedia.org/wiki/Goodhart%27s_law"
+  },
+  {
+   "def": "میانگین وزنی نتیجه‌های ممکن یک کار تصادفی، با احتمال هر نتیجه به‌عنوان وزن.",
+   "key": "g-16",
+   "term": "امید ریاضی",
+   "wiki": "https://en.wikipedia.org/wiki/Expected_value"
+  }
+ ],
+ "subtitle": "مجموعه کارگاه‌های ده‌گانه آموزش اثربخش",
+ "direction": "rtl",
+ "affiliation": "استاد گروه ریاضی محض و گروه مهندسی کامپیوتر، دانشگاه فردوسی مشهد",
+ "coverInPage": true
+}

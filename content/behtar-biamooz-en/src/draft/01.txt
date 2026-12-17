@@ -1,0 +1,440 @@
+# Workshop One: Through Play
+## s1-1 | What Is an Educational Game?
+= b0017
++++ text
+Teaching through games can have two aims: to strengthen thinking in general, or to teach one particular topic.
+= b0018
++++ text
+Chess, for example, may be regarded as a game of the first kind. On the other side there are games that teach one particular concept or topic: games that teach the four operations, divisibility, arithmetic with fractions, solving equations, the concepts of the derivative and the integral, the techniques of differentiation and integration, and so on.
+= b0019
++++ name
+Johan Huizinga
++++ bio
+Dutch historian and the author of the book "Homo Ludens" (1938). He showed that play is older than culture, and that many cultural institutions, from the law court to the poetry contest, have their roots in play. In his view, play is a free activity carried out within fixed limits of time and place and according to accepted rules, a definition that agrees well with the five features of an educational game in this workshop.
+= b0020
++++ text
+To make the subject clearer, let us first talk about three questions:
+= b0021
++++ text
+**What does "an educational game" mean? What do we mean by solving an educational game? How can an educational game be solved?**
+= b0022
++++ body
+An **educational game** is determined by the answers to 5 questions:
+
+-   How many players does the game have?
+-   Whose turn is it at each moment?
+-   What is a player allowed to do in his or her turn, and what is the player obliged to do?
+-   When does the game end?
+-   Who is the winner?
+= b0023
++++ text
+For example, to teach somebody the game of dots and boxes you must explain the following:
+= b0024
++++ text
+- Dots and boxes is a game for two players, played on a rectangular grid of dots.
+- The players take turns.
+- In each turn a player may join two neighbouring dots by a horizontal or vertical line, provided that no line has been drawn there before. If the new line completes a square, the player writes his or her name inside that square and must draw one extra line somewhere else as a reward.
+- The game ends when there is no place left to draw a line.
+- The winner is the player whose name is in more squares.
+## s1-2 | How Do We Solve a Game?
+= b0025
++++ text
+To solve an educational game we must do two things (if they are possible):
+= b0026
++++ text
+- Decide, if we are given the choice, whether we prefer to be the first player or the second.
+- Describe a completely definite method such that, if we follow it, we are sure to win. We call this method a winning strategy or a winning trick.
+= b0027
++++ text
+Notice that such a method may not exist, because in some games winning depends on many things that are outside the player's control. For instance, the game may go on only if you throw a die and get a 6, or you may need one particular card in order to continue.
+= b0028
++++ text
+Here we consider games that have a solution, that is, games in which nothing is decided by chance. The reason is that we are using the game for teaching, and naturally we expect that there really is a way to solve it which we can reach by reasoning and logic.
+= b0029
++++ text
+The next point is how a game can be solved. There is no general method for solving mathematical problems; you may try several different approaches to one problem. In the same way there is no general method for solving educational games. To solve an equation, for example, you may factorise it, or guess its roots and then prove that it has no others, or use the formula. But we know that these methods do not solve every equation; sometimes we use an ingenious method of our own, and there may even be an equation for which nobody has yet found a solution.
+= b0030
++++ text
+For games too there is no uniform, general method, but one of the common ways of solving a game can be described as follows:
+= b0031
++++ text
+- To solve a game it is best to think from the end to the beginning: see what must happen at the end of the game for you to be in a winning position, and then go back step by step until you find out which move you must make now. This way of solving a game is called the winning position strategy.
+= b0032
++++ text
+In chess, for example, you know that the main aim is to checkmate your opponent. So you plan your moves in such a way that you first put the opponent in check, then remove the key pieces from the game or take away their power to move, and go on like this until you reach your aim. Let us look at some examples together.
+= b0033
++++ body
+In 1913 Ernst Zermelo showed that in chess exactly one of three things is true: either White has a winning strategy, or Black has one, or both can guarantee at least a draw. But nobody yet knows which of the three is the case, because the number of positions in chess is so large that even the most powerful computers cannot examine them all from the end to the beginning.
+
+*Picture: Ernst Zermelo. Wikimedia Commons, unknown photographer (1900s), Public domain.*
+= b0034
++++ title
+The game of pebbles
++++ body
+A referee puts some pebbles, say 23 of them, on the table. Two people take turns, and each removes 1, 2, 3 or 4 pebbles in a turn. The one who takes the last pebble wins. If you are given the choice, will you be the first player or the second? And how many pebbles will you take in each turn?
+= b0035
++++ text
+Before we solve this game, it is perhaps better to play it several times with different people. In this way, even if we lose, we learn why we lost and what happened at the end of the game.
+= b0036
++++ text
+What we can easily notice is this. If 1, 2, 3 or 4 pebbles are left at the end and it is our turn, we take them all, the game ends and we win. But if 5 pebbles are left, we cannot take them all, so our opponent will make the last move. Therefore we must arrange things so that near the end there are 5 pebbles in front of our opponent and it is the opponent's turn.
+= b0037
++++ text
+Now go back one step. If there are 6, 7, 8 or 9 pebbles in front of you and it is your turn, you can take 1, 2, 3 or 4 of them and leave 5. So you will win. But if 10 pebbles are left, there is nothing you can do.
+= b0038
++++ text
+If you go on with this reasoning, you will find that 5, 10, 15 and 20 are the numbers you must leave for your opponent. So if the game starts with 23 pebbles, you begin, as the first player, and take 3 pebbles. But if the referee has put, say, 20 pebbles on the table, you prefer to be the second player.
+= b0039
++++ text
+This is an educational game. Even if our pupil does not know the multiples of 5, sooner or later, by playing, he or she will discover that the numbers 5, 10, 15, 20 and so on are important in this game. In fact the game can teach the multiples of 5 without a single word about the multiples of 5.
+= b0040
++++ title
+The game of pebbles against the computer
++++ body
+**Input:** the number of pebbles at the start (from 5 to 50), the largest number that may be taken in one turn (from 2 to 6), and whether the reader is the first or the second player.
+
+**Output:** a game between the reader and the computer, played in turns. The computer always uses the winning position strategy, and if it is in a losing position it takes one pebble. After every move the number of remaining pebbles and the message "your turn" or "the computer's turn" are shown. At the end of the game a button called "Show me the losing positions" lists the losing positions for the same rule.
+
+**Picture:** a row of small circles standing for the pebbles; with each move, the circles that were taken fade.
+= b0041
++++ body
+If 1 to k pebbles may be taken in each turn, the losing positions are exactly the multiples of k+1.
++++ why
+From a multiple of k+1, every move leads to a number that is not a multiple of k+1; and from any other number, taking the remainder of its division by k+1 leads to a multiple of k+1.
+= b0042
++++ text
+The next game is called Wythoff's game. It too is played with pebbles, and to describe it we must say how the pebbles are arranged and what each player may do in a turn.
+= b0043
++++ name
+Willem Abraham Wythoff
++++ bio
+Dutch mathematician who analysed this game in 1907 and found a formula for its losing positions. It is said that the game was played in China before him, under a name that means "taking stones".
+= b0044
++++ title
+Wythoff's game
++++ body
+There are two heaps of pebbles on the table: 23 pebbles in one heap and 28 in the other. We write this position as (23, 28). Two people take turns. In each turn a player either takes any number of pebbles from one of the two heaps, or takes the same number from both. The one who takes the last pebble wins. If you are given the choice, will you be the first player or the second?
+= b0045
++++ text
+Here too, after playing several times, you will notice that the position with 1 and 2 pebbles left in the two heaps means defeat for the player whose turn it is. So you must create the position "1 pebble in one heap and 2 in the other" for your opponent.
+= b0046
++++ text
+Going back from here, we find that the position (3, 5), that is, 3 pebbles in one heap and 5 in the other, is also losing; and going back further we find that (4, 7) is the losing position before it. So the losing positions for our opponent are (1, 2), (3, 5), (4, 7), (6, 10), (8, 13) and so on. Starting from (23, 28), the position the referee gave us, we can take 15 pebbles from each heap and create the position (8, 13). So if we are the first player we shall win.
+= b0047
++++ text
+But if the game starts, for example, with the position (8, 13), we do not wish to play first, because we know that whoever faces this position will lose.
+= b0048
++++ body
+In the losing positions (1, 2), (3, 5), (4, 7), (6, 10), (8, 13) and so on, the difference between the two heaps grows by one each time, and every positive integer appears exactly once in the list.
++++ more
+Wythoff proved that the nth losing position is given by the integer parts of $n\varphi$ and $n\varphi^2$, where $\varphi \approx 1.618$ is the [golden ratio]{.gls key=g-1}. For example, for $n=5$ we have $5\varphi \approx 8.09$ and $5\varphi^2 \approx 13.09$, which is the position (8, 13).
+= b0049
++++ title
+The quadratic equation game
++++ body
+The equation $\square x^2 + \square x + \square = 0$ is written on the board. The first player fills one of the three boxes with a number. Then the second player fills one of the two boxes that are still empty, and finally the first player fills the last box. If the resulting equation has a real root, the first player wins; otherwise the second player wins.
+= b0050
++++ text
+This game suits those who have learnt the condition for a quadratic equation to have a root. Both players know that what matters is the sign of Δ = b² − 4ac, where a, b and c are the numbers in the first, second and third boxes. Still, knowing this formula does not yet mean knowing the winning strategy. Play several rounds, until the participants notice that one of the two players always wins. Then ask them to find the winning strategy and to prove that it always works.
+
+The educational value of this game is that a small change in the rules changes the winner, and the reason for winning, and each time a new side of the quadratic equation comes to light. We suggest that you move on to the next version every time the group has found the strategy:
+
+**Version one.** Any real number is allowed. The first player wins: it is enough to put c = 0 in the very first move, because then x = 0 is a root. The point of this version is that sometimes a root can be seen without Δ.
+
+**Version two.** Zero is forbidden. The first player wins again, starting with a = 1. If the opponent fills b, the first player puts c = −1. If the opponent fills c, then either c is negative and there is a root anyway, or the first player chooses b large enough. The point of this version: if ac < 0, the equation has a root whatever b is.
+
+**Version three.** The aims are exchanged and zero is allowed. That is, the existence of a root now favours the second player. This time the second player always wins, although he or she has only one move. If the first player fills b, the second puts c = 0. If the first player fills a or c with a non-zero number, the second gives the other one the opposite sign. If the first player puts a = 0, the second puts b = 1, so that the equation becomes linear and has a root. And if the first player puts c = 0, then x = 0 is already a root and any move will do.
+
+**Version four.** The aims are exchanged and zero is forbidden. The winner changes once more. The first player fills b with any number, and in the last move gives the remaining coefficient the same sign as the one the opponent has chosen, and makes it large enough for 4ac > b². The point of this version: a small rule, such as forbidding zero, can turn the whole game upside down.
+
+**Version five.** Only the digits 1 to 9 are allowed. Whoever has two moves begins with b. If that player wants a root, he or she puts b = 9 and then 1, because 81 ≥ 4·9·1. If the player wants no root, he or she puts b = 1, because 1 < 4ac always.
+
+**Version six (a challenge).** The digits 1 to 9, repetition allowed, and the first player wants an integer root. This time the second player is sure to win. Finding the strategy is harder than in all the earlier versions, because Δ ≥ 0 is not enough: an integer root must be a negative number that divides c. A hint: if the first player begins with a or c, the second puts b = 1; if the first player begins with b, the second puts a = 9. Why does this always work?
+
+**The educational message of this example:** if the winning strategy is hidden, the game is a good teaching tool. The question in the class changes from "Who wins?" to "Why does that player win?", and this very change takes learning from memorising a formula to understanding it.
+= b0051
++++ text
+Teaching through games has many advantages, and a wide range of mathematical concepts and facts can be taught in this way. Still, it may not be effective for every pupil. That is why we must pay attention to other ways of teaching too.
+## s1-3 | Twenty-Nine Advantages
+= b0052
++++ text
+In any case, let us mention some of the advantages of teaching through games.
+= b0053
++++ text
+**What are the advantages of learning mathematics through puzzles and games?**
+= b0054
++++ text
+Using games for teaching has considerable advantages. Here is a list of the 29 most important ones, each with a short explanation. It is a good idea for teachers and lecturers to discuss them in the workshop, so that others can be added.
+= b0055
++++ text
+**One. It teaches the mathematics of reasoning instead of the mathematics of calculation.**
+= b0056
++++ text
+Learning mathematics has two sides: calculation and reasoning. At present schools rely mostly on calculation, and the university entrance examination too tests the speed of calculation, but the mathematics of reasoning deserves attention as well. Games strengthen it.
+= b0057
++++ text
+**Two. It is more attractive to children.**
+= b0058
++++ text
+Children prefer to learn everything in the form of a game. Winning and losing make an attractive setting for them. In this way they learn by themselves, without needing a teacher.
+= b0059
++++ text
+**Three. It teaches while avoiding questions made of words.**
+= b0060
++++ text
+Pupils in the first years of school cannot yet read quickly. When they study a question they stick letters together to make a word, and so, by the time they reach the fourth word, they have forgotten the first. Sometimes a weakness in reading the question causes a weakness in the mathematical answer. A game teaches without words.
+= b0061
++++ text
+**Four. It makes it possible to teach logic from an early age.**
+= b0062
++++ text
+Children need to learn to give reasons. In a logical discussion this requires words. But a child whose vocabulary is still small does not have the tools for a discussion in words. A game lets us teach logic without using words.
+= b0063
++++ text
+**Five. It makes learning more accurate.**
+= b0064
++++ text
+When mathematics is taught by solving problems, a careless pupil who writes down an answer does not notice the mistake until the teacher corrects it, and even after the correction may find it hard to understand. In a game the smallest mistake leads to failure at that very moment, and so learning is checked as it happens.
+= b0065
++++ text
+**Six. It makes it possible to assess while learning.**
+= b0066
++++ text
+It has always been the custom that assessment comes after teaching, with a gap of time between the two. In teaching through games, assessment takes place together with teaching, and any mistake in any move results in missing the goal there and then.
+= b0067
++++ text
+**Seven. It can take the place of computer games.**
+= b0068
++++ text
+Everybody knows that not all computer games are useful. There are destructive ones which parents warn their children against. Forbidding something without offering a substitute can make children greedy for exactly the thing that was forbidden. A mathematical game can be a good substitute for useless computer games.
+= b0069
++++ text
+**Eight. It strengthens the learning of the conceptual parts at higher levels.**
+= b0070
++++ text
+The difficulty that pupils have with mathematics is not in calculation but in the conceptual parts. In the entrance examinations of selective schools and universities, too, it is the conceptual parts that are challenging. Learning mathematical concepts at a later age is easier for those who played mathematical games when they were young.
+= b0071
++++ text
+**Nine. It increases creativity in mathematics and even outside it.**
+= b0072
++++ text
+Creativity appears when stereotyped behaviour and ready-made formulas are put aside. Thinking about the right move in a game makes personal creativity grow and helps us to avoid stereotyped behaviour.
+= b0073
++++ text
+**Ten. The equipment of games is a travelling laboratory of mathematics.**
+= b0074
++++ text
+In subjects such as chemistry, physics and biology children experience the laboratory, but no school officially has a mathematics laboratory. Simple mathematical games, played with the most basic tools, are a travelling laboratory which can also entertain young and old at a party.
+= b0075
++++ text
+**Eleven. It prepares the ground for learning arts such as painting, poetry and music.**
+= b0076
++++ text
+Art may be described as anything that cannot be turned into an algorithm. An artist, then, is someone who can choose at each moment the right move for creating the work. Games give us this ability.
+= b0077
++++ text
+**Twelve. It makes learning enjoyable, without expecting repetitive homework.**
+= b0078
++++ text
+Children are different from one another, but our teaching treats all pupils alike. The teacher gives everybody the same homework. In a game this does not happen, because the story of the game takes shape through the moves of the people who play it, and is never uniform.
+= b0079
++++ text
+**Thirteen. It turns parents into companions in homework.**
+= b0080
++++ text
+Parents do not enjoy sitting beside their children to do homework. It is the same tangled homework that they themselves once ran away from. So the children are left alone with it. In a game the whole family spends happy moments together.
+= b0081
++++ text
+**Fourteen. It prepares the ground well for learning computer programming.**
+= b0082
++++ text
+Programming languages differ, but their first principle is to think correctly and to proceed logically. Someone who recognises the right move in a mathematical game also gains the ability to solve problems with a computer.
+= b0083
++++ text
+**Fifteen. It works wonders with few tools.**
+= b0084
++++ text
+There are many mathematical games that are played with a handful of pebbles, coins, matchsticks or the hands of a clock. This modest equipment can be found anywhere. Like a magician, you can teach fascinating mathematics at a family party with a handful of peas and beans.
+= b0085
++++ text
+**Sixteen. It is always present in children's lives.**
+= b0086
++++ text
+Children study or do their homework at fixed times. After that their minds move away from learning and they think about other things. But somebody who is absorbed in a game gives a part of his or her mind to it day and night, and may even dream of the new game.
+= b0087
++++ text
+**Seventeen. It teaches you the winning trick in all the problems of life.**
+= b0088
++++ text
+To win a game you must find the trick, or strategy, that wins it. Sometimes you analyse several moves ahead. You build a path to victory in your mind and take your steps along it. This is the secret of reaching the goal in all of life's wishes.
+= b0089
++++ text
+**Eighteen. It shows you ways of analysing economic matters and managing affairs.**
+= b0090
++++ text
+Games have larger sides too. When you enter into a deal, you must think about the right move for winning. Games do not belong only to childish amusements; in great economic dealings and in the management of affairs they play a special part.
+= b0091
++++ text
+**Nineteen. It helps in the creation of literature.**
+= b0092
++++ text
+Great works of literature are formed by fitting together the pieces of a jigsaw puzzle of words. Someone who has experience in fitting together the pieces of a jigsaw puzzle can do this beautifully.
+= b0093
++++ text
+**Twenty. It strengthens a person's psychological insight.**
+= b0094
++++ text
+Social life is like being in a game with definite rules. Many psychology books have been written to teach the principles of winning in the games of communication, and success in a human relationship depends on making the right moves in this unwritten game.
+= b0095
++++ text
+**Twenty-one. It teaches even in losing.**
+= b0096
++++ text
+Someone who has written a wrong solution to a mathematical problem learns nothing from it. At most he or she notices the mistake, and without a teacher cannot find the right solution. In a game, even when you lose you learn something: I must see to it that next time my opponent is in the position I am in now, so that I win. To gain this experience there is no need even of an outside teacher.
+= b0097
++++ text
+**Twenty-two. It fills leisure time with a noble aim.**
+= b0098
++++ text
+It is good that leisure time is filled with entertainment. The entertainment of the last generation was reading; the present generation has found new technological entertainments, which have influenced even the generation before. Social networks are a clear example. Educational games, however, have a nobler aim: through them something is to be learnt and taught. These two processes are not separate, and a game is a means that turns teaching and learning into a single act.
+= b0099
++++ text
+**Twenty-three. It goes into action with the mission of teaching a particular concept.**
+= b0100
++++ text
+Mathematical and thinking games can make the mind fertile in the long run. Apart from that, a mathematical game can go into action in order to teach one particular mathematical concept. For almost every concept a special game can be designed.
+= b0101
++++ text
+**Twenty-four. It strengthens teamwork.**
+= b0102
++++ text
+In our education, learning and assessment are individual, and people seldom learn to experience work in a group, side by side, making up for one another's gaps and weaknesses. Mathematical games for teams provide a good setting for this experience.
+= b0103
++++ text
+**Twenty-five. It makes it possible to learn by doing.**
+= b0104
++++ text
+A mathematician named Halmos believed that "the only way to learn mathematics is to do mathematics". Games provide this opportunity for actually doing mathematics.
+= b0105
++++ text
+"The only way to learn mathematics is to do mathematics."
++++ author
+Paul Halmos
++++ source
+Preface to "A Hilbert Space Problem Book" (1967)
+= b0106
++++ name
+Paul Halmos
++++ bio
+Hungarian-born American mathematician who worked mainly in operator theory and was famous for his clear and instructive prose. He insisted on teaching by questions and problems instead of lectures. He called his scientific autobiography "I Want to Be a Mathematician".
+= b0107
++++ text
+**Twenty-six. It takes your mind off the passing of time while you learn.**
+= b0108
++++ text
+A lesson is usually exhausting. Pupils count the minutes until the class is over. But in a game nobody wants the time to end. The moments of learning are pleasant and pass sweetly.
+= b0109
++++ text
+**Twenty-seven. It strengthens the sense of finding patterns.**
+= b0110
++++ text
+Learning to find patterns is an important part of learning mathematics. Patterns lead us to formulas and to the discovery of order. Obtaining formulas is not all of mathematics, yet an important part of applied mathematics rests on formulas that look at events in a general way. Examining the moves of a game strengthens our inclination to look for order in every phenomenon.
+= b0111
++++ text
+**Twenty-eight. At every age it teaches something, in proportion to one's understanding.**
+= b0112
++++ text
+When we give a certain game, with the same rules, to two different age groups, the result is remarkable: without any teacher, the players' own level of knowledge determines how much they learn from the game. Chess teaches one thing to two amateurs and other things to two professionals. The players determine the level of the game and the depth of the learning; the rules are the same for both. This is not something that happens when mathematics is taught in the school manner.
+= b0113
++++ text
+**Twenty-nine. It has a simple language for difficult concepts.**
+= b0114
++++ text
+The art of a teacher is to convey the deepest concepts in simple language. From this point of view mathematical games are masterly artists. With simple rules for taking a few pebbles from a table, you can easily teach something like the Fibonacci sequence and the limit of the ratio of its consecutive terms.
+= b0115
++++ body
+An example of such a game is "Fibonacci nim": the first player takes any number of pebbles except all of them, and from then on each player takes at most twice the opponent's previous move. The first player loses only when the number of pebbles at the start is one of the numbers of the Fibonacci sequence.
+= b0116
+= b0117
++++ body
+In the game of pebbles two people take turns to remove 1 to 4 pebbles from the table, and the one who takes the last pebble wins. The referee has put 2026 pebbles on the table and you are the first player. How many pebbles do you take in the first move in order to win?
++++ hints
+The positions in which your opponent loses, if they are in front of him or her, are the multiples of 5.
+
+---
+
+What is the remainder when 2026 is divided by 5?
++++ solution
+Since $2026 = 5 \times 405 + 1$, taking 1 pebble leaves 2025 pebbles in front of the opponent, which is a multiple of 5. After that, whenever the opponent takes $k$ pebbles, you take $5-k$, so that there is always a multiple of 5 in front of the opponent.
++++ prompt
+Number of pebbles in the first move
+= b0118
++++ body
+In a game for two, the players take turns to remove 1 to 6 pebbles from the table, and the one who takes the last pebble loses. If there are 50 pebbles on the table at the beginning, do you prefer to be the first player or the second?
++++ hints
+This time, the position in which only 1 pebble is left and it is the opponent's turn is good for you.
+
+---
+
+Start the losing positions from 1 and go forward in steps of 7.
++++ solution
+A player who faces 1 pebble is forced to take it and loses. From 2 to 7 pebbles one can move so that 1 pebble is left for the opponent, but from 8 pebbles every move leads to one of the numbers 2 to 7. So the losing positions are 1, 8, 15, 22 and so on, that is, the numbers whose remainder on division by 7 is 1. Since $50 = 7 \times 7 + 1$, the first player is in a losing position and it is better to be the second.
++++ prompt
+Which player? (1 or 2)
+= b0119
++++ body
+In Wythoff's game we have two heaps of pebbles. In each turn a player either takes any number of pebbles from one heap, or takes the same number from both, and the one who takes the last pebble wins. In the text we saw that from the position (23, 28), by taking 15 pebbles from each heap, we reach the losing position (8, 13). Is this the only winning move? How many different winning moves are there from the position (23, 28)?
++++ hints
+The losing positions with numbers less than 30 are (1, 2), (3, 5), (4, 7), (6, 10), (8, 13), (9, 15), (11, 18), (12, 20), (14, 23), (16, 26) and (17, 28).
+
+---
+
+Look for losing positions that contain the number 23 or the number 28.
++++ solution
+There are three kinds of moves. If the heap of 28 is not touched, we must reach (17, 28), that is, we take 6 pebbles from the heap of 23. If the heap of 23 is not touched, we must reach (14, 23), that is, we take 14 pebbles from the heap of 28. If we take from both heaps, the difference stays 5, and the only losing position with difference 5 is (8, 13). So there are 3 winning moves. This exercise shows that the winning trick need not be unique.
++++ prompt
+Number of winning moves
+= b0120
++++ body
+In Wythoff's game (two heaps of pebbles; in each turn we take either any number from one heap or the same number from both, and the winner is the one who takes the last pebble) the position (20, 30) is in front of you. How many different moves make you win?
++++ hints
+Continue the list of losing positions up to 30: (1, 2), (3, 5), (4, 7), (6, 10), (8, 13), (9, 15), (11, 18), ...
+
+---
+
+Taking from one heap keeps the number in the other heap fixed, and taking from both heaps keeps the difference of the two heaps fixed.
++++ solution
+The losing positions up to 30 are (1, 2), (3, 5), (4, 7), (6, 10), (8, 13), (9, 15), (11, 18), (12, 20), (14, 23), (16, 26) and (17, 28). If the heap of 20 is not touched, we must bring the other heap to 12, that is, take 18 pebbles from the heap of 30. If we take from both heaps, the difference stays 10, and the only losing position with difference 10 is (16, 26); so we take 4 pebbles from each heap. Taking only from the heap of 20 does not lead to a losing position, because the number 30 does not appear in any losing position together with a number smaller than 20. So there are 2 winning moves.
++++ prompt
+Number of winning moves
+= b0121
++++ body
+In "Fibonacci nim" there are 20 pebbles on the table. In the first move the first player takes any number of pebbles except all of them, and from then on each player takes at least 1 pebble and at most twice the number that the opponent took in the previous move. The one who takes the last pebble wins. You are the first player. How many pebbles do you take in the first move to be sure of winning?
++++ hints
+Write the number 20 as a sum of Fibonacci numbers, no two of which are consecutive.
+
+---
+
+$20 = 13 + 5 + 2$. Consider the smallest term of this sum.
++++ solution
+Every positive integer can be written in a unique way as a sum of non-consecutive Fibonacci numbers (Zeckendorf's theorem). The winning trick is to take the smallest term of this representation. For 20 we have $20 = 13+5+2$, so we take 2 pebbles. Then 18 pebbles are left and the opponent can take at most 4, which is less than 5, the smallest term in the representation of 18. If we go on in the same way, the last pebble always comes to us. A program that examines all cases also shows that from 20 the only winning move is to take 2 pebbles.
++++ prompt
+Number of pebbles in the first move
+= b0122
++++ text
+This program finds the losing positions of Wythoff's game by the method "from the end to the beginning". Change the number `N` to see a longer list.
+= b0123
++++ code
+%% «# موقعیت‌های باخت بازی ویتهف، از آخر به اول» => # the losing positions of Wythoff's game, from the end to the beginning
+%% «# وضعیتی باخت است که هر حرکتی از آن، حریف را در وضعیت برد قرار دهد» => # a position is losing if every move from it puts the opponent in a winning position
+%% «bakht» => losing
+%% «harakat» => moves
+= b0124
++++ body
+Choose one of the concepts of your own subject and design a game to teach it. Write down the five features of the game exactly (the number of players, the turns, the legal moves, the end and the winner) and make sure that nothing depends on chance. Then play the game with a colleague and see whether its winning trick leads to the very concept that you wanted to teach.
++++ hints
+Games of taking away, such as the game of pebbles, are suitable for teaching divisibility and remainders, and games of filling in, such as the equation game, for teaching conditions and inequalities.
+
+---
+
+If you have played your game several times and still do not know who ought to win, try it with fewer pieces or boxes and work from the end to the beginning.

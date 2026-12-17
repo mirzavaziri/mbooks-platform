@@ -1,0 +1,191 @@
+[
+ {
+  "id": "b0019",
+  "image": "bb-huizinga",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۴۰)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (about 1940), Public domain",
+  "new": false
+ },
+ {
+  "id": "b0033",
+  "image": "bb-zermelo",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (دهه‌ی ۱۹۰۰)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (1900s), Public domain",
+  "new": false
+ },
+ {
+  "id": "b0043",
+  "image": "bb-wythoff",
+  "credit_fa": "ویکی‌مدیا کامنز، Indisch Thee en Familiearchief، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Indisch Thee en Familiearchief, Public domain",
+  "new": false
+ },
+ {
+  "id": "b0105",
+  "image": "bb-halmos",
+  "credit_fa": "ویکی‌مدیا کامنز، George Bergman (۱۹۸۶)، CC BY-SA 4.0",
+  "credit_en": "Wikimedia Commons, George Bergman (1986), CC BY-SA 4.0",
+  "new": false
+ },
+ {
+  "id": "b0135",
+  "image": "bb-carroll",
+  "credit_fa": "ویکی‌مدیا کامنز، Oscar Gustave Rejlander (۱۸۶۳)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Oscar Gustave Rejlander (1863), Public domain",
+  "new": false
+ },
+ {
+  "id": "b0136",
+  "image": "bb-nash",
+  "credit_fa": "ویکی‌مدیا کامنز، Peter Badge (دهه‌ی ۲۰۰۰)، CC BY-SA 3.0",
+  "credit_en": "Wikimedia Commons, Peter Badge (2000s), CC BY-SA 3.0",
+  "new": false
+ },
+ {
+  "id": "b0157",
+  "image": "bb-diffie",
+  "credit_fa": "ویکی‌مدیا کامنز، Duncan Hull (۲۰۱۷)، CC BY-SA 4.0",
+  "credit_en": "Wikimedia Commons, Duncan Hull (2017), CC BY-SA 4.0",
+  "new": true
+ },
+ {
+  "id": "b0187",
+  "image": "bb-bezout",
+  "credit_fa": "ویکی‌مدیا کامنز، نقاش ناشناس (قرن هجدهم)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown artist (18th century), Public domain",
+  "new": true
+ },
+ {
+  "id": "b0228",
+  "image": "bb-montmort",
+  "credit_fa": "ویکی‌مدیا کامنز، Alexis Simon Belle (حدود ۱۷۱۵)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Alexis Simon Belle (about 1715), Public domain",
+  "new": true
+ },
+ {
+  "id": "b0249",
+  "image": "bb-euclid-papyrus",
+  "credit_fa": "ویکی‌مدیا کامنز، پاپیروس اکسی‌رینخوس ۲۹، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Oxyrhynchus Papyrus 29, Public domain",
+  "new": true
+ },
+ {
+  "id": "b0263",
+  "image": "bb-dirichlet",
+  "credit_fa": "ویکی‌مدیا کامنز، نقاش ناشناس (پیش از ۱۸۵۹)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown artist (before 1859), Public domain",
+  "new": true
+ },
+ {
+  "id": "b0281",
+  "image": "bb-gauss",
+  "credit_fa": "ویکی‌مدیا کامنز، Christian Albrecht Jensen (۱۸۴۰)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Christian Albrecht Jensen (1840), Public domain",
+  "new": true
+ },
+ {
+  "id": "b0297",
+  "image": "bb-minkowski",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (پیش از ۱۹۰۹)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (before 1909), Public domain",
+  "new": true
+ },
+ {
+  "id": "b0324",
+  "image": "bb-newton",
+  "credit_fa": "ویکی‌مدیا کامنز، Godfrey Kneller (۱۶۸۹)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Godfrey Kneller (1689), Public domain",
+  "new": true
+ },
+ {
+  "id": "b0335",
+  "image": "bb-rhind",
+  "credit_fa": "ویکی‌مدیا کامنز، موزه‌ی بریتانیا، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, British Museum, Public domain",
+  "new": true
+ },
+ {
+  "id": "b0341",
+  "image": "bb-fibonacci",
+  "credit_fa": "ویکی‌مدیا کامنز، نقاش ناشناس (چهره‌ی خیالی، پیش از ۱۹۰۵)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown artist (an imagined face, before 1905), Public domain",
+  "new": true
+ },
+ {
+  "id": "b0354",
+  "image": "bb-erdos",
+  "credit_fa": "ویکی‌مدیا کامنز، Kmhkmh (۱۹۹۲)، CC BY 3.0",
+  "credit_en": "Wikimedia Commons, Kmhkmh (1992), CC BY 3.0",
+  "new": true
+ },
+ {
+  "id": "b0372",
+  "image": "bb-golomb",
+  "credit_fa": "ویکی‌مدیا کامنز، National Science Foundation (حدود ۲۰۱۱)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, National Science Foundation (about 2011), Public domain",
+  "new": true
+ },
+ {
+  "id": "b0396",
+  "image": "bb-lovelace",
+  "credit_fa": "ویکی‌مدیا کامنز، Alfred Edward Chalon (حدود ۱۸۴۰)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Alfred Edward Chalon (about 1840), Public domain",
+  "new": true
+ },
+ {
+  "id": "b0398",
+  "image": "bb-wing",
+  "credit_fa": "ویکی‌مدیا کامنز، World Economic Forum (۲۰۱۳)، CC BY-SA 2.0",
+  "credit_en": "Wikimedia Commons, World Economic Forum (2013), CC BY-SA 2.0",
+  "new": true
+ },
+ {
+  "id": "b0409",
+  "image": "bb-alcuin",
+  "credit_fa": "ویکی‌مدیا کامنز، نسخه‌ی خطی قرن نهم، شهر فولدا، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, a manuscript of the 9th century, Fulda, Public domain",
+  "new": true
+ },
+ {
+  "id": "b0419",
+  "image": "bb-beaver",
+  "credit_fa": "ویکی‌مدیا کامنز، Steve (۲۰۰۸)، CC BY-SA 2.0",
+  "credit_en": "Wikimedia Commons, Steve (2008), CC BY-SA 2.0",
+  "new": true
+ },
+ {
+  "id": "b0440",
+  "image": "bb-polya",
+  "credit_fa": "ویکی‌مدیا کامنز، ETH-Bibliothek Zürich, Portr_13887-19-AL، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, ETH-Bibliothek Zürich, Portr_13887-19-AL, Public domain",
+  "new": true
+ },
+ {
+  "id": "b0476",
+  "image": "bb-simon",
+  "credit_fa": "ویکی‌مدیا کامنز، Rochester Institute of Technology (۱۹۸۱)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Rochester Institute of Technology (1981), Public domain",
+  "new": true
+ },
+ {
+  "id": "b0494",
+  "image": "bb-cardano",
+  "credit_fa": "ویکی‌مدیا کامنز، نقاش ناشناس، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown artist, Public domain",
+  "new": true
+ },
+ {
+  "id": "b0529",
+  "image": "bb-strathern",
+  "credit_fa": "ویکی‌مدیا کامنز، SOAS University of London (۲۰۱۶)، CC BY 3.0",
+  "credit_en": "Wikimedia Commons, SOAS University of London (2016), CC BY 3.0",
+  "new": true
+ },
+ {
+  "id": "b0556",
+  "image": "bb-huygens",
+  "credit_fa": "ویکی‌مدیا کامنز، Caspar Netscher (۱۶۷۱)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Caspar Netscher (1671), Public domain",
+  "new": true
+ }
+]
