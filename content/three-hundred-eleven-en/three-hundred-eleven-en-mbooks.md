@@ -1442,7 +1442,7 @@
 
 ⟦t311-05-095⟧For several days on end she sat the whole time looking at her square. At last her square took shape. In all this time she had no news of Marius. She wrote the poem she had made on a sheet of paper.⟦/⟧
 
-⟦t311-05-096⟧{table}The master | keeps | a thousand loves | at heart // keeps | that pure face | aglow | with love // a thousand loves | aglow | in rays | of knowledge // at heart | with love | of knowledge | he laid its ground⟦/⟧
+⟦t311-05-096⟧{table}In love | he leads | with all | his light; // he leads | us out | beyond | the night; // with all | beyond | the reach | of thought, // his light | the night | of thought | makes bright.⟦/⟧
 
 ⟦t311-05-097⟧She herself was very pleased with what she had done. She had never thought she could do such a thing. Love for the old man had enabled her to fit the words together. She hurried out of the house to give the answer to the old man herself before the soldiers came.⟦/⟧
 
@@ -1505,7 +1505,7 @@
 
 ⟦t311-05-125⟧Badaa struggled with herself. Why did this one remaining cell torment her so? Anyway, she must not be defeated. At least now that she had understood who Marius was, it would be a pity to leave unfinished her poem, which expressed her feelings. Suddenly a spark flashed through her mind and she completed the last cell too. She did not know what to do for joy. She wrote the last word and cried out loudly: Wait. The answer is ready. Here it is.⟦/⟧
 
-⟦t311-05-126⟧{table}Upon the chessboard of your face | this love of yours | a passion | has cast // this love of yours | my king | into my heart has thrown | a lasso // a passion | into my heart has thrown | your faith, O | friend // has cast | a lasso | friend | my soul in chains⟦/⟧
+⟦t311-05-126⟧{table}Your face, | your love, | and now | my fate; // your love | has won: | you are | my mate; // and now | you are | at last | my king; // my fate, | my mate, | my king: | checkmate!⟦/⟧
 
 ⟦t311-05-127⟧And here is the next scroll.⟦/⟧
 

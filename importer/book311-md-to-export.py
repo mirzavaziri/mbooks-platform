@@ -152,8 +152,8 @@ for line in lines:
     f = {'anchor': aid, '_n': {}}
     if tag == 'table':
         rows = [[inline(c.strip()) for c in r.split(' | ')] for r in body.split(' // ')]
-        body = '\n'.join(['| ' + ' | '.join(rows[0]) + ' |', '|' + ' --- |' * len(rows[0])] +
-                         ['| ' + ' | '.join(r) + ' |' for r in rows[1:]])
+        body = '\n'.join(['|' + '  |' * len(rows[0]), '|' + ' --- |' * len(rows[0])] +
+                         ['| ' + ' | '.join(r) + ' |' for r in rows])
     elif tag == 'epigraph':
         body = '> ' + body
         if LANG == 'en':
