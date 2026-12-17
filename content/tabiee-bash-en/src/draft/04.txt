@@ -1,0 +1,263 @@
+# Chapter 4: Congruence
+## s4-1 | The Arithmetic of Remainders
+= b0219
++++ text
+A clock on the wall has a strange arithmetic: 10 o'clock plus 5 hours makes 3 o'clock. In this arithmetic only the remainder on division by 12 matters. At the age of 24 Gauss put this idea into the language of [congruence]{.gls key=g-9}, and from then on this has been the language of number theory.
+= b0220
++++ body
+Let $n\in\mathbb{N}$. We say that $a$ and $b$ are **congruent modulo $n$**, and we write
+{{D1}}
+if $n\mid a-b$. Equivalently, $a$ and $b$ leave the same remainder on division by $n$.
+= b0221
++++ name
+Carl Friedrich Gauss
++++ bio
+German mathematician who is called the "prince of mathematicians". He published his "Arithmetical Investigations" (Disquisitiones Arithmeticae) at the age of 24; this book turned number theory from a collection of tricks into a coherent discipline. He himself introduced the symbol $\equiv$ in it, because, as he said, there is a great analogy between congruence and equality.
+= b0222
++++ body
+For a fixed modulus $n$:
+1. Congruence is an equivalence relation: $a\equiv a$; if $a\equiv b$, then $b\equiv a$; if $a\equiv b$ and $b\equiv c$, then $a\equiv c$.
+2. If $a\equiv b$ and $c\equiv d$, then $a+c\equiv b+d$ and $ac\equiv bd$.
+3. If $a\equiv b$, then for every $k\in\mathbb{N}$ and every polynomial $f$ with integer coefficients, $a^k\equiv b^k$ and $f(a)\equiv f(b)$.
+= b0223
++++ body
+(1) follows from @lem-divides-props; for example, if $n\mid a-b$ and $n\mid b-c$, then $n\mid(a-b)+(b-c)=a-c$. For (2): $(a+c)-(b+d)=(a-b)+(c-d)$ and $ac-bd=a(c-d)+d(a-b)$. (3) is obtained by repeating (2).
+= b0224
++++ text
+So in addition, subtraction and multiplication we may replace every number by its remainder. But in division we must be careful: $2\cdot3\equiv2\cdot1\pmod4$, but $3\not\equiv1\pmod4$.
+= b0225
++++ body
+If $ac\equiv bc\pmod n$ and $(c,n)=1$, then $a\equiv b\pmod n$. More generally, if $d=(c,n)$, then $a\equiv b\pmod{n/d}$.
+= b0226
++++ body
+$n\mid c(a-b)$. Writing $c=dc'$ and $n=dn'$, we have $n'\mid c'(a-b)$ and $(c',n')=1$, so by @cor-euclid-lemma-general $n'\mid a-b$.
+= b0227
++++ body
+The set of the numbers congruent to $a$ modulo $n$ is called the **congruence class** of $a$ and is denoted by $\bar a$. The set of these classes is $\mathbb{Z}_n=\{\bar0,\bar1,\dots,\overline{n-1}\}$, and by @lem-congruence-props addition and multiplication are well defined on it.
+= b0228
++++ body
+What is the last digit of $7^{2026}$?
+= b0229
++++ body
+Modulo 10: $7^2=49\equiv-1$, so $7^4\equiv1$. Since $2026=4\cdot506+2$, we have $7^{2026}=(7^4)^{506}\cdot7^2\equiv49\equiv9$. The last digit is 9.
+= b0231
++++ title
+Tests for divisibility
+= b0232
++++ body
+Let $n=\overline{d_kd_{k-1}\dots d_1d_0}$ in base ten. Then
+{{D1}}
+= b0233
++++ body
+$n=\sum d_i10^i$. Since $10\equiv1\pmod9$ and $10\equiv-1\pmod{11}$, by @lem-congruence-props (3) $10^i\equiv1\pmod 9$ and $10^i\equiv(-1)^i\pmod{11}$.
+= b0234
++++ body
+A thirty-second trick for 7, 11 and 13: since $7\cdot11\cdot13=1001$, we have $1000\equiv-1$ modulo all three. So split the digits into groups of three from the right, and add and subtract the groups alternately.
++++ more
+For example, for $2{,}026{,}405$: $405-026+2=381=3\cdot127$. Since 381 is not divisible by 7, 11 or 13, neither is $2026405$.
+= b0235
++++ body
+"Casting out nines", which old primary schools taught as a check for multiplications, was used centuries before Gauss in Indian arithmetic and in the arithmetic books of the Islamic period. Fibonacci included it in his "Book of Calculation" (1202), and in this way it reached the schools of Europe.
+= b0237
++++ body
+Find the last two digits of $7^{2026}$ (as a two-digit number).
++++ solution
+$7^4\equiv1\pmod{100}$ and $2026\equiv2\pmod4$, so $7^{2026}\equiv49\pmod{100}$.
++++ prompt
+The last two digits
+= b0238
++++ body
+What is the remainder of $1!+2!+3!+\dots+100!$ on division by 12?
++++ hints
+From which $k$ on is $k!$ divisible by 12?
++++ solution
+For $k\ge4$, $12\mid k!$. So the sum is congruent to $1+2+6=9$.
+= b0239
++++ body
+Prove that the number $\underbrace{11\dots1}_{k}$ is not a perfect square for $k\ge2$.
++++ hints
+Look at it modulo 4.
++++ solution
+For $k\ge2$ this number ends in $11$, and $100\equiv0\pmod4$, so it is congruent to $11\equiv3\pmod4$. Modulo 4 squares are only 0 or 1.
+= b0240
++++ body
+Prove that no number of the form $9k+4$ or $9k+5$ is a sum of three perfect cubes (of integers).
++++ hints
+Which remainders can cubes leave modulo 9?
++++ solution
+If $x\equiv0,\pm1,\pm2,\pm3,\pm4\pmod9$, its cube is congruent to $0$ or $\pm1$. A sum of three numbers from $\{-1,0,1\}$ lies in $\{-3,\dots,3\}$ and is never congruent to $4$ or to $5\equiv-4$.
+= b0241
++++ body
+The numbers of bank cards and other identifiers often have a "check digit". In the **Luhn algorithm**, counting from the right, double every digit in an even position (and if the result is more than 9, subtract 9), then add up all the digits; the number is valid if the sum is divisible by 10. Prove that this method detects every error in a single digit, and write a program that produces the check digit for the number $7992739871$.
++++ hints
+The map $d\mapsto 2d$ (with 9 subtracted if necessary) is one-to-one on the digits 0 to 9.
++++ solution
+If only one digit is changed, its contribution to the sum changes to another value that is not congruent to the old one modulo 10 (because both $d\mapsto d$ and $d\mapsto 2d$ or $2d-9$ are one-to-one on $\{0,\dots,9\}$). So the sum changes modulo 10. For $7992739871$ the check digit is 3.
++++ prompt
+Check digit
+## s4-2 | Inverses and the Linear Congruence
+= b0242
++++ body
+The number $a'$ is called an **inverse** of $a$ modulo $n$ if $aa'\equiv1\pmod n$.
+= b0243
++++ body
+The number $a$ has an inverse modulo $n$ if and only if $(a,n)=1$. In that case the inverse is unique modulo $n$.
+= b0244
++++ body
+$aa'\equiv1\pmod n$ means that $aa'+ny=1$ for some integer $y$, and by @thm-bezout this is possible exactly when $(a,n)=1$. If $a'$ and $a''$ are both inverses, then $a'\equiv a'(aa'')=(a'a)a''\equiv a''$.
+= b0245
++++ text
+So the extended Euclidean algorithm is the algorithm for calculating inverses.
+= b0246
++++ body
+Let $d=(a,n)$. The congruence $ax\equiv b\pmod n$ has a solution if and only if $d\mid b$; in that case it has exactly $d$ incongruent solutions modulo $n$.
+= b0247
++++ body
+$ax\equiv b\pmod n$ means that $ax-ny=b$ for some integer $y$, and by @thm-linear-diophantine this has a solution exactly when $d\mid b$; the solutions are $x=x_0+\frac nd t$. Among these, the ones with $t=0,1,\dots,d-1$ are incongruent modulo $n$, and any other $t$ gives a number congruent to one of them.
+= b0248
++++ body
+If $p$ is prime, every non-zero element of $\mathbb{Z}_p$ has an inverse. In the language of algebra, $\mathbb{Z}_p$ is a **field**.
+= b0249
++++ body
+If $p\nmid a$, then $(a,p)=1$; apply @thm-inverse-exists.
+= b0250
++++ body
+A set of $n$ integers that contains exactly one number from each congruence class modulo $n$ is called a **complete residue system**. Its subset of the numbers coprime to $n$ is called a **reduced residue system**. The number of elements of a reduced system is denoted by $\varphi(n)$ and is called **Euler's phi function**:
+{{D1}}
+= b0251
++++ body
+If $(a,n)=1$ and $\{r_1,\dots,r_n\}$ is a complete residue system, then $\{ar_1+b,\dots,ar_n+b\}$ is a complete system too. If $\{r_1,\dots,r_{\varphi(n)}\}$ is a reduced system, then $\{ar_1,\dots,ar_{\varphi(n)}\}$ is a reduced system too.
+= b0252
++++ body
+If $ar_i+b\equiv ar_j+b$, then by @lem-cancel $r_i\equiv r_j$, so $i=j$. Hence we have $n$ incongruent numbers, and these form a complete system. For the second part, $(ar_i,n)=1$, and the same argument shows that we have $\varphi(n)$ incongruent numbers coprime to $n$.
+= b0253
++++ text
+This simple lemma is the heart of the proof of Euler's theorem in the next chapter.
+= b0256
++++ body
+Find the smallest non-negative solution of the congruence $17x\equiv3\pmod{29}$.
++++ hints
+Find the inverse of 17 modulo 29 with the Euclidean algorithm.
++++ solution
+$17\cdot12=204=7\cdot29+1$, so the inverse of 17 is 12, and $x\equiv36\equiv7$.
+= b0257
++++ body
+Let $p$ be a prime. Prove that the only numbers that are their own inverses modulo $p$ are 1 and $p-1$.
++++ hints
+$a^2\equiv1$ means $p\mid(a-1)(a+1)$.
++++ solution
+By @lem-euclid-prime, $p\mid a-1$ or $p\mid a+1$, that is, $a\equiv\pm1$.
+= b0258
++++ body
+Let $p>3$ be a prime and $\frac11+\frac12+\dots+\frac1{p-1}=\frac ab$ (a fraction in lowest terms). Prove that $p\mid a$.
++++ hints
+Pair the numbers $1,2,\dots,p-1$ by $\frac1k+\frac1{p-k}$.
+
+---
+
+$\frac1k+\frac1{p-k}=\frac{p}{k(p-k)}$.
++++ solution
+By pairing, $\frac ab=p\sum_{k<p/2}\frac1{k(p-k)}=\frac{pA}{B}$, where $B$ is a product of numbers less than $p$ and is not divisible by $p$. So $aB=pAb$ and $p\mid aB$ and $p\nmid B$, hence $p\mid a$. (Wolstenholme's theorem says that in fact $p^2\mid a$.)
+= b0259
++++ body
+How many solutions does the congruence $x^2\equiv1\pmod{100}$ have in $\{0,1,\dots,99\}$?
++++ hints
+$100\mid(x-1)(x+1)$. Which number can these two factors have in common?
+
+---
+
+Or by program: try all 100 cases. Or wait for the Chinese remainder theorem in the next section.
++++ solution
+The solutions are $1,49,51,99$: 4 solutions. (There are two solutions modulo 4 and two modulo 25.)
++++ prompt
+Number of solutions
+## s4-3 | The Chinese Remainder Theorem
+= b0260
++++ body
+The arithmetic book of Sunzi (China, about the third to the fifth century) says: "We have things of which we do not know the number. If we count them by threes, two are left; by fives, three; by sevens, two. How many are there?" The answer in the book is 23. The general method for such problems was fully described by Qin Jiushao in 1247.
+= b0261
++++ title
+The Chinese remainder theorem
++++ body
+If $n_1,\dots,n_k$ are pairwise coprime, the system
+{{D1}}
+has a solution, and this solution is unique modulo $N=n_1n_2\cdots n_k$.
+= b0262
++++ body
+**Existence.** Put $N_i=N/n_i$. Since $n_i$ is coprime to all the other $n_j$, by @lem-euclid-prime no prime factor of $n_i$ divides the product $N_i$, so $(N_i,n_i)=1$; and by @thm-inverse-exists there is a number $M_i$ with $N_iM_i\equiv1\pmod{n_i}$. Put
+{{D1}}
+For $j\neq i$ we have $n_i\mid N_j$, so $x\equiv a_iN_iM_i\equiv a_i\pmod{n_i}$.
+
+**Uniqueness.** If $x,y$ are both solutions, all the $n_i$ divide $x-y$. By @prp-gcd-lcm and induction, the lcm of pairwise coprime numbers is their product, so $N\mid x-y$.
+= b0263
++++ body
+Solve Sunzi's problem.
+= b0264
++++ body
+$N=105$, $N_1=35$, $N_2=21$, $N_3=15$. The inverses: $35\equiv2\pmod3$ and $2\cdot2\equiv1$, so $M_1=2$; $21\equiv1\pmod5$, $M_2=1$; $15\equiv1\pmod7$, $M_3=1$. So $x\equiv2\cdot70+3\cdot21+2\cdot15=233\equiv23\pmod{105}$.
+= b0265
++++ body
+If the moduli are not coprime, the system may have no solution: $x\equiv0\pmod2$ and $x\equiv1\pmod4$. In general, the system $x\equiv a\pmod m$ and $x\equiv b\pmod n$ has a solution if and only if $(m,n)\mid a-b$, and the solution is unique modulo $[m,n]$.
+= b0266
++++ text
+Another way to see the [Chinese remainder theorem]{.gls key=g-10}: the map $x\mapsto(x\bmod n_1,\dots,x\bmod n_k)$ is a one-to-one correspondence between $\mathbb{Z}_N$ and $\mathbb{Z}_{n_1}\times\dots\times\mathbb{Z}_{n_k}$ that preserves addition and multiplication. So **work with one large modulus can be broken into work with several small ones**. Computers use this idea for calculations with very large numbers too.
+= b0268
++++ title
+The Chinese remainder theorem on a table
++++ body
+Input: two moduli $m,n\le15$ and two remainders $a,b$.
+Output: the solution $x$ modulo $[m,n]$, or the message "no solution".
+Picture: an $m\times n$ table in which the cell $(r,s)$ holds the number whose remainders are $r$ and $s$; the button "Walk" puts the numbers $0,1,2,\dots$ into the table one by one, so that the winding diagonal path can be seen. With coprime moduli all the cells are filled; with moduli such as 4 and 6 they are not.
+= b0269
++++ body
+If $n=n_1n_2$ with $(n_1,n_2)=1$ and $f$ is a polynomial with integer coefficients, the number of solutions of $f(x)\equiv0\pmod n$ is the product of the numbers of solutions modulo $n_1$ and modulo $n_2$.
+= b0270
++++ body
+By @thm-crt every pair $(x_1,x_2)$ of solutions modulo $n_1$ and $n_2$ gives exactly one $x$ modulo $n$, and $f(x)\equiv0\pmod n$ if and only if $f(x)\equiv0$ for both moduli.
+= b0272
++++ body
+Prove that if $(a,n)=1$ and $(b,n)=1$, then $(ab,n)=1$.
++++ hints
+Multiply $ax+ny=1$ and $bu+nv=1$.
++++ solution
+$(ax+ny)(bu+nv)=ab(xu)+n(\dots)=1$, so by @thm-bezout $(ab,n)=1$.
+= b0273
++++ body
+Find the smallest natural number $x$ with $x\equiv3\pmod4$ and $x\equiv5\pmod6$.
++++ hints
+The moduli are not coprime; see the remark after @thm-crt. Does the condition $(4,6)\mid 5-3$ hold?
++++ solution
+$(4,6)=2$ and $2\mid2$, so there is a unique solution modulo 12. The numbers $\equiv5\pmod6$ are 5, 11, ...; and $11\equiv3\pmod4$. The answer is 11.
++++ prompt
+The smallest x
+= b0274
++++ body
+Prove that for every $k$ there are $k$ consecutive numbers none of which is squarefree. Then find the smallest $n$ such that each of $n$, $n+1$ and $n+2$ is divisible by a perfect square greater than 1.
++++ hints
+Take $k$ distinct primes $p_1,\dots,p_k$ and solve the system $x\equiv-i\pmod{p_i^2}$.
+
+---
+
+For the second part start from 4, 9 and 25, but note that the smallest solution does not necessarily come from this choice. Search with a program.
++++ solution
+By @thm-crt the system $x\equiv-i\pmod{p_i^2}$ for $i=1,\dots,k$ has a solution, and then $p_i^2\mid x+i$. For the second part: $48=16\cdot3$, $49=7^2$, $50=25\cdot2$; and a search shows that there is no smaller triple.
++++ prompt
+The smallest n
+= b0275
++++ body
+Find the smallest natural number that leaves the remainder $m-1$ on division by every $m$ from 2 to 10.
++++ hints
+$n+1$ is divisible by all the numbers from 2 to 10.
++++ solution
+$n+1=[2,3,\dots,10]=2^3\cdot3^2\cdot5\cdot7=2520$, so $n=2519$.
++++ prompt
+The smallest number
+= b0276
++++ body
+How many numbers $n$ with $1\le n\le1000$ satisfy $n\equiv1\pmod6$ and $n\equiv3\pmod{10}$?
++++ hints
+Solve the system modulo $[6,10]=30$.
++++ solution
+The solution is $n\equiv13\pmod{30}$, and there are $33$ numbers $13,43,\dots,973$.
++++ prompt
+How many numbers

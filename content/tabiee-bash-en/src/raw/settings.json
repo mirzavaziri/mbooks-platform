@@ -1,0 +1,182 @@
+{
+ "lang": "fa",
+ "cover": "47e81946-6c69-4bb4-9a15-59d71e30eda6",
+ "title": "طبیعی باش!",
+ "authors": [
+  "مجید میرزاوزیری"
+ ],
+ "glossary": [
+  {
+   "def": "هر زیرمجموعه‌ی ناتهی از اعداد طبیعی کوچک‌ترین عضو دارد.",
+   "key": "g-1",
+   "term": "اصل خوش‌ترتیبی",
+   "wiki": "https://en.wikipedia.org/wiki/Well-ordering_principle"
+  },
+  {
+   "def": "اثبات حکم برای همه‌ی اعداد طبیعی با اثبات پایه و گامِ «از $n$ به $n+1$».",
+   "key": "g-2",
+   "term": "استقرای ریاضی",
+   "wiki": "https://en.wikipedia.org/wiki/Mathematical_induction"
+  },
+  {
+   "def": "اثبات نبودِ جواب با ساختن جوابی کوچک‌تر از هر جواب.",
+   "key": "g-3",
+   "term": "نزول نامتناهی",
+   "wiki": "https://en.wikipedia.org/wiki/Proof_by_infinite_descent"
+  },
+  {
+   "def": "دنباله‌ای که هر جمله‌اش مجموع دو جمله‌ی قبلی است.",
+   "key": "g-4",
+   "term": "فیبوناچی",
+   "wiki": "https://en.wikipedia.org/wiki/Fibonacci_sequence"
+  },
+  {
+   "def": "حدسی که می‌گوید فرایند «نصف کن یا $3n+1$» از هر عددی به ۱ می‌رسد.",
+   "key": "g-5",
+   "term": "حدس کولاتز",
+   "wiki": "https://en.wikipedia.org/wiki/Collatz_conjecture"
+  },
+  {
+   "def": "محاسبه‌ی ب.م.م با تکرار «عدد بزرگ‌تر را با باقی‌مانده‌اش عوض کن».",
+   "key": "g-6",
+   "term": "الگوریتم اقلیدس",
+   "wiki": "https://en.wikipedia.org/wiki/Euclidean_algorithm"
+  },
+  {
+   "def": "هر عدد طبیعی بزرگ‌تر از ۱ به‌طور یکتا حاصل‌ضرب اعداد اول است.",
+   "key": "g-7",
+   "term": "قضیه‌ی اساسی حساب",
+   "wiki": "https://en.wikipedia.org/wiki/Fundamental_theorem_of_arithmetic"
+  },
+  {
+   "def": "الگوریتم یافتن اعداد اول با خط زدن مضرب‌ها.",
+   "key": "g-8",
+   "term": "غربال اراتستن",
+   "wiki": "https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes"
+  },
+  {
+   "def": "هم‌باقی‌مانده بودن دو عدد در تقسیم بر یک عدد ثابت.",
+   "key": "g-9",
+   "term": "همنهشتی",
+   "wiki": "https://en.wikipedia.org/wiki/Modular_arithmetic"
+  },
+  {
+   "def": "دستگاه همنهشتی‌ها با پیمانه‌های نسبت به هم اول جواب یکتا دارد.",
+   "key": "g-10",
+   "term": "قضیه‌ی باقی‌مانده‌ی چینی",
+   "wiki": "https://en.wikipedia.org/wiki/Chinese_remainder_theorem"
+  },
+  {
+   "def": "اگر $p$ اول باشد، $a^p-a$ بر $p$ بخش‌پذیر است.",
+   "key": "g-11",
+   "term": "قضیه‌ی کوچک فرما",
+   "wiki": "https://en.wikipedia.org/wiki/Fermat%27s_little_theorem"
+  },
+  {
+   "def": "روش رمزنگاری کلید عمومی بر پایه‌ی دشواری تجزیه‌ی اعداد.",
+   "key": "g-12",
+   "term": "RSA",
+   "wiki": "https://en.wikipedia.org/wiki/RSA_(cryptosystem)"
+  },
+  {
+   "def": "عدد مرکبی که در آزمون فرما برای همه‌ی پایه‌های نسبت به خودش اول، اول به نظر می‌رسد.",
+   "key": "g-13",
+   "term": "عدد کارمایکل",
+   "wiki": "https://en.wikipedia.org/wiki/Carmichael_number"
+  },
+  {
+   "def": "تابع حسابی‌ای که برای عددهای نسبت به هم اول، مقدار حاصل‌ضرب برابر حاصل‌ضرب مقدارها باشد.",
+   "key": "g-14",
+   "term": "تابع ضربی",
+   "wiki": "https://en.wikipedia.org/wiki/Multiplicative_function"
+  },
+  {
+   "def": "تابع حسابی‌ای که برای وارون‌سازی جمع روی مقسوم‌علیه‌ها به کار می‌رود.",
+   "key": "g-15",
+   "term": "تابع موبیوس",
+   "wiki": "https://en.wikipedia.org/wiki/M%C3%B6bius_function"
+  },
+  {
+   "def": "عددی که با مجموع مقسوم‌علیه‌های کوچک‌ترش برابر است.",
+   "key": "g-16",
+   "term": "عدد کامل",
+   "wiki": "https://en.wikipedia.org/wiki/Perfect_number"
+  },
+  {
+   "def": "دو عدد که مجموع مقسوم‌علیه‌های کوچک‌تر هرکدام برابر دیگری است.",
+   "key": "g-17",
+   "term": "اعداد هم‌دوست",
+   "wiki": "https://en.wikipedia.org/wiki/Amicable_numbers"
+  },
+  {
+   "def": "عددی که توان‌هایش همه‌ی مانده‌های نسبت به پیمانه اول را می‌پیمایند.",
+   "key": "g-18",
+   "term": "ریشه‌ی اولیه",
+   "wiki": "https://en.wikipedia.org/wiki/Primitive_root_modulo_n"
+  },
+  {
+   "def": "فرمولی برای بزرگ‌ترین توان یک عدد اول که $x^n-y^n$ را عاد می‌کند.",
+   "key": "g-19",
+   "term": "لم بالابری توان",
+   "wiki": "https://en.wikipedia.org/wiki/Lifting-the-exponent_lemma"
+  },
+  {
+   "def": "روشی برای بالا بردن ریشه‌ی چندجمله‌ای از پیمانه‌ی $p$ به پیمانه‌ی توان‌های $p$.",
+   "key": "g-20",
+   "term": "لم هنسل",
+   "wiki": "https://en.wikipedia.org/wiki/Hensel%27s_lemma"
+  },
+  {
+   "def": "عددی که به پیمانه‌ی داده‌شده با مربع یک عدد صحیح همنهشت است.",
+   "key": "g-21",
+   "term": "مانده‌ی درجه‌ی دوم",
+   "wiki": "https://en.wikipedia.org/wiki/Quadratic_residue"
+  },
+  {
+   "def": "رابطه‌ی میان مانده بودن $p$ به پیمانه‌ی $q$ و مانده بودن $q$ به پیمانه‌ی $p$.",
+   "key": "g-22",
+   "term": "قانون تقابل درجه‌ی دوم",
+   "wiki": "https://en.wikipedia.org/wiki/Quadratic_reciprocity"
+  },
+  {
+   "def": "سه عدد طبیعی که ضلع‌های یک مثلث قائم‌الزاویه‌اند.",
+   "key": "g-23",
+   "term": "سه‌تایی فیثاغورسی",
+   "wiki": "https://en.wikipedia.org/wiki/Pythagorean_triple"
+  },
+  {
+   "def": "معادله‌ی $x^2-dy^2=1$ با $d$ غیرمربع.",
+   "key": "g-24",
+   "term": "معادله‌ی پل",
+   "wiki": "https://en.wikipedia.org/wiki/Pell%27s_equation"
+  },
+  {
+   "def": "روش نزول با جایگزینی یک ریشه‌ی معادله‌ی درجه‌ی دوم با ریشه‌ی دیگر.",
+   "key": "g-25",
+   "term": "پرش ویتا",
+   "wiki": "https://en.wikipedia.org/wiki/Vieta_jumping"
+  },
+  {
+   "def": "محاسبه‌ی ضرایب دوجمله‌ای به پیمانه‌ی اول از روی ارقام مبنای $p$.",
+   "key": "g-26",
+   "term": "قضیه‌ی لوکا",
+   "wiki": "https://en.wikipedia.org/wiki/Lucas%27s_theorem"
+  },
+  {
+   "def": "در میان هر $2n-1$ عدد صحیح، $n$ عدد با مجموع بخش‌پذیر بر $n$ هست.",
+   "key": "g-27",
+   "term": "قضیه‌ی اردوش–گینزبرگ–زیو",
+   "wiki": "https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93Ginzburg%E2%80%93Ziv_theorem"
+  },
+  {
+   "def": "آزمون احتمالاتی سریع برای اول بودن.",
+   "key": "g-28",
+   "term": "آزمون میلر–رابین",
+   "wiki": "https://en.wikipedia.org/wiki/Miller%E2%80%93Rabin_primality_test"
+  }
+ ],
+ "subtitle": "نظریه‌ی مقدماتی اعداد؛ المپیادی و دانشگاهی",
+ "direction": "rtl",
+ "affiliation": "استاد گروه ریاضی محض و گروه مهندسی کامپیوتر، دانشگاه فردوسی مشهد",
+ "coverInPage": true
+}

@@ -1,0 +1,12 @@
+# block-id | kind | reason
+b0094 | math | errata: the case of three 4s was missing
+b0148 | math | errata: the bound ab is too small
+b0368 | math | errata: the term 100 belongs to d=1
+b0477 | math | errata: both sides are 0 or ±1
+b0590 | math | errata: n>=3 is needed in (c)
+b0534 | math | errata: the cases 3|mn and 5|mn
+b0557 | math | the case n=2 said in full
+b0558 | math | multiples of k up to n
+b0559 | math | errata: for all real x,y
+b0606 | math | d odd said in full
+b0614 | math | n odd and greater than 3

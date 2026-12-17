@@ -1,0 +1,234 @@
+# Chapter 9: Quadratic Residues
+## s9-1 | The Legendre Symbol and Euler's Criterion
+= b0470
++++ text
+Which numbers are squares modulo $p$? Modulo 7 the squares of $1,\dots,6$ are $1,4,2,2,4,1$: exactly half of the non-zero numbers, each of them twice.
+= b0471
++++ body
+Let $p$ be an odd prime and $p\nmid a$. The number $a$ is called a **[quadratic residue]{.gls key=g-21}** modulo $p$ if $x^2\equiv a\pmod p$ has a solution, and a **non-residue** otherwise. The **Legendre symbol** is defined as follows:
+$$\left(\frac ap\right)=\begin{cases}1&a\text{ is a residue}\\-1&a\text{ is a non-residue}\\0&p\mid a.\end{cases}$$
+= b0472
++++ body
+Modulo an odd prime $p$ there are exactly $\frac{p-1}2$ residues and $\frac{p-1}2$ non-zero non-residues.
+= b0473
++++ body
+The residues are $1^2,2^2,\dots,(\frac{p-1}2)^2$, because $x^2\equiv(p-x)^2$. They are distinct: $x^2\equiv y^2$ means $p\mid(x-y)(x+y)$, and for $1\le x,y\le\frac{p-1}2$ this is possible only if $x=y$.
+= b0474
++++ title
+Euler's criterion
++++ body
+For an odd prime $p$ and every integer $a$,
+{{D1}}
+= b0475
++++ body
+If $p\mid a$, both sides are zero. Otherwise this is the special case $k=2$ and $d=2$ of @thm-power-residues: $a$ is a residue if and only if $a^{(p-1)/2}\equiv1$. And if $a$ is a non-residue, then $(a^{(p-1)/2})^2\equiv1$ but $a^{(p-1)/2}\not\equiv1$, and since by @thm-lagrange-roots the congruence $y^2\equiv1$ has only the solutions $\pm1$, $a^{(p-1)/2}\equiv-1$.
+= b0476
++++ body
+$\left(\dfrac{ab}p\right)=\left(\dfrac ap\right)\left(\dfrac bp\right)$. In plain words: residue × residue = residue, residue × non-residue = non-residue, **non-residue × non-residue = residue**.
+= b0477
++++ body
+From @thm-euler-criterion: $(ab)^{(p-1)/2}=a^{(p-1)/2}b^{(p-1)/2}$; both sides are $0$ or $\pm1$, and since $p>2$, their congruence implies equality.
+= b0478
++++ body
+$\left(\dfrac{-1}p\right)=(-1)^{\frac{p-1}2}$. That is, $-1$ is a quadratic residue if and only if $p\equiv1\pmod4$.
+= b0479
++++ body
+@thm-euler-criterion with $a=-1$.
+= b0480
++++ text
+Now we can keep the promise of Chapter 3.
+= b0481
++++ body
+There are infinitely many primes of the form $4k+1$.
+= b0482
++++ body
+Suppose that $p_1,\dots,p_k$ are all of them and let $N=(2p_1\cdots p_k)^2+1$. Every prime factor $q$ of $N$ is odd and $(2p_1\cdots p_k)^2\equiv-1\pmod q$, so by @cor-minus-one-residue $q\equiv1\pmod4$. But $q$ is none of the $p_i$, because $p_i\nmid N$. A contradiction.
+= b0483
++++ title
+Quadratic residues on a circle
++++ body
+Input: a prime $p$ from 5 to 97; an option to show the arrows.
+Output: the number of residues, whether $-1$ and $2$ are residues (with $p\bmod4$ and $p\bmod8$), and the sequence of the signs $\left(\frac ap\right)$.
+Picture: the numbers $0,\dots,p-1$ on a circle, with the residues in bold, and a segment from every $x$ to $x^2$, which shows that exactly two segments arrive at each residue.
+= b0486
++++ body
+How many numbers in $\{1,\dots,100\}$ are quadratic residues modulo 101?
++++ prompt
+Number of residues
+= b0487
++++ body
+How many primes $p<100$ are there for which $p\mid n^2+1$ for some integer $n$?
++++ hints
+$p\mid n^2+1$ means that $-1$ is a residue. Check 2 separately.
++++ solution
+2 (with $n=1$) and all the primes $\equiv1\pmod4$ less than 100: $5,13,17,29,37,41,53,61,73,89,97$. Together 12.
++++ prompt
+Number of primes
+= b0488
++++ body
+The number 1009 is prime. Find the smallest $x>0$ with $x^2\equiv-1\pmod{1009}$.
++++ hints
+If $a$ is a non-residue, then $(a^{(p-1)/4})^2=a^{(p-1)/2}\equiv-1$.
+
+---
+
+Try $a=11$ (check with @thm-euler-criterion that it is a non-residue), calculate $11^{252}$ by fast exponentiation, and take the smaller of the two solutions $\pm x$.
++++ solution
+The two solutions are $469$ and $1009-469=540$. The answer is 469.
+= b0489
++++ body
+Let $p>3$ be a prime. Prove that the sum of all the quadratic residues in $\{1,\dots,p-1\}$ is divisible by $p$.
++++ hints
+This sum is congruent to $\sum_{x=1}^{(p-1)/2}x^2$.
++++ solution
+$\sum_{x=1}^{(p-1)/2}x^2=\frac{(p-1)(p+1)p}{24}$. Since $p>3$, $(p-1)(p+1)$ is divisible by 8 and by 3 (exercises of Chapter 2), so this number is an integer and a multiple of $p$.
+## s9-2 | The Law of Quadratic Reciprocity
+= b0490
++++ text
+Euler's criterion is not practical for large $p$ by hand. But Gauss proved that there is an astonishing relation, the [law of quadratic reciprocity]{.gls key=g-22}, between $\left(\frac pq\right)$ and $\left(\frac qp\right)$.
+= b0491
++++ title
+Gauss's lemma
++++ body
+Let $p$ be an odd prime and $p\nmid a$. Reduce the numbers $a,2a,\dots,\frac{p-1}2a$ modulo $p$ to the interval $(-\frac p2,\frac p2)$. If $\mu$ of them are negative, then $\left(\frac ap\right)=(-1)^\mu$.
+= b0492
++++ body
+The absolute values of these $\frac{p-1}2$ numbers are distinct and lie in $\{1,\dots,\frac{p-1}2\}$: if $ia\equiv\pm ja$, then $i\equiv\pm j$, which for $1\le i,j\le\frac{p-1}2$ means $i=j$. So the absolute values are exactly $1,\dots,\frac{p-1}2$, and
+{{D1}}
+Cancelling the factorial and using @thm-euler-criterion, we obtain the claim.
+= b0493
++++ body
+$\left(\dfrac2p\right)=1$ if and only if $p\equiv\pm1\pmod8$.
+= b0494
++++ body
+With $a=2$ we have the numbers $2,4,\dots,p-1$, and the negative ones are those greater than $p/2$. Their number is $\mu=\frac{p-1}2-\lfloor\frac p4\rfloor$. Check the four cases of $p\bmod8$: for $p=8k+1,3,5,7$ the value of $\mu$ is $2k$, $2k+1$, $2k+1$ and $2k+2$ respectively.
+= b0495
++++ title
+The law of quadratic reciprocity
++++ body
+If $p\neq q$ are odd primes, then
+{{D1}}
+That is, $\left(\frac pq\right)=\left(\frac qp\right)$, unless both are $\equiv3\pmod4$, in which case they are the negatives of each other.
+= b0496
++++ body
+This proof is due to Eisenstein. **Step 1.** Let $a$ be odd and $p\nmid a$. Write $ia=p\lfloor ia/p\rfloor+r_i$ with $0<r_i<p$, and let $T=\sum_{i=1}^{(p-1)/2}\lfloor ia/p\rfloor$. In @lem-gauss-lemma the $r_i$ greater than $p/2$ are the ones that reduce to the negative number $r_i-p$, and the absolute values are $1,\dots,\frac{p-1}2$. So $\sum r_i=\sum_{k=1}^{(p-1)/2}k+\sum_{r_i>p/2}(2r_i-p)\equiv\sum k+\mu\pmod2$. Summing over $i$, we get $a\sum i=pT+\sum r_i$, and since $a$ and $p$ are odd, modulo 2 we have $\sum i\equiv T+\sum i+\mu$, that is, $\mu\equiv T$. So
+{{D1}}
+**Step 2.** Consider the rectangle $0<x<\frac p2$, $0<y<\frac q2$, which contains $\frac{p-1}2\cdot\frac{q-1}2$ lattice points. No lattice point lies on the diagonal $y=\frac qpx$ (because $p\nmid x$). The number of points below the diagonal is $\sum_{i=1}^{(p-1)/2}\lfloor iq/p\rfloor$, and above it $\sum_{j=1}^{(q-1)/2}\lfloor jp/q\rfloor$. So the sum of these two is $\frac{p-1}2\cdot\frac{q-1}2$, and with Step 1 the theorem is proved.
+= b0497
++++ name
+Carl Friedrich Gauss
++++ bio
+Gauss proved the law of reciprocity at the age of 18 (1796) and called it the "golden theorem". In the course of his life he gave eight different proofs of it. Today there are more than 300 published proofs of this theorem, probably more than of any other theorem except that of Pythagoras.
+= b0498
++++ text
+Mathematics is the queen of the sciences, and number theory is the queen of mathematics.
++++ author
+Carl Friedrich Gauss
++++ source
+as told by Wolfgang Sartorius von Waltershausen, "Gauss zum Gedächtniss" (In Memory of Gauss), 1856
+= b0499
++++ body
+Is $219$ a quadratic residue modulo $383$?
+= b0500
++++ body
+$219=3\cdot73$. $\left(\frac3{383}\right)$: both are $\equiv3\pmod4$, so it $=-\left(\frac{383}3\right)=-\left(\frac23\right)=1$. $\left(\frac{73}{383}\right)=\left(\frac{383}{73}\right)=\left(\frac{18}{73}\right)=\left(\frac2{73}\right)\left(\frac9{73}\right)=1\cdot1$, because $73\equiv1\pmod8$. So $\left(\frac{219}{383}\right)=1$: it is a residue.
+= b0501
++++ text
+For a fast calculation we need not factorise the numbers. The **Jacobi symbol** is defined as $\left(\frac an\right)=\prod\left(\frac a{p_i}\right)^{e_i}$ for odd $n=\prod p_i^{e_i}$, and it obeys the same law of reciprocity, so the calculation proceeds like the Euclidean algorithm. (Note: if $\left(\frac an\right)=1$ for a composite $n$, $a$ is not necessarily a square.)
+= b0504
++++ body
+Prove that 3 is a quadratic residue modulo a prime $p>3$ if and only if $p\equiv\pm1\pmod{12}$.
++++ hints
+The law of reciprocity: $\left(\frac3p\right)=(-1)^{\frac{p-1}2}\left(\frac p3\right)$.
++++ solution
+$\left(\frac p3\right)=1$ if and only if $p\equiv1\pmod3$. And $(-1)^{(p-1)/2}=1$ if and only if $p\equiv1\pmod4$. The product is 1 if both have the same sign: $p\equiv1\pmod{12}$ or $p\equiv11\pmod{12}$.
+= b0505
++++ body
+How many numbers in $\{1,\dots,22\}$ are quadratic residues modulo 23? And is 2 among them?
++++ solution
+11 residues; and by @cor-two-residue, 2 is a residue ($5^2=25\equiv2$).
++++ prompt
+Number of residues
+= b0506
++++ body
+Prove that there are infinitely many primes of the form $8k+7$.
++++ hints
+Suppose that $p_1,\dots,p_k$ are all of them and consider the number $8(p_1\cdots p_k)^2-1$.
+
+---
+
+Put $m=p_1\cdots p_k$ and $N=8m^2-1$. If a prime $q$ divides $N$, then $2\cdot(2m)^2\equiv1\pmod q$; so 2 is a residue modulo $q$.
++++ solution
+$N=8m^2-1\equiv7\pmod8$ is odd, and by the hint every prime factor $q$ of it satisfies $\left(\frac2q\right)=1$, so by @cor-two-residue $q\equiv\pm1\pmod8$. If all the factors were $\equiv1$, the product would be $\equiv1$ as well; so there is a factor $\equiv7\pmod8$. This factor is none of the $p_i$, because $p_i\mid m$ and therefore $p_i\nmid N$.
+= b0507
++++ body
+Let $p\equiv3\pmod4$ and $q=2p+1$ both be prime. Prove that $q\mid2^p-1$ (so $2^p-1$ is composite for $p>3$). Conclude that $23\mid2^{11}-1$.
++++ hints
+$q\equiv7\pmod8$, so 2 is a residue. Use @thm-euler-criterion.
++++ solution
+$2^{(q-1)/2}=2^p\equiv\left(\frac2q\right)=1\pmod q$. With $p=11$ we have $q=23$.
+## s9-3 | Sums of Two Squares
+= b0508
++++ title
+Fermat's theorem on sums of two squares
++++ body
+An odd prime $p$ is a sum of two squares if and only if $p\equiv1\pmod4$.
+= b0509
++++ body
+If $p=x^2+y^2$, then, since squares modulo 4 are zero or one and $p$ is odd, $p\equiv1\pmod4$.
+
+For the important direction we give the "one-sentence" proof of Don Zagier (1990). The set $S=\{(x,y,z)\in\mathbb{N}^3 : x^2+4yz=p\}$ is finite. The map
+{{D1}}
+is an **involution** on $S$ (applying it twice brings every point back to itself; this can be checked directly), and it has exactly one fixed point: $(1,1,\frac{p-1}4)$. Since the points that are not fixed are paired two by two, $|S|$ is odd. So the simple involution $(x,y,z)\mapsto(x,z,y)$ has a fixed point too, that is, a point with $y=z$, and then $p=x^2+(2y)^2$.
+= b0510
++++ body
+Fermat announced this theorem to Mersenne in a letter at Christmas 1640 and said that he had a proof by infinite descent, but he did not write it down. The first published proof is Euler's (1749), after seven years of effort. Zagier's proof, given above, was printed as a single sentence in the American Mathematical Monthly.
+= b0511
++++ title
+The Brahmagupta–Fibonacci identity
++++ body
+$(a^2+b^2)(c^2+d^2)=(ac-bd)^2+(ad+bc)^2$. So the product of two numbers, each of which is a sum of two squares, is a sum of two squares.
+= b0512
++++ body
+By expanding both sides. (Or: $|z|^2|w|^2=|zw|^2$ for the complex numbers $z=a+bi$, $w=c+di$.)
+= b0513
++++ body
+A natural number $n$ is a sum of two squares (of integers) if and only if every prime $q\equiv3\pmod4$ occurs with an even exponent in the factorisation of $n$.
+= b0514
++++ body
+**If:** $2=1^2+1^2$, every $p\equiv1\pmod4$ by @thm-two-squares, and $q^2=q^2+0^2$; so by @prp-brahmagupta-identity the product is a sum of two squares too. **Only if:** if $q\equiv3\pmod4$ and $q\mid x^2+y^2$, then $q\mid x$ and $q\mid y$ (otherwise $-1\equiv(x/y)^2$ would be a residue, which contradicts @cor-minus-one-residue). So $q^2\mid x^2+y^2$, and dividing by $q^2$ and descending, we see that the exponent of $q$ is even.
+= b0515
++++ title
+Primes of the form $n^2+1$
++++ body
+We saw that the odd prime factors of $n^2+1$ are all $\equiv1\pmod4$. But is $n^2+1$ itself prime infinitely often? This is one of the four problems that Edmund Landau called "unattackable at the present state of science" at the International Congress of Mathematicians in 1912, and it is still open (the other three: Goldbach, twin primes, and the existence of a prime between any two consecutive squares). The best partial result is due to Iwaniec (1978): there are infinitely many $n$ for which $n^2+1$ has at most two prime factors.
+
+Further reading: H. Iwaniec, *Almost-primes represented by quadratic polynomials*, Inventiones Mathematicae 47 (1978), 171–188.
+= b0518
++++ body
+Find the smallest natural number that can be written in exactly three ways as $a^2+b^2$ with $1\le a\le b$.
++++ hints
+Every prime factor $\equiv1\pmod4$ increases the number of ways. Try $5^2\cdot13$.
++++ prompt
+The smallest number
+= b0519
++++ body
+How many numbers in $\{1,\dots,100\}$ are sums of two squares of non-negative integers?
++++ hints
+Either use @thm-sum-two-squares-general, or generate all the $a^2+b^2\le100$.
++++ solution
+43 numbers.
++++ prompt
+How many numbers
+= b0520
++++ body
+Write the prime 1009 as $a^2+b^2$ with $a<b$. What is $a$?
++++ hints
+$1009\equiv1\pmod4$. Use the answer of @ex-sqrt-minus-one and the Euclidean algorithm (Cornacchia's method), or a direct search.
+= b0521
++++ body
+Is 2026 a sum of two squares? What about 2027?
++++ hints
+$2026=2\cdot1013$ and $1013\equiv1\pmod4$. $2027$ is prime and $2027\equiv3\pmod4$.
++++ solution
+Yes: $2026=1^2+45^2$. But 2027 is not, by @thm-sum-two-squares-general.

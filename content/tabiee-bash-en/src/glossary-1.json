@@ -1,0 +1,170 @@
+[
+ {
+  "key": "g-1",
+  "term": "Well-ordering principle",
+  "def": "Every non-empty set of natural numbers has a smallest element.",
+  "wiki": "https://en.wikipedia.org/wiki/Well-ordering_principle"
+ },
+ {
+  "key": "g-2",
+  "term": "Mathematical induction",
+  "def": "Proving a statement for all natural numbers by proving the base case and the step \"from $n$ to $n+1$\".",
+  "wiki": "https://en.wikipedia.org/wiki/Mathematical_induction"
+ },
+ {
+  "key": "g-3",
+  "term": "Infinite descent",
+  "def": "Proving that there is no solution by constructing from any solution a smaller one.",
+  "wiki": "https://en.wikipedia.org/wiki/Proof_by_infinite_descent"
+ },
+ {
+  "key": "g-4",
+  "term": "Fibonacci numbers",
+  "def": "The sequence in which every term is the sum of the previous two.",
+  "wiki": "https://en.wikipedia.org/wiki/Fibonacci_sequence"
+ },
+ {
+  "key": "g-5",
+  "term": "Collatz conjecture",
+  "def": "The conjecture that the process \"halve it, or take $3n+1$\" reaches 1 from every number.",
+  "wiki": "https://en.wikipedia.org/wiki/Collatz_conjecture"
+ },
+ {
+  "key": "g-6",
+  "term": "Euclidean algorithm",
+  "def": "Calculating the gcd by repeating \"replace the larger number by its remainder on division by the smaller\".",
+  "wiki": "https://en.wikipedia.org/wiki/Euclidean_algorithm"
+ },
+ {
+  "key": "g-7",
+  "term": "Fundamental theorem of arithmetic",
+  "def": "Every natural number greater than 1 is a product of primes in a unique way.",
+  "wiki": "https://en.wikipedia.org/wiki/Fundamental_theorem_of_arithmetic"
+ },
+ {
+  "key": "g-8",
+  "term": "Sieve of Eratosthenes",
+  "def": "An algorithm that finds the primes by crossing out multiples.",
+  "wiki": "https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes"
+ },
+ {
+  "key": "g-9",
+  "term": "Congruence",
+  "def": "Two numbers are congruent if they leave the same remainder on division by a fixed number.",
+  "wiki": "https://en.wikipedia.org/wiki/Modular_arithmetic"
+ },
+ {
+  "key": "g-10",
+  "term": "Chinese remainder theorem",
+  "def": "A system of congruences with pairwise coprime moduli has a unique solution modulo their product.",
+  "wiki": "https://en.wikipedia.org/wiki/Chinese_remainder_theorem"
+ },
+ {
+  "key": "g-11",
+  "term": "Fermat's little theorem",
+  "def": "If $p$ is prime, then $a^p-a$ is divisible by $p$.",
+  "wiki": "https://en.wikipedia.org/wiki/Fermat%27s_little_theorem"
+ },
+ {
+  "key": "g-12",
+  "term": "RSA",
+  "def": "A public-key cryptosystem based on the difficulty of factorising numbers.",
+  "wiki": "https://en.wikipedia.org/wiki/RSA_(cryptosystem)"
+ },
+ {
+  "key": "g-13",
+  "term": "Carmichael number",
+  "def": "A composite number that looks prime in Fermat's test for every base coprime to it.",
+  "wiki": "https://en.wikipedia.org/wiki/Carmichael_number"
+ },
+ {
+  "key": "g-14",
+  "term": "Multiplicative function",
+  "def": "An arithmetic function whose value at a product of two coprime numbers is the product of its values.",
+  "wiki": "https://en.wikipedia.org/wiki/Multiplicative_function"
+ },
+ {
+  "key": "g-15",
+  "term": "Möbius function",
+  "def": "The arithmetic function used to invert sums over divisors.",
+  "wiki": "https://en.wikipedia.org/wiki/M%C3%B6bius_function"
+ },
+ {
+  "key": "g-16",
+  "term": "Perfect number",
+  "def": "A number equal to the sum of its smaller divisors.",
+  "wiki": "https://en.wikipedia.org/wiki/Perfect_number"
+ },
+ {
+  "key": "g-17",
+  "term": "Amicable numbers",
+  "def": "Two numbers, each of which equals the sum of the smaller divisors of the other.",
+  "wiki": "https://en.wikipedia.org/wiki/Amicable_numbers"
+ },
+ {
+  "key": "g-18",
+  "term": "Primitive root",
+  "def": "A number whose powers run through all the residues coprime to the modulus.",
+  "wiki": "https://en.wikipedia.org/wiki/Primitive_root_modulo_n"
+ },
+ {
+  "key": "g-19",
+  "term": "Lifting-the-exponent lemma",
+  "def": "A formula for the largest power of a prime that divides $x^n-y^n$.",
+  "wiki": "https://en.wikipedia.org/wiki/Lifting-the-exponent_lemma"
+ },
+ {
+  "key": "g-20",
+  "term": "Hensel's lemma",
+  "def": "A method of lifting a root of a polynomial modulo $p$ to a root modulo powers of $p$.",
+  "wiki": "https://en.wikipedia.org/wiki/Hensel%27s_lemma"
+ },
+ {
+  "key": "g-21",
+  "term": "Quadratic residue",
+  "def": "A number congruent to the square of an integer modulo the given modulus.",
+  "wiki": "https://en.wikipedia.org/wiki/Quadratic_residue"
+ },
+ {
+  "key": "g-22",
+  "term": "Law of quadratic reciprocity",
+  "def": "The relation between $p$ being a residue modulo $q$ and $q$ being a residue modulo $p$.",
+  "wiki": "https://en.wikipedia.org/wiki/Quadratic_reciprocity"
+ },
+ {
+  "key": "g-23",
+  "term": "Pythagorean triple",
+  "def": "Three natural numbers that are the sides of a right-angled triangle.",
+  "wiki": "https://en.wikipedia.org/wiki/Pythagorean_triple"
+ },
+ {
+  "key": "g-24",
+  "term": "Pell's equation",
+  "def": "The equation $x^2-dy^2=1$, where $d$ is not a square.",
+  "wiki": "https://en.wikipedia.org/wiki/Pell%27s_equation"
+ },
+ {
+  "key": "g-25",
+  "term": "Vieta jumping",
+  "def": "A method of descent that replaces one root of a quadratic equation by the other.",
+  "wiki": "https://en.wikipedia.org/wiki/Vieta_jumping"
+ },
+ {
+  "key": "g-26",
+  "term": "Lucas's theorem",
+  "def": "Calculating binomial coefficients modulo a prime $p$ from the digits in base $p$.",
+  "wiki": "https://en.wikipedia.org/wiki/Lucas%27s_theorem"
+ },
+ {
+  "key": "g-27",
+  "term": "Erdős–Ginzburg–Ziv theorem",
+  "def": "Among any $2n-1$ integers there are $n$ whose sum is divisible by $n$.",
+  "wiki": "https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93Ginzburg%E2%80%93Ziv_theorem"
+ },
+ {
+  "key": "g-28",
+  "term": "Miller–Rabin test",
+  "def": "A fast probabilistic test for primality.",
+  "wiki": "https://en.wikipedia.org/wiki/Miller%E2%80%93Rabin_primality_test"
+ }
+]

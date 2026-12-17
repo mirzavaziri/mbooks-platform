@@ -1,0 +1,286 @@
+# Chapter 6: Arithmetic Functions
+## s6-1 | Multiplicative Functions; the Number and the Sum of the Divisors
+= b0327
++++ body
+Every function $f:\mathbb{N}\to\mathbb{C}$ is called an **arithmetic function**. An arithmetic function $f$ is called **[multiplicative]{.gls key=g-14}** if $f(1)=1$ and if $f(mn)=f(m)f(n)$ for all $m,n$ with $(m,n)=1$. If this equality holds for all $m,n$, we call $f$ **completely multiplicative**.
+= b0328
++++ text
+It is enough to know a multiplicative function on the prime powers: if $n=p_1^{a_1}\cdots p_k^{a_k}$, then $f(n)=f(p_1^{a_1})\cdots f(p_k^{a_k})$.
+= b0329
++++ body
+For a natural number $n$, $\tau(n)$ is the number and $\sigma(n)$ the sum of the natural divisors of $n$. More generally, $\sigma_k(n)=\sum_{d\mid n}d^k$; so $\tau=\sigma_0$ and $\sigma=\sigma_1$.
+= b0330
++++ body
+If $f$ is multiplicative, the function $F(n)=\sum_{d\mid n}f(d)$ is multiplicative too.
+= b0331
++++ body
+Let $(m,n)=1$. By @prp-divisors-exponents every divisor $d$ of $mn$ can be written uniquely as $d=d_1d_2$ with $d_1\mid m$ and $d_2\mid n$, and $(d_1,d_2)=1$. So
+{{D1}}
+= b0332
++++ body
+If $n=p_1^{a_1}\cdots p_k^{a_k}$, then
+{{D1}}
+= b0333
++++ body
+The constant function 1 and the identity function are multiplicative, so by @thm-summatory-multiplicative $\tau$ and $\sigma$ are multiplicative. On a prime power: $\tau(p^a)=a+1$ and $\sigma(p^a)=1+p+\dots+p^a=\frac{p^{a+1}-1}{p-1}$.
+= b0335
++++ body
+What is the smallest natural number with **exactly** $m$ divisors? The author of this book posed this question in 2000 as Problem 10820 in the American Mathematical Monthly, and its solution was published in 2002. Later it turned out that the problem had already been posed in 1968. But in our opinion the existing solutions still do not give a complete characterisation: for $m$ prime the answer is $2^{m-1}$, but for $m$ composite it is a delicate matter to decide which factorisation of $m$ makes the smallest number. In a joint paper with Daniel Yaqubi we study the "peaks and valleys" of the function $\tau$ and try to build the answer for $m$ from the answer for $m/q$.
+= b0337
++++ body
+Find the smallest natural number with exactly 12 divisors.
++++ hints
+$12=12=6\cdot2=4\cdot3=3\cdot2\cdot2$. Each factorisation gives a form for $n$; for example, $3\cdot2\cdot2$ means $p^2qr$.
+
+---
+
+In each form, give the largest exponent to the smallest prime.
++++ solution
+The candidates: $2^{11}=2048$, $2^5\cdot3=96$, $2^3\cdot3^2=72$, $2^2\cdot3\cdot5=60$. The smallest is 60.
++++ prompt
+The smallest n
+= b0338
++++ body
+Calculate $\sigma(2026)$. (1013 is prime.)
++++ hints
+$\sigma$ is multiplicative.
+= b0339
++++ body
+In a corridor there are 1000 lamps, all switched off. The $k$th person (for $k=1,\dots,1000$) presses the switch of every lamp whose number is a multiple of $k$. How many lamps are on at the end?
++++ hints
+The switch of lamp $n$ is pressed exactly $\tau(n)$ times.
+
+---
+
+When is $\tau(n)$ odd? Look at the divisors of $n$ in pairs $(d,n/d)$.
++++ solution
+The divisors are divided into pairs $\{d,n/d\}$, except when $d=n/d$. So $\tau(n)$ is odd if and only if $n$ is a perfect square. The squares up to 1000 are $1^2,\dots,31^2$, that is, 31 lamps.
++++ prompt
+Number of lamps that are on
+= b0340
++++ body
+Prove that the product of all the divisors of $n$ is $n^{\tau(n)/2}$.
++++ hints
+Write the product twice: once as $\prod d$ and once as $\prod n/d$.
++++ solution
+Let $P=\prod_{d\mid n}d$. Since $d\mapsto n/d$ permutes the divisors, $P=\prod_{d\mid n}\frac nd$. Multiplying, we get $P^2=n^{\tau(n)}$.
+= b0341
++++ body
+Prove that $\tau(n)\le2\sqrt n$.
++++ hints
+In every pair $\{d,n/d\}$ at least one is less than or equal to $\sqrt n$.
++++ solution
+The map from the divisors to $\{1,\dots,\lfloor\sqrt n\rfloor\}$ that takes every $d$ to $\min(d,n/d)$ takes each value at most twice. So $\tau(n)\le2\sqrt n$.
+## s6-2 | Euler's Phi Function
+= b0342
++++ text
+In Chapter 4 we defined $\varphi(n)$ as the number of the numbers from 1 to $n$ that are coprime to $n$. Now we find a formula for it.
+= b0343
++++ body
+$\varphi$ is multiplicative, and if $n=p_1^{a_1}\cdots p_k^{a_k}$, then
+{{D1}}
+= b0344
++++ body
+Let $(m,n)=1$. By @thm-crt the map $x\mapsto(x\bmod m,\,x\bmod n)$ is a one-to-one correspondence between $\mathbb{Z}_{mn}$ and $\mathbb{Z}_m\times\mathbb{Z}_n$, and $(x,mn)=1$ if and only if $(x,m)=1$ and $(x,n)=1$. So the invertible elements of the two sides correspond one to one, and $\varphi(mn)=\varphi(m)\varphi(n)$. For a prime power, the numbers from 1 to $p^a$ that are **not** coprime to $p^a$ are the multiples of $p$, and there are $p^{a-1}$ of them; so $\varphi(p^a)=p^a-p^{a-1}=p^a(1-\frac1p)$.
+= b0345
++++ body
+For every $n$, $\displaystyle\sum_{d\mid n}\varphi(d)=n$.
+= b0346
++++ body
+Reduce the fractions $\frac1n,\frac2n,\dots,\frac nn$ to lowest terms. Every fraction takes the form $\frac ad$ with $d\mid n$ and $(a,d)=1$ and $1\le a\le d$, and conversely every such fraction appears exactly once. The number of fractions with denominator $d$ is $\varphi(d)$, and there are $n$ fractions in all.
+= b0347
++++ body
+Try the proof above once on paper with $n=12$: twelve fractions, grouped by their denominators after reduction to lowest terms.
++++ more
+The denominators: 1 (one fraction), 2 (one), 3 (two), 4 (two), 6 (two), 12 (four). And $1+1+2+2+2+4=12$.
+= b0350
++++ body
+Calculate $\varphi(2026)$.
+= b0351
++++ body
+How many fractions $\frac ab$ in lowest terms are there with $0<\frac ab<1$ and $b\le10$?
++++ hints
+The number of fractions whose denominator is exactly $b$ is $\varphi(b)$.
++++ prompt
+Number of fractions
+= b0352
++++ body
+How many natural numbers $n$ are there with $\varphi(n)=12$?
++++ hints
+If $p\mid n$, then $p-1\mid\varphi(n)$. So the prime factors of $n$ are in $\{2,3,5,7,13\}$.
+
+---
+
+If $5\mid n$, then $4\mid\varphi(n)$, and $\varphi(n)/4=3$ must come from the rest. Count the cases.
++++ solution
+$n\in\{13,21,26,28,36,42\}$: six numbers.
++++ prompt
+How many n
+= b0353
++++ body
+Prove that $\varphi(n)=n/2$ if and only if $n$ is a power of 2 greater than 1.
++++ hints
+Use the formula of @thm-phi-multiplicative: $\prod(1-\frac1{p_i})=\frac12$.
++++ solution
+If $n=2^a$, then $\varphi(n)=2^{a-1}$. Conversely, if $\varphi(n)=n/2$, then $n$ is even and $2\prod(p_i-1)=\prod p_i$. The right-hand side has only one factor 2, but if $n$ had an odd prime factor, its $p_i-1$ would be even and the left-hand side would have at least two factors 2. So $n$ has no odd prime factor.
+= b0354
++++ body
+Prove that for $n>1$ the sum of the numbers $1\le k\le n$ with $(k,n)=1$ is $\frac{n\varphi(n)}2$.
++++ hints
+Pair $k$ with $n-k$.
++++ solution
+$(k,n)=1$ if and only if $(n-k,n)=1$, and for $n>2$ we have $k\neq n-k$. So the numbers are divided into $\varphi(n)/2$ pairs with sum $n$. The case $n=2$ is checked directly.
+## s6-3 | The Möbius Function and the Inversion Formula
+= b0355
++++ text
+Let $F(n)=\sum_{d\mid n}f(d)$. Can $f$ be recovered from $F$? Yes, and the tool is a function that behaves like "$-1$ to the power of the number of factors".
+= b0356
++++ body
+The **[Möbius function]{.gls key=g-15}** $\mu$ is defined as follows: $\mu(1)=1$; if $n$ is divisible by the square of a prime, $\mu(n)=0$; and if $n$ is a product of $k$ distinct primes, $\mu(n)=(-1)^k$.
+= b0358
++++ body
+$\mu$ is multiplicative, so by @thm-summatory-multiplicative the left-hand side is multiplicative, and it is enough to calculate it on $p^a$ with $a\ge1$: $\mu(1)+\mu(p)+0+\dots=1-1=0$.
+= b0359
++++ title
+Möbius inversion
++++ body
+If $F(n)=\sum_{d\mid n}f(d)$ for every $n$, then $f(n)=\sum_{d\mid n}\mu(d)\,F(n/d)$ for every $n$.
+= b0360
++++ body
+{{D1}}
+By @lem-mobius-sum the inner sum is non-zero, and equal to 1, only when $n/e=1$, that is, $e=n$.
+= b0361
++++ body
+By @thm-gauss-phi-sum and inversion, $\varphi(n)=\sum_{d\mid n}\mu(d)\frac nd$. This is the formula of @thm-phi-multiplicative written out: $n\prod(1-\frac1p)=n-\sum\frac np+\sum\frac n{pq}-\dots$
+= b0362
++++ name
+August Ferdinand Möbius
++++ bio
+German mathematician and astronomer, a student of Gauss. Today he is best known for the "Möbius strip", a surface that has only one side. He introduced the function that bears his name in 1832.
+= b0363
++++ body
+The operation $(f*g)(n)=\sum_{d\mid n}f(d)g(n/d)$ is called **Dirichlet multiplication**. In this language, if $\mathbf1$ is the constant function 1, @lem-mobius-sum says that $\mu*\mathbf1$ is the identity element of this multiplication, and Möbius inversion means that $F=f*\mathbf1$ implies $f=F*\mu$.
+= b0364
++++ text
+An application to combinatorics: with two colours, how many "primitive" necklaces of $n$ beads are there, that is, necklaces that are not made by repeating a shorter pattern? Every string of length $n$ is obtained by repeating exactly one primitive string of some length $d\mid n$, and every primitive string of length $d$ appears in $d$ distinct rotations. If $M(d)$ is the number of primitive necklaces of length $d$, then $2^n=\sum_{d\mid n}d\,M(d)$, and by inversion
+{{D1}}
+= b0367
++++ body
+How many primitive necklaces of 6 beads are there with black and white beads? (Two necklaces that can be turned into each other by a rotation are the same.)
++++ hints
+Use the formula for $M(n)$. The divisors of 6 are 1, 2, 3, 6.
++++ prompt
+Number of necklaces
+= b0368
++++ body
+How many squarefree numbers are there from 1 to 100?
++++ hints
+Use the principle of inclusion and exclusion on the multiples of $4,9,25,49$. The coefficients are just the values of $\mu$: the number is $\sum_d\mu(d)\lfloor100/d^2\rfloor$.
++++ solution
+For $d=1,2,3,5,6,7,10$: $100-25-11-4+2-2+1=61$.
++++ prompt
+Number of squarefree numbers
+= b0369
++++ body
+Prove that $\sum_{d\mid n}|\mu(d)|=2^{\omega(n)}$, where $\omega(n)$ is the number of distinct prime factors of $n$.
++++ hints
+$|\mu|$ is multiplicative.
++++ solution
+By @thm-summatory-multiplicative it is enough to calculate on $p^a$: $1+1=2$.
+= b0370
++++ body
+Prove that $\sum_{k=1}^n\varphi(k)\Big\lfloor\dfrac nk\Big\rfloor=\dfrac{n(n+1)}2$.
++++ hints
+$\lfloor n/k\rfloor$ is the number of multiples of $k$ in $\{1,\dots,n\}$. Change the order of summation.
++++ solution
+$\sum_k\varphi(k)\lfloor n/k\rfloor=\sum_k\varphi(k)\sum_{m\le n,\,k\mid m}1=\sum_{m=1}^n\sum_{k\mid m}\varphi(k)=\sum_{m=1}^nm$ by @thm-gauss-phi-sum.
+## s6-4 | Perfect, Mersenne and Amicable Numbers
+= b0371
++++ body
+A natural number $n$ is called **[perfect]{.gls key=g-16}** if it equals the sum of its smaller divisors, that is, $\sigma(n)=2n$. For example, $6=1+2+3$ and $28=1+2+4+7+14$. If $\sigma(n)>2n$, we call it **abundant**, and if $\sigma(n)<2n$, we call it **deficient**.
+= b0372
++++ title
+The Euclid–Euler theorem
++++ body
+An even number $n$ is perfect if and only if $n=2^{k-1}(2^k-1)$ with $2^k-1$ prime.
+= b0373
++++ body
+**Euclid.** If $q=2^k-1$ is prime, then, since $\sigma$ is multiplicative, $\sigma(2^{k-1}q)=(2^k-1)(q+1)=(2^k-1)2^k=2n$.
+
+**Euler.** Let $n=2^{k-1}m$ with $k\ge2$ and $m$ odd be perfect. Then $2^km=\sigma(n)=(2^k-1)\sigma(m)$. Since $(2^k-1,2^k)=1$, $2^k-1\mid m$; write $m=(2^k-1)c$. So $\sigma(m)=2^kc=m+c$. But $m$ and $c$ are both divisors of $m$, and if $c>1$, there is the divisor 1 as well and $\sigma(m)\ge m+c+1$. So $c=1$ and $\sigma(m)=m+1$, that is, $m=2^k-1$ is prime.
+= b0374
++++ body
+If $2^k-1$ is prime, then $k$ is prime.
+= b0375
++++ body
+If $k=ab$ with $1<a<k$, then $2^a-1$ is a divisor of $2^{ab}-1$ (because $x-1\mid x^b-1$ with $x=2^a$), and $1<2^a-1<2^k-1$.
+= b0376
++++ text
+The numbers $M_p=2^p-1$ are called **Mersenne numbers**. The converse of @prp-mersenne-exponent is not true: $M_{11}=2047=23\cdot89$.
+= b0377
++++ name
+Marin Mersenne
++++ bio
+French friar whose house in Paris was the centre of the correspondence of the scholars of Europe; Fermat, Descartes, Pascal and Galileo exchanged letters through him. In 1644 he gave a list of the $p$ up to 257 that, he claimed, make $M_p$ prime; the list contained five mistakes.
+= b0378
++++ text
+The largest known prime has almost always been a Mersenne number, because the special Lucas–Lehmer test for these numbers is very fast. As of autumn 2026, the largest known prime is $2^{136279841}-1$, which has 41,024,320 digits in base ten; it was found in October 2024 and is the fifty-second known Mersenne prime.
+= b0380
++++ body
+Two distinct numbers $m,n$ are called **[amicable]{.gls key=g-17}** if the sum of the smaller divisors of each equals the other, that is, $\sigma(m)-m=n$ and $\sigma(n)-n=m$.
+= b0381
++++ body
+$220$ and $284$ are amicable: the smaller divisors of 220 add up to 284, and the smaller divisors of 284 (that is, 1, 2, 4, 71, 142) add up to 220.
+= b0382
++++ body
+**Thabit ibn Qurra** (826–901), a mathematician and translator from Harran who worked in Baghdad, found a rule for making amicable numbers: if $p=3\cdot2^{n-1}-1$, $q=3\cdot2^n-1$ and $r=9\cdot2^{2n-1}-1$ are all prime, then $2^npq$ and $2^nr$ are amicable. With $n=2$ we get 220 and 284. By the same rule **Kamal al-Din al-Farisi** found the pair $(17296,18416)$, which later became known in Europe under the name of Fermat (1636).
+= b0383
++++ title
+Is there an odd perfect number?
++++ body
+By @thm-euclid-euler all even perfect numbers come from Mersenne primes. But nobody has found an odd perfect number, and nobody has proved that there is none. This is perhaps the oldest unsolved problem in mathematics. If such a number exists, we know that it is very large (Ochem and Rao showed in 2012 that it is greater than $10^{1500}$) and that it has at least several distinct prime factors. Whether there are infinitely many Mersenne primes is open too.
+
+Further reading: P. Ochem and M. Rao, *Odd perfect numbers are greater than $10^{1500}$*, Mathematics of Computation 81 (2012), 1869–1877.
+= b0384
++++ body
+A number $n$ is called a **Zumkeller number** if its divisors can be divided into two sets with equal sums; for example, for 6: $\{1,2,3\}$ and $\{6\}$. Every perfect number is a Zumkeller number, but there are many more Zumkeller numbers. In a joint paper with Daniel Yaqubi we classify the even Zumkeller numbers by their representation in base 2 and their smallest odd prime factor: first the numbers of the form $2^a p$, then higher powers of $p$, and then more prime factors. Odd Zumkeller numbers are far more difficult.
+= b0386
++++ body
+Find the smallest odd abundant number (an odd number with $\sigma(n)>2n$).
++++ hints
+The odd number must have many small prime factors. Start from $3^a\cdot5^b\cdot7^c$, or search with a program.
++++ solution
+$945=3^3\cdot5\cdot7$ and $\sigma(945)=40\cdot6\cdot8=1920>1890$.
++++ prompt
+The smallest odd abundant number
+= b0387
++++ body
+Prove that every even perfect number ends in 6 or 8.
++++ hints
+$n=2^{p-1}(2^p-1)$ with $p$ prime. Treat the case $p=2$ separately, and for $p$ odd look at $p$ modulo 4.
+
+---
+
+The powers of 2 modulo 10 have period 4: $2,4,8,6$.
++++ solution
+$p=2$ gives the number 6. If $p=4k+1$, then $2^{p-1}=16^k\equiv6$ and $2^p-1\equiv2\cdot6-1=11\equiv1$, so $n\equiv6\pmod{10}$. If $p=4k+3$, then $2^{p-1}=4\cdot16^k\equiv4$ and $2^p-1\equiv7$, so $n\equiv28\equiv8$.
+= b0388
++++ body
+How many Zumkeller numbers are there from 1 to 100? Then study the list of the even Zumkeller numbers up to 500 and conjecture which numbers of the form $2^ap$ (with $p$ an odd prime) are Zumkeller numbers.
++++ hints
+A necessary condition: $\sigma(n)$ is even. Then check by dynamic programming whether some subset of the divisors has the sum $\sigma(n)/2$.
++++ solution
+20 numbers. For the second part, a classical condition (Clark and others) is that $2^ap$ is a Zumkeller number if and only if $p\le2^{a+1}-1$; test this against the data.
++++ prompt
+Number of Zumkeller numbers
+= b0389
++++ body
+Apply Thabit ibn Qurra's rule with $n=4$ and show that it gives the amicable pair $(17296,18416)$. Then prove that the rule is always right.
++++ hints
+$p=23$, $q=47$, $r=1151$.
+
+---
+
+Calculate $\sigma(2^npq)=(2^{n+1}-1)(p+1)(q+1)$ and compare it with $2^npq+2^nr$.
++++ solution
+$2^4\cdot23\cdot47=17296$ and $2^4\cdot1151=18416$. In general, $(p+1)(q+1)=9\cdot2^{2n-1}=r+1$, so $\sigma(2^npq)=\sigma(2^nr)=(2^{n+1}-1)\cdot9\cdot2^{2n-1}$, and a direct calculation shows that this equals $2^npq+2^nr$.

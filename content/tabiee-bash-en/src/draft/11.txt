@@ -1,0 +1,268 @@
+# Chapter 11: Combinatorial and Algorithmic Number Theory
+## s11-1 | The Integer Part and Lattice Points
+= b0558
++++ text
+We met the integer-part function $\lfloor x\rfloor$ in Legendre's formula. This simple function is a bridge between number theory and counting: $\lfloor n/k\rfloor$ is the number of multiples of $k$ up to $n$, and $\sum\lfloor f(k)\rfloor$ is the number of lattice points under a graph.
+= b0559
++++ body
+For all real $x,y$ and all $m\in\mathbb{Z}$ and $n\in\mathbb{N}$:
+1. $\lfloor x+m\rfloor=\lfloor x\rfloor+m$.
+2. $\lfloor x\rfloor+\lfloor y\rfloor\le\lfloor x+y\rfloor\le\lfloor x\rfloor+\lfloor y\rfloor+1$.
+3. $\Big\lfloor\dfrac{\lfloor x\rfloor}n\Big\rfloor=\Big\lfloor\dfrac xn\Big\rfloor$.
+= b0560
++++ body
+(1) and (2) follow from the definition and $x=\lfloor x\rfloor+\{x\}$ with $0\le\{x\}<1$. For (3): if $\lfloor x/n\rfloor=q$, then $qn\le x<(q+1)n$, and since $qn$ and $(q+1)n$ are integers, $qn\le\lfloor x\rfloor<(q+1)n$.
+= b0561
++++ title
+Hermite's identity
++++ body
+For every real $x$ and every $n\in\mathbb{N}$,
+{{D1}}
+= b0562
++++ body
+Let $f(x)$ be the difference of the two sides. By part (1) of @lem-floor-props, $f(x+\frac1n)=f(x)$: the left-hand side has the same terms, shifted cyclically, plus 1, and the right-hand side also increases by 1. So it is enough to look at $f$ on $[0,\frac1n)$, where both sides are zero.
+= b0563
++++ body
+If $p,q$ are coprime natural numbers, then
+{{D1}}
+= b0564
++++ body
+For $1\le k\le p-1$, $\frac{kq}p$ is not an integer, so $\lfloor\frac{kq}p\rfloor+\lfloor\frac{(p-k)q}p\rfloor=q-1$. Summing over all $k$ and dividing by 2, we obtain the claim. (This is the count of the lattice points in the triangle under the diagonal of a $p\times q$ rectangle; compare the proof of @thm-quadratic-reciprocity.)
+= b0565
++++ title
+The Beatty–Rayleigh theorem
++++ body
+If $\alpha,\beta>1$ are irrational and $\frac1\alpha+\frac1\beta=1$, then the sequences $\lfloor n\alpha\rfloor$ and $\lfloor n\beta\rfloor$ ($n=1,2,\dots$) together cover every natural number **exactly once**.
+= b0566
++++ body
+Take a natural number $N$. The number of terms of the first sequence that are less than $N$ is the number of $n$ with $n\alpha<N$, that is, $\lfloor N/\alpha\rfloor$ (because $N/\alpha$ is irrational). So the total number of terms of the two sequences that are less than $N$ is $\lfloor N/\alpha\rfloor+\lfloor N/\beta\rfloor$. Since $\frac N\alpha+\frac N\beta=N$ and both are irrational, this sum is exactly $N-1$. So for every $N$ we have exactly $N-1$ terms less than $N$ and $N$ terms less than $N+1$; that is, exactly one term equals $N$.
+= b0567
++++ body
+With $\alpha=\varphi=\frac{1+\sqrt5}2$ and $\beta=\varphi^2$, these two sequences give exactly the losing positions of "Wythoff's game": a game with two heaps of stones in which you may take any number from one heap, or the same number from both.
++++ more
+The losing positions are $(\lfloor n\varphi\rfloor,\lfloor n\varphi^2\rfloor)$: $(1,2),(3,5),(4,7),(6,10),\dots$. Willem Wythoff proved this in 1907.
+= b0569
++++ body
+Calculate $\displaystyle\sum_{k=1}^{6}\Big\lfloor\frac{5k}7\Big\rfloor$.
++++ prompt
+Sum
+= b0570
++++ body
+How many numbers in $\{1,\dots,100\}$ have the form $\lfloor n\sqrt2\rfloor$ for some natural number $n$?
++++ hints
+The number of $n$ with $n\sqrt2<101$.
++++ solution
+$\lfloor101/\sqrt2\rfloor=71$. (By @thm-beatty the others have the form $\lfloor n(2+\sqrt2)\rfloor$.)
++++ prompt
+How many numbers
+= b0571
++++ body
+Prove that for every $n\in\mathbb{N}$, $\Big\lfloor\dfrac n2\Big\rfloor+\Big\lfloor\dfrac{n+1}2\Big\rfloor=n$, and $\displaystyle\sum_{k\ge0}\Big\lfloor\frac{n+2^k}{2^{k+1}}\Big\rfloor=n$.
++++ hints
+For the second part, use @thm-hermite with $n=2$: $\lfloor x+\frac12\rfloor=\lfloor2x\rfloor-\lfloor x\rfloor$.
++++ solution
+With $x=n/2^{k+1}$, the term with index $k$ is $\lfloor n/2^k\rfloor-\lfloor n/2^{k+1}\rfloor$, and the telescoping sum is $\lfloor n/1\rfloor=n$. (This is a problem from the International Mathematical Olympiad of 1968.)
+= b0572
++++ body
+Prove that every natural number can be written uniquely as a sum of distinct, **non-consecutive** Fibonacci numbers (from $F_2,F_3,\dots$). Write 100 in this form.
++++ hints
+Existence: greedily take the largest $F_k\le n$ and continue by strong induction. Why is the next number not consecutive?
++++ solution
+If $F_k\le n<F_{k+1}$, then $n-F_k<F_{k+1}-F_k=F_{k-1}$, so the next term is at most $F_{k-2}$. Uniqueness: the sum of any set of non-consecutive Fibonacci numbers smaller than $F_k$ is less than $F_k$. $100=89+8+3$. This is the **Zeckendorf representation**.
+## s11-2 | Binomial Coefficients Modulo a Prime
+= b0573
++++ text
+Colour Pascal's triangle modulo 2: the odd numbers black, the even numbers white. The Sierpiński triangle appears. [Lucas's theorem]{.gls key=g-26} and Kummer's theorem explain why.
+= b0574
++++ body
+If $p$ is prime, then $(1+x)^p\equiv1+x^p\pmod p$ (as polynomials).
+= b0575
++++ body
+For $0<k<p$, $\binom pk=\frac{p!}{k!(p-k)!}$, and $p$ divides the numerator but not the denominator (@lem-euclid-prime). So all the middle coefficients are divisible by $p$.
+= b0576
++++ title
+Lucas's theorem
++++ body
+Let $p$ be a prime, and let $m=\sum m_ip^i$ and $n=\sum n_ip^i$ be representations in base $p$. Then
+{{D1}}
+with the convention that $\binom ab=0$ if $b>a$.
+= b0577
++++ body
+By @lem-freshman and induction, $(1+x)^{p^i}\equiv1+x^{p^i}$. So
+{{D1}}
+The coefficient of $x^n$ on the left is $\binom mn$. On the right, since $0\le j\le m_i<p$, by the uniqueness of the representation in base $p$ there is only one way to make the exponent $n$: $j=n_i$ for every $i$.
+= b0578
++++ body
+The number of odd coefficients in row $n$ of Pascal's triangle is $2^{s(n)}$, where $s(n)$ is the number of digits 1 in the binary representation of $n$.
+= b0579
++++ body
+By @thm-lucas with $p=2$, $\binom nk$ is odd if and only if no binary digit of $k$ is greater than the corresponding digit of $n$. For every digit 1 of $n$ we have two choices, and for every digit 0 one choice.
+= b0580
++++ title
+Kummer's theorem
++++ body
+$\nu_p\Big(\dbinom{m+n}m\Big)$ equals the number of carries when $m$ and $n$ are added in base $p$.
+= b0581
++++ body
+By @cor-legendre-digits, $\nu_p\binom{m+n}m=\frac{s_p(m)+s_p(n)-s_p(m+n)}{p-1}$. In digit-by-digit addition, every carry decreases the sum of the digits by exactly $p-1$ (a $p$ is taken from one column and a 1 is added to the next). So the numerator is $(p-1)$ times the number of carries.
+= b0582
++++ name
+Édouard Lucas
++++ bio
+French mathematician who invented the "Tower of Hanoi" and published it under the pseudonym "Professor N. Claus of Siam". The primality test for Mersenne numbers (later completed by Lehmer) is his too; with it he proved in 1876 that $2^{127}-1$ is prime, and it remained the largest known prime for 75 years. At a banquet a piece of a broken plate cut his cheek, and he died of the infection a few days later.
+= b0584
++++ title
+Pascal's triangle modulo p
++++ body
+Input: $p\in\{2,3,5,7\}$ and the number of rows (8 to 128); an option to colour by remainder.
+Output: when you move the pointer over a row, the representation of the row number in base $p$, the number of coefficients not divisible by $p$, and a comparison with $\prod(n_i+1)$ from @thm-lucas.
+Picture: Pascal's triangle with the cells divisible by $p$ in white; for $p=2$, the Sierpiński triangle.
+= b0585
++++ body
+Call a two-dimensional sequence $a_{m,n}$ **Lucasian** if it satisfies the relation of @thm-lucas for every prime $p$. The binomial coefficients are Lucasian, and so are their powers $\binom mn^t$. Are all Lucasian sequences known? In a joint paper with Daniel Yaqubi we use the combinatorial proof of Lucas's theorem (in which a cyclic group acts on subsets) "in reverse": we look for objects whose count gives a Lucasian sequence, and we classify the Lucasian sequences of slow growth.
++++ paper
+Sequences with the Lucas property
+= b0587
++++ body
+How many odd numbers are there in row 2026 of Pascal's triangle, $\binom{2026}0,\dots,\binom{2026}{2026}$?
++++ solution
+Eight digits 1, so $2^8=256$.
++++ prompt
+Number of odd numbers
+= b0588
++++ body
+Find the largest $k$ with $2^k\mid\binom{2026}{1013}$.
++++ hints
+@thm-kummer: how many carries are there in the addition $1013+1013$ in base 2?
++++ solution
+In the addition $n+n$ in base 2, every digit 1 of $n$ makes one carry. $1013=1111110101_2$ has eight digits 1, so $k=8$.
+= b0589
++++ body
+How many numbers in row 2026 of Pascal's triangle are **not** divisible by 3?
++++ hints
+Write 2026 in base 3 and use @thm-lucas.
++++ solution
+$2026=2210001_3$. The number of $k$ whose digits are all less than or equal to these is $3\cdot3\cdot2\cdot1\cdot1\cdot1\cdot2=36$.
++++ prompt
+How many
+= b0590
++++ body
+The idea of Erdős's proof of @thm-bertrand: (a) Prove that $\binom{2n}n\ge\frac{4^n}{2n+1}$. (b) Prove with @thm-kummer that if $p^a\mid\binom{2n}n$, then $p^a\le2n$. (c) Prove that if $n\ge3$ and $\frac23n<p\le n$, then $p\nmid\binom{2n}n$. (d) Prove that the product of the primes less than or equal to $x$ is less than $4^x$. (e) Put these together and show that if there is no prime in $(n,2n]$, we get a contradiction for large $n$.
++++ hints
+(a) $\binom{2n}n$ is the largest of the $2n+1$ terms of the expansion of $(1+1)^{2n}$.
+
+---
+
+(b) The number of carries in the addition $n+n$ in base $p$ is less than the number of digits of $2n$ in that base. (c) $\nu_p((2n)!)=2$ and $\nu_p(n!^2)=2$.
+
+---
+
+(d) By induction, using $\prod_{m+1<p\le2m+1}p\mid\binom{2m+1}m\le4^m$.
++++ solution
+With these pieces: if there is no prime in $(n,2n]$, then $\binom{2n}n$ has only prime factors $\le\frac23n$; those greater than $\sqrt{2n}$ occur with exponent at most 1, and each of the others contributes at most $2n$. So $\frac{4^n}{2n+1}\le(2n)^{\sqrt{2n}}4^{2n/3}$, which is false for $n\ge468$. The smaller cases are checked with a list of primes ($2,3,5,7,13,23,43,83,163,317,631$).
+## s11-3 | The Chevalley–Warning Theorem and the Erdős–Ginzburg–Ziv Theorem
+= b0591
++++ title
+The Chevalley–Warning theorem
++++ body
+Let $p$ be a prime and let $f_1,\dots,f_r$ be polynomials with integer coefficients in $n$ variables, the sum of whose degrees is less than $n$. Then the number of solutions of the system $f_1\equiv\dots\equiv f_r\equiv0\pmod p$ in $\mathbb{Z}_p^n$ is divisible by $p$.
+= b0592
++++ body
+Consider the polynomial $P(x)=\prod_{i=1}^r\big(1-f_i(x)^{p-1}\big)$. By @cor-fermat-little, $P(x)\equiv1$ if $x$ is a solution of the system, and $P(x)\equiv0$ otherwise. So the number of solutions is $N\equiv\sum_{x\in\mathbb{Z}_p^n}P(x)$. The degree of $P$ is at most $(p-1)\sum\deg f_i<(p-1)n$. So in every monomial $x_1^{a_1}\cdots x_n^{a_n}$ of $P$ at least one exponent satisfies $a_j<p-1$. The sum of that monomial over all $x$ is $\prod_j\sum_{x_j=0}^{p-1}x_j^{a_j}$, and by @ex-sum-powers-mod-p (with $0^0=1$) the factor that belongs to that $a_j$ is divisible by $p$. So $N\equiv0\pmod p$.
+= b0593
++++ body
+If the system above has the trivial solution $x=0$ (for example, if none of the $f_i$ has a constant term), it has a non-trivial solution too.
+= b0594
++++ body
+$N$ is divisible by $p$ and is at least 1, so it is at least $p\ge2$.
+= b0595
++++ title
+The Erdős–Ginzburg–Ziv theorem
++++ body
+Among any $2n-1$ integers there are $n$ whose sum is divisible by $n$.
+= b0596
++++ body
+**The case $n=p$ prime.** Call the numbers $a_1,\dots,a_{2p-1}$ and consider the system
+{{D1}}
+in $2p-1$ variables. The sum of the degrees is $2p-2<2p-1$ and $x=0$ is a solution, so by @cor-chevalley-nontrivial it has a non-trivial solution. Since $x_i^{p-1}$ is 1 or 0, if $I$ is the set of the $i$ with $x_i\neq0$, the first equation says that $|I|\equiv0\pmod p$, and since $0<|I|\le2p-1$, $|I|=p$. The second equation says that $\sum_{i\in I}a_i\equiv0$.
+
+**The general case.** It is enough to show that if the claim is true for $m$ and for $k$, it is true for $mk$. From the $2mk-1$ numbers, using the claim for $m$, repeatedly separate $m$ numbers with a sum divisible by $m$; this is possible as long as at least $2m-1$ numbers are left, so we obtain $2k-1$ groups. Consider the sum of each group divided by $m$; by the claim for $k$ there are $k$ groups for which the sum of these quotients is divisible by $k$. The union of these $k$ groups is $mk$ numbers with a sum divisible by $mk$.
+= b0597
++++ body
+The number $2n-1$ is the best possible: among $n-1$ zeros and $n-1$ ones there are no $n$ numbers with a sum divisible by $n$.
+= b0598
++++ body
+Paul Erdős, Abraham Ginzburg and Abraham Ziv published [this theorem]{.gls key=g-27} in 1961 in a small journal in Israel. For twenty years few people paid attention to it, until it became one of the starting points of **additive combinatorial number theory**. The proof above, with the Chevalley–Warning theorem, differs from the original one.
+= b0600
++++ body
+Prove, without using @thm-egz, that among any five integers there are three whose sum is divisible by 3.
++++ hints
+Consider the remainders on division by 3. Either all three remainders appear, or one of them appears at least three times.
++++ solution
+If all three remainders 0, 1, 2 appear, take three numbers with these remainders. Otherwise the five numbers have at most two remainders, and by the pigeonhole principle three of them have the same remainder.
+= b0601
++++ body
+Prove with @thm-chevalley-warning that every quadratic form $ax^2+by^2+cz^2$ has a non-trivial zero modulo every prime $p$.
++++ hints
+The degree is 2 and the number of variables is 3.
++++ solution
+$2<3$ and $(0,0,0)$ is a solution, so by @cor-chevalley-nontrivial there is a non-trivial solution too.
+= b0602
++++ body
+Write a program that for $n=4$ goes through all the sequences of $7$ remainders modulo 4 and confirms that @thm-egz holds, and that finds a sequence of 6 for which the claim fails. Then test the two-dimensional version: how many points of $\mathbb{Z}_3^2$ (repetitions allowed) guarantee that there are always 3 among them whose sum is $(0,0)$?
++++ hints
+In the first part the order does not matter; go through multisets only.
++++ solution
+The second part: the answer is 9 (Kemnitz's conjecture, proved by Christian Reiher in 2007, says that in $\mathbb{Z}_n^2$ the answer is $4n-3$).
+## s11-4 | The Miller–Rabin Primality Test
+= b0603
++++ text
+In Chapter 5 we saw that Fermat's test is deceived by the Carmichael numbers. The [Miller–Rabin test]{.gls key=g-28} goes one step further.
+= b0604
++++ body
+Let $p$ be an odd prime and $p-1=2^sd$ with $d$ odd. Then for every $a$ with $p\nmid a$, either $a^d\equiv1\pmod p$, or one of $a^d,a^{2d},a^{4d},\dots,a^{2^{s-1}d}$ is congruent to $-1$.
+= b0605
++++ body
+Consider the sequence $a^d,a^{2d},\dots,a^{2^sd}$, whose last term is 1 by @cor-fermat-little and in which every term is the square of the previous one. If the first term is not 1, there is a term that is not 1 but whose square is 1. By @thm-lagrange-roots this term is $-1$.
+= b0606
++++ body
+An odd composite number $n$ with $n-1=2^sd$ ($d$ odd) is called a **strong pseudoprime to base $a$** if the conclusion of @lem-mr-lemma holds for it. If it does not hold, $a$ is called a **witness** that $n$ is composite.
+= b0607
++++ title
+The Rabin–Monier theorem
++++ body
+If $n>9$ is composite and odd, at least three quarters of the numbers $1\le a<n$ are witnesses that $n$ is composite.
+= b0608
++++ title
+Outline of the proof
++++ body
+The proof uses the structure of the group $\mathbb{Z}_n^\times$ and @thm-crt, and we omit it. The key point: in contrast to Fermat's test, there is **no** "strong Carmichael number".
+= b0609
++++ text
+So if we try $k$ random bases on a composite number, the probability that all of them say "perhaps prime" is at most $4^{-k}$. With 40 bases this is less than the probability that the computer's hardware fails.
+= b0611
++++ body
+In 1976 Gary Miller proposed a deterministic test whose correctness depended on the generalised Riemann hypothesis. In 1980 Michael Rabin turned it into a probabilistic test that needs no hypothesis. It was one of the first important randomised algorithms in computer science.
+= b0613
++++ body
+Find the smallest odd composite number that is a strong pseudoprime to base 2.
++++ hints
+Test the odd composite numbers one by one with base 2.
++++ prompt
+The smallest number
+= b0614
++++ body
+Find the smallest odd composite number that is a strong pseudoprime both to base 2 and to base 3.
++++ hints
+The answer is more than a million; write an efficient program (test with base 3 only the numbers that pass with base 2).
++++ solution
+$1373653=829\cdot1657$. (So for odd $n<1373653$ with $n>3$, the test with bases 2 and 3 is deterministic.)
++++ prompt
+The smallest number
+= b0615
++++ body
+Show that 2 is a witness that 561 is composite, although 561 is a Carmichael number.
++++ hints
+$560=2^4\cdot35$. Calculate the sequence $2^{35},2^{70},2^{140},2^{280}$ modulo 561.
++++ solution
+$2^{35}\equiv263$, $2^{70}\equiv166$, $2^{140}\equiv67$, $2^{280}\equiv1$. The first term is not 1 and none of them is $-1\equiv560$, so 2 is a witness. (The term $67$ is a "non-trivial square root of 1", and $(67-1,561)=33$ gives away a factor of 561.)

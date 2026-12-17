@@ -1,0 +1,237 @@
+# Chapter 5: The Theorems of Fermat, Euler and Wilson
+## s5-1 | Three Classical Theorems
+= b0277
++++ text
+This chapter is about [Fermat's little theorem]{.gls key=g-11} and its relatives. Calculate the powers of a number modulo $n$: sooner or later they repeat. For example, modulo 7 the powers of 3 are $3,2,6,4,5,1,3,2,\dots$. This section is about **when** this repetition happens.
+= b0278
++++ title
+Euler's theorem
++++ body
+If $(a,n)=1$, then $a^{\varphi(n)}\equiv1\pmod n$.
+= b0279
++++ body
+Let $r_1,\dots,r_{\varphi(n)}$ be a reduced residue system modulo $n$. By @lem-multiply-system, $ar_1,\dots,ar_{\varphi(n)}$ is a reduced system too, that is, the same numbers in another order (modulo $n$). So their products are congruent:
+{{D1}}
+No prime factor of $n$ divides any of the $r_i$, so by @lem-euclid-prime it does not divide their product either, and this product is coprime to $n$; so by @lem-cancel we may cancel it.
+= b0280
++++ title
+Fermat's little theorem
++++ body
+If $p$ is prime and $p\nmid a$, then $a^{p-1}\equiv1\pmod p$. Consequently, $a^p\equiv a\pmod p$ for every integer $a$.
+= b0281
++++ body
+$\varphi(p)=p-1$, because all the numbers from 1 to $p-1$ are coprime to $p$. The second part: if $p\mid a$, both sides are congruent to zero; otherwise multiply the first part by $a$.
+= b0282
++++ body
+Another proof of $a^p\equiv a$, without any algebra: make necklaces of $p$ beads in $a$ colours. There are $a^p$ coloured strings. $a$ of them have a single colour.
++++ more
+By rotation, every string with more than one colour gives exactly $p$ different strings (if there were fewer, the string would have a period smaller than $p$ that divides $p$, so the period would be 1 and the string would have a single colour). So the strings with more than one colour are partitioned into groups of $p$, and $p\mid a^p-a$. This proof is "metacombinatorial": instead of counting, we look at the structure of what is being counted.
+= b0283
++++ name
+Leonhard Euler
++++ bio
+Swiss mathematician and the most prolific mathematician in history; his collected works fill more than eighty volumes. He spent the second half of his life almost blind, and a large part of his works was dictated in that period. The first published proofs of Fermat's little theorem are his, and so is its generalisation to $\varphi(n)$.
+= b0284
++++ body
+Find the remainder of $2^{2026}$ on division by 13.
+= b0285
++++ body
+By @cor-fermat-little, $2^{12}\equiv1\pmod{13}$. Since $2026=12\cdot168+10$, we have $2^{2026}\equiv2^{10}=1024=78\cdot13+10\equiv10$.
+= b0286
++++ title
+Wilson's theorem
++++ body
+A natural number $p>1$ is prime if and only if $(p-1)!\equiv-1\pmod p$.
+= b0287
++++ body
+Let $p$ be prime. The case $p=2$ is clear. For $p>2$, by @cor-zp-field every $a\in\{1,\dots,p-1\}$ has a unique inverse in the same set, and only 1 and $p-1$ are their own inverses: if $a^2\equiv1$, then $p\mid(a-1)(a+1)$ and, by @lem-euclid-prime, $a\equiv\pm1$. So the numbers $2,\dots,p-2$ are divided into pairs $\{a,a'\}$ with $aa'\equiv1$, and their product is 1. Therefore $(p-1)!\equiv1\cdot(p-1)\equiv-1$.
+
+Conversely, if $p$ is composite and $d$ is a divisor with $1<d<p$, then $d\mid(p-1)!$; if $(p-1)!\equiv-1\pmod p$, then $d\mid(p-1)!+1$ and therefore $d\mid1$. A contradiction.
+= b0288
++++ body
+The theorem is named after John Wilson, a student of Edward Waring, who published it without proof in 1770; Lagrange gave the first proof in 1771. But some seven centuries earlier **Ibn al-Haytham** (c. 965–1040), in solving a problem about simultaneous congruences, had used the fact that $(p-1)!+1$ is divisible by $p$ when $p$ is prime.
+= b0289
++++ body
+Wilson's theorem is an **exact** criterion for primality, but in practice it is useless: the direct calculation of $(p-1)!$ modulo $p$ needs nearly $p$ multiplications; for a hundred-digit number, that is more than the number of atoms in the universe.
+= b0291
++++ body
+Find the remainder of $2026^{2026}$ on division by 7.
++++ hints
+First reduce $2026$ modulo 7, then the exponent modulo 6.
++++ solution
+$2026\equiv3\pmod7$ and $2026\equiv4\pmod6$. So $2026^{2026}\equiv3^4=81\equiv4$.
+= b0292
++++ body
+Prove that $n^{13}-n$ is divisible by $2730=2\cdot3\cdot5\cdot7\cdot13$ for every integer $n$.
++++ hints
+For every prime $p$ in this list, $p-1$ divides 12.
++++ solution
+If $p\mid n$, the claim is clear for $p$. Otherwise $n^{p-1}\equiv1\pmod p$, and since $(p-1)\mid12$, $n^{12}\equiv1$, that is, $p\mid n^{13}-n$. This holds for $p=2,3,5,7,13$, and since these numbers are pairwise coprime, their product divides $n^{13}-n$ as well.
+= b0293
++++ body
+Find the remainder of $100!$ on division by 101. Then find the remainder of $99!$.
++++ hints
+101 is prime.
+
+---
+
+$100\equiv-1\pmod{101}$.
++++ solution
+By @thm-wilson, $100!\equiv-1\equiv100$. And $100!=100\cdot99!\equiv-99!$, so $99!\equiv1$.
++++ prompt
+Remainder of 100!
+= b0294
++++ body
+Find all primes $p$ with $p\mid2^p+1$.
++++ hints
+By @cor-fermat-little, $2^p\equiv2\pmod p$.
++++ solution
+$2^p+1\equiv3\pmod p$, so $p\mid3$ and $p=3$. And indeed $3\mid9$.
+= b0295
++++ body
+Prove that if $n>4$ is composite, then $(n-1)!\equiv0\pmod n$. What happens for $n=4$?
++++ hints
+If $n=ab$ with $1<a<b<n$, both appear in $(n-1)!$. What if $n=p^2$?
++++ solution
+If $n=ab$ with $1<a<b$, both are smaller than $n$ and $ab\mid(n-1)!$. If $n=p^2$ with $p>2$, then $p$ and $2p$ are both smaller than $n$ and $2p^2\mid(n-1)!$. For $n=4$, $3!=6\equiv2\pmod4$.
+## s5-2 | Fast Exponentiation and Primality Testing
+= b0296
++++ text
+To calculate $a^{k}\bmod n$ we need not multiply $k$ times. Write the exponent in base 2: $a^{13}=a^8\cdot a^4\cdot a^1$, and $a^2,a^4,a^8,\dots$ are obtained by repeated squaring. So about $2\log_2 k$ multiplications are enough, and all the calculations can be done modulo $n$, so that the numbers do not grow.
+= b0298
++++ text
+In a fraction of a second, the last line of the program shows that $3^{N-1}\equiv1\pmod N$ for a number with 39 digits. Fermat's little theorem says that this must hold if $N$ is prime. What about the converse?
+= b0299
++++ body
+A composite number $n$ is called a **Fermat pseudoprime to base $a$** if $a^{n-1}\equiv1\pmod n$. A composite number $n$ is called a **[Carmichael number]{.gls key=g-13}** if this congruence holds for every $a$ with $(a,n)=1$.
+= b0300
++++ body
+Show that $341=11\cdot31$ is a pseudoprime to base 2.
+= b0301
++++ body
+$2^{10}=1024=3\cdot341+1$, so $2^{10}\equiv1\pmod{341}$ and $2^{340}=(2^{10})^{34}\equiv1$.
+= b0302
++++ title
+Korselt's criterion
++++ body
+A composite number $n$ is a Carmichael number if and only if $n$ is squarefree and, for every prime factor $p$ of $n$, $p-1\mid n-1$.
+= b0303
++++ body
+We prove only the direction "if", which is enough for making examples. If $(a,n)=1$ and $p\mid n$, then $a^{p-1}\equiv1\pmod p$, and since $p-1\mid n-1$, $a^{n-1}\equiv1\pmod p$. So all the prime factors of $n$ divide $a^{n-1}-1$, and since $n$ is squarefree, their product, that is, $n$, divides it too. The other direction needs the existence of primitive roots (Chapter 7).
+= b0304
++++ body
+$561=3\cdot11\cdot17$, and $560$ is divisible by $2$, $10$ and $16$; so by @thm-korselt 561 is a Carmichael number. It is the smallest Carmichael number.
+= b0305
++++ body
+Robert Carmichael introduced these numbers in 1910, but 561 had already appeared (1885) in the work of the Czech Václav Šimerka. That there are infinitely many Carmichael numbers was proved by Alford, Granville and Pomerance in 1994.
+= b0306
++++ text
+So Fermat's test is not enough by itself. More serious tests, such as the Miller–Rabin test that we shall see in Chapter 11, remove this weakness; and in 2002 Agrawal, Kayal and Saxena (three Indian researchers, two of them undergraduate students) proved that primality can be decided deterministically in polynomial time.
+= b0308
++++ body
+Write a program that finds the smallest composite number $n$ such that, for every $a$ with $(a,n)=1$, $a^{n-1}\equiv1\pmod n$. Then check it with @thm-korselt.
++++ hints
+Try only odd composite numbers (why can an even number not be a Carmichael number?).
++++ solution
+If $n$ is even, take $a=-1$: $(-1)^{n-1}=-1\not\equiv1$. The search gives 561.
++++ prompt
+The smallest Carmichael number
+= b0309
++++ body
+For $n=341$, how many numbers $a$ with $1\le a<341$ and $(a,341)=1$ satisfy $a^{340}\equiv1\pmod{341}$? (These are the "liars" of Fermat's test for 341.)
++++ hints
+$\varphi(341)=300$. Try them all.
++++ solution
+100 of the 300 numbers; that is, the test with one random base detects that 341 is composite with probability $\tfrac23$.
++++ prompt
+Number of liars
+= b0310
++++ body
+Prove that $1729=7\cdot13\cdot19$ is a Carmichael number. Prove that if $6k+1$, $12k+1$ and $18k+1$ are all prime, their product is a Carmichael number.
++++ hints
+Divide $1728$ by $6$, $12$ and $18$.
++++ solution
+$1728$ is divisible by all three. In general, $(6k+1)(12k+1)(18k+1)-1=36k(36k^2+11k+1)$, which is divisible by $6k$, $12k$ and $18k$. (This construction is due to Chernick, 1939, and $k=1$ gives 1729.)
+= b0311
++++ body
+1729 is also Ramanujan's "taxicab number": the smallest number that is a sum of two cubes in two ways.
++++ more
+Hardy visited Ramanujan in hospital and said that the number of his taxi, 1729, was a dull one. Ramanujan answered: "No, it is a very interesting number; it is the smallest number expressible as the sum of two cubes in two different ways": $1729=1^3+12^3=9^3+10^3$.
+## s5-3 | RSA Cryptography
+= b0312
++++ text
+No one has yet discovered any warlike purpose to be served by the theory of numbers or relativity, and it seems very unlikely that anyone will do so for many years.
++++ author
+Godfrey Harold Hardy
++++ source
+"A Mathematician's Apology", 1940
+= b0313
++++ text
+Hardy was wrong about relativity, and about number theory too. Today, every time you send an encrypted message over the internet, Euler's theorem is very probably at work.
+= b0314
++++ text
+The idea of **public-key** cryptography, of which [RSA]{.gls key=g-12} is the most famous example, is this: everybody has a "lock" that they publish for all to use, but only they have the "key" that opens it. RSA builds such a lock with number theory.
+= b0315
++++ body
+**Making the keys.** Choose two large primes $p,q$ and calculate $n=pq$ and $\varphi(n)=(p-1)(q-1)$. Choose a number $e$ with $(e,\varphi(n))=1$, and let $d$ be the inverse of $e$ modulo $\varphi(n)$. The **public key** is $(n,e)$ and the **private key** is $d$.
+
+**Encryption.** The message is a number $0\le m<n$. Its cipher is $c\equiv m^e\pmod n$.
+
+**Decryption.** $m\equiv c^d\pmod n$.
+= b0316
++++ body
+In the notation of @def-rsa, for every $0\le m<n$ we have $m^{ed}\equiv m\pmod n$.
+= b0317
++++ body
+$ed=1+k\varphi(n)=1+k(p-1)(q-1)$ for some $k\ge0$. If $p\nmid m$, then by @cor-fermat-little $m^{ed}=m\cdot(m^{p-1})^{k(q-1)}\equiv m\pmod p$; and if $p\mid m$, both sides are congruent to zero. The same holds modulo $q$. Since $p\neq q$ are primes, by @thm-crt $m^{ed}\equiv m\pmod{pq}$.
+= b0318
++++ text
+Why is it secure? To find $d$ you must know $\varphi(n)$, and knowing $\varphi(n)$ is equivalent to knowing $p$ and $q$ (see the exercises). To this day no known algorithm (on ordinary computers) factorises a number of six hundred digits in a reasonable time. But then, nobody has proved that there is no such algorithm.
+= b0319
++++ body
+RSA stands for the initials of Ron Rivest, Adi Shamir and Leonard Adleman, who published it in 1977. Later it turned out that Clifford Cocks, a mathematician at the British communications intelligence agency, had discovered the same method in 1973, but his work remained secret until 1997.
+= b0321
++++ title
+The RSA lab
++++ body
+Input: two primes $p,q$ (or the button "Random choice", from the primes up to 1000), a number $e$, and a short text message.
+Output: $n$, $\varphi(n)$, $d$ (or an error message if $(e,\varphi(n))\ne1$); each letter of the message turned into a number, the cipher of each number, and the decryption that brings back the original message. There is also an "attacker" who sees only $(n,e)$ and the cipher, and who with the button "Factorise" shows how long it takes to factorise $n$ by repeated division.
+Picture: two columns, "Sender" and "Receiver", with an arrow between them; the public key is above the arrow, and the private key is only in the receiver's column.
+= b0323
++++ body
+In RSA with $n=55$ and $e=3$, what is the private key $d$ (between 1 and $\varphi(n)$)?
++++ hints
+$55=5\cdot11$ and $\varphi(55)=40$.
++++ solution
+$3d\equiv1\pmod{40}$ and $3\cdot27=81\equiv1$. So $d=27$.
+= b0324
++++ body
+Suppose we know that $n=2021$ is a product of two primes and that $\varphi(n)=1932$. Find the smaller prime factor. Then prove that in general knowing $n$ and $\varphi(n)$ is enough to find $p,q$.
++++ hints
+$\varphi(n)=pq-(p+q)+1$, so $p+q=n-\varphi(n)+1$.
+
+---
+
+$p$ and $q$ are the roots of $x^2-(p+q)x+n=0$.
++++ solution
+$p+q=2021-1932+1=90$ and $pq=2021$, so $p,q$ are the roots of $x^2-90x+2021$: $43$ and $47$.
++++ prompt
+The smaller factor
+= b0325
++++ body
+Why must $(e,\varphi(n))=1$ hold in RSA? Show that if $n=15$ and $e=2$, two different messages have the same cipher.
++++ hints
+$1^2$ and $4^2$ modulo 15.
++++ solution
+Without this condition $d$ does not exist. With $e=2$, $1^2\equiv4^2\equiv1\pmod{15}$, so the messages 1 and 4 cannot be told apart.
+= b0326
++++ body
+One message $m$ has been sent to three people with the public keys $(n_1,3)$, $(n_2,3)$ and $(n_3,3)$ (the $n_i$ are pairwise coprime). Show that somebody who sees the three ciphers can find $m$ without factorising any $n_i$.
++++ hints
+With @thm-crt construct a number $C$ with $C\equiv m^3\pmod{n_1n_2n_3}$.
+
+---
+
+$m^3<n_1n_2n_3$.
++++ solution
+Since $m<n_i$ for every $i$, $m^3<n_1n_2n_3$. So the number $C$ with $0\le C<n_1n_2n_3$ obtained from @thm-crt is **exactly** equal to $m^3$ (not only congruent to it), and $m$ is its ordinary cube root. This is Håstad's "broadcast attack", and it is the reason why in practice messages are padded with random data before they are encrypted.

@@ -1,0 +1,340 @@
+# Chapter 3: Prime Numbers
+## s3-1 | The Fundamental Theorem of Arithmetic
+= b0149
++++ text
+Primes are the "atoms" of the natural numbers: every number is built by multiplying them, and in one way only. We are so used to the second half of this sentence, that is, **uniqueness**, that it seems obvious; but we shall see that in other worlds of numbers it can be false. The two halves together make up the [fundamental theorem of arithmetic]{.gls key=g-7}.
+= b0150
++++ title
+Euclid's lemma
++++ body
+If $p$ is prime and $p\mid ab$, then $p\mid a$ or $p\mid b$. More generally, if $p\mid a_1a_2\cdots a_k$, then $p$ divides at least one of the $a_i$.
+= b0151
++++ body
+The only natural divisors of $p$ are 1 and $p$, so $(p,a)$ is either 1 or $p$. If $p$ does not divide $a$, then $(p,a)=1$ and, by @cor-euclid-lemma-general, $p\mid b$. The general case follows by induction on $k$.
+= b0152
++++ title
+The fundamental theorem of arithmetic
++++ body
+Every natural number $n>1$ can be written as a product of primes, and this representation is unique apart from the order of the factors.
+= b0153
++++ body
+**Existence.** By @cor-strong-induction: if $n$ is prime, it is its own representation. Otherwise, by @lem-smallest-divisor-prime, it has a prime divisor $p<n$, and $n=p\cdot(n/p)$ with $1<n/p<n$. By the induction hypothesis $n/p$ is a product of primes, so $n$ is one too.
+
+**Uniqueness.** Let $n$ be the smallest number that has two different representations: $n=p_1p_2\cdots p_r=q_1q_2\cdots q_s$. By @lem-euclid-prime, $p_1$ divides one of the $q_j$, and since $q_j$ is prime, $p_1=q_j$. Removing this factor from both sides, we obtain two different representations of $n/p_1<n$ (if $n/p_1=1$, both representations were just $p_1$). A contradiction.
+= b0154
++++ name
+Kamal al-Din al-Farisi
++++ years
+c. 1267–1319
++++ bio
+Iranian mathematician and physicist, a pupil of Qutb al-Din al-Shirazi, best known for his commentary on Ibn al-Haytham's "Optics" and for the correct explanation of the rainbow. In a treatise on amicable numbers he stated and proved that every number can be decomposed into prime factors, and some historians regard this as the first formulation of the fundamental theorem of arithmetic. The complete statement, with uniqueness, was given by Gauss in 1801.
+= b0155
++++ text
+So every natural number $n>1$ can be written uniquely in the form
+{{D1}}
+We call this the **standard factorisation** of $n$.
+= b0156
++++ body
+For a prime $p$ and a non-zero integer $n$, we write $\nu_p(n)$ for the largest $a\ge0$ with $p^a\mid n$, and we call it the **order of $p$ in $n$**.
+= b0157
++++ body
+Let $m,n$ be natural numbers. Then $m\mid n$ if and only if, for every prime $p$, $\nu_p(m)\le\nu_p(n)$. Moreover,
+{{D1}}
+= b0158
++++ body
+If $n=mk$, the factorisation of $n$ is obtained by putting the factorisations of $m$ and $k$ side by side, and by uniqueness $\nu_p(n)=\nu_p(m)+\nu_p(k)\ge\nu_p(m)$. Conversely, if every exponent in $m$ is less than or equal to its counterpart, then $k=\prod p^{\nu_p(n)-\nu_p(m)}$ is a natural number with $n=mk$. The rest follows from this criterion.
+= b0159
++++ body
+If $n=p_1^{a_1}\cdots p_k^{a_k}$, the number of natural divisors of $n$ is $(a_1+1)(a_2+1)\cdots(a_k+1)$.
+= b0160
++++ body
+By @prp-divisors-exponents the divisors are exactly the numbers $p_1^{b_1}\cdots p_k^{b_k}$ with $0\le b_i\le a_i$, and by uniqueness these representations give different numbers.
+= b0161
++++ body
+In the set of the numbers $1,5,9,13,17,\dots$ (of the form $4k+1$) the product of any two elements is again in the set. Call an element "prime" if it cannot be decomposed into smaller elements. Then 9, 21 and 49 are "prime", but $441=9\cdot49=21\cdot21$.
++++ why
+Uniqueness in @thm-fta came from @lem-euclid-prime, and that came from @thm-bezout. In this set there is nothing like Bézout's theorem: the difference of two elements is no longer an element. David Hilbert used this very example to show that the uniqueness of factorisation is not "obvious".
+= b0164
++++ body
+How many natural divisors does $10!$ have?
++++ hints
+Write down the factorisation of $10!$. What is the exponent of 2 in it?
++++ solution
+$10!=2^8\cdot3^4\cdot5^2\cdot7$, so the number of divisors is $9\cdot5\cdot3\cdot2=270$.
++++ prompt
+Number of divisors
+= b0165
++++ body
+How many ordered pairs $(a,b)$ of natural numbers are there with $[a,b]=2026$? (The number 1013 is prime.)
++++ hints
+With @prp-divisors-exponents, think about each prime factor separately: $\max(\nu_p(a),\nu_p(b))=\nu_p(2026)$.
++++ solution
+$2026=2\cdot1013$. For each prime factor the pair of exponents must have maximum 1: $(0,1)$, $(1,0)$ or $(1,1)$. So there are $3\cdot3=9$ pairs.
++++ prompt
+Number of pairs
+= b0166
++++ body
+Prove that if $n$ is not a perfect square, then $\sqrt n$ is not rational. Then prove that $\log_2 3$ is not rational.
++++ hints
+If $\sqrt n=a/b$, then $nb^2=a^2$. Compare the order of each prime on the two sides.
+
+---
+
+If $\log_23=a/b$, then $2^a=3^b$.
++++ solution
+In $a^2$ and $b^2$ all the exponents are even; so it follows from $nb^2=a^2$ that all the $\nu_p(n)$ are even and $n$ is a perfect square. For the second part, $2^a=3^b$ with $a,b\ge1$ contradicts unique factorisation.
+= b0167
++++ body
+Prove that $n^4+4$ is composite for every natural number $n>1$.
++++ solution
+$n^4+4=(n^2-2n+2)(n^2+2n+2)$, and for $n>1$ we have $n^2-2n+2=(n-1)^2+1>1$. This identity is attributed to Sophie Germain.
+= b0168
++++ body
+Prove that every natural number can be written uniquely as $n=a^2b$ with $b$ **squarefree** (divisible by no perfect square greater than 1).
++++ hints
+For every prime factor write the exponent $\nu_p(n)$ as $2q+r$ with $r\in\{0,1\}$.
++++ solution
+$b=\prod p^{r_p}$ and $a=\prod p^{q_p}$, where $\nu_p(n)=2q_p+r_p$. In any representation $n=a^2b$ with $b$ squarefree, $\nu_p(b)\in\{0,1\}$ and $\nu_p(n)=2\nu_p(a)+\nu_p(b)$, so by the uniqueness of division with remainder $\nu_p(a)$ and $\nu_p(b)$ are uniquely determined.
+## s3-2 | Infinitely Many Primes
+= b0169
++++ title
+Euclid's theorem
++++ body
+There are infinitely many primes.
+= b0170
++++ body
+Suppose that $p_1,\dots,p_k$ are all the primes. By @lem-smallest-divisor-prime the number $N=p_1p_2\cdots p_k+1>1$ has a prime divisor $p$, which must be one of the $p_i$. But then $p\mid N-p_1\cdots p_k=1$. A contradiction.
+= b0171
++++ body
+This proof is often misquoted as follows: "The product of the first $k$ primes plus 1 is a prime." This is false.
++++ more
+$2\cdot3\cdot5\cdot7\cdot11\cdot13+1=30031=59\cdot509$. Euclid's proof says only that $N$ has a **new** prime divisor, not that it is itself prime.
+= b0172
++++ text
+Upon looking at these numbers one has the feeling of being in the presence of one of the inexplicable secrets of creation.
++++ author
+Don Zagier
++++ source
+"The First 50 Million Prime Numbers", 1977
+= b0173
++++ text
+Euclid's proof is not the only one. Christian Goldbach wrote the following proof in a letter to Euler in 1730.
+= b0174
++++ body
+The numbers $F_n=2^{2^n}+1$ for $n\ge0$ are called **Fermat numbers**: $3,5,17,257,65537,\dots$
+= b0175
++++ body
+The Fermat numbers are pairwise coprime. Consequently, there are infinitely many primes.
+= b0176
++++ body
+By induction, $F_0F_1\cdots F_{n-1}=F_n-2$: for $n=1$, $F_0=3=F_1-2$; and $(F_n-2)F_n=(2^{2^n}-1)(2^{2^n}+1)=2^{2^{n+1}}-1=F_{n+1}-2$. Now if $d$ divides both $F_m$ and $F_n$ with $m<n$, then $d\mid F_n-F_0\cdots F_{n-1}=2$. But Fermat numbers are odd, so $d=1$. Since every $F_n$ has at least one prime factor, and these factors are distinct for different $n$, there are infinitely many primes.
+= b0177
++++ body
+Fermat conjectured that all the $F_n$ are prime. In 1732 Euler showed that $F_5=4294967297=641\cdot6700417$. To this day no prime Fermat number is known except $F_0$ to $F_4$. At the age of eighteen Gauss showed that the regular 17-gon can be constructed with ruler and compasses. The general theorem says that a regular $n$-gon can be constructed if and only if $n$ is a power of 2 times a product of distinct Fermat primes; Gauss proved that this condition is sufficient, and Pierre Wantzel proved in 1837 that it is necessary.
+= b0178
++++ body
+There are infinitely many primes of the form $4k+3$.
+= b0179
++++ body
+Suppose that $p_1,\dots,p_k$ are all the primes of the form $4k+3$, and let $N=4p_1\cdots p_k-1$. The number $N$ is odd and has the form $4k+3$. A product of numbers of the form $4k+1$ has this form again, so $N$ has at least one prime factor of the form $4k+3$. This factor is none of the $p_i$, because $p_i\mid N$ implies $p_i\mid1$. A contradiction.
+= b0180
++++ body
+The same proof does not work for numbers of the form $4k+1$, because the product of two numbers of the form $4k+3$ has the form $4k+1$. In Chapter 9 we shall prove that case too, with the help of quadratic residues.
+= b0181
++++ title
+Dirichlet's theorem
++++ body
+If $(a,b)=1$, there are infinitely many primes of the form $an+b$.
+= b0182
++++ title
+Outline of the proof
++++ body
+The proof of this theorem uses complex analysis and $L$-functions and goes beyond this book. Dirichlet proved it in 1837, and this was the birth of **analytic number theory**.
+= b0183
++++ text
+There are infinitely many primes, but they can be very far apart.
+= b0184
++++ body
+For every $n\ge2$ the numbers $n!+2,\ n!+3,\ \dots,\ n!+n$ are all composite. So the gap between two consecutive primes can be arbitrarily large.
+= b0185
++++ body
+For $2\le k\le n$ we have $k\mid n!$ and therefore $k\mid n!+k$, and $n!+k>k$.
+= b0186
++++ title
+Bertrand's postulate
++++ body
+For every $n\ge1$ there is a prime $p$ with $n<p\le2n$.
+= b0187
++++ title
+Outline of the proof
++++ body
+Joseph Bertrand conjectured this in 1845 and checked it up to three million; Chebyshev proved it in 1852. An elementary proof, by a careful study of the coefficients $\binom{2n}n$, was found by Paul Erdős at the age of nineteen (1932). We shall see its idea in the exercises of Chapter 11.
+= b0188
++++ title
+The sieve of Eratosthenes
+= b0189
++++ text
+The following method is called the [sieve of Eratosthenes]{.gls key=g-8}. To find all the primes up to $N$, write down the numbers from 2 to $N$. Keep 2 and cross out all its other multiples. The first number not crossed out, that is, 3, is prime; cross out its multiples. Go on in the same way. It is enough to do this up to $\sqrt N$, because every composite number not greater than $N$ has a prime factor not greater than $\sqrt N$.
+= b0190
++++ title
+The sieve of Eratosthenes
++++ body
+Input: the range from 1 to $N$ with $N\in\{100,200,400\}$; the buttons "Next step", "All steps" and "Start again".
+Output: at every step, the new prime and the number of multiples that are crossed out (from $p^2$ on); at the end, $\pi(N)$ and a comparison with $N/\ln N$.
+Picture: a table of the numbers in 20 columns, in which the primes are coloured and the composite numbers crossed out.
+= b0191
++++ name
+Eratosthenes
++++ years
+c. 276–194 BC
++++ bio
+Head of the Library of Alexandria, mathematician, geographer and poet. By measuring the angle of a shadow in two cities he estimated the circumference of the Earth with astonishing accuracy. His contemporaries called him "Beta", because he was second in every field.
+= b0193
++++ text
+The last column approaches 1. This is the **prime number theorem**, proved independently by Hadamard and de la Vallée Poussin in 1896: the number of primes less than $x$ is asymptotic to $x/\ln x$.
+= b0194
++++ title
+Twin primes and Goldbach's conjecture
++++ body
+**Twin primes** are pairs such as $(11,13)$ and $(17,19)$ whose difference is 2. Are there infinitely many of them? This conjecture is still open. In 2013 Yitang Zhang proved that there are infinitely many pairs of primes whose difference is less than 70 million, and the work of James Maynard and of the Polymath group project brought this bound down to 246.
+
+**Goldbach's conjecture** (1742) says that every even number greater than 2 is a sum of two primes. It has been checked by computer up to $4\times10^{18}$, but it has not been proved. Its "odd" version (every odd number greater than 5 is a sum of three primes) was proved by Harald Helfgott in 2013.
+
+Further reading: Y. Zhang, *Bounded gaps between primes*, Annals of Mathematics 179 (2014), 1121–1174. — H. A. Helfgott, *The ternary Goldbach problem*, arXiv:1501.05438.
+= b0196
++++ body
+How many primes less than 100 are there?
++++ hints
+Run the sieve of Eratosthenes up to 100; you need only the multiples of 2, 3, 5 and 7.
++++ prompt
+Number of primes
+= b0197
++++ body
+Find all primes $p$ for which $p$, $p+2$ and $p+4$ are all prime.
++++ hints
+Consider the remainders of these three numbers on division by 3.
++++ solution
+The three numbers $p,p+2,p+4$ leave different remainders on division by 3, so one of them is divisible by 3, and to be prime it must be 3 itself. The only case is $p=3$: $(3,5,7)$.
+= b0198
++++ body
+Find the smallest natural number $n$ such that none of $n,n+1,\dots,n+4$ is prime. (We do not count 1 as a prime, but in this problem consider only $n\ge2$.)
++++ hints
+@prp-prime-gaps gives the number $5!+2=122$, but this is not the smallest. Write down the gaps between consecutive primes up to 50.
++++ solution
+The consecutive primes 23 and 29 have the gap 6, and this is the first gap of at least 6; so $n=24$.
++++ prompt
+The smallest n
+= b0199
++++ body
+Prove that there are infinitely many primes of the form $6k+5$.
++++ hints
+As in @prp-primes-4k3, consider the number $N=6p_1\cdots p_k-1$.
++++ solution
+Every prime greater than 3 has the form $6k+1$ or $6k+5$, and a product of numbers of the form $6k+1$ has this form again. $N=6p_1\cdots p_k-1$ has the form $6k+5$ and is not divisible by 2 or 3, so it has a prime factor of the form $6k+5$, which is none of the $p_i$.
+= b0200
++++ body
+Prove that no two distinct Fermat numbers have a common prime divisor, and show that every prime divisor of $F_n$ has the form $2^{n+1}k+1$. With a program, find the prime divisors of $F_5$ and $F_6$.
++++ hints
+If $p\mid F_n$, then $2^{2^n}$ and $-1$ leave the same remainder on division by $p$, and so do $2^{2^{n+1}}$ and $1$. What can the smallest $d$ with $p\mid2^d-1$ be?
+
+---
+
+This is the "order" of 2 modulo $p$, which will be made precise in Chapter 7. Here it is enough to show that $d=2^{n+1}$ and $d\mid p-1$ (with the help of Fermat's little theorem in Chapter 5).
++++ solution
+The first part is @prp-fermat-coprime. For the second part: the smallest $d$ with $p\mid 2^d-1$ divides every $e$ with $p\mid2^e-1$ (with the help of @ex-gcd-power). So $d\mid2^{n+1}$ but $d\nmid2^n$, that is, $d=2^{n+1}$. By Fermat's little theorem $p\mid2^{p-1}-1$, so $2^{n+1}\mid p-1$. Searching among the numbers $64k+1$ gives $F_5=641\cdot6700417$ and $F_6=274177\cdot67280421310721$.
+## s3-3 | The Prime Factors of a Factorial
+= b0201
++++ text
+How many zeros are there at the end of $100!$? Their number is $\min(\nu_2(100!),\nu_5(100!))$, so it is enough to know the exponent of each prime in a factorial.
+= b0202
++++ title
+Legendre's formula
++++ body
+For every prime $p$ and every natural number $n$,
+{{D1}}
+where $\lfloor x\rfloor$ is the largest integer not greater than $x$ (from some point on the terms of the sum are zero).
+= b0203
++++ body
+We have $\nu_p(n!)=\sum_{m=1}^n\nu_p(m)$. Mark every $m$ with $\nu_p(m)$ tally strokes: one stroke for divisibility by $p$, another for $p^2$, and so on. The number of the $m\le n$ that are divisible by $p^k$ is $\lfloor n/p^k\rfloor$. So if we count the strokes row by row (first all the strokes for $p$, then those for $p^2$, ...), we arrive at the sum above.
+= b0204
++++ body
+In how many zeros does $1404!$ end?
+= b0205
++++ body
+$\nu_5(1404!)=280+56+11+2=349$, and $\nu_2(1404!)$ is much larger. So 349 zeros.
+= b0206
++++ body
+If $s_p(n)$ is the sum of the digits of $n$ in base $p$, then $\nu_p(n!)=\dfrac{n-s_p(n)}{p-1}$.
+= b0207
++++ body
+If $n=\sum_i d_ip^i$ with $0\le d_i<p$, then $\lfloor n/p^k\rfloor=\sum_{i\ge k}d_ip^{i-k}$. Summing over $k\ge1$, we see that the coefficient of $d_i$ is $p^{i-1}+\dots+p+1=\frac{p^i-1}{p-1}$. So $\nu_p(n!)=\sum_id_i\frac{p^i-1}{p-1}=\frac{n-s_p(n)}{p-1}$.
+= b0208
++++ name
+Adrien-Marie Legendre
++++ bio
+French mathematician, author of the "Essay on the Theory of Numbers" (1798), the first comprehensive book on the subject. He stated the law of quadratic reciprocity and the prime number theorem as conjectures. The only known portrait printed for many years under his name was in fact the face of a politician who shared his surname.
+= b0209
++++ body
+For natural numbers $a,b$ the number $\dfrac{(a+b)!}{a!\,b!}$ is an integer.
+= b0210
++++ body
+For all real $x,y$ we have $\lfloor x+y\rfloor\ge\lfloor x\rfloor+\lfloor y\rfloor$. By @thm-legendre, for every prime $p$,
+{{D1}}
+So by @prp-divisors-exponents, $a!b!\mid(a+b)!$.
+= b0211
++++ text
+That $\binom{a+b}a$ is an integer we also know from counting. But this method works in places where no counting interpretation is at hand; see the exercises.
+= b0212
++++ body
+The equation $a!\,b!=c!$ has plenty of trivial solutions (for example $a=c-1$ and $b!=c$), but its only known non-trivial solution is $6!\,7!=10!$. In a joint paper with Daniel Yaqubi we have generalised this classical problem to equations in which a product of several factorials equals a product of several other factorials, and also to versions with products of consecutive numbers and with binomial coefficients. The main tool is the one that we saw in this section: Legendre's formula and the fact that the large primes near $c$ (by @thm-bertrand) appear on only one side of the equation.
+= b0214
++++ body
+Find the largest $k$ with $2^k\mid100!$.
++++ hints
+Use @thm-legendre or @cor-legendre-digits. In base 2, $100$ is $1100100$.
++++ solution
+$50+25+12+6+3+1=97$, or $100-s_2(100)=100-3=97$.
+= b0215
++++ body
+Find the smallest $n$ for which $n!$ ends in exactly 100 zeros.
++++ hints
+$\nu_5(n!)\approx n/4$. Start near $n=400$.
++++ solution
+$\nu_5(400!)=80+16+3=99$ and $\nu_5(405!)=81+16+3=100$, and between 400 and 404 the number of zeros is constant. The answer is 405.
++++ prompt
+The smallest n
+= b0216
++++ body
+For how many numbers $k$ from 1 to 100 is there no $n$ such that $n!$ ends in exactly $k$ zeros?
++++ hints
+When $n$ passes a multiple of 25, the number of zeros jumps by at least 2.
+
+---
+
+Write a program that calculates $\nu_5(n!)$ for $n$ up to 500 and counts the missing values.
++++ solution
+Each time $n$ passes a multiple of $5$, the number of zeros increases by $\nu_5(n)$, so $\nu_5(n)-1$ values are missed. Counting up to the value 100 shows that 19 values are missed (the first ones are 5, 11, 17, 23 and 29).
++++ prompt
+How many k
+= b0217
++++ body
+Prove that $\dfrac{(2m)!\,(2n)!}{m!\,n!\,(m+n)!}$ is an integer for any two natural numbers $m,n$.
++++ hints
+It is enough to show that for all real $x,y$ we have $\lfloor2x\rfloor+\lfloor2y\rfloor\ge\lfloor x\rfloor+\lfloor y\rfloor+\lfloor x+y\rfloor$.
+
+---
+
+Since both sides change by the same amount when an integer is added to $x$ or $y$, it is enough to check the case $0\le x,y<1$.
++++ solution
+For $0\le x,y<1$ the right-hand side is $\lfloor x+y\rfloor$, which is 1 only when $x+y\ge1$; in that case at least one of $x,y$ is greater than or equal to $\tfrac12$, and the left-hand side is at least 1. Then use @thm-legendre as in @prp-binomial-integer. These numbers are called Gessel's "super Catalan numbers", and for most of them no counting interpretation is known yet.
+= b0218
++++ body
+Prove that $6!\cdot7!=10!$. Then prove that if $a!\,b!=c!$ with $1<a\le b<c$, there is no prime in the interval $(b,c]$.
++++ hints
+$10!/7!=8\cdot9\cdot10=720=6!$.
+
+---
+
+If there is a prime $p$ with $b<p\le c$, compare the $\nu_p$ of the two sides.
++++ solution
+If $b<p\le c$, then $p\mid c!$, but $p$ divides none of the factors of $a!$ and $b!$ (they are all smaller than $p$), so by @lem-euclid-prime $p\nmid a!b!$. A contradiction. In particular, it follows with @thm-bertrand that $c<2b$.

@@ -1,0 +1,132 @@
+{
+ "slug": "tabiee-bash",
+ "replace": [
+  {
+   "id": "b0094",
+   "field": "solution",
+   "old": "و با دو ۴ باقی‌مانده $0$ یا $1$ است)",
+   "new": "با دو ۴ باقی‌مانده $0$ یا $1$ است، و با سه ۴ باقی‌مانده $4$ است)",
+   "why": "the case of three 4s was missing",
+   "times": 1
+  },
+  {
+   "id": "b0120",
+   "field": "text",
+   "old": "خارج‌قسمت‌ها همه ۱ باشند",
+   "new": "خارج‌قسمت‌ها همه، جز آخری، ۱ باشند",
+   "why": "the last quotient is always at least 2",
+   "times": 1
+  },
+  {
+   "id": "b0148",
+   "field": "hints",
+   "old": "(مثلاً $ab$)",
+   "new": "(مثلاً $ac$)",
+   "why": "ab is too small for e.g. (5,10,29), where g=111",
+   "times": 1
+  },
+  {
+   "id": "b0177",
+   "field": "body",
+   "old": "گاوس ثابت کرد $n$ضلعیِ منتظم با خط‌کش و پرگار رسم‌شدنی است اگر و فقط اگر $n$ توانی از ۲ ضرب در حاصل‌ضرب اعداد فرمای اولِ متمایز باشد؛ و در نوزده‌سالگی هفده‌ضلعی منتظم را رسم کرد.",
+   "new": "گاوس در هجده‌سالگی نشان داد هفده‌ضلعی منتظم با خط‌کش و پرگار رسم‌شدنی است. قضیه‌ی کلی می‌گوید $n$ضلعیِ منتظم رسم‌شدنی است اگر و فقط اگر $n$ توانی از ۲ ضرب در حاصل‌ضرب اعداد فرمای اولِ متمایز باشد؛ گاوس کافی بودن این شرط را ثابت کرد و پیر وانزل در ۱۸۳۷ لازم بودنش را.",
+   "why": "the necessity was first proved by Wantzel (1837); and Gauss (born 30 April 1777) was 18 on 30 March 1796",
+   "times": 1
+  },
+  {
+   "id": "b0289",
+   "field": "body",
+   "old": "محاسبه‌ی $(p-1)!$ به پیمانه‌ی $p$ دست‌کم $p$ ضرب لازم دارد؛",
+   "new": "محاسبه‌ی مستقیم $(p-1)!$ به پیمانه‌ی $p$ نزدیک به $p$ ضرب لازم دارد؛",
+   "why": "not 'at least': methods with about sqrt(p) operations exist",
+   "times": 1
+  },
+  {
+   "id": "b0368",
+   "field": "solution",
+   "old": "برای $d=2,3,5,6,7,10$:",
+   "new": "برای $d=1,2,3,5,6,7,10$:",
+   "why": "the term 100 belongs to d=1",
+   "times": 1
+  },
+  {
+   "id": "b0353",
+   "field": "body",
+   "old": "اگر و فقط اگر $n$ توانی از ۲ باشد.",
+   "new": "اگر و فقط اگر $n$ توانی از ۲ و بزرگ‌تر از ۱ باشد.",
+   "why": "n=1 is a power of 2 and fails",
+   "times": 1
+  },
+  {
+   "id": "b0497",
+   "field": "bio",
+   "old": "در ۱۹سالگی (۱۷۹۶)",
+   "new": "در ۱۸سالگی (۱۷۹۶)",
+   "why": "born 30 April 1777, proof 8 April 1796",
+   "times": 1
+  },
+  {
+   "id": "b0477",
+   "field": "body",
+   "old": "و دو طرف هر دو $\\pm1$ هستند",
+   "new": "و دو طرف هر دو $0$ یا $\\pm1$ هستند",
+   "why": "a or b may be divisible by p",
+   "times": 1
+  },
+  {
+   "id": "b0551",
+   "field": "body",
+   "old": "و اثبات کرده‌اند که اگر",
+   "new": "و ثابت شده است که اگر",
+   "why": "the abc implication is Overholt's (1993), not Berndt and Galway's",
+   "times": 1
+  },
+  {
+   "id": "b0590",
+   "field": "body",
+   "old": "(ج) ثابت کنید اگر $\\frac23n<p\\le n$",
+   "new": "(ج) ثابت کنید اگر $n\\ge3$ و $\\frac23n<p\\le n$",
+   "why": "fails for n=p=2",
+   "times": 1
+  },
+  {
+   "id": "b0592",
+   "field": "body",
+   "old": "درجه‌ی $P$ برابر $(p-1)\\sum\\deg f_i<(p-1)n$ است.",
+   "new": "درجه‌ی $P$ حداکثر $(p-1)\\sum\\deg f_i<(p-1)n$ است.",
+   "why": "at most, modulo p the leading terms may vanish",
+   "times": 1
+  },
+  {
+   "id": "b0534",
+   "field": "solution",
+   "old": "و $3\\mid a$. اگر $5\\nmid mn$",
+   "new": "و $3\\mid a$؛ وگرنه $3\\mid b$. اگر $5\\nmid mn$",
+   "why": "case left out",
+   "times": 1
+  },
+  {
+   "id": "b0559",
+   "field": "body",
+   "old": "برای هر $x$ حقیقی",
+   "new": "برای هر $x,y$ حقیقی",
+   "why": "y is used in (2)",
+   "times": 1
+  },
+  {
+   "id": "b0590",
+   "field": "hints",
+   "old": "در مبنای $p$ حداکثر تعداد رقم‌های $2n$ در آن مبناست",
+   "new": "در مبنای $p$ از تعداد رقم‌های $2n$ در آن مبنا کمتر است",
+   "why": "'at most' does not give p^a <= 2n",
+   "times": 1
+  }
+ ],
+ "set": [],
+ "settings": {
+  "otherEdition": {
+   "url": "https://mbooks.arith.land/tabiee-bash-en/",
+   "title": "Be Natural!"
+  }
+ }
+}

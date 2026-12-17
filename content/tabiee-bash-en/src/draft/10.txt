@@ -1,0 +1,186 @@
+# Chapter 10: Non-linear Diophantine Equations
+## s10-1 | Pythagorean Triples and Fermat's Case $n=4$
+= b0522
++++ body
+A triple $(a,b,c)$ of natural numbers with $a^2+b^2=c^2$ is called a **[Pythagorean triple]{.gls key=g-23}**. If $(a,b,c)=1$, it is called **primitive**.
+= b0523
++++ body
+The clay tablet "Plimpton 322" from Babylon, dating from about 1800 BC, contains a table of fifteen Pythagorean triples, among them $(12709,13500,18541)$. So the Babylonians had a method of making these triples more than a thousand years before Pythagoras.
+= b0524
++++ body
+The primitive Pythagorean triples with $b$ even are exactly the triples
+{{D1}}
+where $m>n\ge1$, $(m,n)=1$, and $m,n$ do not have the same parity.
+= b0525
++++ body
+It is straightforward to check that these are primitive triples. Conversely, let $(a,b,c)$ be primitive. $a,b$ are not both even, nor are they both odd (otherwise $c^2\equiv2\pmod4$). So one of them is even; let it be $b$. Then $a,c$ are odd and
+{{D1}}
+The two factors on the right are integers and coprime (every common divisor divides their sum $c$ and their difference $a$). The product of two coprime numbers is a square, so by @thm-fta each of them is a square: $\frac{c+a}2=m^2$ and $\frac{c-a}2=n^2$. The rest follows by substitution.
+= b0527
++++ body
+The equation $x^4+y^4=z^2$ has no solution in natural numbers. Consequently, $x^4+y^4=z^4$ has no solution either.
+= b0528
++++ body
+Suppose that there is a solution, and take one with $z$ minimal. Then $(x,y)=1$ (otherwise, dividing by the common factor, we get a smaller solution). So $(x^2,y^2,z)$ is a primitive triple and, assuming $y$ even, by @thm-pythagorean-parametrization:
+{{D1}}
+By the first equality $x^2+n^2=m^2$ is a primitive triple, and since $x$ is odd, $n$ is even: $x=r^2-s^2$, $n=2rs$, $m=r^2+s^2$ with $(r,s)=1$. Now $y^2=2mn=4rs(r^2+s^2)$, and $r$, $s$, $r^2+s^2$ are pairwise coprime, so all three are squares: $r=u^2$, $s=v^2$, $r^2+s^2=w^2$. That is, $u^4+v^4=w^2$ is a new solution, and $w\le w^2=m\le m^2<z$. This contradicts the minimality of $z$.
+= b0529
++++ text
+This is an infinite descent in the sense of @thm-no-infinite-descent, as we promised in Chapter 1.
+= b0530
++++ body
+In the margin of his copy of the "Arithmetica" of Diophantus, Fermat wrote that for $x^n+y^n=z^n$ with $n\ge3$ he had "a truly marvellous proof" which "this margin is too narrow to contain".
++++ more
+The only proof of his that has survived is this case $n=4$. The general case was proved by Andrew Wiles in 1994, with the help of Richard Taylor; 357 years later, and with tools that Fermat could not have had. Almost all mathematicians today believe that Fermat's "proof" was mistaken.
+= b0532
++++ body
+How many primitive Pythagorean triples are there with hypotenuse less than 100? (Count triples that differ only in the order of $a,b$ as one.)
++++ hints
+Use @thm-pythagorean-parametrization with $m^2+n^2<100$.
++++ solution
+16 triples.
++++ prompt
+Number of triples
+= b0533
++++ body
+Prove that the area of a right-angled triangle with integer sides is never a perfect square.
++++ hints
+If $\frac{ab}2=k^2$ and $a^2+b^2=c^2$, calculate $(a^2-b^2)^2$.
++++ solution
+From $a^2+b^2=c^2$ and $ab=2k^2$ we have $(a+b)^2=c^2+4k^2$ and $(a-b)^2=c^2-4k^2$. Multiplying these two, we get $(a^2-b^2)^2=c^4-(2k)^4$. Since $a\ne b$ (otherwise $c=a\sqrt2$), this is a non-trivial solution of $X^4-Y^4=Z^2$. By a descent similar to @thm-fermat-n4, Fermat proved that this equation has no non-trivial solution. (In modern terms, this means that 1 is not a "congruent number".)
+= b0534
++++ body
+Prove that in every Pythagorean triple $abc$ is divisible by 60.
++++ hints
+It is enough to prove it for primitive triples. Check divisibility by 4, 3 and 5 separately.
++++ solution
+With $b=2mn$: one of $m,n$ is even, so $4\mid b$. If $3\nmid mn$, then $m^2\equiv n^2\equiv1\pmod3$ and $3\mid a$; otherwise $3\mid b$. If $5\nmid mn$, then $m^2,n^2\equiv\pm1\pmod5$ and one of $m^2-n^2$ and $m^2+n^2$ is divisible by 5; otherwise $5\mid b$.
+## s10-2 | Pell's Equation
+= b0535
++++ text
+The equation $x^2-dy^2=1$, where $d$ is a natural number that is not a square, is called **[Pell's equation]{.gls key=g-24}**. The trivial solution $(1,0)$ is always there. The surprising thing is that there are always non-trivial solutions, sometimes very large ones.
+= b0536
++++ body
+If $d$ is not a perfect square, the equation $x^2-dy^2=1$ has a solution in natural numbers. If $(x_1,y_1)$ is the solution with the smallest $x_1+y_1\sqrt d$ (the **fundamental solution**), all the solutions in natural numbers are given by
+{{D1}}
+= b0537
++++ title
+Outline of the proof
++++ body
+We only describe the **existence**: by the pigeonhole principle (Dirichlet's approximation theorem) there are infinitely many pairs $(p,q)$ with $|p-q\sqrt d|<\frac1q$, and for these $|p^2-dq^2|<2\sqrt d+1$. So there is a number $N$ for which $p^2-dq^2=N$ has infinitely many solutions, and among them there are two with $p\equiv p'$ and $q\equiv q'\pmod{|N|}$. Their "quotient", $\frac{p+q\sqrt d}{p'+q'\sqrt d}$, gives a non-trivial solution of Pell's equation.
+
+**Structure.** If $(x,y)$ and $(x',y')$ are solutions, then from $(x+y\sqrt d)(x'+y'\sqrt d)$ and its conjugate it follows that the product is a solution too (Brahmagupta's identity again). So the powers of the fundamental solution are solutions. Conversely, let $\alpha=x+y\sqrt d$ be a solution that is not a power of $\varepsilon=x_1+y_1\sqrt d$; take $k$ with $\varepsilon^k<\alpha<\varepsilon^{k+1}$. Then $\beta=\alpha\varepsilon^{-k}=\alpha(x_1-y_1\sqrt d)^k$ is a solution with $1<\beta<\varepsilon$. It can be shown (from $\beta\cdot\bar\beta=1$) that $\beta=a+b\sqrt d$ with $a,b>0$, and this contradicts the minimality of $\varepsilon$. This is itself a descent.
+= b0538
++++ body
+The name "Pell's equation" is a mistake of Euler's: John Pell had no part in it. The Indian mathematicians Brahmagupta (AD 628) and Bhaskara II (1150) had a complete method of solving it, called "chakravala". In 1657 Fermat sent the case $d=61$ as a challenge to the mathematicians of England; the smallest solution is $x=1766319049$ and $y=226153980$. Bhaskara had solved this very case five centuries earlier.
+= b0540
++++ text
+The program above uses **continued fractions**: the fundamental solution always appears among the convergents of the continued fraction of $\sqrt d$. We do not prove this beautiful connection in this book.
+= b0542
++++ body
+Find the smallest solution of $x^2-61y^2=1$ in natural numbers. What is $x$?
++++ hints
+A direct search over $y$ is hopeless. Use the program of this section.
++++ solution
+$x=1766319049$ and $y=226153980$.
+= b0543
++++ body
+When is the triangular number $\frac{n(n+1)}2$ a perfect square? Find the fourth square triangular number (the first is 1 and the second is 36).
++++ hints
+Multiply $\frac{n(n+1)}2=m^2$ by 8: $(2n+1)^2-8m^2=1$.
+
+---
+
+The solutions of $X^2-8Y^2=1$ come from the powers of $3+\sqrt8$.
++++ solution
+$(3+\sqrt8)^k$ for $k=1,2,3,4$: $(3,1),(17,6),(99,35),(577,204)$. With $m=Y$, the square triangular numbers are $1,36,1225,41616$.
++++ prompt
+The fourth number
+= b0544
++++ body
+Prove that $x^2-3y^2=-1$ has no integer solution.
++++ hints
+Look at it modulo 3.
++++ solution
+$x^2\equiv-1\equiv2\pmod3$ is impossible.
+## s10-3 | Vieta Jumping and a Few Other Equations
+= b0545
++++ text
+In 1988 the following problem was set as the last question of the International Mathematical Olympiad. Of the 268 contestants only 11 received full marks for it, and none of the members of the problem committee of the host country (Australia) solved it within six hours.
+= b0546
++++ body
+If $a,b$ are natural numbers and $ab+1\mid a^2+b^2$, then $\dfrac{a^2+b^2}{ab+1}$ is a perfect square.
+= b0547
++++ body
+Suppose that $k=\frac{a^2+b^2}{ab+1}$ is not a square, and among all the pairs $(a,b)$ with this $k$ take one with $a\ge b$ and $a+b$ minimal. The equation
+{{D1}}
+has the root $x=a$. The other root, by Vieta's relations, is $a'=kb-a=\frac{b^2-k}a$. So $a'$ is an integer.
+
+$a'\neq0$, otherwise $k=b^2$ would be a square. $a'>0$: if $a'<0$, then $-kba'\ge kb\ge k$ and therefore $a'^2-kba'+b^2-k\ge a'^2+b^2>0$, although $a'$ is a root; a contradiction. So $(a',b)$ is another pair of natural numbers with the same $k$. But $a'=\frac{b^2-k}a<\frac{a^2}a=a$, so $a'+b<a+b$. This contradicts the minimality.
+= b0548
++++ text
+This method is called **[Vieta jumping]{.gls key=g-25}**: we "jump" from one root to the other to make a smaller solution. Infinite descent once again, this time in algebraic dress.
+= b0549
++++ name
+François Viète
++++ bio
+French lawyer and counsellor at the royal court, who did mathematics in his spare time. He was the first to use letters for known as well as unknown quantities, and laid the foundations of today's symbolic algebra. In the war with Spain he broke the cipher of the letters of the Spanish army, so quickly that the King of Spain claimed that France was using magic.
+= b0550
++++ body
+In natural numbers the equation $x_1x_2\cdots x_n=x_1+x_2+\dots+x_n$ always has the "trivial" solution $(n,2,1,\dots,1)$. For which $n$ is this the only solution? As far as we know, only $n=2,3,4,6,24,114,174,444$ have been found, and the conjecture is that this list is complete. In a joint paper with Daniel Yaqubi we look at the problem the other way round: we fix the common value $t$ and ask for how many different $n$ the number $t$ gives a solution, and for this count we find a multiplicative recurrence.
++++ paper
+Product equals sum: exceptional n
+= b0551
++++ title
+Brocard's problem
++++ body
+Does $n!+1=m^2$ have any solution other than $n=4,5,7$ ($25$, $121$ and $5041$)? This problem was posed by Henri Brocard in 1876 and independently by Ramanujan in 1913. In 2000 Berndt and Galway showed that there is no other solution up to $n=10^9$, and it has been proved that if the $abc$ conjecture is true, the number of solutions is finite.
+
+Further reading: B. C. Berndt and W. F. Galway, *On the Brocard–Ramanujan Diophantine equation $n!+1=m^2$*, The Ramanujan Journal 4 (2000), 41–42.
+= b0553
++++ body
+Consider all the pairs $(a,b)$ of natural numbers with $ab\mid a^2+b^2+1$. Prove that the quotient $\frac{a^2+b^2+1}{ab}$ is always the same number, and find it.
++++ hints
+By Vieta jumping, reach a pair with $b=1$.
+
+---
+
+If $b=1$, then $a\mid a^2+2$, so $a\mid2$.
++++ solution
+From a pair $(a,b)$ with $a>b$ we jump to $(b,kb-a)$, and $k$ stays the same, until we reach $(1,1)$ or $(2,1)$; both give $k=3$. The pairs are $(1,1),(1,2),(2,5),(5,13),(13,34),\dots$: the Fibonacci numbers with odd index.
++++ prompt
+The quotient
+= b0554
++++ body
+**Markov numbers** are the numbers that appear in some solution of $x^2+y^2+z^2=3xyz$ (in natural numbers). How many Markov numbers are there less than 100?
++++ hints
+Start from the solution $(1,1,1)$ and make new solutions by Vieta jumping in each component, $(x,y,z)\mapsto(3yz-x,y,z)$.
++++ solution
+1, 2, 5, 13, 29, 34 and 89: seven numbers.
++++ prompt
+Number of Markov numbers
+= b0555
++++ body
+How many ordered solutions $(x,y)$ in natural numbers does the equation $\frac1x+\frac1y=\frac1{12}$ have?
++++ hints
+Turn the equation into $(x-12)(y-12)=144$.
++++ solution
+$x-12$ and $y-12$ are both positive (why?), and every divisor of 144 gives one solution: $\tau(144)=15$.
++++ prompt
+Number of solutions
+= b0556
++++ body
+How many solutions does the equation $x_1x_2x_3x_4x_5=x_1+x_2+x_3+x_4+x_5$ have in natural numbers, if the order does not matter?
++++ hints
+Suppose that $x_1\ge x_2\ge\dots\ge x_5$. The product is at most $5x_1$, so $x_2x_3x_4x_5\le5$.
++++ solution
+$(5,2,1,1,1)$, $(3,3,1,1,1)$ and $(2,2,2,1,1)$: three solutions.
++++ prompt
+Number of solutions
+= b0557
++++ body
+Find all $n$ for which $1!+2!+\dots+n!$ is a perfect square.
++++ hints
+For $n\ge4$ look at it modulo 5.
++++ solution
+For $n\ge4$ the sum is $\equiv1+2+6+24\equiv33\equiv3\pmod5$, and the squares modulo 5 are only $0,1,4$. The small cases: $1=1^2$, $1+2=3$ is not a square, and $1+2+6=9=3^2$. So $n=1$ and $n=3$.

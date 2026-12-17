@@ -1,0 +1,249 @@
+# Chapter 7: Orders and Primitive Roots
+## s7-1 | The Order of a Number
+= b0390
++++ text
+Euler's theorem says that $a^{\varphi(n)}\equiv1\pmod n$. But perhaps a smaller exponent does the same: $2^3\equiv1\pmod7$, while $\varphi(7)=6$.
+= b0391
++++ body
+Let $(a,n)=1$. The smallest natural number $k$ with $a^k\equiv1\pmod n$ is called the **order of $a$ modulo $n$** and is denoted by $\operatorname{ord}_n(a)$.
+= b0392
++++ text
+The order exists, because by @thm-euler-theorem at least $k=\varphi(n)$ has this property.
+= b0393
++++ body
+Let $d=\operatorname{ord}_n(a)$. Then $a^k\equiv1\pmod n$ if and only if $d\mid k$. In particular, $d\mid\varphi(n)$, and $a^i\equiv a^j$ if and only if $i\equiv j\pmod d$.
+= b0394
++++ body
+Write $k=dq+r$ with $0\le r<d$. Then $a^k=(a^d)^qa^r\equiv a^r$. So $a^k\equiv1$ if and only if $a^r\equiv1$, and since $d$ is the smallest, this means $r=0$. The last part: $a^i\equiv a^j$ with $i\ge j$ means $a^{i-j}\equiv1$ (because $a$ is invertible).
+= b0395
++++ body
+If $\operatorname{ord}_n(a)=d$, then $\operatorname{ord}_n(a^k)=\dfrac d{(d,k)}$.
+= b0396
++++ body
+$(a^k)^m\equiv1$ if and only if $d\mid km$, if and only if $\frac d{(d,k)}\mid\frac k{(d,k)}m$, and, since these two quotients are coprime, if and only if $\frac d{(d,k)}\mid m$.
+= b0397
++++ body
+Why does the decimal expansion $\frac17=0.\overline{142857}$ have period 6?
+= b0398
++++ body
+If the expansion of $\frac1n$ (with $(n,10)=1$) has period $k$, then $10^k\cdot\frac1n-\frac1n$ is an integer, that is, $n\mid10^k-1$. So the length of the period is exactly $\operatorname{ord}_n(10)$. And $\operatorname{ord}_7(10)=6$: $10\equiv3$, $3^2\equiv2$, $3^3\equiv6$, $3^6\equiv1$.
+= b0401
++++ body
+Find $\operatorname{ord}_7(3)$.
++++ hints
+By @lem-order-divides the order is one of 1, 2, 3 or 6.
++++ solution
+$3^2\equiv2$ and $3^3\equiv6$, so the order is not 1, 2 or 3, and it is 6.
++++ prompt
+Order
+= b0402
++++ body
+How long is the period of the decimal expansion of $\frac1{91}$?
++++ hints
+$91=7\cdot13$. $10^k\equiv1\pmod{91}$ if and only if it holds for both moduli.
++++ solution
+$\operatorname{ord}_7(10)=6$ and $\operatorname{ord}_{13}(10)=6$, so the order modulo 91 is their lcm, that is, 6.
++++ prompt
+Length of the period
+= b0403
++++ body
+Find all natural numbers $n$ with $n\mid2^n-1$.
++++ hints
+Suppose that $n>1$ and let $p$ be the smallest prime factor of $n$. What does $\operatorname{ord}_p(2)$ divide?
++++ solution
+$n$ is odd. If $n>1$ and $p$ is its smallest prime factor, then $d=\operatorname{ord}_p(2)$ divides both $n$ and $p-1$. Every divisor of $n$ greater than 1 is at least $p$, but $d\le p-1$; so $d=1$, that is, $p\mid1$. A contradiction. The only solution is $n=1$.
+= b0404
++++ body
+Prove that every prime divisor of $2^p-1$ (with $p$ an odd prime) has the form $2kp+1$.
++++ hints
+If $q\mid2^p-1$, then $\operatorname{ord}_q(2)=p$.
++++ solution
+The order divides $p$ and is not 1, so it is $p$. By @lem-order-divides $p\mid q-1$, and since $q$ is odd, $2p\mid q-1$.
+## s7-2 | Primitive Roots
+= b0405
++++ body
+A number $g$ is called a **[primitive root]{.gls key=g-18}** modulo $n$ if $\operatorname{ord}_n(g)=\varphi(n)$. In that case, by @lem-order-divides, the powers $g^1,g^2,\dots,g^{\varphi(n)}$ are incongruent and form a reduced residue system.
+= b0406
++++ text
+That is, if there is a primitive root, every number coprime to $n$ is a power of $g$, and multiplication turns into the addition of exponents; exactly like logarithms.
+= b0407
++++ text
+To prove that there is a primitive root modulo a prime, we need a tool from algebra.
+= b0408
++++ title
+Lagrange's theorem
++++ body
+If $p$ is prime and $f(x)=a_dx^d+\dots+a_0$ is a polynomial with integer coefficients and $p\nmid a_d$, then the congruence $f(x)\equiv0\pmod p$ has at most $d$ incongruent solutions.
+= b0409
++++ body
+By induction on $d$. For $d=0$ there is no solution. If $f(r)\equiv0$, write the polynomial division $f(x)=(x-r)g(x)+f(r)$, where $g$ has degree $d-1$ and leading coefficient $a_d$. If $s\not\equiv r$ is another solution, then $(s-r)g(s)\equiv0$ and, by @lem-euclid-prime, $g(s)\equiv0$. By the induction hypothesis $g$ has at most $d-1$ solutions, so $f$ has at most $d$.
+= b0410
++++ body
+For a composite modulus this is not true: $x^2\equiv1\pmod8$ has the four solutions 1, 3, 5, 7.
+= b0411
++++ body
+For every prime $p$ there is a primitive root. In fact there are exactly $\varphi(p-1)$ incongruent primitive roots modulo $p$.
+= b0412
++++ body
+For $d\mid p-1$, let $N(d)$ be the number of the $1\le a\le p-1$ that have order $d$. By @lem-order-divides, $\sum_{d\mid p-1}N(d)=p-1$.
+
+We claim that $N(d)\le\varphi(d)$. If $N(d)=0$, there is nothing to prove. If $a$ has order $d$, then $1,a,\dots,a^{d-1}$ are all incongruent solutions of $x^d\equiv1$, and by @thm-lagrange-roots there is no other solution. So every element of order $d$ has the form $a^k$, and by @lem-order-of-power the order of $a^k$ is $d$ if and only if $(k,d)=1$. That is, $N(d)=\varphi(d)$.
+
+Now by @thm-gauss-phi-sum, $\sum_{d\mid p-1}\varphi(d)=p-1=\sum N(d)$, and since $N(d)\le\varphi(d)$ in every term, all of them must be equal. In particular, $N(p-1)=\varphi(p-1)\ge1$.
+= b0413
++++ body
+Euler conjectured that there is a primitive root modulo every prime, and the name "primitive roots" is his; the first complete proof is due to Legendre (1785), and Gauss gave two more in his "Arithmetical Investigations". Gauss also proved that there is a primitive root modulo $n$ if and only if $n$ is one of $1,2,4,p^k,2p^k$ ($p$ an odd prime).
+= b0414
++++ body
+There is a primitive root modulo $n$ if and only if $n\in\{1,2,4,p^k,2p^k\}$, where $p$ is an odd prime and $k\ge1$.
+= b0415
++++ title
+Outline of the proof
++++ body
+We give only the idea. For $p^k$: if $g$ is a primitive root modulo $p$, then one of $g$ and $g+p$ is a primitive root modulo $p^2$, and that root works for all $p^k$ (with the help of @lem-lte in the next section). For $2p^k$, an odd primitive root of $p^k$ works. For "only if": if $n=mn'$ with $(m,n')=1$ and $m,n'>2$, then $\varphi(m)$ and $\varphi(n')$ are both even, and by @thm-crt every number $a$ coprime to $n$ satisfies $a^{\varphi(n)/2}\equiv1$. For $2^k$ with $k\ge3$, all odd numbers satisfy $a^{2^{k-2}}\equiv1$ (@ex-odd-squares-mod-2k).
+= b0417
++++ title
+The table of powers and the primitive roots
++++ body
+Input: a modulus $n\le40$, with ready-made buttons for 13, 18, 15, 16 and 23.
+Output: $\varphi(n)$, the list of the primitive roots and their number (which is $\varphi(\varphi(n))$), or the message "there is no primitive root".
+Picture: the table of $a^k\bmod n$ for the $a$ coprime to $n$ and $k=1,\dots,\varphi(n)$; the cells equal to 1 are dark and the last column shows the order; the rows of the primitive roots are coloured.
+= b0418
++++ title
+Artin's conjecture
++++ body
+Is 2 a primitive root modulo infinitely many primes? In 1927 Emil Artin conjectured that every integer $a$ that is neither a perfect square nor $-1$ is a primitive root modulo infinitely many primes, and he even predicted the approximate proportion of these primes (for $a=2$, about 37.4 per cent). In 1967 Christopher Hooley proved this conjecture on the assumption of the generalised Riemann hypothesis. Without that assumption the best result is due to Heath-Brown (1986): the conjecture is true for all primes with at most two exceptions, but we do not know which two. So it has still not been proved for **any** particular number, such as 2.
+
+Further reading: P. Moree, *Artin's primitive root conjecture — a survey*, Integers 12A (2012).
+= b0419
++++ body
+With a primitive root we can define the "discrete logarithm": if $g^x\equiv a$, we write $x=\operatorname{ind}_g a$. To calculate $g^x$ is easy, but to find $x$ from $a$ seems to be very hard.
++++ more
+The Diffie–Hellman key exchange (1976) rests on this: two people openly exchange the numbers $g^x$ and $g^y$, and both construct $g^{xy}$, but an eavesdropper who has seen only $g^x$ and $g^y$ cannot calculate $g^{xy}$.
+= b0421
++++ body
+How many primitive roots modulo 13 are there in $\{1,\dots,12\}$?
++++ hints
+Use @thm-primitive-root-prime.
++++ solution
+$\varphi(12)=4$. (They are 2, 6, 7 and 11.)
++++ prompt
+Number of primitive roots
+= b0422
++++ body
+Find the smallest primitive root modulo 23.
++++ hints
+$22=2\cdot11$. A number $g$ is a primitive root if and only if $g^2\not\equiv1$ and $g^{11}\not\equiv1$.
++++ solution
+$2^{11}\equiv1$ (because $2$ is a quadratic residue), $3^{11}\equiv1$, and $4=2^2$ will not do either. $5^2=25\equiv2$ and $5^{11}\equiv-1$. So 5.
++++ prompt
+The smallest primitive root
+= b0423
++++ body
+How many incongruent primitive roots are there modulo 2026?
++++ hints
+$2026=2\cdot1013$ and 1013 is prime, so by @thm-primitive-root-existence there is a primitive root. If $g$ is one of them, what do the others look like?
++++ solution
+The primitive roots are the $g^k$ with $(k,\varphi(n))=1$, so their number is $\varphi(\varphi(2026))=\varphi(1012)=\varphi(4)\varphi(11)\varphi(23)=2\cdot10\cdot22=440$.
++++ prompt
+Number of primitive roots
+= b0424
++++ body
+Find the smallest $x\ge0$ with $3^x\equiv13\pmod{17}$.
++++ hints
+3 is a primitive root modulo 17. Calculate the powers one by one.
++++ solution
+$3^1=3$, $3^2=9$, $3^3=27\equiv10$, $3^4\equiv30\equiv13$. So $x=4$.
+= b0425
++++ body
+Prove that for $k\ge3$ and every odd $a$, $a^{2^{k-2}}\equiv1\pmod{2^k}$. Conclude that there is no primitive root modulo $2^k$ for $k\ge3$.
++++ hints
+By induction on $k$. The base case: the square of every odd number is $\equiv1\pmod8$.
+
+---
+
+If $a^{2^{k-2}}=1+2^km$, square both sides.
++++ solution
+$(1+2^km)^2=1+2^{k+1}m+2^{2k}m^2\equiv1\pmod{2^{k+1}}$. So the order of every odd number is at most $2^{k-2}<\varphi(2^k)=2^{k-1}$.
+= b0426
++++ body
+Let $p$ be a prime. Prove that $1^k+2^k+\dots+(p-1)^k\equiv0\pmod p$ if $p-1\nmid k$, and $\equiv-1$ if $p-1\mid k$.
++++ hints
+With a primitive root $g$, the sum is $\sum_{i=0}^{p-2}g^{ik}$: a geometric progression.
++++ solution
+If $p-1\mid k$, every term is 1 and the sum is $p-1\equiv-1$. Otherwise $g^k\not\equiv1$ and the sum is $\frac{g^{k(p-1)}-1}{g^k-1}$; the numerator is divisible by $p$ and the denominator is not.
+## s7-3 | Lifting the Exponent
+= b0427
++++ text
+Many olympiad problems ask for the largest power of $p$ that divides $a^n-b^n$. The [lifting-the-exponent lemma]{.gls key=g-19} gives the complete answer.
+= b0428
++++ title
+The lifting-the-exponent lemma
++++ body
+Let $p$ be an odd prime, $p\mid x-y$ and $p\nmid xy$. Then for every $n\in\mathbb{N}$,
+{{D1}}
+= b0429
++++ body
+**Step 1: if $p\nmid n$.** $x^n-y^n=(x-y)(x^{n-1}+x^{n-2}y+\dots+y^{n-1})$. Since $x\equiv y\pmod p$, the second factor is congruent to $nx^{n-1}$, which is not divisible by $p$. So $\nu_p(x^n-y^n)=\nu_p(x-y)$.
+
+**Step 2: if $n=p$.** The second factor is $S=\sum_{i=0}^{p-1}x^{p-1-i}y^i$. Write $x=y+t$ with $p\mid t$. Each term is $x^{p-1-i}y^i=(y+t)^{p-1-i}y^i\equiv y^{p-1}+(p-1-i)ty^{p-2}\pmod{p^2}$. So
+{{D1}}
+Since $p$ is odd, $\frac{p(p-1)}2$ is divisible by $p$, and with $p\mid t$ the second term is divisible by $p^2$. So $S\equiv py^{p-1}\pmod{p^2}$ and $\nu_p(S)=1$.
+
+**Step 3: the general case.** Write $n=p^km$ with $p\nmid m$. Applying Step 2 repeatedly to $x^{p^j}$ and $y^{p^j}$ (which keep satisfying the conditions), and then Step 1, we obtain the claim.
+= b0430
++++ body
+For $p=2$ the lemma has another form: if $x,y$ are odd and $n$ is even, then $\nu_2(x^n-y^n)=\nu_2(x-y)+\nu_2(x+y)+\nu_2(n)-1$. (And if $n$ is odd, $\nu_2(x^n-y^n)=\nu_2(x-y)$.)
+= b0431
++++ body
+What is the exponent of the largest power of 3 that divides $2^{54}-1$?
+= b0432
++++ body
+$2^{54}-1=4^{27}-1$ and $3\mid4-1$. By @lem-lte, $\nu_3=\nu_3(3)+\nu_3(27)=1+3=4$.
+= b0433
++++ title
+Zsigmondy's theorem
++++ body
+Let $a>b\ge1$ be coprime and $n\ge2$. Then $a^n-b^n$ has a prime divisor that divides no $a^k-b^k$ with $k<n$, except in two cases: $(a,b,n)=(2,1,6)$, or $n=2$ and $a+b$ is a power of 2.
+= b0434
++++ title
+Outline of the proof
++++ body
+Karl Zsigmondy proved this theorem in 1892 (the case $b=1$ is earlier, due to Bang, 1886). The proof uses cyclotomic polynomials and @lem-lte and is long; here we only use the theorem as a tool. The first exception: $2^6-1=63=3^2\cdot7$, and $3\mid2^2-1$ and $7\mid2^3-1$.
+= b0435
++++ body
+In olympiads Zsigmondy's theorem is "heavy artillery": many problems of the kind "find all solutions of $a^n-1=\dots$" fall to it in one line. But the judges usually expect you to prove what you need yourself, with @lem-lte.
+= b0437
++++ body
+Find the largest $k$ with $2^k\mid3^{2026}-1$.
++++ hints
+Use the version for $p=2$ in the remark after @lem-lte.
+= b0438
++++ body
+Find the largest $k$ with $5^k\mid2^{100}-1$.
++++ hints
+$5\nmid2-1$. But $2^{100}-1=16^{25}-1$ and $5\mid16-1$.
+= b0439
++++ body
+Find all natural numbers $n$ with $n^2\mid2^n+1$. (International Mathematical Olympiad 1990)
++++ hints
+$n$ is odd. If $n>1$, consider the smallest prime factor $p$ of $n$. $\operatorname{ord}_p(2)$ divides both $2n$ and $p-1$.
+
+---
+
+Conclude that $p=3$. Then by @lem-lte, $\nu_3(2^n+1)=1+\nu_3(n)$, and this must be at least $2\nu_3(n)$.
+
+---
+
+So $\nu_3(n)=1$ and $n=3m$ with $3\nmid m$. Now consider the smallest prime factor of $m$ and repeat the same argument (this time use the order of $8$).
++++ solution
+$n=1$ and $n=3$. (Number of solutions: 2)
++++ prompt
+Number of solutions
+= b0440
++++ body
+Prove that if $2^n-1$ is a power of a prime, then it is itself prime.
++++ hints
+If $2^n-1=p^m$ with $m\ge2$, look at it modulo 4: $m$ must be odd. Now factorise $p^m+1=2^n$.
++++ solution
+$n\ge2$, so $p^m\equiv3\pmod4$, which implies $p\equiv3$ and $m$ odd. Then $p^m+1=(p+1)(p^{m-1}-p^{m-2}+\dots+1)$, and the second factor is a sum of $m$ odd terms, so it is odd. Since the product is a power of 2, the second factor is 1, that is, $m=1$.
