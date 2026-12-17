@@ -1438,7 +1438,7 @@
 
 □ □ □
 
-⟦t311-05-094⟧For several days she did not leave the house, so as to make the poem. It was very hard work. But she had made up her mind. Besides, she had plenty of time to do it, although if a thing is impossible, however much time we have is too little. She made a 4 by 4 square and began from the top right-hand corner cell. It was impossible. She moved to the bottom left-hand cell. It was still hard. She had to think about all the cells of the square at once. The difficulty lay in this: she wanted to write a poem for an important person, and could not put the words side by side however she liked.⟦/⟧
+⟦t311-05-094⟧For several days she did not leave the house, so as to make the poem. It was very hard work. But she had made up her mind. Besides, she had plenty of time to do it, although if a thing is impossible, however much time we have is too little. She made a 4 by 4 square and began from the top left-hand corner cell. It was impossible. She moved to the bottom right-hand cell. It was still hard. She had to think about all the cells of the square at once. The difficulty lay in this: she wanted to write a poem for an important person, and could not put the words side by side however she liked.⟦/⟧
 
 ⟦t311-05-095⟧For several days on end she sat the whole time looking at her square. At last her square took shape. In all this time she had no news of Marius. She wrote the poem she had made on a sheet of paper.⟦/⟧
 

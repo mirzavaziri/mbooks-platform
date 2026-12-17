@@ -270,9 +270,12 @@ export function renderBody(raw: string, ctx: InlineContext): string {
         j++;
       }
       html.push(
-        '<table><thead><tr>' +
-          headerCells.map((c) => `<th>${renderInline(c, ctx)}</th>`).join('') +
-          '</tr></thead><tbody>' +
+        // a header row with nothing in it: a table without headings (a word square, a magic square)
+        (headerCells.every((c) => c === '')
+          ? '<table><tbody>'
+          : '<table><thead><tr>' +
+            headerCells.map((c) => `<th>${renderInline(c, ctx)}</th>`).join('') +
+            '</tr></thead><tbody>') +
           bodyRows.map((row) => `<tr>${row.map((c) => `<td>${renderInline(c, ctx)}</td>`).join('')}</tr>`).join('') +
           '</tbody></table>',
       );

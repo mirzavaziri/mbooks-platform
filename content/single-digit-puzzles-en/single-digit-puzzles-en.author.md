@@ -390,8 +390,9 @@ Add up the four lines that pass through the centre square.
 --- پاسخ
 The total is 45, so each row adds up to 15. The middle row, the middle column and the two diagonals each add up to 15, and together they make 60. These four lines count every square once, except the centre square, which is counted four times. So $45 + 3 \times \text{centre} = 60$ and the centre is 5. One answer:
 
-| 2 | 7 | 6 |
+|  |  |  |
 | --- | --- | --- |
+| 2 | 7 | 6 |
 | 9 | 5 | 1 |
 | 4 | 3 | 8 |
 

@@ -56,3 +56,9 @@ test('link to the other edition only when the setting is there', () => {
   assert.doesNotMatch(page(), /other-edition/);
   assert.doesNotMatch(page({ url: 'javascript:x', title: 'X' }), /other-edition/);
 });
+
+test('a table whose heading row is empty has no heading row at all', () => {
+  const h = renderBody('|  |  |\n| --- | --- |\n| a | b |\n| c | d |', ctx());
+  assert.equal(h, '<table><tbody><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></tbody></table>');
+  assert.match(renderBody('|  | 1 |\n| --- | --- |\n| a | b |', ctx()), /<thead><tr><th><\/th><th>1<\/th>/);
+});
