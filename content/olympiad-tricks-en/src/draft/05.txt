@@ -1,0 +1,206 @@
+# Chapter 5: Graph Theory
+## s5-1 | The Thirty-Second Trick: Put Down Points, Draw Lines
+= b0193
++++ title
+Graph
++++ body
+A **graph** consists of a number of **vertices** (points) and a number of **edges**; every edge joins two distinct vertices, and there is at most one edge between any two vertices. The **degree** of a vertex is the number of edges attached to it.
+= b0194
++++ text
+The trick is this: whenever a problem has some "things" and a "relation" holds between some pairs of them (friendship, shaking hands, a bridge, playing a game, moving from one to another), draw each thing as a vertex and each relation as an edge; the result is a [graph]{.gls key=g-10}. Now the problem has a shape, and you can **see** it. Most of the time, this drawing is half the solution.
+= b0195
++++ name
+Leonhard Euler
++++ bio
+Swiss mathematician and the most prolific mathematician in history; his collected works fill more than eighty volumes. The solution of the problem of the bridges of Königsberg in 1736 is regarded as the beginning of graph theory. In the last years of his life Euler was almost blind, and yet he produced about half of his works in this period, by dictating them to his assistants.
+## s5-2 | Session One: Handshakes and Bridges
+= b0196
++++ title
+The handshaking lemma
++++ body
+In every graph the sum of the degrees of all the vertices is twice the number of edges. Consequently, the number of vertices of odd degree is even.
+= b0197
++++ body
+Every edge has exactly two ends and is counted exactly twice in the sum of the degrees. The sum of the degrees is even, so the number of odd terms is even.
+= b0198
++++ body
+At a party of 27 people, is it possible that each person has shaken hands with exactly 5 others?
+= b0199
++++ body
+No. The sum of the degrees would be $27\cdot5=135$, which is odd; but by @lem-handshake it must be even.
+= b0200
++++ title
+The bridges of Königsberg
++++ body
+In the city of Königsberg a river divided the city into four pieces of land (two banks and two islands), and seven bridges joined them (@fig-konigsberg). Can one take a walk through the city that crosses every bridge exactly once?
+= b0201
++++ caption
+The graph of the bridges of Königsberg: the four pieces of land are the vertices and the seven bridges are the edges (since some pieces of land are joined by two bridges, we have multiple edges here). The degrees are 5, 3, 3 and 3.
++++ alt
+The graph of the bridges of Königsberg: the four pieces of land are the vertices and the seven bridges are the edges (since some pieces of land are joined by two bridges, we have multiple edges here). The degrees are 5, 3, 3 and 3.
+= b0202
++++ body
+Each time the walk **passes through** a piece of land on the way, it uses one bridge to enter and one to leave. So every piece of land, except the starting and the end point, must have an even number of bridges. In Königsberg all four pieces of land have an odd number of bridges ($5,3,3,3$), but at most two of them can be the start and the end. So there is no such walk.
+= b0203
++++ title
+Euler's theorem
++++ body
+In a connected graph (one in which every vertex can be reached from every other along the edges; multiple edges are allowed too), there is a trail that uses every edge exactly once if and only if the number of vertices of odd degree is zero or two. If it is zero, the trail can return to its starting point.
+= b0204
++++ body
+That the condition is necessary we saw in @exm-konigsberg. To show that it is sufficient, we prove the case in which all the degrees are even by strong induction on the number of edges. Start from a vertex $v$ and go on each time along an unused edge. Since the degrees are even, whenever you enter a vertex other than $v$ there is a way out; so you get stuck only at $v$, and you have made a closed trail $C$. Remove the edges of $C$: all the degrees remain even, and by the induction hypothesis each remaining component has an Euler circuit, which shares a vertex with $C$ (because the graph is connected). "Glue" these circuits to $C$ at the common vertex: travel along $C$, and whenever you reach the vertex shared with a component, first complete the circuit of that component and then continue along $C$. If there are two odd vertices $u,w$, add an auxiliary edge $uw$, make an Euler circuit, and delete that edge.
+= b0205
++++ body
+Prove that at every party with at least two people there are two people who have the same number of acquaintances at the party (acquaintance is mutual).
+= b0206
++++ body
+With $n$ people, the number of acquaintances is between $0$ and $n-1$: $n$ possible values for $n$ people. But $0$ and $n-1$ do not occur together: if somebody knows everybody, nobody is without acquaintances. So only $n-1$ values are really possible, and by the [pigeonhole principle]{.gls key=g-11} two people have the same value.
+= b0207
++++ title
+A party of six
++++ body
+Prove that in every group of six people there are either three who all know one another, or three who are all strangers to one another. Show that with five people this need not be true.
+= b0208
++++ body
+Call one of the six people $A$. Of the other five, by the pigeonhole principle, either at least three know $A$ or at least three are strangers to $A$. Suppose the first (the second case is the same with "know" and "stranger" exchanged), and let these three be $B,C,D$. If two of $B,C,D$ know each other, then together with $A$ they make three people who all know one another. Otherwise $B,C,D$ are all strangers to one another.
+
+For five people: seat them round a pentagon and let each know only their two neighbours. The acquaintances form a pentagon and the strangers a five-pointed star, and neither of them has a triangle (@fig-pentagon).
+= b0209
++++ caption
+Five people without three mutual acquaintances or three mutual strangers: the acquaintances (solid lines) form a pentagon and the strangers (dashed lines) form a star.
++++ alt
+Five people without three mutual acquaintances or three mutual strangers: the acquaintances (solid lines) form a pentagon and the strangers (dashed lines) form a star.
+= b0210
++++ name
+Frank Ramsey
++++ bio
+English mathematician, philosopher and economist who died at the age of 26. The theorem that he proved in 1928, only as an auxiliary tool for a problem in logic, gave rise to a whole branch of mathematics called "Ramsey theory". Its main idea is this: in structures that are large enough, complete order cannot be avoided.
+= b0211
++++ code
+%% «# وارسی کامپیوتری: هر رنگ‌آمیزی یال‌های K6 با دو رنگ مثلث تک‌رنگ دارد» => # a check by computer: every colouring of the edges of K6 with two colours has a one-coloured triangle
+%% «رأس: تعداد رنگ‌آمیزی‌های بدون مثلث تک‌رنگ =» => vertices: number of colourings without a one-coloured triangle =
+= b0213
++++ body
+A graph has 15 vertices, and the degree of every vertex is exactly 4. How many edges does this graph have?
++++ hints
+Compare the sum of the degrees with the number of edges.
++++ prompt
+Number of edges
+= b0214
++++ body
+An "envelope" is a figure with five points: the four corners of a rectangle $A,B,C,D$ (anticlockwise from the bottom left) and a point $E$ above the side $DC$. The segments are the four sides of the rectangle, the two diagonals $AC$ and $BD$, and the two segments $DE$ and $CE$. Can this figure be drawn without lifting the pen and without drawing any segment twice? If so, from which points must one start?
++++ hints
+Find the degree of each point.
++++ solution
+The degrees: $A:3$, $B:3$, $C:4$, $D:4$, $E:2$. There are exactly two odd vertices, so by Euler's theorem it is possible, and the start and the end must be $A$ and $B$.
+= b0215
++++ body
+Run the program above in this section and explain why a positive number comes out for 5 vertices. How many of these colourings are there, and what have they to do with the pentagon?
++++ hints
+Every good colouring is made by labelling a pentagon and choosing which colour is the "pentagon".
++++ solution
+The answer is 12: in a colouring of 5 vertices without a one-coloured triangle, every vertex must have exactly two edges of each colour (if three of its edges had the same colour, a one-coloured triangle would be found as in the argument of @exm-ramsey-6). So each colour is a 2-regular graph on 5 vertices without a triangle, that is, a 5-cycle. The number of 5-cycles of $K_5$ is $\frac{4!}2=12$, and the other colour then automatically becomes a 5-cycle too.
++++ prompt
+Number of colourings
+= b0216
++++ body
+Prove that at every moment, the number of people in the world who have shaken hands with an **odd** number of people during their lives is even.
++++ hints
+The people are the vertices, and "having shaken hands at least once" is an edge.
++++ solution
+Directly from @lem-handshake.
+## s5-3 | Session Two: Trees, Colourings and Triangles
+= b0217
++++ title
+Tree
++++ body
+A connected graph that has no **cycle** is called a **tree**. A vertex of degree one is called a **leaf**.
+= b0218
++++ body
+Every tree with $n$ vertices has exactly $n-1$ edges.
+= b0219
++++ body
+First: every tree with at least two vertices has a leaf. Consider the longest path in the tree; the end of that path can have no neighbour outside the path (otherwise there would be a longer path), and no neighbour except the previous vertex on the path (otherwise there would be a cycle); so it is a leaf.
+
+Now by induction: for $n=1$ there are zero edges. For $n\ge2$, remove a leaf and its edge; what remains is still connected and without cycles, so by the induction hypothesis it has $n-2$ edges, and the original tree has $n-1$.
+= b0220
++++ title
+A random tree
++++ body
+Input: the number of vertices $n$ (from 2 to 30) and the button "New tree".
+Output: a uniformly random tree on the labelled vertices 1 to $n$ (for example, by generating a random Prüfer sequence of length $n-2$ and turning it into a tree), together with the number of edges ($n-1$), the number of leaves, and the Prüfer sequence itself. A counter also shows "Number of all labelled trees with $n$ vertices: $n^{n-2}$".
+Picture: the tree in a force-directed layout, with the leaves in a different colour; when the pointer is on a vertex, its degree is shown.
+= b0221
++++ title
+Making two groups
++++ body
+In a class some pairs of pupils have quarrelled. The teacher wants to divide the class into two groups so that no two pupils who have quarrelled are in the same group. Prove that this is possible if and only if there is no "odd cycle" of quarrels, that is, no sequence $a_1,a_2,\dots,a_k,a_1$ with $k$ odd in which every two successive pupils have quarrelled.
+= b0222
++++ body
+If there is an odd cycle, the pupils on the cycle must fall into the groups alternately; but since the length is odd, the first and the last, who have quarrelled, are in the same group. A contradiction.
+
+Conversely, suppose that there is no odd cycle. It is enough to group each connected part separately. In each part choose a vertex $r$, and put every vertex in the "even" or the "odd" group according to the parity of the **length of the shortest path** to $r$. If two vertices $u$ and $v$ that have quarrelled are in the same group, then the shortest paths $r\to u$ and $r\to v$ together with the edge $uv$ form a closed walk of odd length, and every odd closed walk contains an odd cycle: if the walk passes through some vertex twice, we break it at that vertex into two shorter closed walks, one of which has odd length, and we go on in the same way with that one until no vertex is repeated. A contradiction.
+= b0223
++++ body
+A graph whose vertices can be divided into two groups in this way is called [bipartite]{.gls key=g-12}.
++++ more
+In practice the algorithm of @exm-two-coloring is the "breadth-first search" (BFS) that you will meet again and again in informatics olympiads: start from a vertex, give its neighbours the opposite colour, and if somewhere two neighbours have the same colour, the graph is not bipartite.
+= b0224
++++ title
+Mantel's theorem
++++ body
+A graph with $n$ vertices that has no triangle has at most $\left\lfloor\frac{n^2}4\right\rfloor$ edges.
+= b0225
++++ body
+For every edge $uv$, since there is no triangle, $u$ and $v$ have no common neighbour; so $d(u)+d(v)\le n$. Add this inequality over all the $e$ edges. On the left-hand side every vertex $w$ appears $d(w)$ times (once for each of its edges):
+{{D1}}
+By the Cauchy–Schwarz inequality (the mean of the squares is never less than the square of the mean) and since $\sum d(w)=2e$, $\sum d(w)^2\ge\frac{\left(\sum d(w)\right)^2}n=\frac{4e^2}n$. So $\frac{4e^2}n\le ne$ and $e\le\frac{n^2}4$. The complete bipartite graph with two parts of almost equal size shows that this bound can be reached.
+= b0226
++++ title
+Ramsey numbers
++++ body
+$R(k,k)$ is the smallest $n$ such that in every group of $n$ people there are either $k$ who all know one another or $k$ who are all strangers to one another. In @exm-ramsey-6 we saw that $R(3,3)=6$. We know that $R(4,4)=18$, but $R(5,5)$ is still unknown: we only know that it is between 43 and 46 (the upper bound 46 was obtained in 2024 with the help of extensive computer calculations). Erdős used to say that if beings from space threatened to destroy the earth unless we told them $R(5,5)$, we should put all the computers and mathematicians to work; but if they asked for $R(6,6)$, we had better prepare for war.
+= b0227
++++ body
+The exercise about the table-tennis tournament that we saw in the chapter on induction says, in the language of graphs, that every **tournament** (a graph in which every two vertices are joined by exactly one directed edge) has a **Hamiltonian path**: a path that passes through all the vertices exactly once. The difference between a Hamiltonian path (passing through all the **vertices**) and an Euler trail (using all the **edges**) is very deep: for the first, no fast algorithm is known in general.
+= b0229
++++ body
+The vertices 1, 2, 3, 4 and 5 are given. How many different trees are there on these five labelled vertices? (Two trees are different if their sets of edges differ.)
++++ hints
+Classify the trees by their shape: the path, the star, and the shapes in between. How many labellings does each shape have?
+
+---
+
+There are three shapes: the path ($\frac{5!}2=60$), the star (5), and a tree with one vertex of degree 3, one of whose three branches has length 2.
++++ solution
+The third shape: the vertex of degree 3 (5 choices), the vertex in the middle of the long branch (4 choices), the leaf of that branch (3 choices), and the two remaining vertices are leaves: $60$. The sum: $60+5+60=125=5^{3}$; this is Cayley's formula $n^{n-2}$.
++++ prompt
+Number of trees
+= b0230
++++ body
+In a class of 10 pupils, no three are all friends with one another. What is the largest possible number of pairs of friends in this class?
++++ hints
+For every pair of friends $u,v$: no pupil is a friend of both $u$ and $v$.
++++ solution
+By Mantel's theorem at most $\frac{100}4=25$, and two groups of 5 in which everybody is a friend of everybody in the other group reach this number.
++++ prompt
+Largest number of pairs of friends
+= b0231
++++ body
+Prove that in every tree with at least two vertices the number of leaves is at least the largest degree.
++++ hints
+From a vertex of largest degree, go along each of its edges as far as you can.
++++ solution
+If $v$ has degree $\Delta$, make a maximal path from each of its neighbours in the direction away from $v$. Each path ends at a leaf, and since a tree has no cycle, these leaves are distinct.
+= b0232
++++ body
+Write a program that takes the list of edges of a graph and says, by breadth-first search, whether it is bipartite; if it is not, the program should print an odd cycle.
++++ hints
+During the BFS, keep the parent of every vertex. When an edge is found between two vertices of the same colour, go up towards the root from both ends until you reach a common ancestor.
++++ solution
+See the program below.
+= b0233
++++ code
+%% «# دور فرد پیدا شد» => # an odd cycle has been found
+%% «# پنج‌ضلعی» => # pentagon
+%% «# چهارضلعی» => # quadrilateral

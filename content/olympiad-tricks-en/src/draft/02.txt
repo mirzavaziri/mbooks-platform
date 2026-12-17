@@ -1,0 +1,240 @@
+# Chapter 2: Mathematical Induction
+## s2-1 | The Thirty-Second Trick: Dominoes and Recursive Definitions
+= b0059
++++ title
+The principle of mathematical induction
++++ body
+Let $P(n)$ be a statement for every natural number $n$. If
+1. **Base case:** $P(1)$ is true, and
+2. **Step:** for every $n$, the truth of $P(n)$ implies the truth of $P(n+1)$,
+
+then $P(n)$ is true for all natural numbers.
+= b0060
++++ text
+The picture of [mathematical induction]{.gls key=g-3} is simple: an endless row of dominoes. The first one falls, and every domino that falls knocks over the next; so all of them fall.
+= b0061
++++ text
+The other side of the same coin is **recursive definition**: to define a sequence or a procedure, we only say what the first case is and how each case is made from the previous one. For example, we define $n!$ like this: $1!=1$ and $n!=n\cdot(n-1)!$. And to solve a problem of size $n$, we suppose that we can already solve the problem of size $(n-1)$.
+= b0062
++++ body
+A common mistake: to prove only the step and forget the base case.
++++ more
+Consider the statement "$n=n+1$". If it is true for some $n$, then, adding 1 to both sides, we see that it is true for $n+1$ too; so the step holds! But it is true for no $n$, because the base case fails. The first domino never falls.
+## s2-2 | Session One: From Sums to the Tower of Hanoi
+= b0063
++++ body
+Prove that for every natural number $n$:
+{{D1}}
+= b0064
++++ body
+Base case: for $n=1$ both sides are 1. Step: suppose that the equality is true for $n$. Then
+{{D1}}
+which is the equality for $n+1$.
+= b0065
++++ name
+Carl Friedrich Gauss
++++ bio
+German mathematician, called the "prince of mathematicians". A famous story says that his teacher, to keep the class quiet, asked the children to add up the numbers from 1 to 100, and that little Gauss answered 5050 within moments, by pairing 1 with 100, 2 with 99, and so on to the end. The details of the story have probably been embroidered in the course of time.
+= b0066
++++ body
+Prove that $2^n>n$ for every natural number $n$.
+= b0067
++++ body
+Base case: $2^1=2>1$. Step: if $2^n>n$, then $2^{n+1}=2\cdot 2^n>2n\ge n+1$.
+= b0068
++++ title
+Tiling with L-shapes
++++ body
+From a $2^n\times 2^n$ chessboard one arbitrary square has been removed. Prove that the rest of the board can be covered, without overlaps, by L-shaped tiles of three squares (a $2\times2$ square with one square taken away).
+= b0069
++++ body
+Base case: for $n=1$, a $2\times2$ board with one square removed is itself an L-shaped tile.
+
+Step: divide the $2^{n+1}\times2^{n+1}$ board into four quarters of size $2^n\times2^n$. The removed square is in one of the quarters. Place one L-shaped tile exactly at the centre of the board, so that it covers one square of each of the other three quarters (@fig-tromino). Now all four quarters are $2^n\times2^n$ boards with one "removed" square, and by the induction hypothesis they can be covered.
+= b0070
++++ caption
+The induction step in the tiling: the black square has been removed; the L-shaped tile in the middle of the board (dark grey) takes one square from each of the other three quarters.
++++ alt
+The induction step in the tiling: the black square has been removed; the L-shaped tile in the middle of the board (dark grey) takes one square from each of the other three quarters.
+= b0071
++++ name
+Solomon Golomb
++++ bio
+American mathematician and engineer who coined the word "polyomino" and published this very proof of the tiling with L-shapes in 1954. The famous game Tetris was inspired by polyominoes.
+= b0072
++++ title
+The Tower of Hanoi
++++ body
+We have three pegs. On the first peg there are $n$ discs of different sizes, from the largest (at the bottom) to the smallest (at the top). In each move we may take the top disc of one peg and put it on another peg, provided that no disc is ever placed on a smaller one. What is the smallest number of moves that takes all the discs to the third peg?
+= b0073
++++ body
+Let $T_n$ be the smallest number of moves. The recursive method: move the top $n-1$ discs to the second peg ($T_{n-1}$ moves), move the largest disc to the third peg (one move), and bring those $n-1$ discs on top of it ($T_{n-1}$ moves). So $T_n\le 2T_{n-1}+1$.
+
+On the other hand, the largest disc has to move at some time; at that moment the other $n-1$ discs must all be on one other peg, which takes at least $T_{n-1}$ moves; and after the last move of the largest disc at least $T_{n-1}$ moves are needed again. So $T_n=2T_{n-1}+1$ and $T_1=1$. By induction $T_n=2^n-1$: if $T_{n-1}=2^{n-1}-1$, then $T_n=2^n-2+1=2^n-1$.
+= b0074
++++ code
+%% «حرکت‌های انتقال n حلقه از a به c با کمک b» => the moves that take n discs from a to c with the help of b
+= b0075
++++ title
+The Tower of Hanoi
++++ body
+Input: the number of discs $n$ (from 1 to 8), with a slider. Two modes: "I will play" (click the peg you take from and then the peg you move to) and "Show the solution" (the moves are played automatically, with buttons for the next and the previous step and the speed).
+Output: a counter of the moves and beside it the value $2^n-1$; if you try a forbidden move, the short message "A larger disc does not go on a smaller one". At the end of your own game: "You did it in $m$ moves; the smallest number is $2^n-1$."
+Picture: three vertical pegs and coloured discs whose widths match their sizes; when the solution is shown, the largest disc is highlighted while it moves, so that the recursive structure ($n-1$, the largest, $n-1$) can be seen.
+= b0076
++++ body
+The French mathematician Édouard Lucas introduced the Tower of Hanoi in 1883 with an invented legend: in a temple, monks are moving 64 golden discs, and when they have finished, the world will come to an end. If every move takes one second, $2^{64}-1$ seconds are more than 580 billion years. Do not worry.
+= b0078
++++ body
+Prove that for every natural number $n$:
+{{D1}}
++++ hints
+In the induction step you must show that $\left(\frac{n(n+1)}2\right)^2+(n+1)^3=\left(\frac{(n+1)(n+2)}2\right)^2$.
++++ solution
+Take out the factor $(n+1)^2$: $(n+1)^2\left(\frac{n^2}4+n+1\right)=(n+1)^2\frac{(n+2)^2}4$.
+= b0079
++++ body
+In the Tower of Hanoi with three pegs (each move takes the top disc of one peg to another peg, never a larger disc onto a smaller one), what is the smallest number of moves that takes 10 discs from the first peg to the third?
++++ hints
+Find the answer by hand for 1, 2 and 3 discs and guess the pattern.
+
+---
+
+To move the largest disc, all the others must be on the middle peg.
++++ solution
+$T_n=2T_{n-1}+1$ and $T_1=1$, so $T_n=2^n-1$ and $T_{10}=1023$.
++++ prompt
+Smallest number of moves
+= b0080
++++ body
+A version of the Tower of Hanoi: the three pegs are in a row, and every move is allowed only between two **neighbouring** pegs (that is, not directly from the first to the third or back). The other rules are those of the ordinary Tower of Hanoi. What is the smallest number of moves that takes 4 discs from the first peg to the third?
++++ hints
+The largest disc must move twice: first to the middle, then to the third peg.
+
+---
+
+If $S_n$ is the answer, then $S_n=3S_{n-1}+2$.
++++ solution
+$n-1$ discs from the first peg to the third ($S_{n-1}$), the largest to the middle, $n-1$ discs from the third to the first ($S_{n-1}$), the largest to the third, $n-1$ discs from the first to the third ($S_{n-1}$). With $S_1=2$ it follows that $S_n=3^n-1$, so $S_4=80$.
++++ prompt
+Smallest number of moves
+= b0081
++++ body
+Prove that $4^n-1$ is divisible by 3 for every $n\ge1$. What has this fact to do with covering a $2^n\times2^n$ board with one square removed by L-shaped tiles of three squares?
++++ solution
+The induction step follows from the equality in the hint. The connection: the board has $4^n-1$ squares and every tile covers three squares; so if a tiling is possible, the number of squares must be a multiple of 3. This condition is necessary, not sufficient; that it is enough is proved by the induction.
+## s2-3 | Session Two: Strong Induction and Recursive Constructions
+= b0082
++++ text
+Sometimes $P(n)$ alone is not enough to prove $P(n+1)$, and we need the truth of the statement for **all** the smaller numbers.
+= b0083
++++ title
+Strong induction
++++ body
+If, for every $n$, the truth of $P(1),P(2),\dots,P(n-1)$ implies the truth of $P(n)$ (for $n=1$ this means that we prove $P(1)$ directly), then $P(n)$ is true for all natural numbers.
+= b0084
++++ body
+Prove that every natural number $n\ge2$ can be written as a product of primes (a single prime is itself a product with one factor).
+= b0085
++++ body
+If $n$ is prime, we are done. Otherwise $n=ab$ with $2\le a,b<n$. By strong induction $a$ and $b$ are both products of primes, and so is $n$.
+= b0086
++++ title
+Chocolate
++++ body
+We have a bar of chocolate with $m\times n$ squares. At each stage we take one piece and break it into two pieces along a horizontal or vertical line. Prove that, however we break it, exactly $mn-1$ breaks are needed to separate all the $mn$ squares.
+= b0087
++++ body
+The inductive way: by strong induction on the number of squares we prove that a piece with $k$ squares needs exactly $k-1$ breaks. If the first break divides it into pieces with $a$ and $b$ squares ($a+b=k$), then by the induction hypothesis $1+(a-1)+(b-1)=k-1$ breaks are needed in all.
+
+A shorter way: every break increases the number of pieces by exactly one. To get from 1 piece to $mn$ pieces takes $mn-1$ breaks. (This way of watching one quantity through all the moves is akin to finding an **invariant**; we shall use such tools in the chapter on games too.)
+= b0088
++++ title
+Coins of 3 and 5
++++ body
+Prove that every whole amount of $n\ge8$ tomans can be paid using only 3-toman and 5-toman coins.
+= b0089
++++ body
+Base cases: $8=3+5$, $9=3+3+3$, $10=5+5$. Step: for $n\ge 11$, by the strong induction hypothesis $n-3\ge8$ can be paid; add one 3-toman coin. Note that here **three** base cases were needed, because the step uses $n-3$. The amount 7 cannot be paid; so 8 is the best possible starting point.
+= b0090
++++ title
+Lines in the plane
++++ body
+$n$ lines have been drawn in the plane so that no two of them are parallel and no three of them pass through one point. Into how many regions do these lines divide the plane?
+= b0091
++++ body
+Let $R_n$ be the number of regions; $R_0=1$. Line number $n$ meets all the $n-1$ previous lines in $n-1$ distinct points. These points divide the new line into $n$ pieces, and each piece cuts exactly one old region in two. So $R_n=R_{n-1}+n$ and
+{{D1}}
+= b0092
++++ title
+Petrol stations on a circular road
++++ body
+There are several petrol stations on a circular road, and the petrol of all of them together is exactly enough for one full round of a certain car. The tank of the car is empty at the start but has unlimited capacity. Prove that one can choose a station to start from so that the car, filling up on the way, can complete a full round (clockwise).
+= b0093
++++ body
+By induction on the number of stations. With one station, its petrol is enough for the whole round. Suppose that the claim is true for $k$ stations and that we have $k+1$. There is a station $A$ whose petrol is enough to reach the next station, $B$; otherwise the petrol of every station would be less than is needed to reach the next one, and the total would be less than is needed for the round. Remove station $B$ and add its petrol to $A$. Now we have $k$ stations with the same total; by the induction hypothesis there is a starting point for them. The same point works in the original problem: whenever the car arrives at $A$, the petrol of $A$ takes it to $B$, where it picks up the petrol of $B$; from $B$ onwards it has exactly as much petrol as in the simplified problem.
+= b0094
++++ body
+In @exm-gas-station the induction step did not go "from $n$ to $n+1$"; we **made** a smaller problem out of the larger one. This is the most important skill in olympiad induction: instead of adding something to the small problem, cleverly remove something from the large one, and you will find the right way to take the induction step.
+= b0095
++++ title
+All horses are the same colour?!
++++ body
+"Proof": in every group of $n$ horses, all the horses have the same colour. Base case: one horse has the same colour as itself. Step: in a group of $n+1$ horses, the first $n$ have the same colour by the hypothesis, and so have the last $n$; these two groups have horses in common, so all of them have the same colour. Where is the mistake?
+= b0096
++++ body
+The step from $n=1$ to $n=2$ fails: with two horses, "the first horse" and "the last horse" have no horse in common. The step is correct only for $n\ge2$, and then we have no base case for $n=2$.
+= b0098
++++ body
+10 lines have been drawn in the plane so that no two of them are parallel and no three of them pass through one point. Into how many regions is the plane divided?
++++ hints
+When you add line number $n$, how many new regions are made?
+
+---
+
+Line number $n$ is divided by its $n-1$ points of intersection into $n$ pieces.
++++ solution
+$R_n=\frac{n^2+n+2}2$, so $R_{10}=56$.
++++ prompt
+Number of regions
+= b0099
++++ body
+The Fibonacci sequence is defined by $F_1=F_2=1$ and $F_{n+2}=F_{n+1}+F_n$. Prove that $F_1+F_2+\cdots+F_n=F_{n+2}-1$.
++++ hints
+In the step: $F_{n+2}-1+F_{n+1}=?$
++++ solution
+Base case: $F_1=1=F_3-1$. Step: $(F_{n+2}-1)+F_{n+1}=F_{n+3}-1$.
+= b0100
++++ body
+Suppose that we have only 5-toman and 8-toman coins (any number of each). What is the largest whole amount, in tomans, that cannot be paid with these coins?
++++ hints
+If five consecutive amounts can be paid, then by adding 5-toman coins all the later amounts can be paid too.
+
+---
+
+Check the amounts from 28 to 32, and see what happens with 27.
++++ solution
+$28=8\cdot1+5\cdot4$, $29=8\cdot3+5$, $30=5\cdot6$, $31=8\cdot2+5\cdot3$, $32=8\cdot4$; so by strong induction all the amounts $\ge28$ can be paid. But 27 cannot: $27-8k$ for $k=0,1,2,3$ is $27,19,11,3$, and none of these is a multiple of 5. The answer is 27 (which is $5\cdot8-5-8$; we shall see the reason in the chapter on number theory).
++++ prompt
+The largest amount that cannot be paid
+= b0101
++++ body
+In a table-tennis tournament, every two of the $n$ players have played each other exactly once, and there are no draws. Prove that the players can be arranged in a row $p_1,p_2,\dots,p_n$ so that each $p_i$ has beaten $p_{i+1}$.
++++ hints
+By induction: make the row for $n-1$ players and find a place in it for player number $n$.
+
+---
+
+If the new player has beaten $p_1$, put them at the beginning of the row. If they have lost to $p_{n-1}$, at the end. Otherwise look for the first place where they have lost to $p_i$ and beaten $p_{i+1}$.
++++ solution
+By the induction hypothesis we have the row $p_1,\dots,p_{n-1}$; let the new player be $x$. If $x$ has beaten $p_1$, then $x,p_1,\dots$ works. Otherwise $x$ has lost to $p_1$. A new player who has lost to everybody goes to the end of the row. Otherwise take the smallest $j$ such that $x$ has beaten $p_j$; then $j\ge2$ and $x$ has lost to $p_{j-1}$, so put $x$ between $p_{j-1}$ and $p_j$. (This is the theorem that every tournament has a **Hamiltonian path**; we shall return to it in the chapter on graphs.)
+= b0102
++++ body
+Write a recursive function that, for a given $n$, produces the sequence of moves of the Tower of Hanoi, and check it by simulating three stacks: no disc goes on a smaller one, and at the end all the discs are on the third peg.
++++ hints
+Take each peg as a Python list, and represent the discs by numbers for their sizes.
++++ solution
+Run the program below and change $n$.
+= b0103
++++ code
+%% «حرکت غیرمجاز» => forbidden move

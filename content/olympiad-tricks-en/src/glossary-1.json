@@ -1,0 +1,86 @@
+[
+ {
+  "key": "g-1",
+  "term": "Proof by contradiction",
+  "def": "Proving a statement by supposing that it is false and reaching a contradiction.",
+  "wiki": "https://en.wikipedia.org/wiki/Proof_by_contradiction"
+ },
+ {
+  "key": "g-2",
+  "term": "Common knowledge",
+  "def": "Something that everybody knows, that everybody knows that everybody knows, and so on without end.",
+  "wiki": "https://en.wikipedia.org/wiki/Common_knowledge_(logic)"
+ },
+ {
+  "key": "g-3",
+  "term": "Mathematical induction",
+  "def": "Proving a statement for all natural numbers by proving the base case and the step \"from $n$ to $n+1$\".",
+  "wiki": "https://en.wikipedia.org/wiki/Mathematical_induction"
+ },
+ {
+  "key": "g-4",
+  "term": "One-to-one correspondence",
+  "def": "Pairing the members of two sets so that every member has exactly one partner; so the two sets have the same size.",
+  "wiki": "https://en.wikipedia.org/wiki/Bijection"
+ },
+ {
+  "key": "g-5",
+  "term": "Principle of inclusion and exclusion",
+  "def": "A formula for the size of a union of several sets that alternately adds and subtracts the sizes of the intersections.",
+  "wiki": "https://en.wikipedia.org/wiki/Inclusion%E2%80%93exclusion_principle"
+ },
+ {
+  "key": "g-6",
+  "term": "Derangement",
+  "def": "A permutation that leaves no member in its own place.",
+  "wiki": "https://en.wikipedia.org/wiki/Derangement"
+ },
+ {
+  "key": "g-7",
+  "term": "Catalan numbers",
+  "def": "The sequence $1,1,2,5,14,42,\\dots$ with the formula $\\frac1{n+1}\\binom{2n}n$.",
+  "wiki": "https://en.wikipedia.org/wiki/Catalan_number"
+ },
+ {
+  "key": "g-8",
+  "term": "Congruence",
+  "def": "Two numbers are congruent if they leave the same remainder on division by a fixed number.",
+  "wiki": "https://en.wikipedia.org/wiki/Modular_arithmetic"
+ },
+ {
+  "key": "g-9",
+  "term": "Euclidean algorithm",
+  "def": "Calculating the greatest common divisor by repeating \"replace the larger number by its remainder\".",
+  "wiki": "https://en.wikipedia.org/wiki/Euclidean_algorithm"
+ },
+ {
+  "key": "g-10",
+  "term": "Graph",
+  "def": "A set of vertices together with edges that join pairs of vertices.",
+  "wiki": "https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)"
+ },
+ {
+  "key": "g-11",
+  "term": "Pigeonhole principle",
+  "def": "If there are more than $n$ pigeons in $n$ holes, some hole has at least two pigeons.",
+  "wiki": "https://en.wikipedia.org/wiki/Pigeonhole_principle"
+ },
+ {
+  "key": "g-12",
+  "term": "Bipartite graph",
+  "def": "A graph whose vertices can be divided into two groups so that every edge goes between the groups.",
+  "wiki": "https://en.wikipedia.org/wiki/Bipartite_graph"
+ },
+ {
+  "key": "g-13",
+  "term": "Winning strategy",
+  "def": "A way of playing that ends in a win whatever moves the opponent makes.",
+  "wiki": "https://en.wikipedia.org/wiki/Solved_game"
+ },
+ {
+  "key": "g-14",
+  "term": "Nim",
+  "def": "The game of taking counters from several heaps, solved by the nim-sum (XOR) of the sizes of the heaps.",
+  "wiki": "https://en.wikipedia.org/wiki/Nim"
+ }
+]
