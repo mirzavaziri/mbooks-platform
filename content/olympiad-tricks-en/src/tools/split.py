@@ -3,7 +3,7 @@
 Then: for f in OUT_DIR/s-*.html; do W=390 node test-page.cjs $f; done"""
 import re, os, sys
 s = open(sys.argv[1]).read(); O = sys.argv[2]; os.makedirs(O, exist_ok=True)
-parts = re.split(r'(?=<h[12][ >])', s[s.index('<div class="contents"'):]); last = parts[-1]; k = last.index('<script>window') if '<script>window' in last else last.index('<script>\n(function')
+parts = re.split(r'(?=<h[12][ >])', s[s.index('<div class="contents"'):]); last = parts[-1]; k = last.rindex('<script>window') if '<script>window' in last else last.rindex('<script>\n(function')
 tail = '</div>\n' + last[k:]; parts[-1] = last[:k]; n = 0
 for p in parts:
     m = re.search(r'id="sec-([^"]+)"', p[:300])
