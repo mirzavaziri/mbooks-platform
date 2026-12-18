@@ -146,6 +146,7 @@ def m_seal(d, cx, cy, r, ink, acc):
 BOOKS = {
     # slug: lang, colour, ink, accent, title, subtitle, author, motif
     'arithland-manifesto': ('fa', '#f7f1e3', '#1f3a5f', '#d4a017', 'مانیفست آریث‌لند', 'نوشته‌هایی از سی سال آموزش ریاضی، و قانون اساسی آریث‌لند', 'مجید میرزاوزیری', m_seal),
+    'arithland-manifesto-pupils': ('fa', '#e8f4f8', '#1f3a5f', '#d4a017', 'مانیفست آریث‌لند', 'برای دانش‌آموزان', 'مجید میرزاوزیری', m_seal),
     'sherlos-fa': ('fa', '#f3ead7', '#1f2a44', '#c8553d', 'ماجراهای شرلوز هلمک', 'به همراه دکتر وان جاتسون', 'مجید میرزاوزیری', lambda d, *a: m_magnifier(d, *a)),
     'sherlos-en': ('en', '#f3ead7', '#1f2a44', '#c8553d', 'The Adventures of Sherlos Holmeck', 'with Dr Wohn Jatson', 'Madjid Mirzavaziri', lambda d, *a: m_magnifier(d, *a)),
     'sherlos-comic-fa': ('fa', '#ffd166', '#1f2a44', '#c8553d', 'شرلوز هلمک، کمیک', 'به همراه دکتر وان جاتسون', 'مجید میرزاوزیری', lambda d, *a: m_magnifier(d, *a, comic=True)),
