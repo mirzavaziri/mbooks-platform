@@ -13,7 +13,8 @@ css=re.search(r'<style>\n(.*?)</style>',src,re.S).group(1).replace('{{','{').rep
 #{ID} .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
 #{ID} .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
 #{ID} .two>div{min-width:0}
-#{ID} select{max-width:100%}
+#{ID} label{max-width:100%;min-width:0}
+#{ID} select{max-width:min(100%,17rem)}
 #{ID} .inf{padding-inline-start:1.2rem;font-size:.95rem}
 '''
 for f in sorted(glob.glob(D+'/*.body.html')):

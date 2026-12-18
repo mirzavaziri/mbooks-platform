@@ -50,7 +50,7 @@ z='ℤ<tspan dy="5" font-size="11">12</tspan>'; B=lambda n:f'⟨{n}⟩'
 pos={1:(160,40,z,60),2:(80,120,B(2),60),3:(240,120,B(3),60),4:(80,205,B(4),60),6:(240,205,B(6),60),12:(160,285,'{0}',60)}
 ed=[(1,2),(1,3),(2,4),(2,6),(3,6),(4,12),(6,12)]; assert ed==[(a,c) for a in pos for c in pos if c%a==0 and c!=a and not any(d not in(a,c) and d%a==0 and c%d==0 for d in pos)]
 S=lambda i:f's<tspan dy="5" font-size="11">{i}</tspan>'
-p2={'G':(520,40,'D<tspan dy="5" font-size="11">3</tspan>',60),'r':(385,140,'⟨r⟩',60),1:(475,205,f'⟨{S(1)}<tspan dy="-5">⟩</tspan>',60),2:(555,205,f'⟨{S(2)}<tspan dy="-5">⟩</tspan>',60),3:(635,205,f'⟨{S(3)}<tspan dy="-5">⟩</tspan>',60),'e':(520,285,'{e}',60)}
+p2={'G':(520,40,'D<tspan dy="5" font-size="11">3</tspan>',60),'r':(385,205,'⟨r⟩',60),1:(475,205,f'⟨{S(1)}<tspan dy="-5">⟩</tspan>',60),2:(555,205,f'⟨{S(2)}<tspan dy="-5">⟩</tspan>',60),3:(635,205,f'⟨{S(3)}<tspan dy="-5">⟩</tspan>',60),'e':(520,285,'{e}',60)}
 save('subgroup-lattices',680,320,lat(pos,ed)+lat(p2,[('G',k) for k in ('r',1,2,3)]+[('e',k) for k in ('r',1,2,3)]))
 # 5: arrows and cycles of (1 3 4)(2 5)
 sg={1:3,2:5,3:4,4:1,5:2,6:6}; b=''
