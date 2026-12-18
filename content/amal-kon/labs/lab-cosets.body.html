@@ -1,0 +1,9 @@
+<div class="row"><label>گروه: <select data-g></select></label><label>زیرگروه: <select data-h></select></label></div>
+<div data-c></div><div data-t></div><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)},g,S;q("[data-g]").innerHTML=G.options("S3");
+function pick(){g=G.get(q("[data-g]").value);S=G.subs(g);q("[data-h]").innerHTML=S.map(function(h,i){return'<option value="'+i+'"'+(i===1?" selected":"")+">\u2066{"+h.map(function(a){return g.names[a]}).join(", ")+"}\u2069</option>"}).join("");show()}
+function show(){var H=S[+q("[data-h]").value],of=[],cs=[];for(var a=0;a<g.n;a++)if(of[a]===undefined){var c=G.left(g,H,a);c.forEach(function(x){of[x]=cs.length});cs.push(c)}
+ q("[data-c]").innerHTML='<p class="out">هم‌رده‌های چپ: '+cs.map(function(c,i){return'<span class="chip" style="background:'+PAL[i%12]+'">'+setOf(g,c)+"</span>"}).join(" ")+"</p>";
+ q("[data-t]").innerHTML=tableHtml(g,function(k){return PAL[of[k]%12]},[].concat.apply([],cs));var N=G.normal(g,H);
+ q("[data-o]").innerHTML="شاخص: "+g.n+" ÷ "+H.length+" = "+cs.length+". "+(N?"جدول به خانه‌های بزرگ یک‌رنگ تقسیم شده است. هم‌رده‌های چپ و راست یکی هستند.":"در جدول، بعضی از خانه‌های بزرگ چندرنگ‌اند. هم‌رده‌های چپ و راست یکی نیستند.")}
+q("[data-g]").onchange=pick;q("[data-h]").onchange=show;pick()})();</script>

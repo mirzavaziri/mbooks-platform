@@ -1,0 +1,15 @@
+<div class="row"><label>تعداد عضوها: <select data-n><option>2</option><option selected>3</option><option>4</option></select></label><label>شروع از: <select data-p><option value="0">همه‌ی خانه‌ها a</option><option value="1">ساعت</option><option value="2">تفریق به پیمانه</option><option value="3">همیشه دومی</option></select></label></div>
+<div data-t></div><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)},N="abcd",n,t;
+function reset(){n=+q("[data-n]").value;var p=+q("[data-p]").value;t=[];for(var i=0;i<n;i++){t.push([]);for(var j=0;j<n;j++)t[i].push([0,(i+j)%n,(i-j+n)%n,j][p])}draw()}
+function draw(){var h='<div class="tw"><table class="ct big"><tr><th></th>';for(var i=0;i<n;i++)h+="<th>"+N[i]+"</th>";h+="</tr>";for(i=0;i<n;i++){h+="<tr><th>"+N[i]+"</th>";for(var j=0;j<n;j++)h+='<td style="background:'+PAL[t[i][j]]+'"><button class="cell" data-c="'+i+","+j+'" aria-label="خانه‌ی '+N[i]+" و "+N[j]+'">'+N[t[i][j]]+"</button></td>";h+="</tr>"}
+ q("[data-t]").innerHTML=h+"</table></div>";R.querySelectorAll("[data-c]").forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-c"),c=k.split(",");t[c[0]][c[1]]=(t[c[0]][c[1]]+1)%n;draw();q('[data-c="'+k+'"]').focus({preventScroll:true})}});
+ var bad=null,com=null,e=-1,i,j,k;for(i=0;i<n&&!bad;i++)for(j=0;j<n&&!bad;j++)for(k=0;k<n;k++)if(t[t[i][j]][k]!==t[i][t[j][k]]){bad=[i,j,k];break}
+ for(i=0;i<n&&!com;i++)for(j=0;j<n;j++)if(t[i][j]!==t[j][i]){com=[i,j];break}
+ for(i=0;i<n;i++){for(j=0;j<n;j++)if(t[i][j]!==j||t[j][i]!==j)break;if(j===n)e=i}
+ var B=function(s){return"<bdi class=set>"+s+"</bdi>"},o=[];
+ if(bad){var a=bad.map(function(x){return N[x]}),l=N[t[t[bad[0]][bad[1]]][bad[2]]],r=N[t[bad[0]][t[bad[1]][bad[2]]]];o.push("این عمل شرکت‌پذیر <strong>نیست</strong>، چون "+B("("+a[0]+a[1]+")"+a[2]+" = "+l)+" ولی "+B(a[0]+"("+a[1]+a[2]+") = "+r)+".")}else o.push("این عمل شرکت‌پذیر <strong>است</strong>.");
+ o.push(com?"جابه‌جایی نیست، چون "+B(N[com[0]]+N[com[1]]+" = "+N[t[com[0]][com[1]]])+" و "+B(N[com[1]]+N[com[0]]+" = "+N[t[com[1]][com[0]]])+".":"جابه‌جایی است.");
+ if(e<0)o.push("همانی ندارد.");else{var v=[];for(i=0;i<n;i++)for(j=0;j<n;j++)if(t[i][j]===e&&t[j][i]===e){v.push(N[i]);break}o.push("همانی آن "+B(N[e])+" است و این عضوها وارون دارند: "+B(v.join(", "))+".");if(!bad&&v.length===n)o.push("<strong>شما یک گروه ساختید!</strong>")}
+ q("[data-o]").innerHTML=o.join("<br>")}
+q("[data-n]").onchange=q("[data-p]").onchange=reset;reset()})();</script>

@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 const D='/root/mbooks-platform/api/dist/publish/', C='/root/mbooks-platform/content/amal-kon/', F='/root/EducationMarket/mbooks/vendor/fonts/';
 const {renderBlock}=await import(D+'blocks.js'),{renderPage}=await import(D+'page.js'),{renderInline}=await import(D+'inline.js'),{buildNumbering,localDigits}=await import(D+'numbering.js');
 const X=process.argv[2];
@@ -7,11 +7,11 @@ const sections=readdirSync(X+'/sections').map(f=>JSON.parse(readFileSync(X+'/sec
 const by=new Map(); for(const f of readdirSync(X+'/blocks')){const b=JSON.parse(readFileSync(X+'/blocks/'+f)); if(!by.has(b.section))by.set(b.section,[]); by.get(b.section).push(b)}
 for(const l of by.values()) l.sort((a,b)=>a.order-b.order);
 const b64=(p,t)=>`data:${t};base64,`+readFileSync(p).toString('base64');
-const resolveAsset=r=>({url:b64(C+'figures/'+r.replace(/^local:/,'').replace(/\.svg$/,'')+'.svg','image/svg+xml')});
+const resolveAsset=r=>{const n=r.replace(/^local:/,'').replace(/\.svg$/,''),s=C+'figures/'+n+'.svg'; return {url:existsSync(s)?b64(s,'image/svg+xml'):b64(C+'portraits/'+n+'.jpg','image/jpeg')}};
 const numbering=buildNumbering(sections,by,'fa',undefined), glossary=new Map((settings.glossary??[]).map(g=>[g.key,g]));
 const ctx={numbering,glossary,unresolvedRefs:new Set(),resolveAsset,fnNext:{n:0}};
 let last='',parts=[],toc='<ul>';
-for(const s of sections){ if(s.chapter!==last){parts.push(`<h1 class="chapter">${renderInline(s.chapter,ctx)}</h1>`);last=s.chapter}
+for(const s of sections){ if(process.argv[4]&&!new RegExp(process.argv[4]).test(s.chapter))continue; if(s.chapter!==last){parts.push(`<h1 class="chapter">${renderInline(s.chapter,ctx)}</h1>`);last=s.chapter}
  const t=(s.num?localDigits(s.num,'fa')+' ':'')+renderInline(s.title,ctx); toc+=`<li><a href="#sec-${s.id}">${t}</a></li>`;
  if(s.num)parts.push(`<h2 class="section" id="sec-${s.id}">${t}</h2>`);
  for(const b of by.get(s.id)??[])parts.push(renderBlock(b,{ctx,lang:'fa',resolveAsset})) }

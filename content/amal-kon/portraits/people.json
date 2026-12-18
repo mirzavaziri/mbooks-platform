@@ -1,0 +1,149 @@
+{
+ "اواریست گالوا": {
+  "image": "galois",
+  "latin": "Évariste Galois",
+  "years": "۱۸۱۱–۱۸۳۲",
+  "url": "https://en.wikipedia.org/wiki/Évariste_Galois",
+  "credit": "ویکی‌مدیا کامنز، نقاش ناشناس، حدود ۱۸۲۶، مالکیت عمومی"
+ },
+ "نیلس هنریک آبل": {
+  "image": "abel",
+  "latin": "Niels Henrik Abel",
+  "years": "۱۸۰۲–۱۸۲۹",
+  "url": "https://en.wikipedia.org/wiki/Niels_Henrik_Abel",
+  "credit": "ویکی‌مدیا کامنز، Johan Gørbitz، مالکیت عمومی"
+ },
+ "ژوزف لویی لاگرانژ": {
+  "image": "lagrange",
+  "latin": "Joseph-Louis Lagrange",
+  "years": "۱۷۳۶–۱۸۱۳",
+  "url": "https://en.wikipedia.org/wiki/Joseph-Louis_Lagrange",
+  "credit": "ویکی‌مدیا کامنز، نگارگر ناشناس، CC0"
+ },
+ "اوگوستن لویی کوشی": {
+  "image": "cauchy",
+  "latin": "Augustin-Louis Cauchy",
+  "years": "۱۷۸۹–۱۸۵۷",
+  "url": "https://en.wikipedia.org/wiki/Augustin-Louis_Cauchy",
+  "credit": "ویکی‌مدیا کامنز، Jean Roller، حدود ۱۸۴۰، مالکیت عمومی"
+ },
+ "ویلیام روان همیلتون": {
+  "image": "hamilton",
+  "latin": "William Rowan Hamilton",
+  "years": "۱۸۰۵–۱۸۶۵",
+  "url": "https://en.wikipedia.org/wiki/William_Rowan_Hamilton",
+  "credit": "ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی"
+ },
+ "جان هورتون کانوی": {
+  "image": "conway",
+  "latin": "John Horton Conway",
+  "years": "۱۹۳۷–۲۰۲۰",
+  "url": "https://en.wikipedia.org/wiki/John_Horton_Conway",
+  "credit": "ویکی‌مدیا کامنز، Thane Plambeck، ۲۰۰۵، CC BY 2.0"
+ },
+ "امی نوتر": {
+  "image": "noether",
+  "latin": "Emmy Noether",
+  "years": "۱۸۸۲–۱۹۳۵",
+  "url": "https://en.wikipedia.org/wiki/Emmy_Noether",
+  "credit": "ویکی‌مدیا کامنز، عکاس ناشناس، پیش از ۱۹۱۰، مالکیت عمومی"
+ },
+ "ماوریتس کورنلیس اشر": {
+  "image": "escher",
+  "latin": "M. C. Escher",
+  "years": "۱۸۹۸–۱۹۷۲",
+  "url": "https://en.wikipedia.org/wiki/M._C._Escher",
+  "credit": "ویکی‌مدیا کامنز، Hans Peters، Anefo، ۱۹۷۱، CC0"
+ },
+ "ارنو روبیک": {
+  "image": "rubik",
+  "latin": "Ernő Rubik",
+  "years": "زاده‌ی ۱۹۴۴",
+  "url": "https://en.wikipedia.org/wiki/Ernő_Rubik",
+  "credit": "ویکی‌مدیا کامنز، Babak Mansouri، ۲۰۱۴، مالکیت عمومی"
+ },
+ "سم لوید": {
+  "image": "loyd",
+  "latin": "Sam Loyd",
+  "years": "۱۸۴۱–۱۹۱۱",
+  "url": "https://en.wikipedia.org/wiki/Sam_Loyd",
+  "credit": "ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی"
+ },
+ "داوید هیلبرت": {
+  "image": "hilbert",
+  "latin": "David Hilbert",
+  "years": "۱۸۶۲–۱۹۴۳",
+  "url": "https://en.wikipedia.org/wiki/David_Hilbert",
+  "credit": "ویکی‌مدیا کامنز، عکاس ناشناس، پیش از ۱۹۱۲، مالکیت عمومی"
+ },
+ "جیمز جوزف سیلوستر": {
+  "image": "sylvester",
+  "latin": "James Joseph Sylvester",
+  "years": "۱۸۱۴–۱۸۹۷",
+  "url": "https://en.wikipedia.org/wiki/James_Joseph_Sylvester",
+  "credit": "ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی"
+ },
+ "ژان لو رون دالامبر": {
+  "image": "dalembert",
+  "latin": "Jean le Rond d'Alembert",
+  "years": "۱۷۱۷–۱۷۸۳",
+  "url": "https://en.wikipedia.org/wiki/Jean_le_Rond_d'Alembert",
+  "credit": "ویکی‌مدیا کامنز، از روی کار Maurice Quentin de La Tour، مالکیت عمومی"
+ },
+ "نیکلای لباچفسکی": {
+  "image": "lobachevsky",
+  "latin": "Nikolai Lobachevsky",
+  "years": "۱۷۹۲–۱۸۵۶",
+  "url": "https://en.wikipedia.org/wiki/Nikolai_Lobachevsky",
+  "credit": "ویکی‌مدیا کامنز، Lev Kryukov، مالکیت عمومی"
+ },
+ "ارسطو": {
+  "image": "aristotle",
+  "latin": "Aristotle",
+  "years": "۳۸۴–۳۲۲ پیش از میلاد",
+  "url": "https://en.wikipedia.org/wiki/Aristotle",
+  "credit": "ویکی‌مدیا کامنز، نسخه‌ی رومی تندیس کار لوسیپوس، مالکیت عمومی"
+ },
+ "اریک تمپل بل": {
+  "image": "bell",
+  "latin": "Eric Temple Bell",
+  "years": "۱۸۸۳–۱۹۶۰",
+  "url": "https://en.wikipedia.org/wiki/Eric_Temple_Bell",
+  "credit": "ویکی‌مدیا کامنز، Carl Rudolph Gist، ۱۹۳۱، مالکیت عمومی"
+ },
+ "هنری فردریک بیکر": {
+  "image": "baker",
+  "latin": "H. F. Baker",
+  "years": "۱۸۶۶–۱۹۵۶",
+  "url": "https://en.wikipedia.org/wiki/H._F._Baker",
+  "credit": "ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی"
+ },
+ "آرتور کیلی": {
+  "image": "cayley",
+  "latin": "Arthur Cayley",
+  "years": "۱۸۲۱–۱۸۹۵",
+  "url": "https://en.wikipedia.org/wiki/Arthur_Cayley",
+  "credit": "ویکی‌مدیا کامنز، Herbert Barraud (پیش از ۱۸۸۳)، مالکیت عمومی"
+ },
+ "پال هالموس": {
+  "image": "halmos",
+  "latin": "Paul Halmos",
+  "years": "۱۹۱۶–۲۰۰۶",
+  "url": "https://en.wikipedia.org/wiki/Paul_Halmos",
+  "credit": "ویکی‌مدیا کامنز، George Bergman (۱۹۸۶)، CC BY-SA 4.0"
+ },
+ "پیر دو فرما": {
+  "image": "fermat",
+  "latin": "Pierre de Fermat",
+  "years": "۱۶۰۷–۱۶۶۵",
+  "url": "https://en.wikipedia.org/wiki/Pierre_de_Fermat",
+  "credit": "ویکی‌مدیا کامنز، نقاش ناشناس (قرن هفدهم)، مالکیت عمومی"
+ },
+ "آنری پوانکاره": {
+  "image": "poincare",
+  "latin": "Henri Poincaré",
+  "years": "۱۸۵۴–۱۹۱۲",
+  "url": "https://en.wikipedia.org/wiki/Henri_Poincaré",
+  "credit": "ویکی‌مدیا کامنز، Manuel (Paris)، مالکیت عمومی"
+ }
+}

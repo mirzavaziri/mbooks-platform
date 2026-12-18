@@ -1,7 +1,7 @@
 # recomputes every table entry and number of chapter 1
 import re,os
 from itertools import product
-s=open(os.path.dirname(os.path.abspath(__file__))+'/../amal-kon.md').read()
+s=open(os.path.dirname(os.path.abspath(__file__))+'/../src/ch01.md').read()
 M={'e':(1,2,3),'r':(2,3,1),'r^2':(3,1,2),'s_1':(1,3,2),'s_2':(3,2,1),'s_3':(2,1,3)}; I={v:k for k,v in M.items()}
 mul=lambda x,y:I[tuple(M[x][M[y][i]-1] for i in range(3))]
 rows=[[c.strip().strip('$') for c in l.strip('|').split('|')] for l in s.split('\n') if l.startswith('| $')]

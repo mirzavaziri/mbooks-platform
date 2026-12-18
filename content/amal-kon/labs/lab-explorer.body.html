@@ -1,0 +1,9 @@
+<div class="row"><label>گروه اول: <select data-g="0"></select></label><label>گروه دوم: <select data-g="1"></select></label></div>
+<div class="two"><div data-o="0"></div><div data-o="1"></div></div><p class="out" aria-live="polite" data-v></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)},I=[];
+function show(k){var s=q('[data-g="'+k+'"]'),g=G.get(s.value),e=G.e(g),c=G.classes(g),of=[],z=G.center(g),S=G.subs(g),m={};c.forEach(function(x,i){x.forEach(function(a){of[a]=i})});for(var a=0;a<g.n;a++){var o=G.ord(g,a);m[o]=(m[o]||0)+1}
+ var nn=S.filter(function(H){return G.normal(g,H)}).length;I[k]={"تعداد عضوها":g.n,"آبلی بودن":z.length===g.n?"هست":"نیست","تعداد عضوهای هر مرتبه":Object.keys(m).map(function(o){return"مرتبه‌ی "+o+": "+m[o]}).join("، "),"اندازه‌ی مرکز":z.length,"تعداد دسته‌های مزدوج":c.length,"تعداد زیرگروه‌ها":S.length,"تعداد زیرگروه‌های نرمال":nn};
+ q('[data-o="'+k+'"]').innerHTML="<p><strong>"+s.options[s.selectedIndex].text+"</strong></p>"+tableHtml(g,function(x){return PAL[of[x]%12]})+'<ul class="inf">'+Object.keys(I[k]).map(function(x){return"<li>"+x+": "+I[k][x]+"</li>"}).join("")+"<li>مرکز: "+setOf(g,z)+"</li></ul><details><summary>زیرگروه‌ها</summary><p>"+S.map(function(H){return setOf(g,H)+(G.normal(g,H)?"":" (نرمال نیست)")}).join("<br>")+"</p></details>";
+ if(I[0]&&I[1]){var d=Object.keys(I[0]).filter(function(x){return I[0][x]!==I[1][x]});q("[data-v]").innerHTML=d.length?"این ویژگی‌ها دو گروه را از هم جدا می‌کنند: "+d.join("، ")+".":"هیچ‌یک از این ویژگی‌ها دو گروه را از هم جدا نمی‌کند."}}
+[0,1].forEach(function(k){var s=q('[data-g="'+k+'"]');s.innerHTML=G.options(k?"Q8":"D4");s.onchange=function(){show(k)};show(k)})})();</script>
+<p class="out">رنگ‌های جدول، دسته‌های مزدوج را نشان می‌دهند.</p>
