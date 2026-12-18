@@ -136,8 +136,16 @@ def m_mirror101(d, cx, cy, r, ink, acc, lang='en'):
     d.rectangle([mx - 6, cy - r * .62, mx + 6, cy + r * .62], fill=ink)
     d.line([(mx + 16, cy - r * .5), (mx + 16, cy - r * .2)], fill=acc, width=5)
 
+def m_seal(d, cx, cy, r, ink, acc):
+    # the Arithland seal (brand/arithland-mark, owner-approved logo 2026-12-16)
+    seal = Image.open('/root/EducationMarket/brand/arithland-mark/png/seal-fa-1024.png').convert('RGBA')
+    size = int(r * 2)
+    seal = seal.resize((size, size), Image.LANCZOS)
+    d._image.paste(seal, (int(cx - size / 2), int(cy - size / 2)), seal)
+
 BOOKS = {
     # slug: lang, colour, ink, accent, title, subtitle, author, motif
+    'arithland-manifesto': ('fa', '#f7f1e3', '#1f3a5f', '#d4a017', 'مانیفست آریث‌لند', 'نوشته‌هایی از سی سال آموزش ریاضی، و قانون اساسی آریث‌لند', 'مجید میرزاوزیری', m_seal),
     'sherlos-fa': ('fa', '#f3ead7', '#1f2a44', '#c8553d', 'ماجراهای شرلوز هلمک', 'به همراه دکتر وان جاتسون', 'مجید میرزاوزیری', lambda d, *a: m_magnifier(d, *a)),
     'sherlos-en': ('en', '#f3ead7', '#1f2a44', '#c8553d', 'The Adventures of Sherlos Holmeck', 'with Dr Wohn Jatson', 'Madjid Mirzavaziri', lambda d, *a: m_magnifier(d, *a)),
     'sherlos-comic-fa': ('fa', '#ffd166', '#1f2a44', '#c8553d', 'شرلوز هلمک، کمیک', 'به همراه دکتر وان جاتسون', 'مجید میرزاوزیری', lambda d, *a: m_magnifier(d, *a, comic=True)),
