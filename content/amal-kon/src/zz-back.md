@@ -46,6 +46,6 @@
 - **خودریختی**: یکریختی یک گروه به خودش. — https://en.wikipedia.org/wiki/Automorphism
 - **حاصل‌ضرب مستقیم**: گروه جفت‌هایی که هر مؤلفه‌ی آن‌ها در گروه خودش ضرب می‌شود. — https://en.wikipedia.org/wiki/Direct_product_of_groups
 - **گروه چهارگان‌ها**: گروهی هشت‌عضوی و غیرآبلی که همه‌ی زیرگروه‌هایش نرمال‌اند. — https://en.wikipedia.org/wiki/Quaternion_group
-- **مزدوج**: دو عضو که یکی با حرکت دیگری از گروه و وارون آن از دیگری به دست می‌آید. — https://en.wikipedia.org/wiki/Conjugacy_class
+- **مزدوج**: دو عضو $a$ و $b$ که برای عضوی مانند $g$ از گروه داشته باشیم $b=gag^{-1}$. — https://en.wikipedia.org/wiki/Conjugacy_class
 - **مرکزساز**: زیرگروه عضوهایی که با یک عضو معین جابه‌جا می‌شوند. — https://en.wikipedia.org/wiki/Centralizer_and_normalizer
 - **جابه‌جاگر**: عضو $aba^{-1}b^{-1}$ که دوری دو عضو از جابه‌جایی را می‌سنجد. — https://en.wikipedia.org/wiki/Commutator
