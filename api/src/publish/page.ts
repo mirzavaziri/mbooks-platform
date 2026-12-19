@@ -218,6 +218,8 @@ h1{ font-size:clamp(1.7rem,3.6vw,2.3rem); font-weight:600; line-height:1.15; mar
 .mnote.fn p{ margin:0 }
 .mnote.fn sup{ font-weight:700; color:var(--clay) }
 .verse p{ font-style:italic }
+.ltr-text{ text-align:left } .ltr-text p{ text-align:left }
+[dir="rtl"] .mnote .ltr-text{ font-size:.92em }
 .book-cover{ margin:1rem 0 .4rem } .book-cover img{ display:block; width:min(16rem, 70vw); height:auto; border-radius:4px; box-shadow:0 6px 22px rgba(15,25,40,.22) }
 .fiction p{ hyphens:auto }
 `;

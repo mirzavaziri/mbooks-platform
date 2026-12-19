@@ -89,6 +89,8 @@ export function renderBlock(block: { id: string; type: string; fields: any }, de
         .map((x) => `<div class="column-margin"><div class="mnote aside fn" id="${x.id}"><p><sup>${x.n}</sup> ${renderInline(x.text, ctx)}</p></div></div>`)
         .join('');
       const cls = f.verse ? ' class="anc verse"' : ' class="anc"';
+      // fields.ltr: an English paragraph inside a Persian book (a bilingual quotation)
+      if (f.ltr) return `<div class="ltr-text" dir="ltr" lang="en"${f.anchor ? ` id="${escapeAttr(String(f.anchor))}"` : ''}>${body}</div>` + notes;
       return (f.anchor ? `<div${cls} id="${escapeAttr(String(f.anchor))}">${body}</div>` : f.verse ? `<div class="verse">${body}</div>` : body) + notes;
     }
 
