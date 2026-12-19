@@ -83,10 +83,10 @@ export function renderBlock(block: { id: string; type: string; fields: any }, de
       // highlights it) and footnotes (⟦fn:k⟧ in the text), drawn in the
       // margin right after the paragraph.
       const seen: Array<{ id: string; n: number; text: string }> = [];
-      const pctx = Array.isArray(f.notes) && f.notes.length ? { ...ctx, notes: f.notes, fnSeen: seen } : ctx;
+      const pctx = Array.isArray(f.notes) && f.notes.length ? { ...ctx, lang, notes: f.notes, fnSeen: seen } : ctx;
       const body = renderBody(f.text ?? '', pctx);
       const notes = seen
-        .map((x) => `<div class="column-margin"><div class="mnote aside fn" id="${x.id}"><p><sup>${x.n}</sup> ${renderInline(x.text, ctx)}</p></div></div>`)
+        .map((x) => `<div class="column-margin"><div class="mnote aside fn" id="${x.id}"><p><sup>${localDigits(String(x.n), lang)}</sup> ${renderInline(x.text, ctx)}</p></div></div>`)
         .join('');
       const cls = f.verse ? ' class="anc verse"' : ' class="anc"';
       // fields.ltr: an English paragraph inside a Persian book (a bilingual quotation)

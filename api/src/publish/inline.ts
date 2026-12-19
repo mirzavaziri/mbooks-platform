@@ -20,6 +20,7 @@ export type InlineContext = {
   // Footnotes of the block being rendered: «⟦fn:k⟧» in its text is the
   // k-th entry (1-based) of `notes`; `fnNext` numbers them across the book.
   notes?: string[];
+  lang?: 'en' | 'fa'; // Persian footnote numbers in a Persian book
   fnNext?: { n: number };
   fnSeen?: Array<{ id: string; n: number; text: string }>;
 };
@@ -171,7 +172,7 @@ function renderPlainInline(text: string, ctx: InlineContext): string {
     const n = ++ctx.fnNext.n;
     const id = `fn-${n}`;
     ctx.fnSeen.push({ id, n, text });
-    return `<sup class="fnref"><a href="#${id}" id="fnref-${n}">${n}</a></sup>`;
+    return `<sup class="fnref"><a href="#${id}" id="fnref-${n}">${ctx.lang === 'fa' ? String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]) : n}</a></sup>`;
   });
 
   return out.replace(/\u0001(\d+)\u0001/g, (_m, i) => codeSpans[Number(i)]);

@@ -39,7 +39,7 @@ BOOKS={
  quotes={'b0312':('hardy',None),'b0002':('kronecker',None),'b0172':('zagier',None),'b0498':('gauss',None)},
  history={'b0260':('sunzi','صفحه‌ای از کتاب حساب سون‌زی','A page of the book of Sunzi'),'b0523':('plimpton','لوح پلیمپتون ۳۲۲','Plimpton 322'),'b0510':('fermat','پیر دو فرما','Pierre de Fermat'),'b0538':('pell','جان پل','John Pell'),
   'b0133':('zhangqj','صفحه‌ای از کتاب حساب ژانگ چیوجیان','A page of the book of Zhang Qiujian'),'b0004':('cantor','گئورگ کانتور','Georg Cantor'),'b0598':('erdos','پال اردوش','Paul Erdős'),'b0319':('rivest','ران ریوست','Ron Rivest'),'b0611':('rabin','مایکل رابین','Michael Rabin'),
-  'b0177':('heptadecagon','هفده‌ضلعی منتظم','The regular 17-gon'),'b0413':('disquisitiones','صفحه‌ی عنوان پژوهش‌های حسابی','Title page of the Arithmetical Investigations'),'b0305':('simerka','واتسلاو شیملرژکا','Václav Šimerka'),
+  'b0177':('heptadecagon','هفده‌ضلعی منتظم','The regular 17-gon'),'b0413':('disquisitiones','صفحه‌ی عنوان پژوهش‌های حسابی','Title page of the Arithmetical Investigations'),'b0305':('simerka','واتسلاو شیمرکا','Václav Šimerka'),
   'b0288':('alhazen','چهره‌ی خیالی ابن هیثم','An imaginary portrait of Ibn al-Haytham'),'b0235':('liberabaci','صفحه‌ای از یک نسخه‌ی خطی کتاب حساب فیبوناچی','A page of a manuscript of Fibonacci\'s Book of Calculation'),'b0123':('lame','گابریل لامه','Gabriel Lamé'),'b0382':('farisi','کمال‌الدین فارسی','Kamal al-Din al-Farisi')}),
 'olympiad-tricks':dict(
  desc='شش ترفند سی‌ثانیه‌ای، نوشته‌ی مجید میرزاوزیری: منطق، استقرا، شمارش، نظریه‌ی اعداد، گراف و بازی برای دانش‌آموزان المپیاد در دوازده جلسه، با مثال‌های حل‌شده، تمرین‌های راهنمایی‌دار، آزمایشگاه‌های تعاملی و برنامه‌ها.',
