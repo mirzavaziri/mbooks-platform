@@ -50,6 +50,11 @@ test('tag «new» in Persian; credit under the portrait of a quotation', () => {
   assert.doesNotMatch(block('quote', { text: 'q', credit: 'X' }), /credit/);
 });
 
+test('credit under the picture of a history note, only with a picture', () => {
+  assert.match(block('history', { body: 'h', image: 'local:p.jpg', credit: 'X' }), /<p>h<\/p><p class="credit">تصویر: X</);
+  assert.doesNotMatch(block('history', { body: 'h', credit: 'X' }), /credit/);
+});
+
 test('link to the other edition only when the setting is there', () => {
   const page = (o?: any) => renderPage({ title: 'T', authors: [], lang: 'fa', direction: 'rtl', otherEdition: o } as any, '', '', '');
   assert.match(page({ url: 'https://mbooks.arith.land/x-en/', title: 'X' }), /hreflang="en"[^>]*href="https:\/\/mbooks\.arith\.land\/x-en\/"[^>]*>English edition: X</);

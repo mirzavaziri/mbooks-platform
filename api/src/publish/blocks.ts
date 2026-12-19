@@ -264,6 +264,8 @@ function renderMarginNote(type: string, f: any, deps: RenderDeps): string {
     const pic = f.image ? deps.resolveAsset(f.image) : null;
     if (pic) inner += `<p class="portrait"><img src="${escapeAttr(pic.url)}" alt="" loading="lazy"></p>`;
     inner += `<p>${renderInline(f.body ?? '', ctx)}</p>`;
+    // The picture is often an object, not a person: «Picture» in English.
+    if (pic && f.credit) inner += `<p class="credit">${lang === 'fa' ? 'تصویر' : 'Picture'}: ${escapeHtml(f.credit)}</p>`;
   } else if (type === 'quote') {
     // Optional portrait and years, as in the studio preview.
     const portrait = f.image ? deps.resolveAsset(f.image) : null;
