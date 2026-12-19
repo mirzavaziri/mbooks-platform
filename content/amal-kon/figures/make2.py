@@ -41,6 +41,9 @@ for an,ra in ((30+A/2,62),):
 b+=T(*pt(R2-26,p0+11),'2θ',20,RD,'font-style="italic"')
 for a,nm,co in ((p0,'P',INK),(p1,"P′",'#888'),(p2,'P″',RD)): x,y=pt(r,a); lx,ly=pt(r+24,a); b+=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="{co}"/>'+T(lx,ly,nm,20,co,'font-style="italic"')
 save('two-mirrors',560,320,b)
+# the second mirror and its label lie above the first frame
+import os as _os
+_f=_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'two-mirrors.svg'); _s=open(_f).read(); open(_f,'w').write(_s.replace('viewBox="0 0 560 320"','viewBox="0 -42 560 362"'))
 # 4: subgroup lattices
 def lat(pos,ed): 
     b=''.join(f'<path d="M{pos[a][0]} {pos[a][1]}L{pos[c][0]} {pos[c][1]}" stroke="#999" stroke-width="1.8"/>' for a,c in ed)
