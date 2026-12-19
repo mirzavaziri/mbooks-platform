@@ -1,0 +1,49 @@
+<div class="lab" id="lab-motions">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>The motion workshop</h3></div>
+<style>
+#lab-motions [hidden]{display:none!important}
+#lab-motions .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-motions button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-motions button:disabled{opacity:.45;cursor:default}
+#lab-motions input,#lab-motions select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-motions input.num{width:4.5em;direction:ltr}
+#lab-motions svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-motions svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-motions .out{margin:.4rem 0}
+#lab-motions .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-motions .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-motions table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-motions table.ct th,#lab-motions table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-motions table.ct td{color:#1f2a44;border-radius:3px}
+#lab-motions table.big{font-size:1.15rem}
+#lab-motions button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-motions .set{direction:ltr;unicode-bidi:isolate}
+#lab-motions .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-motions .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-motions .two>div{min-width:0}
+#lab-motions label{max-width:100%;min-width:0}
+#lab-motions select{max-width:min(100%,17rem)}
+#lab-motions .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>Choose a shape and do its motions one after another. The laboratory boils all of them down to a single motion.</p>
+<div data-lab-body>
+<div class="row"><label>Shape: <select data-n><option value="3">triangle</option><option value="4">square</option><option value="5">pentagon</option><option value="6">hexagon</option></select></label><button data-reset>start again</button></div>
+<svg data-k viewBox="0 0 320 300" role="img" aria-label="the shape after the motions"></svg>
+<div class="row" data-b></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-motions"),q=function(s){return R.querySelector(s)},n=3,st,h;
+var mv;function build(){mv={};var p,i;p=[];for(i=0;i<n;i++)p.push((i+1)%n);mv.r=p;p=[];for(i=0;i<n;i++)p.push((i-1+n)%n);mv["r^{-1}"]=p;
+ var L=n%2?n:n/2;for(var k=0;k<L;k++){p=[];for(i=0;i<n;i++)p.push(((2*k-i)%n+n)%n);mv["s_"+(k+1)]=p}
+ if(n%2===0)for(k=0;k<n/2;k++){p=[];for(i=0;i<n;i++)p.push(((2*k+1-i)%n+n)%n);mv["t_"+(k+1)]=p}
+ q("[data-b]").innerHTML=Object.keys(mv).map(function(m){return'<button data-m="'+m+'">'+sub(m)+"</button>"}).join("");
+ R.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){var m=mv[b.getAttribute("data-m")];st=st.map(function(x){return m[x]});h.push(b.getAttribute("data-m"));draw()}})}
+function sub(m){return"<bdi>"+m.replace(/\^\{-1\}/,"⁻¹").replace(/_(\d)/,"<sub>$1</sub>").replace(/\^(\d)/,"<sup>$1</sup>")+"</bdi>"}
+function nm(){var i,f=n>2&&st[1]!==(st[0]+1)%n;if(!f)return st[0]===0?"e":st[0]===1?"r":"r^"+st[0];for(var k in mv)if(mv[k].join()===st.join())return k;}
+function pos(i,r){var a=Math.PI/2+2*Math.PI*i/n;return[160+r*Math.cos(a),150-r*Math.sin(a)]}
+function draw(){var at=[],f=st[1]!==(st[0]+1)%n,C=["#c0392b","#1f6f5c","#2b4a8f","#8a5a00","#7a3f93","#333"],s='<polygon points="'+st.map(function(_,i){return pos(i,105).join()}).join(" ")+'" fill="'+(f?"#cfe3dc":"#fbeec2")+'" stroke="#6b5a2b" stroke-width="2.5"/>';
+ st.forEach(function(p,c){at[p]=c});for(var i=0;i<n;i++){var a=pos(i,74),b=pos(i,130);s+='<text x="'+a[0]+'" y="'+(a[1]+8)+'" text-anchor="middle" font-size="24" font-weight="700" style="fill:'+C[at[i]]+'">'+"ABCDEF"[at[i]]+'</text><text x="'+b[0]+'" y="'+(b[1]+6)+'" text-anchor="middle" font-size="17">'+(i+1)+"</text>"}
+ q("svg").innerHTML=s;q("[data-o]").innerHTML=h.length?"Done from right to left: <bdi class=set>"+h.slice().reverse().map(sub).join(" ")+" = "+sub(nm())+"</bdi>":"No motion has been done yet. A green shape means that the cardboard has been flipped over."}
+function reset(){n=+q("[data-n]").value;st=[];for(var i=0;i<n;i++)st.push(i);h=[];build();draw()}
+q("[data-n]").onchange=reset;q("[data-reset]").onclick=reset;reset()})();</script>
+</div>
+</div>

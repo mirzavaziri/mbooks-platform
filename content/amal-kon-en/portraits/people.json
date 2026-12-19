@@ -1,0 +1,149 @@
+{
+ "Évariste Galois": {
+  "image": "galois",
+  "latin": "Évariste Galois",
+  "years": "1811–1832",
+  "url": "https://en.wikipedia.org/wiki/Évariste_Galois",
+  "credit": "Wikimedia Commons, unknown artist, c. 1826, public domain"
+ },
+ "Niels Henrik Abel": {
+  "image": "abel",
+  "latin": "Niels Henrik Abel",
+  "years": "1802–1829",
+  "url": "https://en.wikipedia.org/wiki/Niels_Henrik_Abel",
+  "credit": "Wikimedia Commons, Johan Gørbitz, public domain"
+ },
+ "Joseph-Louis Lagrange": {
+  "image": "lagrange",
+  "latin": "Joseph-Louis Lagrange",
+  "years": "1736–1813",
+  "url": "https://en.wikipedia.org/wiki/Joseph-Louis_Lagrange",
+  "credit": "Wikimedia Commons, unknown engraver, CC0"
+ },
+ "Augustin-Louis Cauchy": {
+  "image": "cauchy",
+  "latin": "Augustin-Louis Cauchy",
+  "years": "1789–1857",
+  "url": "https://en.wikipedia.org/wiki/Augustin-Louis_Cauchy",
+  "credit": "Wikimedia Commons, Jean Roller, c. 1840, public domain"
+ },
+ "William Rowan Hamilton": {
+  "image": "hamilton",
+  "latin": "William Rowan Hamilton",
+  "years": "1805–1865",
+  "url": "https://en.wikipedia.org/wiki/William_Rowan_Hamilton",
+  "credit": "Wikimedia Commons, unknown photographer, public domain"
+ },
+ "John Horton Conway": {
+  "image": "conway",
+  "latin": "John Horton Conway",
+  "years": "1937–2020",
+  "url": "https://en.wikipedia.org/wiki/John_Horton_Conway",
+  "credit": "Wikimedia Commons, Thane Plambeck, 2005, CC BY 2.0"
+ },
+ "Emmy Noether": {
+  "image": "noether",
+  "latin": "Emmy Noether",
+  "years": "1882–1935",
+  "url": "https://en.wikipedia.org/wiki/Emmy_Noether",
+  "credit": "Wikimedia Commons, unknown photographer, before 1910, public domain"
+ },
+ "M. C. Escher": {
+  "image": "escher",
+  "latin": "M. C. Escher",
+  "years": "1898–1972",
+  "url": "https://en.wikipedia.org/wiki/M._C._Escher",
+  "credit": "Wikimedia Commons, Hans Peters, Anefo, 1971, CC0"
+ },
+ "Ernő Rubik": {
+  "image": "rubik",
+  "latin": "Ernő Rubik",
+  "years": "born 1944",
+  "url": "https://en.wikipedia.org/wiki/Ernő_Rubik",
+  "credit": "Wikimedia Commons, Babak Mansouri, 2014, public domain"
+ },
+ "Sam Loyd": {
+  "image": "loyd",
+  "latin": "Sam Loyd",
+  "years": "1841–1911",
+  "url": "https://en.wikipedia.org/wiki/Sam_Loyd",
+  "credit": "Wikimedia Commons, unknown photographer, public domain"
+ },
+ "David Hilbert": {
+  "image": "hilbert",
+  "latin": "David Hilbert",
+  "years": "1862–1943",
+  "url": "https://en.wikipedia.org/wiki/David_Hilbert",
+  "credit": "Wikimedia Commons, unknown photographer, before 1912, public domain"
+ },
+ "James Joseph Sylvester": {
+  "image": "sylvester",
+  "latin": "James Joseph Sylvester",
+  "years": "1814–1897",
+  "url": "https://en.wikipedia.org/wiki/James_Joseph_Sylvester",
+  "credit": "Wikimedia Commons, unknown photographer, public domain"
+ },
+ "Jean le Rond d'Alembert": {
+  "image": "dalembert",
+  "latin": "Jean le Rond d'Alembert",
+  "years": "1717–1783",
+  "url": "https://en.wikipedia.org/wiki/Jean_le_Rond_d'Alembert",
+  "credit": "Wikimedia Commons, after Maurice Quentin de La Tour, public domain"
+ },
+ "Nikolai Lobachevsky": {
+  "image": "lobachevsky",
+  "latin": "Nikolai Lobachevsky",
+  "years": "1792–1856",
+  "url": "https://en.wikipedia.org/wiki/Nikolai_Lobachevsky",
+  "credit": "Wikimedia Commons, Lev Kryukov, public domain"
+ },
+ "Aristotle": {
+  "image": "aristotle",
+  "latin": "Aristotle",
+  "years": "384–322 BC",
+  "url": "https://en.wikipedia.org/wiki/Aristotle",
+  "credit": "Wikimedia Commons, Roman copy of a sculpture by Lysippos, public domain"
+ },
+ "Eric Temple Bell": {
+  "image": "bell",
+  "latin": "Eric Temple Bell",
+  "years": "1883–1960",
+  "url": "https://en.wikipedia.org/wiki/Eric_Temple_Bell",
+  "credit": "Wikimedia Commons, Carl Rudolph Gist, 1931, public domain"
+ },
+ "H. F. Baker": {
+  "image": "baker",
+  "latin": "H. F. Baker",
+  "years": "1866–1956",
+  "url": "https://en.wikipedia.org/wiki/H._F._Baker",
+  "credit": "Wikimedia Commons, unknown photographer, public domain"
+ },
+ "Arthur Cayley": {
+  "image": "cayley",
+  "latin": "Arthur Cayley",
+  "years": "1821–1895",
+  "url": "https://en.wikipedia.org/wiki/Arthur_Cayley",
+  "credit": "Wikimedia Commons, Herbert Barraud (before 1883), public domain"
+ },
+ "Paul Halmos": {
+  "image": "halmos",
+  "latin": "Paul Halmos",
+  "years": "1916–2006",
+  "url": "https://en.wikipedia.org/wiki/Paul_Halmos",
+  "credit": "Wikimedia Commons, George Bergman (1986), CC BY-SA 4.0"
+ },
+ "Pierre de Fermat": {
+  "image": "fermat",
+  "latin": "Pierre de Fermat",
+  "years": "1607–1665",
+  "url": "https://en.wikipedia.org/wiki/Pierre_de_Fermat",
+  "credit": "Wikimedia Commons, unknown artist (seventeenth century), public domain"
+ },
+ "Henri Poincaré": {
+  "image": "poincare",
+  "latin": "Henri Poincaré",
+  "years": "1854–1912",
+  "url": "https://en.wikipedia.org/wiki/Henri_Poincaré",
+  "credit": "Wikimedia Commons, Manuel (Paris), public domain"
+ }
+}

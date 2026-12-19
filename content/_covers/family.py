@@ -143,7 +143,7 @@ def m_seal(d, cx, cy, r, ink, acc):
     seal = seal.resize((size, size), Image.LANCZOS)
     d._image.paste(seal, (int(cx - size / 2), int(cy - size / 2)), seal)
 
-def m_act(d, cx, cy, r, ink, acc):
+def m_act(d, cx, cy, r, ink, acc, lang='fa'):
     """«عمل کن!»: the cardboard triangle of chapter 1 with its three marked corners, turning inside its own outline."""
     R = r * .74; cy += r * .12
     P = lambda rad, deg: (cx + rad * math.cos(math.radians(deg)), cy + rad * math.sin(math.radians(deg)))
@@ -154,7 +154,7 @@ def m_act(d, cx, cy, r, ink, acc):
     for k, a in enumerate((-90, 150, 30)):
         x, y = P(R, a)
         d.ellipse([x - 58, y - 58, x + 58, y + 58], fill=acc, outline='#ffffff', width=8)
-        text(d, 'fa', (x, y - 6), fa(k + 1), font('fa', 'b', 72), ink)
+        text(d, lang, (x, y - 6), fa(k + 1) if lang == 'fa' else str(k + 1), font(lang, 'b', 72), ink)
     Q = R * 1.24
     for a in (-90, 30, 150):                                   # the turn: three arcs, each from one corner to the next
         d.arc([cx - Q, cy - Q, cx + Q, cy + Q], a + 24, a + 92, fill=acc, width=16)
@@ -177,6 +177,7 @@ BOOKS = {
     'shomordaniha': ('fa', '#f1ecfa', '#3c2a6b', '#f28482', 'شمردنی‌ها را بشمار!', 'ترکیبیات شمارشی', 'مجید میرزاوزیری', m_pascal),
     'tabiee-bash': ('fa', '#eaf4f4', '#264653', '#e9c46a', 'طبیعی باش!', 'نظریه‌ی مقدماتی اعداد؛ المپیادی و دانشگاهی', 'مجید میرزاوزیری', m_sieve),
     'amal-kon': ('fa', '#fbf1e4', '#274060', '#f2a541', 'عمل کن!', 'مبانی جبر: نخستین آشنایی با گروه‌ها', 'مجید میرزاوزیری', m_act),
+    'amal-kon-en': ('en', '#fbf1e4', '#274060', '#f2a541', 'Take Action!', 'A First Course in Groups', 'Madjid Mirzavaziri', lambda d, *a: m_act(d, *a, 'en')),
     'behtar-biamooz': ('fa', '#fff4e6', '#5c3d2e', '#2a9d8f', 'بهتر بیاموز!', 'مجموعه کارگاه‌های ده‌گانه آموزش اثربخش', 'مجید میرزاوزیری', m_steps),
     'girihbench': ('fa', '#eef2f7', '#1d3557', '#e76f51', 'مجموعه سؤالات گره', 'مسئله‌هایی تازه برای سنجش استدلال هوش مصنوعی', 'مجید میرزاوزیری', m_girih),
     'girihbench-en': ('en', '#eef2f7', '#1d3557', '#e76f51', 'The GirihBench Problems', 'New problems for evaluating reasoning in AI', 'Madjid Mirzavaziri', m_girih),

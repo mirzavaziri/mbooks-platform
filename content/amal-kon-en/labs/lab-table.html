@@ -1,0 +1,47 @@
+<div class="lab" id="lab-table">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>Make your own table</h3></div>
+<style>
+#lab-table [hidden]{display:none!important}
+#lab-table .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-table button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-table button:disabled{opacity:.45;cursor:default}
+#lab-table input,#lab-table select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-table input.num{width:4.5em;direction:ltr}
+#lab-table svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-table svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-table .out{margin:.4rem 0}
+#lab-table .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-table .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-table table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-table table.ct th,#lab-table table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-table table.ct td{color:#1f2a44;border-radius:3px}
+#lab-table table.big{font-size:1.15rem}
+#lab-table button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-table .set{direction:ltr;unicode-bidi:isolate}
+#lab-table .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-table .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-table .two>div{min-width:0}
+#lab-table label{max-width:100%;min-width:0}
+#lab-table select{max-width:min(100%,17rem)}
+#lab-table .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>Tap the cells to fill in the table. The laboratory tells you at once whether your operation is associative and commutative, whether it has an identity, and which elements have an inverse. If it is not associative, it also names the three culprits.</p>
+<div data-lab-body>
+<div class="row"><label>Number of elements: <select data-n><option>2</option><option selected>3</option><option>4</option></select></label><label>Start from: <select data-p><option value="0">every cell a</option><option value="1">the clock</option><option value="2">modular subtraction</option><option value="3">always the second</option></select></label></div>
+<div data-t></div><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var PAL=["#fbeec2","#cfe3dc","#d3dcf0","#f3d0c8","#e4d5ee","#d9e7b8","#ffd9a8","#c9e6f2","#ecd0dd","#dcd3c0","#c8ddc0","#d5d5d5"];
+var R=document.getElementById("lab-table"),q=function(s){return R.querySelector(s)},N="abcd",n,t;
+function reset(){n=+q("[data-n]").value;var p=+q("[data-p]").value;t=[];for(var i=0;i<n;i++){t.push([]);for(var j=0;j<n;j++)t[i].push([0,(i+j)%n,(i-j+n)%n,j][p])}draw()}
+function draw(){var h='<div class="tw"><table class="ct big"><tr><th></th>';for(var i=0;i<n;i++)h+="<th>"+N[i]+"</th>";h+="</tr>";for(i=0;i<n;i++){h+="<tr><th>"+N[i]+"</th>";for(var j=0;j<n;j++)h+='<td style="background:'+PAL[t[i][j]]+'"><button class="cell" data-c="'+i+","+j+'" aria-label="cell '+N[i]+" and "+N[j]+'">'+N[t[i][j]]+"</button></td>";h+="</tr>"}
+ q("[data-t]").innerHTML=h+"</table></div>";R.querySelectorAll("[data-c]").forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-c"),c=k.split(",");t[c[0]][c[1]]=(t[c[0]][c[1]]+1)%n;draw();q('[data-c="'+k+'"]').focus({preventScroll:true})}});
+ var bad=null,com=null,e=-1,i,j,k;for(i=0;i<n&&!bad;i++)for(j=0;j<n&&!bad;j++)for(k=0;k<n;k++)if(t[t[i][j]][k]!==t[i][t[j][k]]){bad=[i,j,k];break}
+ for(i=0;i<n&&!com;i++)for(j=0;j<n;j++)if(t[i][j]!==t[j][i]){com=[i,j];break}
+ for(i=0;i<n;i++){for(j=0;j<n;j++)if(t[i][j]!==j||t[j][i]!==j)break;if(j===n)e=i}
+ var B=function(s){return"<bdi class=set>"+s+"</bdi>"},o=[];
+ if(bad){var a=bad.map(function(x){return N[x]}),l=N[t[t[bad[0]][bad[1]]][bad[2]]],r=N[t[bad[0]][t[bad[1]][bad[2]]]];o.push("This operation is <strong>not</strong> associative, because "+B("("+a[0]+a[1]+")"+a[2]+" = "+l)+" but "+B(a[0]+"("+a[1]+a[2]+") = "+r)+".")}else o.push("This operation <strong>is</strong> associative.");
+ o.push(com?"It is not commutative, because "+B(N[com[0]]+N[com[1]]+" = "+N[t[com[0]][com[1]]])+" and "+B(N[com[1]]+N[com[0]]+" = "+N[t[com[1]][com[0]]])+".":"It is commutative.");
+ if(e<0)o.push("It has no identity.");else{var v=[];for(i=0;i<n;i++)for(j=0;j<n;j++)if(t[i][j]===e&&t[j][i]===e){v.push(N[i]);break}o.push("Its identity is "+B(N[e])+", and these elements have an inverse: "+B(v.join(", "))+".");if(!bad&&v.length===n)o.push("<strong>You have built a group!</strong>")}
+ q("[data-o]").innerHTML=o.join("<br>")}
+q("[data-n]").onchange=q("[data-p]").onchange=reset;reset()})();</script>
+</div>
+</div>
