@@ -72,5 +72,5 @@ for g in groups:
         ft=math(q['fa']).replace('\n','<br>')
         if not plain: ft=re.sub('”([^“”]*)“',r'«\1»',ft)
         blk(sid,'paragraph',text=fh+ft+(f" (ویراستار: {q['note']})" if q['note'] else '')+marks,**({'notes':notes} if notes else {}))
-json.dump(dict(title='نقل‌قول‌های ریاضی',subtitle='Mathematics Quotes',authors=['کیمیا نارنجانی','مجید میرزاوزیری'],lang='fa',direction='rtl',glossary=[]),open(f'{OUT}/settings/book.json','w'),ensure_ascii=False,indent=1)
+json.dump(dict(title='نقل‌قول‌های ریاضی',subtitle='Mathematics Quotes',authors=['کیمیا نارنجانی','مجید میرزاوزیری'],lang='fa',direction='rtl',align='justify',open=True,description='نقل‌قول‌های ریاضی، گردآوری و ترجمه‌ی کیمیا نارنجانی و مجید میرزاوزیری: ۴۲۵ نقل‌قول از ۱۵۱ ریاضی‌دان، دانشمند و فیلسوف به انگلیسی و فارسی، همراه با منبع‌ها.',glossary=[]),open(f'{OUT}/settings/book.json','w'),ensure_ascii=False,indent=1)
 print('people',len(groups),'quotes',sum(len(g['q']) for g in groups),'blocks',nb,'letters',''.join(letters),'portraits',sum(1 for g in groups if P.get(g['q'][0]['who_en'],{}).get('image')))

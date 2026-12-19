@@ -66,6 +66,7 @@ a:hover{ text-decoration-thickness:2px }
 #title-block-header .title{ margin:0; font-size:clamp(2.2rem, 5vw, 3.3rem); line-height:1.05; font-weight:600; letter-spacing:-.01em; text-wrap:balance }
 #title-block-header .author{ margin:0; color:var(--ink-2); font-style:italic; display:inline }
 #title-block-header .author + .author::before{ content:"and "; font-style:normal }
+[dir="rtl"] #title-block-header .author + .author::before{ content:"و " }
 h2{ font-size:1.55rem; font-weight:600; margin:2.8rem 0 .8rem; text-wrap:balance; border-top:1px solid var(--rule); padding-top:1.4rem }
 h2 .header-section-number, h3 .header-section-number{ color:var(--moss); font-family:var(--f-label); margin-inline-end:.5rem }
 h3{ font-size:1.18rem; font-weight:600; margin:2rem 0 .5rem }
@@ -191,9 +192,18 @@ h1{ font-size:clamp(1.7rem,3.6vw,2.3rem); font-weight:600; line-height:1.15; mar
 .contents ul{ margin:.4rem 0 0; padding-inline-start:1.1rem } .contents li{ margin:.15rem 0 }
 .contents a{ text-decoration:none; color:var(--ink) } .contents a:hover{ color:var(--clay); text-decoration:underline }
 .page-tools{ position:fixed; inset-inline-end:calc(16px + env(safe-area-inset-right,0px)); bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:30 }
-#title-block-header .home-link{ order:-2; justify-self:start; font-family:var(--f-label); font-size:.85rem; color:var(--moss); text-decoration:none; margin-bottom:.6rem }
-#title-block-header .home-link::before{ content:"← "; } [dir="rtl"] #title-block-header .home-link::before{ content:"→ " }
-#title-block-header .home-link:hover{ text-decoration:underline }
+/* the strip «آریث‌لند › کتابخانه › …», the same on every page of Arithland (homepage crumbs.css) */
+.arith-crumbs{ font-family:var(--f-label); font-size:15px; line-height:1.5; background:color-mix(in srgb,currentColor 7%,transparent); border-radius:10px; padding:2px 10px }
+#title-block-header .arith-crumbs{ order:-4; justify-self:stretch; width:100%; box-sizing:border-box; margin:0 0 .7rem }
+.arith-crumbs ol{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; align-items:center }
+.arith-crumbs li{ display:flex; align-items:center; margin:0; padding:0 }
+.arith-crumbs li+li::before{ content:""; flex:none; width:5px; height:5px; margin:0 7px; border:solid currentColor; border-width:1.5px 0 0 1.5px; transform:rotate(-45deg); opacity:.55 }
+[dir="ltr"] .arith-crumbs li+li::before{ transform:rotate(135deg) }
+.arith-crumbs a, .arith-crumbs li>span{ display:inline-flex; align-items:center; min-height:32px; color:inherit }
+.arith-crumbs a{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px }
+.arith-crumbs [aria-current]{ font-weight:700 }
+@media (max-width:420px){ .arith-crumbs{ font-size:14px; padding:2px 8px } .arith-crumbs li+li::before{ margin:0 5px } }
+@media print{ .arith-crumbs{ display:none } }
 .page-tools a{ display:inline-block; font-family:var(--f-label); letter-spacing:.05em; font-size:.85rem; background:var(--sheet); border:1px solid var(--rule); border-radius:99px; padding:.25rem .8rem; color:var(--moss); text-decoration:none; box-shadow:0 4px 14px rgba(15,25,40,.12) }
 @media (prefers-reduced-motion: reduce){ *{ scroll-behavior:auto !important; transition:none !important } }
 
@@ -240,6 +250,13 @@ function otherEditionHtml(meta: PageMeta): string {
   return `\n<a class="other-edition" hreflang="${lang}" lang="${lang}" dir="${dir}" href="${o.url}" style="order:-2;justify-self:start;font-family:var(--f-label);font-size:.85rem;color:var(--moss);margin-bottom:.6rem">${words}${escapeHtml(o.title)}</a>`;
 }
 
+// «آریث‌لند › کتابخانه › عنوان کتاب»; baked with arith.land, CLIENT_JS turns the links to arith.ir there
+function crumbsHtml(meta: PageMeta): string {
+  const fa = meta.lang === 'fa';
+  const R = 'https://arith.land';
+  return `<nav class="arith-crumbs" aria-label="${fa ? 'جای شما در آریث‌لند' : 'Where you are in Arithland'}"><ol><li><a href="${R}${fa ? '/map' : '/en/map'}">${fa ? 'آریث‌لند' : 'Arithland'}</a></li><li><a href="${R}/library${fa ? '' : '#english'}">${fa ? 'کتابخانه' : 'Library'}</a></li><li aria-current="page"><span><bdi>${escapeHtml(meta.title)}</bdi></span></li></ol></nav>`;
+}
+
 export function renderPage(meta: PageMeta, tocHtml: string, bodyHtml: string, footerJs: string): string {
   const dirAttr = meta.direction;
   const googleFonts =
@@ -270,7 +287,7 @@ ${meta.blockCrawlers ? '<meta name="robots" content="noindex, nofollow, noarchiv
 <div id="dir-root" dir="${dirAttr}">
 <header id="title-block-header">
 <div id="mb-account" class="mb-account"></div>
-<a class="home-link" href="https://arith.land/library${meta.lang === 'fa' ? '' : '#english'}">${meta.lang === 'fa' ? 'کتابخانه‌ی آریث‌لند' : 'Arithland Library'}</a>${otherEditionHtml(meta)}
+${crumbsHtml(meta)}${otherEditionHtml(meta)}
 <h1 class="title">${escapeHtml(meta.title)}</h1>
 ${meta.subtitle ? `<p class="subtitle">${escapeHtml(meta.subtitle)}</p>` : ''}
 ${authorsHtml}
@@ -478,10 +495,10 @@ export const CLIENT_JS = `
 
   // The one library is arith.land/library (owner, 2026-12-10); a page read
   // on mbooks.arith.ir links to arith.ir/library, English books to the
-  // English shelf. The header link is baked with arith.land and fixed here.
+  // English shelf. The strip is baked with arith.land and fixed here.
   var fa = document.documentElement.lang === "fa";
   var library = "https://arith." + (/(^|\\.)arith\\.ir$/.test(location.hostname) ? "ir" : "land") + "/library" + (fa ? "" : "#english");
-  document.querySelectorAll("a.home-link").forEach(function (a) { a.href = library; });
+  if (/(^|\\.)arith\\.ir$/.test(location.hostname)) document.querySelectorAll(".arith-crumbs a").forEach(function (a) { a.href = a.href.replace("//arith.land", "//arith.ir"); });
 
   var cont = $(".contents");
   if (cont) {
