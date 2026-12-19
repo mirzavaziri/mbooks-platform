@@ -1,0 +1,57 @@
+{
+ "slug": "lmsl-m-s-1-en",
+ "set": [
+  {
+   "id": "b0644",
+   "field": "image",
+   "value": "local:uni-aristotle.jpg",
+   "was": null
+  },
+  {
+   "id": "b0644",
+   "field": "credit",
+   "value": "Wikimedia Commons, Roman copy of a statue by Lysippos, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0644",
+   "field": "years",
+   "value": "384–322 BC",
+   "was": null
+  },
+  {
+   "id": "b0008",
+   "field": "years",
+   "value": "1883–1960",
+   "was": null
+  },
+  {
+   "id": "b0853",
+   "field": "years",
+   "value": "1792–1856",
+   "was": null
+  },
+  {
+   "id": "b0686",
+   "field": "image",
+   "value": "local:uni-plato.jpg",
+   "was": null
+  },
+  {
+   "id": "b0686",
+   "field": "credit",
+   "value": "Wikimedia Commons, Roman head, photograph by Marie-Lan Nguyen (2009), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0686",
+   "field": "years",
+   "value": "c. 427–348 BC",
+   "was": null
+  }
+ ],
+ "pictures": [
+  "uni-aristotle.jpg",
+  "uni-plato.jpg"
+ ]
+}

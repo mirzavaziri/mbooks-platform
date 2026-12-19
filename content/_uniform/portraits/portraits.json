@@ -1,0 +1,1130 @@
+{
+ "uni-polya": {
+  "file": "uni-polya.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Polya,_Georg_(1887-1985)-Portrait-Portr_13887-19-AL.tif",
+  "author": "ETH-Bibliothek Zürich, Portr_13887-19-AL",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، ETH-Bibliothek Zürich, Portr_13887-19-AL، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, ETH-Bibliothek Zürich, Portr_13887-19-AL, Public domain"
+ },
+ "uni-halmos": {
+  "file": "uni-halmos.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Paul_Halmos_1986_cropped.jpg",
+  "author": "George Bergman (1986)",
+  "licence": "CC BY-SA 4.0",
+  "credit_fa": "ویکی‌مدیا کامنز، George Bergman (۱۹۸۶)، CC BY-SA 4.0",
+  "credit_en": "Wikimedia Commons, George Bergman (1986), CC BY-SA 4.0"
+ },
+ "uni-ulam": {
+  "file": "uni-ulam.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Stanislaw_Ulam.tif",
+  "author": "Los Alamos National Laboratory (about 1945)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، آزمایشگاه ملی Los Alamos (حدود ۱۹۴۵)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Los Alamos National Laboratory (about 1945), Public domain"
+ },
+ "uni-euler": {
+  "file": "uni-euler.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Leonhard_Euler_-_Jakob_Emanuel_Handmann_(Kunstmuseum_Basel).jpg",
+  "author": "Jakob Emanuel Handmann (1753)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Jakob Emanuel Handmann (۱۷۵۳)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Jakob Emanuel Handmann (1753), Public domain"
+ },
+ "uni-gauss": {
+  "file": "uni-gauss.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg",
+  "author": "Christian Albrecht Jensen (1840)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Christian Albrecht Jensen (۱۸۴۰)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Christian Albrecht Jensen (1840), Public domain"
+ },
+ "uni-fermat": {
+  "file": "uni-fermat.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Pierre_de_Fermat.jpg",
+  "author": "unknown artist (17th century)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، نقاش ناشناس (قرن هفدهم)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown artist (17th century), Public domain"
+ },
+ "uni-lucas": {
+  "file": "uni-lucas.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Elucas_1.png",
+  "author": "unknown photographer (19th century)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (قرن نوزدهم)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (19th century), Public domain"
+ },
+ "uni-mobius": {
+  "file": "uni-mobius.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:August_Ferdinand_Möbius.png",
+  "author": "Adolf Neumann (engraving)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Adolf Neumann (گراوور)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Adolf Neumann (engraving), Public domain"
+ },
+ "uni-pascal": {
+  "file": "uni-pascal.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Blaise_Pascal_Versailles,_circa_1690.JPG",
+  "author": "unknown artist (about 1690), Versailles",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، نقاش ناشناس (حدود ۱۶۹۰)، ورسای، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown artist (about 1690), Versailles, Public domain"
+ },
+ "uni-wittgenstein": {
+  "file": "uni-wittgenstein.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ludwig_Wittgenstein.jpg",
+  "author": "Moritz Nähr (1930)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Moritz Nähr (۱۹۳۰)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Moritz Nähr (1930), Public domain"
+ },
+ "uni-dirichlet": {
+  "file": "uni-dirichlet.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Peter_Gustav_Lejeune_Dirichlet.jpg",
+  "author": "unknown artist (before 1859)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، نقاش ناشناس (پیش از ۱۸۵۹)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown artist (before 1859), Public domain"
+ },
+ "uni-erdos": {
+  "file": "uni-erdos.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Erdos_budapest_fall_1992_(cropped).jpg",
+  "author": "Kmhkmh (1992)",
+  "licence": "CC BY 3.0",
+  "credit_fa": "ویکی‌مدیا کامنز، Kmhkmh (۱۹۹۲)، CC BY 3.0",
+  "credit_en": "Wikimedia Commons, Kmhkmh (1992), CC BY 3.0"
+ },
+ "uni-godel": {
+  "file": "uni-godel.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Kurt_gödel.jpg",
+  "author": "unknown photographer (about 1926)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۲۶)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (about 1926), Public domain"
+ },
+ "uni-cayley": {
+  "file": "uni-cayley.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Arthur_Cayley.jpg",
+  "author": "Herbert Barraud (before 1883)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Herbert Barraud (پیش از ۱۸۸۳)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Herbert Barraud (before 1883), Public domain"
+ },
+ "uni-catalan": {
+  "file": "uni-catalan.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Eugene_charles_catalan.jpg",
+  "author": "Émile Delperée (painting, 1884)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Émile Delperée (نقاشی، ۱۸۸۴)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Émile Delperée (painting, 1884), Public domain"
+ },
+ "uni-lagrange": {
+  "file": "uni-lagrange.jpg",
+  "source": "https://commons.wikimedia.org/wiki/Lagrange_crop.jpg",
+  "author": "unknown artist",
+  "licence": "CC0",
+  "credit_fa": "ویکی‌مدیا کامنز، نقاش ناشناس، CC0",
+  "credit_en": "Wikimedia Commons, unknown artist, CC0"
+ },
+ "uni-hamilton": {
+  "file": "uni-hamilton.jpg",
+  "source": "https://commons.wikimedia.org/wiki/William_Rowan_Hamilton_portrait_oval_combined.png",
+  "author": "unknown photographer",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer, Public domain"
+ },
+ "uni-hilbert": {
+  "file": "uni-hilbert.jpg",
+  "source": "https://commons.wikimedia.org/wiki/Hilbert.jpg",
+  "author": "unknown photographer (before 1912)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (پیش از ۱۹۱۲)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (before 1912), Public domain"
+ },
+ "uni-sylvester": {
+  "file": "uni-sylvester.jpg",
+  "source": "https://commons.wikimedia.org/wiki/James_Joseph_Sylvester.jpg",
+  "author": "unknown photographer",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer, Public domain"
+ },
+ "uni-dalembert": {
+  "file": "uni-dalembert.jpg",
+  "source": "https://commons.wikimedia.org/wiki/Jean_Le_Rond_d'Alembert,_by_French_school.jpg",
+  "author": "after Maurice Quentin de La Tour",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، از روی کار Maurice Quentin de La Tour، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, after Maurice Quentin de La Tour, Public domain"
+ },
+ "uni-lobachevsky": {
+  "file": "uni-lobachevsky.jpg",
+  "source": "https://commons.wikimedia.org/wiki/Lobachevsky_03_crop.jpg",
+  "author": "Lev Kryukov (1839)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Lev Kryukov (۱۸۳۹)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Lev Kryukov (1839), Public domain"
+ },
+ "uni-bell": {
+  "file": "uni-bell.jpg",
+  "source": "https://commons.wikimedia.org/wiki/Eric_Temple_Bell_sketch_1931.png",
+  "author": "Carl Rudolph Gist (1931)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Carl Rudolph Gist (۱۹۳۱)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Carl Rudolph Gist (1931), Public domain"
+ },
+ "uni-abel": {
+  "file": "uni-abel.jpg",
+  "source": "https://commons.wikimedia.org/wiki/Niels_Henrik_Abel.jpg",
+  "author": "Johan Gørbitz",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Johan Gørbitz، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Johan Gørbitz, Public domain"
+ },
+ "uni-aristotle": {
+  "file": "uni-aristotle.jpg",
+  "source": "https://commons.wikimedia.org/wiki/Aristotle_Altemps_Inv8575.jpg",
+  "author": "Roman copy of a statue by Lysippos",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، نسخه‌ی رومی تندیس کار لوسیپوس، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Roman copy of a statue by Lysippos, Public domain"
+ },
+ "uni-montmort": {
+  "file": "uni-montmort.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Remond_de_Montmort.jpg",
+  "author": "Alexis Simon Belle (about 1715)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Alexis Simon Belle (حدود ۱۷۱۵)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Alexis Simon Belle (about 1715), Public domain"
+ },
+ "uni-wythoff": {
+  "file": "uni-wythoff.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Willem_Wijthoff_(cropped).jpg",
+  "author": "Indisch Thee en Familiearchief",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Indisch Thee en Familiearchief، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Indisch Thee en Familiearchief, Public domain"
+ },
+ "uni-peano": {
+  "file": "uni-peano.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Giuseppe_Peano.jpg",
+  "author": "unknown photographer (about 1910)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۱۰)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (about 1910), Public domain"
+ },
+ "uni-descartes": {
+  "file": "uni-descartes.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portret_van_René_Descartes.jpg",
+  "author": "after Frans Hals (1649)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، از روی کار Frans Hals (۱۶۴۹)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, after Frans Hals (1649), Public domain"
+ },
+ "uni-dedekind": {
+  "file": "uni-dedekind.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Richard_Dedekind_1900s.jpg",
+  "author": "unknown photographer (1900s)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (دهه‌ی ۱۹۰۰)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (1900s), Public domain"
+ },
+ "uni-leibniz": {
+  "file": "uni-leibniz.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Christoph_Bernhard_Francke_-_Bildnis_des_Philosophen_Leibniz_(ca._1695).jpg",
+  "author": "Christoph Bernhard Francke (1695)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Christoph Bernhard Francke (۱۶۹۵)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Christoph Bernhard Francke (1695), Public domain"
+ },
+ "uni-rota": {
+  "file": "uni-rota.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Gian-Carlo_Rota_blackboard_Nizza_1970.jpg",
+  "author": "Konrad Jacobs (1970)",
+  "licence": "CC BY-SA 2.0 de",
+  "credit_fa": "ویکی‌مدیا کامنز، Konrad Jacobs (۱۹۷۰)، CC BY-SA 2.0 de",
+  "credit_en": "Wikimedia Commons, Konrad Jacobs (1970), CC BY-SA 2.0 de"
+ },
+ "uni-einstein": {
+  "file": "uni-einstein.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg",
+  "author": "Oren Jack Turner (1947)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Oren Jack Turner (۱۹۴۷)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Oren Jack Turner (1947), Public domain"
+ },
+ "uni-pythagoras": {
+  "file": "uni-pythagoras.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Pythagoras_in_the_Roman_Forum,_Colosseum.jpg",
+  "author": "Roman bust, unknown photographer",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، سردیس رومی، عکاس ناشناس، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Roman bust, unknown photographer, Public domain"
+ },
+ "uni-hardy": {
+  "file": "uni-hardy.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ghhardy@72.jpg",
+  "author": "unknown photographer (about 1927)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۲۷)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (about 1927), Public domain"
+ },
+ "uni-lehmer": {
+  "file": "uni-lehmer.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Derrick_Henry_Lehmer_1984_(rescanned,_cropped).jpg",
+  "author": "George Bergman (1984)",
+  "licence": "CC BY-SA 4.0",
+  "credit_fa": "ویکی‌مدیا کامنز، George Bergman (۱۹۸۴)، CC BY-SA 4.0",
+  "credit_en": "Wikimedia Commons, George Bergman (1984), CC BY-SA 4.0"
+ },
+ "uni-banach": {
+  "file": "uni-banach.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Stefana_Banach_-_ستيفان_بناخ.jpg",
+  "author": "unknown photographer (1945)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (۱۹۴۵)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (1945), Public domain"
+ },
+ "uni-cantor": {
+  "file": "uni-cantor.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Georg_Cantor_(Porträt).jpg",
+  "author": "unknown photographer (about 1910)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۱۰)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (about 1910), Public domain"
+ },
+ "uni-zermelo": {
+  "file": "uni-zermelo.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ernst_Zermelo_1900s.jpg",
+  "author": "unknown photographer (1900s)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (دهه‌ی ۱۹۰۰)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (1900s), Public domain"
+ },
+ "uni-jacobi": {
+  "file": "uni-jacobi.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Carl_Jacobi.jpg",
+  "author": "unknown artist",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، نقاش ناشناس، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown artist, Public domain"
+ },
+ "uni-kronecker": {
+  "file": "uni-kronecker.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Leopold_Kronecker_1865.jpg",
+  "author": "unknown photographer (1865)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (۱۸۶۵)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (1865), Public domain"
+ },
+ "uni-landau": {
+  "file": "uni-landau.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Edmund_Landau.jpg",
+  "author": "unknown photographer",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer, Public domain"
+ },
+ "uni-thom": {
+  "file": "uni-thom.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:René_Thom.jpeg",
+  "author": "Konrad Jacobs (1970)",
+  "licence": "CC BY-SA 2.0 de",
+  "credit_fa": "ویکی‌مدیا کامنز، Konrad Jacobs (۱۹۷۰)، CC BY-SA 2.0 de",
+  "credit_en": "Wikimedia Commons, Konrad Jacobs (1970), CC BY-SA 2.0 de"
+ },
+ "uni-dirac": {
+  "file": "uni-dirac.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Paul_Dirac,_1933.jpg",
+  "author": "Nobel Foundation (1933)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Nobel Foundation (۱۹۳۳)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Nobel Foundation (1933), Public domain"
+ },
+ "uni-smith": {
+  "file": "uni-smith.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:HenryJohnStephenSmith2.jpg",
+  "author": "unknown photographer (about 1860)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۸۶۰)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (about 1860), Public domain"
+ },
+ "uni-frege": {
+  "file": "uni-frege.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Young_frege.jpg",
+  "author": "unknown photographer (about 1879)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۸۷۹)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (about 1879), Public domain"
+ },
+ "uni-russell": {
+  "file": "uni-russell.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bertrand_Russell_in_1936.jpg",
+  "author": "Bassano Ltd (1936)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Bassano Ltd (۱۹۳۶)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Bassano Ltd (1936), Public domain"
+ },
+ "uni-plato": {
+  "file": "uni-plato.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Plato_Silanion_Musei_Capitolini_MC1377.png",
+  "author": "Roman head, photograph by Marie-Lan Nguyen (2009)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، سردیس رومی، عکس از Marie-Lan Nguyen (۲۰۰۹)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Roman head, photograph by Marie-Lan Nguyen (2009), Public domain"
+ },
+ "uni-anaxagoras": {
+  "file": "uni-anaxagoras.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Anaxagoras_Lebiedzki_Rahl.jpg",
+  "author": "an imaginary portrait by Eduard Lebiedzki (about 1888)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، تصویر خیالی کار Eduard Lebiedzki (حدود ۱۸۸۸)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, an imaginary portrait by Eduard Lebiedzki (about 1888), Public domain"
+ },
+ "uni-viete": {
+  "file": "uni-viete.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Francois_Viete.jpg",
+  "author": "unknown engraver",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، طراح ناشناس، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown engraver, Public domain"
+ },
+ "uni-khayyam": {
+  "file": "uni-khayyam.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Hakim_Omar_Khayam_-_panoramio.jpg",
+  "author": "statue, photograph by Alireza Javaheri (2011)",
+  "licence": "CC BY 3.0",
+  "credit_fa": "ویکی‌مدیا کامنز، تندیس، عکس از Alireza Javaheri (۲۰۱۱)، CC BY 3.0",
+  "credit_en": "Wikimedia Commons, statue, photograph by Alireza Javaheri (2011), CC BY 3.0"
+ },
+ "uni-euclid": {
+  "file": "uni-euclid.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_-_Euclid_-_Google_Art_Project.jpg",
+  "author": "an imaginary portrait by Jusepe de Ribera (about 1630)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، تصویر خیالی کار Jusepe de Ribera (حدود ۱۶۳۰)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, an imaginary portrait by Jusepe de Ribera (about 1630), Public domain"
+ },
+ "uni-renyi": {
+  "file": "uni-renyi.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Alfred_Kato_Renyi.jpg",
+  "author": "Konrad Jacobs (1966)",
+  "licence": "CC BY-SA 4.0",
+  "credit_fa": "ویکی‌مدیا کامنز، Konrad Jacobs (۱۹۶۶)، CC BY-SA 4.0",
+  "credit_en": "Wikimedia Commons, Konrad Jacobs (1966), CC BY-SA 4.0"
+ },
+ "uni-aardenne": {
+  "file": "uni-aardenne.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Tatyana_van_Aardenne_Ehrenfest.jpg",
+  "author": "Peter van Emde Boas (1977)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Peter van Emde Boas (۱۹۷۷)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Peter van Emde Boas (1977), Public domain"
+ },
+ "uni-alhazen": {
+  "file": "uni-alhazen.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ibn_al-Haytham_crop.jpg",
+  "author": "engraving by Jeremias Falck in a book by Hevelius (1647)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، گراوور Jeremias Falck در کتابی از هولیوس (۱۶۴۷)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, engraving by Jeremias Falck in a book by Hevelius (1647), Public domain"
+ },
+ "uni-augustine": {
+  "file": "uni-augustine.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Saint_Augustine_by_Philippe_de_Champaigne.jpg",
+  "author": "an imaginary portrait by Philippe de Champaigne (about 1645)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، تصویر خیالی کار Philippe de Champaigne (حدود ۱۶۴۵)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, an imaginary portrait by Philippe de Champaigne (about 1645), Public domain"
+ },
+ "uni-bachet": {
+  "file": "uni-bachet.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Claude_Gaspard_Bachet_de_Méziriac_-_Versailles_MV_2893.jpg",
+  "author": "unknown painter (17th century)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، نقاش ناشناس (قرن هفدهم)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown painter (17th century), Public domain"
+ },
+ "uni-berger": {
+  "file": "uni-berger.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:BergerJohannN.jpg",
+  "author": "unknown photographer (before 1931)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (پیش از ۱۹۳۱)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (before 1931), Public domain"
+ },
+ "uni-bernstein": {
+  "file": "uni-bernstein.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bernstein_Felix.jpg",
+  "author": "unknown photographer",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer, Public domain"
+ },
+ "uni-bezout": {
+  "file": "uni-bezout.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Etienne_Bezout2.jpg",
+  "author": "unknown artist (18th century)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، طراح ناشناس (قرن هجدهم)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown artist (18th century), Public domain"
+ },
+ "uni-birkhoff": {
+  "file": "uni-birkhoff.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:George_David_Birkhoff_1.jpg",
+  "author": "unknown photographer (1910)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (۱۹۱۰)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (1910), Public domain"
+ },
+ "uni-borchardt": {
+  "file": "uni-borchardt.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Carl_Wilhelm_Borchardt.jpg",
+  "author": "unknown photographer (about 1870)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۸۷۰)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (about 1870), Public domain"
+ },
+ "uni-bouton": {
+  "file": "uni-bouton.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Charles_Leonard_Bouton_(1869–1922).png",
+  "author": "unknown photographer (1922)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (۱۹۲۲)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (1922), Public domain"
+ },
+ "uni-cassini": {
+  "file": "uni-cassini.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Giovanni_Domenico_Cassini,_Museo_di_Palazzo_Poggi.jpg",
+  "author": "unknown painter (17th century)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، نقاش ناشناس (قرن هفدهم)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown painter (17th century), Public domain"
+ },
+ "uni-debruijn": {
+  "file": "uni-debruijn.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Prof._dr._N._G._de_Bruyn,_1947.jpg",
+  "author": "unknown photographer (1947)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (۱۹۴۷)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (1947), Public domain"
+ },
+ "uni-demoivre": {
+  "file": "uni-demoivre.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Abraham_de_Moivre_by_Joseph_Highmore.jpg",
+  "author": "Joseph Highmore (1736)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Joseph Highmore (۱۷۳۶)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Joseph Highmore (1736), Public domain"
+ },
+ "uni-eratosthenes": {
+  "file": "uni-eratosthenes.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Eratosthenes.png",
+  "author": "an old engraving, an imaginary portrait",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، گراوور قدیمی، چهره‌ی خیالی، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, an old engraving, an imaginary portrait, Public domain"
+ },
+ "uni-farisi": {
+  "file": "uni-farisi.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Kamal-1.jpg",
+  "author": "a page of his book on optics, Tanqih al-Manazir (1309)",
+  "licence": "CC BY-SA 3.0",
+  "credit_fa": "ویکی‌مدیا کامنز، برگی از کتاب تنقیح المناظر او (۱۳۰۹)، CC BY-SA 3.0",
+  "credit_en": "Wikimedia Commons, a page of his book on optics, Tanqih al-Manazir (1309), CC BY-SA 3.0"
+ },
+ "uni-karaji": {
+  "file": "uni-karaji.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Muhammad_al_karaji_01.jpg",
+  "author": "a page of his book on the extraction of hidden waters",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، برگی از کتاب او درباره‌ی استخراج آب‌های پنهانی، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, a page of his book on the extraction of hidden waters, Public domain"
+ },
+ "uni-flajolet": {
+  "file": "uni-flajolet.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:PhilippeFlajolet.jpg",
+  "author": "Luc Devroye (2006)",
+  "licence": "CC BY-SA 3.0",
+  "credit_fa": "ویکی‌مدیا کامنز، Luc Devroye (۲۰۰۶)، CC BY-SA 3.0",
+  "credit_en": "Wikimedia Commons, Luc Devroye (2006), CC BY-SA 3.0"
+ },
+ "uni-freudenthal": {
+  "file": "uni-freudenthal.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Portret_van_prof._dr._H._Freudenthal,_1957.jpg",
+  "author": "L.H. Hofland, Het Utrechts Archief (1957)",
+  "licence": "CC BY 4.0",
+  "credit_fa": "ویکی‌مدیا کامنز، L.H. Hofland, Het Utrechts Archief (۱۹۵۷)، CC BY 4.0",
+  "credit_en": "Wikimedia Commons, L.H. Hofland, Het Utrechts Archief (1957), CC BY 4.0"
+ },
+ "uni-frobenius": {
+  "file": "uni-frobenius.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:GeorgFrobenius_(cropped).jpg",
+  "author": "Furfur (about 1900)",
+  "licence": "CC BY-SA 3.0",
+  "credit_fa": "ویکی‌مدیا کامنز، Furfur (حدود ۱۹۰۰)، CC BY-SA 3.0",
+  "credit_en": "Wikimedia Commons, Furfur (about 1900), CC BY-SA 3.0"
+ },
+ "uni-gale": {
+  "file": "uni-gale.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:David_Gale_2003_(re-scanned)_(cropped).jpg",
+  "author": "George Bergman (2003)",
+  "licence": "CC BY-SA 4.0",
+  "credit_fa": "ویکی‌مدیا کامنز، George Bergman (۲۰۰۳)، CC BY-SA 4.0",
+  "credit_en": "Wikimedia Commons, George Bergman (2003), CC BY-SA 4.0"
+ },
+ "uni-gardner": {
+  "file": "uni-gardner.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Martin_Gardner.jpeg",
+  "author": "Konrad Jacobs",
+  "licence": "CC BY-SA 2.0 de",
+  "credit_fa": "ویکی‌مدیا کامنز، Konrad Jacobs، CC BY-SA 2.0 de",
+  "credit_en": "Wikimedia Commons, Konrad Jacobs, CC BY-SA 2.0 de"
+ },
+ "uni-glaisher": {
+  "file": "uni-glaisher.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:James_Whitbread_Lee_Glaisher.jpg",
+  "author": "unknown photographer",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer, Public domain"
+ },
+ "uni-golomb": {
+  "file": "uni-golomb.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Solomon_Wolf_Golomb.jpg",
+  "author": "National Science Foundation (about 2011)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، National Science Foundation (حدود ۲۰۱۱)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, National Science Foundation (about 2011), Public domain"
+ },
+ "uni-graham": {
+  "file": "uni-graham.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ronald_graham_writing.jpg",
+  "author": "Cheryl Graham (1998)",
+  "licence": "CC BY 3.0",
+  "credit_fa": "ویکی‌مدیا کامنز، Cheryl Graham (۱۹۹۸)، CC BY 3.0",
+  "credit_en": "Wikimedia Commons, Cheryl Graham (1998), CC BY 3.0"
+ },
+ "uni-hafez": {
+  "file": "uni-hafez.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Hafiz_at_a_party_(detail)._Divan_of_Hafez,_1570,_Shiraz_(BNF_Suppl._persan_1477).jpg",
+  "author": "an imaginary portrait in a copy of his Divan, Shiraz (1570)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، تصویر خیالی در نسخه‌ای از دیوان او، شیراز (۱۵۷۰)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, an imaginary portrait in a copy of his Divan, Shiraz (1570), Public domain"
+ },
+ "uni-hall": {
+  "file": "uni-hall.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Philip_Hall.jpg",
+  "author": "Konrad Jacobs",
+  "licence": "CC BY-SA 2.0 de",
+  "credit_fa": "ویکی‌مدیا کامنز، Konrad Jacobs، CC BY-SA 2.0 de",
+  "credit_en": "Wikimedia Commons, Konrad Jacobs, CC BY-SA 2.0 de"
+ },
+ "uni-hausdorff": {
+  "file": "uni-hausdorff.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Hausdorff_1913-1921.jpg",
+  "author": "unknown photographer (between 1913 and 1921)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (بین ۱۹۱۳ و ۱۹۲۱)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (between 1913 and 1921), Public domain"
+ },
+ "uni-harary": {
+  "file": "uni-harary.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Wagner_and_Harary.jpg",
+  "author": "Konrad Jacobs (1972)",
+  "licence": "CC BY-SA 2.0 de",
+  "credit_fa": "ویکی‌مدیا کامنز، Konrad Jacobs (۱۹۷۲)، CC BY-SA 2.0 de",
+  "credit_en": "Wikimedia Commons, Konrad Jacobs (1972), CC BY-SA 2.0 de"
+ },
+ "uni-hemachandra": {
+  "file": "uni-hemachandra.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Hemachandra.gif",
+  "author": "अनुनाद सिंह",
+  "licence": "CC BY-SA 3.0",
+  "credit_fa": "ویکی‌مدیا کامنز، अनुनाद सिंह، CC BY-SA 3.0",
+  "credit_en": "Wikimedia Commons, अनुनाद सिंह, CC BY-SA 3.0"
+ },
+ "uni-hensel": {
+  "file": "uni-hensel.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Hensel_Kurt.jpg",
+  "author": "unknown photographer (about 1925)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۲۵)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (about 1925), Public domain"
+ },
+ "uni-josephus": {
+  "file": "uni-josephus.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Joseph,_son_of_Gorian,_called_Flavius_Josephus_(cropped).jpg",
+  "author": "engraving (1880), New York Public Library",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، گراوور (۱۸۸۰)، New York Public Library، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, engraving (1880), New York Public Library, Public domain"
+ },
+ "uni-joyal": {
+  "file": "uni-joyal.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Joyal_Andre.jpg",
+  "author": "Andrej Bauer (2007)",
+  "licence": "CC BY-SA 2.5",
+  "credit_fa": "ویکی‌مدیا کامنز، Andrej Bauer (۲۰۰۷)، CC BY-SA 2.5",
+  "credit_en": "Wikimedia Commons, Andrej Bauer (2007), CC BY-SA 2.5"
+ },
+ "uni-kelley": {
+  "file": "uni-kelley.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:David_M_Kelley_2026.jpg",
+  "author": "Cmichel67 (2026)",
+  "licence": "CC BY-SA 4.0",
+  "credit_fa": "ویکی‌مدیا کامنز، Cmichel67 (۲۰۲۶)، CC BY-SA 4.0",
+  "credit_en": "Wikimedia Commons, Cmichel67 (2026), CC BY-SA 4.0"
+ },
+ "uni-kirchhoff": {
+  "file": "uni-kirchhoff.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Gustav_Robert_Kirchhoff.jpg",
+  "author": "unknown photographer (19th century)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (قرن نوزدهم)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (19th century), Public domain"
+ },
+ "uni-knaster": {
+  "file": "uni-knaster.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bronislaw_Knaster.jpeg",
+  "author": "Konrad Jacobs",
+  "licence": "CC BY-SA 2.0 de",
+  "credit_fa": "ویکی‌مدیا کامنز، Konrad Jacobs، CC BY-SA 2.0 de",
+  "credit_en": "Wikimedia Commons, Konrad Jacobs, CC BY-SA 2.0 de"
+ },
+ "uni-konig": {
+  "file": "uni-konig.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Denes_Konig_1928.jpg",
+  "author": "unknown photographer (1928)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (۱۹۲۸)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (1928), Public domain"
+ },
+ "uni-lame": {
+  "file": "uni-lame.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Gabriel-Lamé.jpeg",
+  "author": "unknown photographer (19th century)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (قرن نوزدهم)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (19th century), Public domain"
+ },
+ "uni-laplace": {
+  "file": "uni-laplace.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Laplace,_Pierre-Simon,_marquis_de.jpg",
+  "author": "James Posselwhite (engraving)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، James Posselwhite (گراوور)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, James Posselwhite (engraving), Public domain"
+ },
+ "uni-legendre": {
+  "file": "uni-legendre.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Legendre.jpg",
+  "author": "caricature by Julien-Léopold Boilly (1820)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، کاریکاتور کار Julien-Léopold Boilly (۱۸۲۰)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, caricature by Julien-Léopold Boilly (1820), Public domain"
+ },
+ "uni-lieb": {
+  "file": "uni-lieb.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Elliott-Lieb-07.jpeg",
+  "author": "Elieb",
+  "licence": "CC BY-SA 3.0",
+  "credit_fa": "ویکی‌مدیا کامنز، Elieb، CC BY-SA 3.0",
+  "credit_en": "Wikimedia Commons, Elieb, CC BY-SA 3.0"
+ },
+ "uni-lovasz": {
+  "file": "uni-lovasz.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:László_Lovász_(2017)_(cropped).jpg",
+  "author": "Európa Pont (2017)",
+  "licence": "CC BY 2.0",
+  "credit_fa": "ویکی‌مدیا کامنز، Európa Pont (۲۰۱۷)، CC BY 2.0",
+  "credit_en": "Wikimedia Commons, Európa Pont (2017), CC BY 2.0"
+ },
+ "uni-macmahon": {
+  "file": "uni-macmahon.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Percy_MacMahon.jpg",
+  "author": "unknown photographer",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer, Public domain"
+ },
+ "uni-mersenne": {
+  "file": "uni-mersenne.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:MarinMersenneDuflos.jpg",
+  "author": "Claude Duflos (engraving)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Claude Duflos (گراوور)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Claude Duflos (engraving), Public domain"
+ },
+ "uni-pajitnov": {
+  "file": "uni-pajitnov.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Alexey_Pajitnov_GDC_2024_(cropped).jpg",
+  "author": "Official GDC (2024)",
+  "licence": "CC BY 2.0",
+  "credit_fa": "ویکی‌مدیا کامنز، Official GDC (۲۰۲۴)، CC BY 2.0",
+  "credit_en": "Wikimedia Commons, Official GDC (2024), CC BY 2.0"
+ },
+ "uni-pell": {
+  "file": "uni-pell.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:John_Pell.jpg",
+  "author": "Godfrey Kneller (17th century)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Godfrey Kneller (قرن هفدهم)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Godfrey Kneller (17th century), Public domain"
+ },
+ "uni-plimpton": {
+  "file": "uni-plimpton.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Plimpton_322.jpg",
+  "author": "unknown photographer",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer, Public domain"
+ },
+ "uni-prufer": {
+  "file": "uni-prufer.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Prüfer,Heinz_1930_Jena.jpg",
+  "author": "GFHund (1930)",
+  "licence": "CC BY 3.0",
+  "credit_fa": "ویکی‌مدیا کامنز، GFHund (۱۹۳۰)، CC BY 3.0",
+  "credit_en": "Wikimedia Commons, GFHund (1930), CC BY 3.0"
+ },
+ "uni-rabin": {
+  "file": "uni-rabin.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:M_O_Rabin.jpg",
+  "author": "Konrad Jacobs",
+  "licence": "CC BY-SA 2.0 de",
+  "credit_fa": "ویکی‌مدیا کامنز، Konrad Jacobs، CC BY-SA 2.0 de",
+  "credit_en": "Wikimedia Commons, Konrad Jacobs, CC BY-SA 2.0 de"
+ },
+ "uni-redei": {
+  "file": "uni-redei.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:László_Rédei_(1900-1981)_Hungarian_mathematician.jpg",
+  "author": "University of Szeged library (about 1970)",
+  "licence": "CC BY-SA 3.0",
+  "credit_fa": "ویکی‌مدیا کامنز، کتابخانه‌ی دانشگاه سگد (حدود ۱۹۷۰)، CC BY-SA 3.0",
+  "credit_en": "Wikimedia Commons, University of Szeged library (about 1970), CC BY-SA 3.0"
+ },
+ "uni-redfield": {
+  "file": "uni-redfield.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:John_Howard_Redfield_portrait_(cropped).jpg",
+  "author": "unknown photographer (before 1895)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (پیش از ۱۸۹۵)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (before 1895), Public domain"
+ },
+ "uni-rivest": {
+  "file": "uni-rivest.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ronald_L_Rivest_photo.jpg",
+  "author": "Ronald L. Rivest (2015)",
+  "licence": "CC BY-SA 4.0",
+  "credit_fa": "ویکی‌مدیا کامنز، Ronald L. Rivest (۲۰۱۵)، CC BY-SA 4.0",
+  "credit_en": "Wikimedia Commons, Ronald L. Rivest (2015), CC BY-SA 4.0"
+ },
+ "uni-ryser": {
+  "file": "uni-ryser.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Herbert_John_Ryser.jpeg",
+  "author": "Konrad Jacobs",
+  "licence": "CC BY-SA 2.0 de",
+  "credit_fa": "ویکی‌مدیا کامنز، Konrad Jacobs، CC BY-SA 2.0 de",
+  "credit_en": "Wikimedia Commons, Konrad Jacobs, CC BY-SA 2.0 de"
+ },
+ "uni-schroder": {
+  "file": "uni-schroder.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ernst_schroeder.jpg",
+  "author": "unknown photographer",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer, Public domain"
+ },
+ "uni-simerka": {
+  "file": "uni-simerka.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Vaclav_Simerka.jpg",
+  "author": "Jan Vilímek (1888)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Jan Vilímek (۱۸۸۸)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Jan Vilímek (1888), Public domain"
+ },
+ "uni-smullyan": {
+  "file": "uni-smullyan.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Smullyan-01.png",
+  "author": "Gonzalcg (2019)",
+  "licence": "CC BY-SA 4.0",
+  "credit_fa": "ویکی‌مدیا کامنز، Gonzalcg (۲۰۱۹)، CC BY-SA 4.0",
+  "credit_en": "Wikimedia Commons, Gonzalcg (2019), CC BY-SA 4.0"
+ },
+ "uni-sperner": {
+  "file": "uni-sperner.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Emanuel_Sperner.jpg",
+  "author": "Konrad Jacobs (1973)",
+  "licence": "CC BY-SA 2.0 de",
+  "credit_fa": "ویکی‌مدیا کامنز، Konrad Jacobs (۱۹۷۳)، CC BY-SA 2.0 de",
+  "credit_en": "Wikimedia Commons, Konrad Jacobs (1973), CC BY-SA 2.0 de"
+ },
+ "uni-stanley": {
+  "file": "uni-stanley.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:RichardStanley1996.png",
+  "author": "George Bergman (1996)",
+  "licence": "CC BY-SA 2.0 de",
+  "credit_fa": "ویکی‌مدیا کامنز، George Bergman (۱۹۹۶)، CC BY-SA 2.0 de",
+  "credit_en": "Wikimedia Commons, George Bergman (1996), CC BY-SA 2.0 de"
+ },
+ "uni-sunzi": {
+  "file": "uni-sunzi.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Sun_Zi_Suanjing.JPG",
+  "author": "a printed edition of the Qing dynasty",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، چاپی از دوران چینگ، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, a printed edition of the Qing dynasty, Public domain"
+ },
+ "uni-tait": {
+  "file": "uni-tait.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Tait_Peter_Guthrie_(cropped).jpg",
+  "author": "Dr Adamson of St Andrews (1870)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Dr Adamson of St Andrews (۱۸۷۰)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Dr Adamson of St Andrews (1870), Public domain"
+ },
+ "uni-tarski": {
+  "file": "uni-tarski.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Alfred_Tarski_1968_(as-is,_cropped)_(cropped).jpg",
+  "author": "George Bergman (1968)",
+  "licence": "CC BY-SA 4.0",
+  "credit_fa": "ویکی‌مدیا کامنز، George Bergman (۱۹۶۸)، CC BY-SA 4.0",
+  "credit_en": "Wikimedia Commons, George Bergman (1968), CC BY-SA 4.0"
+ },
+ "uni-turan": {
+  "file": "uni-turan.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-33149-0001,_Leipzig,_Universität,_Professor_Turan.jpg",
+  "author": "Bundesarchiv, Bild 183-33149-0001 (1955)",
+  "licence": "CC BY-SA 3.0 de",
+  "credit_fa": "ویکی‌مدیا کامنز، Bundesarchiv, Bild 183-33149-0001 (۱۹۵۵)، CC BY-SA 3.0 de",
+  "credit_en": "Wikimedia Commons, Bundesarchiv, Bild 183-33149-0001 (1955), CC BY-SA 3.0 de"
+ },
+ "uni-uhlenbeck": {
+  "file": "uni-uhlenbeck.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:George_E_Uhlenbeck.jpg",
+  "author": "University of Michigan",
+  "licence": "CC BY 4.0",
+  "credit_fa": "ویکی‌مدیا کامنز، University of Michigan، CC BY 4.0",
+  "credit_en": "Wikimedia Commons, University of Michigan, CC BY 4.0"
+ },
+ "uni-valiant": {
+  "file": "uni-valiant.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Leslie_Valiant_(34913684313).jpg",
+  "author": "Dennis Hamilton (2012)",
+  "licence": "CC BY 2.0",
+  "credit_fa": "ویکی‌مدیا کامنز، Dennis Hamilton (۲۰۱۲)، CC BY 2.0",
+  "credit_en": "Wikimedia Commons, Dennis Hamilton (2012), CC BY 2.0"
+ },
+ "uni-whitney": {
+  "file": "uni-whitney.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:HasslerWhitney-April1973.jpg",
+  "author": "Sally Thurston (1973)",
+  "licence": "CC BY 3.0",
+  "credit_fa": "ویکی‌مدیا کامنز، Sally Thurston (۱۹۷۳)، CC BY 3.0",
+  "credit_en": "Wikimedia Commons, Sally Thurston (1973), CC BY 3.0"
+ },
+ "uni-wilf": {
+  "file": "uni-wilf.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Herbert_Wilf.jpg",
+  "author": "unknown photographer",
+  "licence": "CC BY-SA 3.0",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس، CC BY-SA 3.0",
+  "credit_en": "Wikimedia Commons, unknown photographer, CC BY-SA 3.0"
+ },
+ "uni-yang": {
+  "file": "uni-yang.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:HD.3F.010_(11086446676)(Chen_Ning_Yang).jpg",
+  "author": "U.S. Department of Energy",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، U.S. Department of Energy، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, U.S. Department of Energy, Public domain"
+ },
+ "uni-zagier": {
+  "file": "uni-zagier.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:DonZagier-talking.JPG",
+  "author": "Bert Seghers (2014)",
+  "licence": "CC0",
+  "credit_fa": "ویکی‌مدیا کامنز، Bert Seghers (۲۰۱۴)، CC0",
+  "credit_en": "Wikimedia Commons, Bert Seghers (2014), CC0"
+ },
+ "uni-boole": {
+  "file": "uni-boole.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_George_Boole.png",
+  "author": "engraving (1865)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، گراوور (۱۸۶۵)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, engraving (1865), Public domain"
+ },
+ "uni-kuratowski": {
+  "file": "uni-kuratowski.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Kazimierz_Kuratowski_Polish_scientist.jpg",
+  "author": "unknown photographer (1959)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، عکاس ناشناس (۱۹۵۹)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, unknown photographer (1959), Public domain"
+ },
+ "uni-collatz": {
+  "file": "uni-collatz.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lothar_Collatz.jpg",
+  "author": "Konrad Jacobs",
+  "licence": "CC BY-SA 2.0 de",
+  "credit_fa": "ویکی‌مدیا کامنز، Konrad Jacobs، CC BY-SA 2.0 de",
+  "credit_en": "Wikimedia Commons, Konrad Jacobs, CC BY-SA 2.0 de"
+ },
+ "uni-gauss2": {
+  "file": "uni-gauss2.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bendixen_-_Carl_Friedrich_Gauß,_1828.jpg",
+  "author": "Siegfried Detlev Bendixen (1828)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Siegfried Detlev Bendixen (۱۸۲۸)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Siegfried Detlev Bendixen (1828), Public domain"
+ },
+ "uni-ybc7289": {
+  "file": "uni-ybc7289.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:YBC-7289-OBV-REV.jpg",
+  "author": "Yale Peabody Museum, A. Urcia (2019)",
+  "licence": "CC0",
+  "credit_fa": "ویکی‌مدیا کامنز، Yale Peabody Museum, A. Urcia (۲۰۱۹)، CC0",
+  "credit_en": "Wikimedia Commons, Yale Peabody Museum, A. Urcia (2019), CC0"
+ },
+ "uni-fermatpage": {
+  "file": "uni-fermatpage.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Diophantus-II-8-Fermat.jpg",
+  "author": "a book edited by Claude-Gaspard Bachet and Samuel de Fermat (1670)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، کتابی از کلود گاسپار باشه و سموئل دو فرما (۱۶۷۰)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, a book edited by Claude-Gaspard Bachet and Samuel de Fermat (1670), Public domain"
+ },
+ "uni-yanghui": {
+  "file": "uni-yanghui.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Yanghui_triangle.gif",
+  "author": "the book of Zhu Shijie (1303)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، کتاب ژو شیجیه (۱۳۰۳)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, the book of Zhu Shijie (1303), Public domain"
+ },
+ "uni-pascaltri": {
+  "file": "uni-pascaltri.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:TrianguloPascal.jpg",
+  "author": "Blaise Pascal (1665)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Blaise Pascal (۱۶۶۵)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Blaise Pascal (1665), Public domain"
+ },
+ "uni-zhangqj": {
+  "file": "uni-zhangqj.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:张邱建算经.jpg",
+  "author": "an old printed copy",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، نسخه‌ای چاپی و قدیمی، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, an old printed copy, Public domain"
+ },
+ "uni-switchboard": {
+  "file": "uni-switchboard.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Photograph_of_Women_Working_at_a_Bell_System_Telephone_Switchboard_-_NARA_-_1633445.jpg",
+  "author": "The U.S. National Archives",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، The U.S. National Archives، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, The U.S. National Archives, Public domain"
+ },
+ "uni-disquisitiones": {
+  "file": "uni-disquisitiones.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Disqvisitiones-800.jpg",
+  "author": "Carl Friedrich Gauss (1801)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Carl Friedrich Gauss (۱۸۰۱)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Carl Friedrich Gauss (1801), Public domain"
+ },
+ "uni-heptadecagon": {
+  "file": "uni-heptadecagon.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Regular_polygon_17_annotated.svg",
+  "author": "László Németh (2013)",
+  "licence": "CC0",
+  "credit_fa": "ویکی‌مدیا کامنز، László Németh (۲۰۱۳)، CC0",
+  "credit_en": "Wikimedia Commons, László Németh (2013), CC0"
+ },
+ "uni-liberabaci": {
+  "file": "uni-liberabaci.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Liber_abbaci_magliab_f124r.jpg",
+  "author": "Biblioteca Nazionale Centrale, Florence",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، کتابخانه‌ی ملی مرکزی فلورانس، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Biblioteca Nazionale Centrale, Florence, Public domain"
+ },
+ "uni-tictac": {
+  "file": "uni-tictac.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Tic_tac_toe.svg",
+  "author": "Symode09",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Symode09، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Symode09, Public domain"
+ },
+ "uni-crayon": {
+  "file": "uni-crayon.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Crayones_cera.jpg",
+  "author": "Jorge Barrios (2007)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Jorge Barrios (۲۰۰۷)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Jorge Barrios (2007), Public domain"
+ },
+ "uni-blocks": {
+  "file": "uni-blocks.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Toyblocks.JPG",
+  "author": "Polylerus",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Polylerus، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Polylerus, Public domain"
+ },
+ "uni-arithmetices": {
+  "file": "uni-arithmetices.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Arithmetices_principia_Properties_of_equality.png",
+  "author": "Giuseppe Peano (1889)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، Giuseppe Peano (۱۸۸۹)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, Giuseppe Peano (1889), Public domain"
+ },
+ "uni-genjiko": {
+  "file": "uni-genjiko.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Genji_chapter_symbols_groupings_of_5_elements.svg",
+  "author": "AnonMoos",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، AnonMoos، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, AnonMoos, Public domain"
+ },
+ "uni-loshu": {
+  "file": "uni-loshu.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lo_Shu_3x3_magic_square.svg",
+  "author": "AnonMoos",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، AnonMoos، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, AnonMoos, Public domain"
+ },
+ "uni-imo": {
+  "file": "uni-imo.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:IMO_logo.svg",
+  "author": "International Mathematical Olympiad",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، International Mathematical Olympiad، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, International Mathematical Olympiad, Public domain"
+ },
+ "uni-rhind": {
+  "file": "uni-rhind.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Rhind_Mathematical_Papyrus.jpg",
+  "author": "British Museum",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، موزه‌ی بریتانیا، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, British Museum, Public domain"
+ },
+ "uni-carroll": {
+  "file": "uni-carroll.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:LewisCarrollSelfPhoto.jpg",
+  "author": "self-portrait with a camera (1857)",
+  "licence": "Public domain",
+  "credit_fa": "ویکی‌مدیا کامنز، خودنگاره با دوربین (۱۸۵۷)، مالکیت عمومی",
+  "credit_en": "Wikimedia Commons, self-portrait with a camera (1857), Public domain"
+ }
+}

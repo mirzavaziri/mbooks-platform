@@ -1,0 +1,218 @@
+{
+ "slug": "single-digit-puzzles-en",
+ "set": [
+  {
+   "id": "b0031",
+   "field": "image",
+   "value": "local:uni-rhind.jpg",
+   "was": null
+  },
+  {
+   "id": "b0031",
+   "field": "credit",
+   "value": "A part of the Rhind papyrus. Wikimedia Commons, British Museum, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0054",
+   "field": "image",
+   "value": "local:uni-tictac.jpg",
+   "was": null
+  },
+  {
+   "id": "b0054",
+   "field": "credit",
+   "value": "A game of noughts and crosses. Wikimedia Commons, Symode09, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0038",
+   "field": "image",
+   "value": "local:uni-loshu.jpg",
+   "was": null
+  },
+  {
+   "id": "b0038",
+   "field": "credit",
+   "value": "The pattern of dots of the Lo Shu. Wikimedia Commons, AnonMoos, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0010",
+   "field": "image",
+   "value": "local:uni-smullyan.jpg",
+   "was": null
+  },
+  {
+   "id": "b0010",
+   "field": "credit",
+   "value": "Raymond Smullyan. Wikimedia Commons, Gonzalcg (2019), CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b0060",
+   "field": "image",
+   "value": "local:uni-bouton.jpg",
+   "was": null
+  },
+  {
+   "id": "b0060",
+   "field": "credit",
+   "value": "Charles Bouton. Wikimedia Commons, unknown photographer (1922), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0079",
+   "field": "image",
+   "value": "local:uni-josephus.jpg",
+   "was": null
+  },
+  {
+   "id": "b0079",
+   "field": "credit",
+   "value": "An imaginary portrait of Josephus. Wikimedia Commons, engraving (1880), New York Public Library, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0077",
+   "field": "image",
+   "value": "local:uni-carroll.jpg",
+   "was": null
+  },
+  {
+   "id": "b0077",
+   "field": "credit",
+   "value": "Lewis Carroll. Wikimedia Commons, self-portrait with a camera (1857), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0020",
+   "field": "image",
+   "value": "local:uni-dirichlet.jpg",
+   "was": null
+  },
+  {
+   "id": "b0020",
+   "field": "credit",
+   "value": "Peter Gustav Lejeune Dirichlet. Wikimedia Commons, unknown artist (before 1859), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0049",
+   "field": "image",
+   "value": "local:uni-hemachandra.jpg",
+   "was": null
+  },
+  {
+   "id": "b0049",
+   "field": "credit",
+   "value": "Hemachandra, an Indian scholar of the twelfth century. Wikimedia Commons, अनुनाद सिंह, CC BY-SA 3.0",
+   "was": null
+  },
+  {
+   "id": "b0065",
+   "field": "image",
+   "value": "local:uni-wythoff.jpg",
+   "was": null
+  },
+  {
+   "id": "b0065",
+   "field": "credit",
+   "value": "Willem Abraham Wythoff. Wikimedia Commons, Indisch Thee en Familiearchief, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0044",
+   "field": "image",
+   "value": "local:uni-blocks.jpg",
+   "was": null
+  },
+  {
+   "id": "b0044",
+   "field": "credit",
+   "value": "Coloured blocks. Wikimedia Commons, Polylerus, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0057",
+   "field": "image",
+   "value": "local:uni-graham.jpg",
+   "was": null
+  },
+  {
+   "id": "b0057",
+   "field": "credit",
+   "value": "Ronald Graham. Wikimedia Commons, Cheryl Graham (1998), CC BY 3.0",
+   "was": null
+  },
+  {
+   "id": "b0072",
+   "field": "image",
+   "value": "local:uni-bachet.jpg",
+   "was": null
+  },
+  {
+   "id": "b0072",
+   "field": "credit",
+   "value": "Claude-Gaspard Bachet de Méziriac. Wikimedia Commons, unknown painter (17th century), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0015",
+   "field": "image",
+   "value": "local:uni-freudenthal.jpg",
+   "was": null
+  },
+  {
+   "id": "b0015",
+   "field": "credit",
+   "value": "Hans Freudenthal. Wikimedia Commons, L.H. Hofland, Het Utrechts Archief (1957), CC BY 4.0",
+   "was": null
+  },
+  {
+   "id": "b0069",
+   "field": "image",
+   "value": "local:uni-ulam.jpg",
+   "was": null
+  },
+  {
+   "id": "b0069",
+   "field": "credit",
+   "value": "Stanisław Ulam. Wikimedia Commons, Los Alamos National Laboratory (about 1945), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0052",
+   "field": "image",
+   "value": "local:uni-euclid.jpg",
+   "was": null
+  },
+  {
+   "id": "b0052",
+   "field": "credit",
+   "value": "An imaginary portrait of Euclid. Wikimedia Commons, an imaginary portrait by Jusepe de Ribera (about 1630), Public domain",
+   "was": null
+  }
+ ],
+ "pictures": [
+  "uni-rhind.jpg",
+  "uni-tictac.jpg",
+  "uni-loshu.jpg",
+  "uni-smullyan.jpg",
+  "uni-bouton.jpg",
+  "uni-josephus.jpg",
+  "uni-carroll.jpg",
+  "uni-dirichlet.jpg",
+  "uni-hemachandra.jpg",
+  "uni-wythoff.jpg",
+  "uni-blocks.jpg",
+  "uni-graham.jpg",
+  "uni-bachet.jpg",
+  "uni-freudenthal.jpg",
+  "uni-ulam.jpg",
+  "uni-euclid.jpg"
+ ],
+ "settings": {
+  "align": "justify"
+ }
+}

@@ -1,0 +1,449 @@
+{
+ "slug": "behtar-biamooz",
+ "replace": [
+  {
+   "id": "b0556",
+   "field": "body",
+   "old": "\n\n*تصویر: کریستیان هویگنس. ویکی‌مدیا کامنز، Caspar Netscher (۱۶۷۱)، مالکیت عمومی.*",
+   "new": "",
+   "times": 1
+  },
+  {
+   "id": "b0398",
+   "field": "body",
+   "old": "\n\n*تصویر: ژانت وینگ. ویکی‌مدیا کامنز، World Economic Forum (۲۰۱۳)، CC BY-SA 2.0.*",
+   "new": "",
+   "times": 1
+  },
+  {
+   "id": "b0157",
+   "field": "body",
+   "old": "\n\n*تصویر: ویتفیلد دیفی. ویکی‌مدیا کامنز، Duncan Hull (۲۰۱۷)، CC BY-SA 4.0.*",
+   "new": "",
+   "times": 1
+  },
+  {
+   "id": "b0409",
+   "field": "body",
+   "old": "\n\n*تصویر: آلکوین، نفر وسط، همراه شاگردش. ویکی‌مدیا کامنز، نسخه‌ی خطی قرن نهم، شهر فولدا، مالکیت عمومی.*",
+   "new": "",
+   "times": 1
+  },
+  {
+   "id": "b0335",
+   "field": "body",
+   "old": "\n\n*تصویر: بخشی از پاپیروس ریند. ویکی‌مدیا کامنز، موزه‌ی بریتانیا، مالکیت عمومی.*",
+   "new": "",
+   "times": 1
+  },
+  {
+   "id": "b0249",
+   "field": "body",
+   "old": "\n\n*تصویر: پاره‌ای از یک نسخه‌ی باستانی «اصول». ویکی‌مدیا کامنز، پاپیروس اکسی‌رینخوس ۲۹، مالکیت عمومی.*",
+   "new": "",
+   "times": 1
+  },
+  {
+   "id": "b0419",
+   "field": "body",
+   "old": "\n\n*تصویر: سگ آبی. ویکی‌مدیا کامنز، Steve (۲۰۰۸)، CC BY-SA 2.0.*",
+   "new": "",
+   "times": 1
+  }
+ ],
+ "set": [
+  {
+   "id": "b0019",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Johan_Huizinga",
+   "was": null
+  },
+  {
+   "id": "b0019",
+   "field": "latin",
+   "value": "Johan Huizinga",
+   "was": ""
+  },
+  {
+   "id": "b0354",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Paul_Erdős",
+   "was": null
+  },
+  {
+   "id": "b0354",
+   "field": "latin",
+   "value": "Paul Erdős",
+   "was": null
+  },
+  {
+   "id": "b0396",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+   "was": null
+  },
+  {
+   "id": "b0396",
+   "field": "latin",
+   "value": "Ada Lovelace",
+   "was": null
+  },
+  {
+   "id": "b0440",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/George_Pólya",
+   "was": null
+  },
+  {
+   "id": "b0440",
+   "field": "latin",
+   "value": "George Pólya",
+   "was": null
+  },
+  {
+   "id": "b0500",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Johann_Berger",
+   "was": null
+  },
+  {
+   "id": "b0500",
+   "field": "latin",
+   "value": "Johann Berger",
+   "was": null
+  },
+  {
+   "id": "b0500",
+   "field": "image",
+   "value": "local:uni-berger.jpg",
+   "was": null
+  },
+  {
+   "id": "b0500",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (پیش از ۱۹۳۱)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0281",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss",
+   "was": null
+  },
+  {
+   "id": "b0281",
+   "field": "latin",
+   "value": "Carl Friedrich Gauss",
+   "was": null
+  },
+  {
+   "id": "b0187",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Étienne_Bézout",
+   "was": null
+  },
+  {
+   "id": "b0187",
+   "field": "latin",
+   "value": "Étienne Bézout",
+   "was": null
+  },
+  {
+   "id": "b0372",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Solomon_W._Golomb",
+   "was": null
+  },
+  {
+   "id": "b0372",
+   "field": "latin",
+   "value": "Solomon W. Golomb",
+   "was": null
+  },
+  {
+   "id": "b0228",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Pierre_Rémond_de_Montmort",
+   "was": null
+  },
+  {
+   "id": "b0228",
+   "field": "latin",
+   "value": "Pierre Rémond de Montmort",
+   "was": null
+  },
+  {
+   "id": "b0297",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Hermann_Minkowski",
+   "was": null
+  },
+  {
+   "id": "b0297",
+   "field": "latin",
+   "value": "Hermann Minkowski",
+   "was": null
+  },
+  {
+   "id": "b0494",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Gerolamo_Cardano",
+   "was": null
+  },
+  {
+   "id": "b0494",
+   "field": "latin",
+   "value": "Gerolamo Cardano",
+   "was": null
+  },
+  {
+   "id": "b0135",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Lewis_Carroll",
+   "was": null
+  },
+  {
+   "id": "b0135",
+   "field": "latin",
+   "value": "Lewis Carroll",
+   "was": ""
+  },
+  {
+   "id": "b0135",
+   "field": "image",
+   "value": "local:uni-carroll.jpg",
+   "was": "3fd627b5-db20-493b-8fa7-a55537cc3dd7"
+  },
+  {
+   "id": "b0135",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، خودنگاره با دوربین (۱۸۵۷)، مالکیت عمومی",
+   "was": ""
+  },
+  {
+   "id": "b0136",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/John_Forbes_Nash_Jr.",
+   "was": null
+  },
+  {
+   "id": "b0136",
+   "field": "latin",
+   "value": "John Nash",
+   "was": ""
+  },
+  {
+   "id": "b0341",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Fibonacci",
+   "was": null
+  },
+  {
+   "id": "b0341",
+   "field": "latin",
+   "value": "Leonardo Fibonacci",
+   "was": null
+  },
+  {
+   "id": "b0043",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Willem_Abraham_Wythoff",
+   "was": null
+  },
+  {
+   "id": "b0043",
+   "field": "latin",
+   "value": "Willem Abraham Wythoff",
+   "was": ""
+  },
+  {
+   "id": "b0263",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Peter_Gustav_Lejeune_Dirichlet",
+   "was": null
+  },
+  {
+   "id": "b0263",
+   "field": "latin",
+   "value": "Peter Gustav Lejeune Dirichlet",
+   "was": null
+  },
+  {
+   "id": "b0106",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Paul_Halmos",
+   "was": null
+  },
+  {
+   "id": "b0106",
+   "field": "latin",
+   "value": "Paul Halmos",
+   "was": null
+  },
+  {
+   "id": "b0476",
+   "field": "years",
+   "value": "۱۹۱۶–۲۰۰۱",
+   "was": null
+  },
+  {
+   "id": "b0324",
+   "field": "years",
+   "value": "۱۶۴۲–۱۷۲۷",
+   "was": null
+  },
+  {
+   "id": "b0105",
+   "field": "years",
+   "value": "۱۹۱۶–۲۰۰۶",
+   "was": ""
+  },
+  {
+   "id": "b0454",
+   "field": "image",
+   "value": "local:uni-gauss2.jpg",
+   "was": null
+  },
+  {
+   "id": "b0454",
+   "field": "credit",
+   "value": "کارل فریدریش گاوس. ویکی‌مدیا کامنز، Siegfried Detlev Bendixen (۱۸۲۸)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0478",
+   "field": "image",
+   "value": "local:uni-kelley.jpg",
+   "was": null
+  },
+  {
+   "id": "b0478",
+   "field": "credit",
+   "value": "دیوید کلی. ویکی‌مدیا کامنز، Cmichel67 (۲۰۲۶)، CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b0532",
+   "field": "image",
+   "value": "local:uni-crayon.jpg",
+   "was": null
+  },
+  {
+   "id": "b0532",
+   "field": "credit",
+   "value": "مدادهای شمعی. ویکی‌مدیا کامنز، Jorge Barrios (۲۰۰۷)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0451",
+   "field": "image",
+   "value": "local:uni-gardner.jpg",
+   "was": null
+  },
+  {
+   "id": "b0451",
+   "field": "credit",
+   "value": "مارتین گاردنر. ویکی‌مدیا کامنز، Konrad Jacobs، CC BY-SA 2.0 de",
+   "was": null
+  },
+  {
+   "id": "b0151",
+   "field": "image",
+   "value": "local:uni-sunzi.jpg",
+   "was": null
+  },
+  {
+   "id": "b0151",
+   "field": "credit",
+   "value": "صفحه‌ای از کتاب سون‌زی سوان‌جینگ. ویکی‌مدیا کامنز، چاپی از دوران چینگ، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0203",
+   "field": "image",
+   "value": "local:uni-imo.jpg",
+   "was": null
+  },
+  {
+   "id": "b0203",
+   "field": "credit",
+   "value": "نشان المپیاد جهانی ریاضی. ویکی‌مدیا کامنز، International Mathematical Olympiad، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0556",
+   "field": "credit",
+   "value": "کریستیان هویگنس. ویکی‌مدیا کامنز، Caspar Netscher (۱۶۷۱)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0398",
+   "field": "credit",
+   "value": "ژانت وینگ. ویکی‌مدیا کامنز، World Economic Forum (۲۰۱۳)، CC BY-SA 2.0",
+   "was": null
+  },
+  {
+   "id": "b0157",
+   "field": "credit",
+   "value": "ویتفیلد دیفی. ویکی‌مدیا کامنز، Duncan Hull (۲۰۱۷)، CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b0409",
+   "field": "credit",
+   "value": "آلکوین، نفر وسط، همراه شاگردش. ویکی‌مدیا کامنز، نسخه‌ی خطی قرن نهم، شهر فولدا، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0335",
+   "field": "credit",
+   "value": "بخشی از پاپیروس ریند. ویکی‌مدیا کامنز، موزه‌ی بریتانیا، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0249",
+   "field": "credit",
+   "value": "پاره‌ای از یک نسخه‌ی باستانی «اصول». ویکی‌مدیا کامنز، پاپیروس اکسی‌رینخوس ۲۹، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0419",
+   "field": "credit",
+   "value": "سگ آبی. ویکی‌مدیا کامنز، Steve (۲۰۰۸)، CC BY-SA 2.0",
+   "was": null
+  },
+  {
+   "id": "b0033",
+   "field": "image",
+   "value": "local:uni-zermelo.jpg",
+   "was": "368820f1-c738-4a1d-8af0-f623891ad57b"
+  },
+  {
+   "id": "b0033",
+   "field": "credit",
+   "value": "ارنست زرملو. ویکی‌مدیا کامنز، عکاس ناشناس (دهه‌ی ۱۹۰۰)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0529",
+   "field": "author",
+   "value": "صورت‌بندی مریلین استراترن (۱۹۹۷) از «قانون گودهارت»؛ چارلز گودهارت",
+   "was": "صورت‌بندی مریلین استراترن (۱۹۹۷) از «[قانون گودهارت]{.gls key=g-15}»؛ چارلز گودهارت"
+  }
+ ],
+ "pictures": [
+  "uni-berger.jpg",
+  "uni-carroll.jpg",
+  "uni-gauss2.jpg",
+  "uni-kelley.jpg",
+  "uni-crayon.jpg",
+  "uni-gardner.jpg",
+  "uni-sunzi.jpg",
+  "uni-imo.jpg",
+  "uni-zermelo.jpg"
+ ],
+ "settings": {
+  "align": "justify",
+  "description": "بهتر بیاموز!، نوشته‌ی مجید میرزاوزیری: ده کارگاه برای معلمان ریاضی درباره‌ی بازی، داستان، چالش، مفهوم، پژوهش، کد، ترفند، ایده و بازی‌وارسازی، با مثال‌های حل‌شده، تمرین‌های راهنمایی‌دار، آزمایشگاه‌های تعاملی و برنامه‌ها."
+ }
+}

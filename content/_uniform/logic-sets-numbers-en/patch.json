@@ -1,0 +1,932 @@
+{
+ "slug": "logic-sets-numbers-en",
+ "set": [
+  {
+   "id": "b1073",
+   "field": "image",
+   "value": "local:uni-hausdorff.jpg",
+   "was": null
+  },
+  {
+   "id": "b1073",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (between 1913 and 1921), Public domain",
+   "was": null
+  },
+  {
+   "id": "b1228",
+   "field": "image",
+   "value": "local:uni-schroder.jpg",
+   "was": null
+  },
+  {
+   "id": "b1228",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer, Public domain",
+   "was": null
+  },
+  {
+   "id": "b1230",
+   "field": "image",
+   "value": "local:uni-bernstein.jpg",
+   "was": null
+  },
+  {
+   "id": "b1230",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer, Public domain",
+   "was": null
+  },
+  {
+   "id": "b1166",
+   "field": "image",
+   "value": "local:uni-dirichlet.jpg",
+   "was": null
+  },
+  {
+   "id": "b1166",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown artist (before 1859), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0761",
+   "field": "image",
+   "value": "local:uni-banach.jpg",
+   "was": null
+  },
+  {
+   "id": "b0761",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (1945), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0767",
+   "field": "image",
+   "value": "local:uni-knaster.jpg",
+   "was": null
+  },
+  {
+   "id": "b0767",
+   "field": "credit",
+   "value": "Wikimedia Commons, Konrad Jacobs, CC BY-SA 2.0 de",
+   "was": null
+  },
+  {
+   "id": "b0768",
+   "field": "image",
+   "value": "local:uni-tarski.jpg",
+   "was": null
+  },
+  {
+   "id": "b0768",
+   "field": "credit",
+   "value": "Wikimedia Commons, George Bergman (1968), CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b1073",
+   "field": "years",
+   "value": "1868–1942",
+   "was": "8 Nov 1868 – 26 Jan 1942"
+  },
+  {
+   "id": "b1073",
+   "field": "bio",
+   "value": "A German mathematician, one of the founders of modern topology, who also contributed greatly to set theory. He proved the theorem below in 1914, and today it is called the *Hausdorff maximal principle*.",
+   "was": ""
+  },
+  {
+   "id": "b1228",
+   "field": "years",
+   "value": "1841–1902",
+   "was": "25 Nov 1841 – 16 June 1902"
+  },
+  {
+   "id": "b1228",
+   "field": "bio",
+   "value": "A German mathematician who, in his three-volume *Lectures on the Algebra of Logic*, brought order to the various systems of formal logic of his day. The theorem below is named after him and Bernstein, although the proof that Schröder gave for it turned out to be flawed.",
+   "was": ""
+  },
+  {
+   "id": "b1230",
+   "field": "years",
+   "value": "1878–1956",
+   "was": "24 Feb 1878 – 3 Dec 1956"
+  },
+  {
+   "id": "b1230",
+   "field": "bio",
+   "value": "A German mathematician. Émile Borel published his proof of this theorem in one of his own books in 1898. In 1924 Bernstein also showed, by statistical analysis, the correct pattern of inheritance of the blood groups.",
+   "was": ""
+  },
+  {
+   "id": "b1166",
+   "field": "years",
+   "value": "1805–1859",
+   "was": "13 Feb 1805 – 5 May 1859"
+  },
+  {
+   "id": "b1166",
+   "field": "bio",
+   "value": "A German mathematician, the creator of analytic number theory. In 1834 he used the principle below under the German name *Schubfachprinzip*, the drawer principle.",
+   "was": ""
+  },
+  {
+   "id": "b0761",
+   "field": "years",
+   "value": "1892–1945",
+   "was": "30 March 1892 – 31 Aug 1945"
+  },
+  {
+   "id": "b0761",
+   "field": "bio",
+   "value": "A Polish mathematician, one of the founders of modern functional analysis. His *Theory of Linear Operations* (1932) was the first monograph on the general theory of functional analysis.",
+   "was": ""
+  },
+  {
+   "id": "b0767",
+   "field": "years",
+   "value": "1893–1980",
+   "was": "1893 – 1980"
+  },
+  {
+   "id": "b0767",
+   "field": "bio",
+   "value": "A Polish mathematician, professor at the University of Wrocław, who worked mainly in topology. He and Tarski proved a fixed-point theorem for the family of subsets of a set, and Tarski later extended it to complete lattices.",
+   "was": ""
+  },
+  {
+   "id": "b0768",
+   "field": "years",
+   "value": "1901–1983",
+   "was": "14 Jan 1902 – 26 Oct 1983"
+  },
+  {
+   "id": "b0768",
+   "field": "bio",
+   "value": "A Polish logician and mathematician who studied in Warsaw and taught at the University of California, Berkeley, from 1942. He is best known for his work in model theory, metamathematics and algebraic logic.",
+   "was": ""
+  },
+  {
+   "id": "b0607",
+   "field": "image",
+   "value": "local:uni-smith.jpg",
+   "was": null
+  },
+  {
+   "id": "b0607",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (about 1860), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0607",
+   "field": "years",
+   "value": "1826–1883",
+   "was": "2 Nov 1826 – 9 Feb 1883"
+  },
+  {
+   "id": "b0356",
+   "field": "image",
+   "value": "local:uni-aristotle.jpg",
+   "was": null
+  },
+  {
+   "id": "b0356",
+   "field": "credit",
+   "value": "Wikimedia Commons, Roman copy of a statue by Lysippos, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0356",
+   "field": "years",
+   "value": "384–322 BC",
+   "was": "384 BC – 322 BC"
+  },
+  {
+   "id": "b0432",
+   "field": "image",
+   "value": "local:uni-peano.jpg",
+   "was": null
+  },
+  {
+   "id": "b0432",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (about 1910), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0432",
+   "field": "years",
+   "value": "1858–1932",
+   "was": "27 Aug 1858 – 20 April 1932"
+  },
+  {
+   "id": "b0657",
+   "field": "image",
+   "value": "local:uni-pascal.jpg",
+   "was": null
+  },
+  {
+   "id": "b0657",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown artist (about 1690), Versailles, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0657",
+   "field": "years",
+   "value": "1623–1662",
+   "was": "19 June 1623 – 19 Aug 1662"
+  },
+  {
+   "id": "b0269",
+   "field": "image",
+   "value": "local:uni-descartes.jpg",
+   "was": null
+  },
+  {
+   "id": "b0269",
+   "field": "credit",
+   "value": "Wikimedia Commons, after Frans Hals (1649), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0269",
+   "field": "years",
+   "value": "1596–1650",
+   "was": "31 March 1596 – 11 Feb 1650"
+  },
+  {
+   "id": "b0908",
+   "field": "image",
+   "value": "local:uni-dedekind.jpg",
+   "was": null
+  },
+  {
+   "id": "b0908",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (1900s), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0908",
+   "field": "years",
+   "value": "1831–1916",
+   "was": "6 Oct 1831 – 12 Feb 1916"
+  },
+  {
+   "id": "b0518",
+   "field": "image",
+   "value": "local:uni-descartes.jpg",
+   "was": null
+  },
+  {
+   "id": "b0518",
+   "field": "credit",
+   "value": "Wikimedia Commons, after Frans Hals (1649), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0518",
+   "field": "years",
+   "value": "1596–1650",
+   "was": null
+  },
+  {
+   "id": "b1109",
+   "field": "image",
+   "value": "local:uni-pascal.jpg",
+   "was": null
+  },
+  {
+   "id": "b1109",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown artist (about 1690), Versailles, Public domain",
+   "was": null
+  },
+  {
+   "id": "b1109",
+   "field": "years",
+   "value": "1623–1662",
+   "was": null
+  },
+  {
+   "id": "b0358",
+   "field": "image",
+   "value": "local:uni-halmos.jpg",
+   "was": null
+  },
+  {
+   "id": "b0358",
+   "field": "credit",
+   "value": "Wikimedia Commons, George Bergman (1986), CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b0358",
+   "field": "years",
+   "value": "1916–2006",
+   "was": "3 March 1916 – 2 Oct 2006"
+  },
+  {
+   "id": "b0312",
+   "field": "image",
+   "value": "local:uni-hilbert.jpg",
+   "was": null
+  },
+  {
+   "id": "b0312",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (before 1912), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0312",
+   "field": "years",
+   "value": "1862–1943",
+   "was": "23 Jan 1862 – 14 Feb 1943"
+  },
+  {
+   "id": "b0660",
+   "field": "image",
+   "value": "local:uni-leibniz.jpg",
+   "was": null
+  },
+  {
+   "id": "b0660",
+   "field": "credit",
+   "value": "Wikimedia Commons, Christoph Bernhard Francke (1695), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0660",
+   "field": "years",
+   "value": "1646–1716",
+   "was": "1 July 1646 – 14 Nov 1716"
+  },
+  {
+   "id": "b1122",
+   "field": "image",
+   "value": "local:uni-rota.jpg",
+   "was": null
+  },
+  {
+   "id": "b1122",
+   "field": "credit",
+   "value": "Wikimedia Commons, Konrad Jacobs (1970), CC BY-SA 2.0 de",
+   "was": null
+  },
+  {
+   "id": "b1122",
+   "field": "years",
+   "value": "1932–1999",
+   "was": "27 April 1932 – 18 April 1999"
+  },
+  {
+   "id": "b1131",
+   "field": "years",
+   "value": "1932–1999",
+   "was": null
+  },
+  {
+   "id": "b0031",
+   "field": "image",
+   "value": "local:uni-einstein.jpg",
+   "was": null
+  },
+  {
+   "id": "b0031",
+   "field": "credit",
+   "value": "Wikimedia Commons, Oren Jack Turner (1947), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0031",
+   "field": "years",
+   "value": "1879–1955",
+   "was": "14 March 1879 – 18 April 1955"
+  },
+  {
+   "id": "b0426",
+   "field": "image",
+   "value": "local:uni-pythagoras.jpg",
+   "was": null
+  },
+  {
+   "id": "b0426",
+   "field": "credit",
+   "value": "Wikimedia Commons, Roman bust, unknown photographer, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0426",
+   "field": "years",
+   "value": "c. 570–495 BC",
+   "was": "c. 569 BC – c. 475 BC"
+  },
+  {
+   "id": "b0040",
+   "field": "image",
+   "value": "local:uni-hardy.jpg",
+   "was": null
+  },
+  {
+   "id": "b0040",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (about 1927), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0040",
+   "field": "years",
+   "value": "1877–1947",
+   "was": "7 Feb 1877 – 1 Dec 1947"
+  },
+  {
+   "id": "b1113",
+   "field": "image",
+   "value": "local:uni-lehmer.jpg",
+   "was": null
+  },
+  {
+   "id": "b1113",
+   "field": "credit",
+   "value": "Wikimedia Commons, George Bergman (1984), CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b1113",
+   "field": "years",
+   "value": "1905–1991",
+   "was": "23 Feb 1905 – 22 May 1991"
+  },
+  {
+   "id": "b0112",
+   "field": "image",
+   "value": "local:uni-hafez.jpg",
+   "was": null
+  },
+  {
+   "id": "b0112",
+   "field": "credit",
+   "value": "Wikimedia Commons, an imaginary portrait in a copy of his Divan, Shiraz (1570), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0112",
+   "field": "years",
+   "value": "1325–1390",
+   "was": null
+  },
+  {
+   "id": "b1075",
+   "field": "image",
+   "value": "local:uni-banach.jpg",
+   "was": null
+  },
+  {
+   "id": "b1075",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (1945), Public domain",
+   "was": null
+  },
+  {
+   "id": "b1075",
+   "field": "years",
+   "value": "1892–1945",
+   "was": null
+  },
+  {
+   "id": "b1179",
+   "field": "image",
+   "value": "local:uni-cantor.jpg",
+   "was": null
+  },
+  {
+   "id": "b1179",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (about 1910), Public domain",
+   "was": null
+  },
+  {
+   "id": "b1179",
+   "field": "years",
+   "value": "1845–1918",
+   "was": null
+  },
+  {
+   "id": "b0277",
+   "field": "image",
+   "value": "local:uni-turan.jpg",
+   "was": null
+  },
+  {
+   "id": "b0277",
+   "field": "credit",
+   "value": "Wikimedia Commons, Bundesarchiv, Bild 183-33149-0001 (1955), CC BY-SA 3.0 de",
+   "was": null
+  },
+  {
+   "id": "b0277",
+   "field": "years",
+   "value": "1910–1976",
+   "was": "28 Aug 1910 – 26 Sept 1976"
+  },
+  {
+   "id": "b0367",
+   "field": "image",
+   "value": "local:uni-zermelo.jpg",
+   "was": null
+  },
+  {
+   "id": "b0367",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (1900s), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0367",
+   "field": "years",
+   "value": "1871–1953",
+   "was": "27 July 1871 – 21 May 1953"
+  },
+  {
+   "id": "b0281",
+   "field": "image",
+   "value": "local:uni-augustine.jpg",
+   "was": null
+  },
+  {
+   "id": "b0281",
+   "field": "credit",
+   "value": "Wikimedia Commons, an imaginary portrait by Philippe de Champaigne (about 1645), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0173",
+   "field": "image",
+   "value": "local:uni-wittgenstein.jpg",
+   "was": null
+  },
+  {
+   "id": "b0173",
+   "field": "credit",
+   "value": "Wikimedia Commons, Moritz Nähr (1930), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0173",
+   "field": "years",
+   "value": "1889–1951",
+   "was": "26 April 1889 – 29 April 1951"
+  },
+  {
+   "id": "b1322",
+   "field": "image",
+   "value": "local:uni-jacobi.jpg",
+   "was": null
+  },
+  {
+   "id": "b1322",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown artist, Public domain",
+   "was": null
+  },
+  {
+   "id": "b1322",
+   "field": "years",
+   "value": "1804–1851",
+   "was": "10 Dec 1804 – 18 Feb 1851"
+  },
+  {
+   "id": "b0849",
+   "field": "image",
+   "value": "local:uni-euler.jpg",
+   "was": null
+  },
+  {
+   "id": "b0849",
+   "field": "credit",
+   "value": "Wikimedia Commons, Jakob Emanuel Handmann (1753), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0849",
+   "field": "years",
+   "value": "1707–1783",
+   "was": "15 April 1707 – 18 Sept 1783"
+  },
+  {
+   "id": "b1270",
+   "field": "image",
+   "value": "local:uni-kronecker.jpg",
+   "was": null
+  },
+  {
+   "id": "b1270",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (1865), Public domain",
+   "was": null
+  },
+  {
+   "id": "b1270",
+   "field": "years",
+   "value": "1823–1891",
+   "was": "7 Dec 1823 – 29 Dec 1891"
+  },
+  {
+   "id": "b0184",
+   "field": "image",
+   "value": "local:uni-landau.jpg",
+   "was": null
+  },
+  {
+   "id": "b0184",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0184",
+   "field": "years",
+   "value": "1877–1938",
+   "was": "14 Feb 1877 – 19 Feb 1938"
+  },
+  {
+   "id": "b0940",
+   "field": "image",
+   "value": "local:uni-dalembert.jpg",
+   "was": null
+  },
+  {
+   "id": "b0940",
+   "field": "credit",
+   "value": "Wikimedia Commons, after Maurice Quentin de La Tour, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0940",
+   "field": "years",
+   "value": "1717–1783",
+   "was": "17 Nov 1717 – 29 Oct 1783"
+  },
+  {
+   "id": "b1283",
+   "field": "image",
+   "value": "local:uni-thom.jpg",
+   "was": null
+  },
+  {
+   "id": "b1283",
+   "field": "credit",
+   "value": "Wikimedia Commons, Konrad Jacobs (1970), CC BY-SA 2.0 de",
+   "was": null
+  },
+  {
+   "id": "b1283",
+   "field": "years",
+   "value": "1923–2002",
+   "was": "2 Sept 1923 – 25 Oct 2002"
+  },
+  {
+   "id": "b0955",
+   "field": "image",
+   "value": "local:uni-gauss.jpg",
+   "was": null
+  },
+  {
+   "id": "b0955",
+   "field": "credit",
+   "value": "Wikimedia Commons, Christian Albrecht Jensen (1840), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0955",
+   "field": "years",
+   "value": "1777–1855",
+   "was": "30 April 1777 – 23 Feb 1855"
+  },
+  {
+   "id": "b1298",
+   "field": "image",
+   "value": "local:uni-dirac.jpg",
+   "was": null
+  },
+  {
+   "id": "b1298",
+   "field": "credit",
+   "value": "Wikimedia Commons, Nobel Foundation (1933), Public domain",
+   "was": null
+  },
+  {
+   "id": "b1298",
+   "field": "years",
+   "value": "1902–1984",
+   "was": "8 Aug 1902 – 20 Oct 1984"
+  },
+  {
+   "id": "b0488",
+   "field": "image",
+   "value": "local:uni-yang.jpg",
+   "was": null
+  },
+  {
+   "id": "b0488",
+   "field": "credit",
+   "value": "Wikimedia Commons, U.S. Department of Energy, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0488",
+   "field": "years",
+   "value": "1922–2025",
+   "was": "22 Sept 1922 – 18 Oct 2025"
+  }
+ ],
+ "insert": [
+  {
+   "after": "b0033",
+   "id": "m-frege",
+   "type": "person",
+   "fields": {
+    "name": "Gottlob Frege",
+    "years": "1848–1925",
+    "bio": "A German logician, philosopher and mathematician, professor at the University of Jena. His book *Begriffsschrift* (Concept Script, 1879) was a turning point in the history of logic. Quantified variables appeared for the first time in this book.",
+    "image": "local:uni-frege.jpg",
+    "credit": "Wikimedia Commons, unknown photographer (about 1879), Public domain",
+    "url": "https://en.wikipedia.org/wiki/Gottlob_Frege"
+   }
+  },
+  {
+   "after": "b0114",
+   "id": "m-boole",
+   "type": "history",
+   "fields": {
+    "body": "George Boole, an English mathematician, wrote logical arguments in the language of algebra in his book *An Investigation of the Laws of Thought* (1854). Today the algebra that deals with the two values 0 and 1 is called *Boolean algebra* after him.",
+    "image": "local:uni-boole.jpg",
+    "credit": "George Boole. Wikimedia Commons, engraving (1865), Public domain"
+   }
+  },
+  {
+   "after": "b0311",
+   "id": "m-russell",
+   "type": "history",
+   "fields": {
+    "body": "The question about the set of all sets that do not contain themselves is called *Russell's paradox*. Bertrand Russell found it in 1901, and a year later he described it in a letter to Gottlob Frege. The second volume of Frege's *Basic Laws of Arithmetic* was then about to appear. Frege added an appendix to the book and admitted the contradiction.",
+    "image": "local:uni-russell.jpg",
+    "credit": "Bertrand Russell. Wikimedia Commons, Bassano Ltd (1936), Public domain"
+   }
+  },
+  {
+   "after": "b0313",
+   "id": "m-cantor",
+   "type": "person",
+   "fields": {
+    "name": "Georg Cantor",
+    "years": "1845–1918",
+    "bio": "A German mathematician, the founder of set theory. He defined the cardinal and ordinal numbers and proved that the real numbers are more numerous than the natural numbers.",
+    "image": "local:uni-cantor.jpg",
+    "credit": "Wikimedia Commons, unknown photographer (about 1910), Public domain",
+    "url": "https://en.wikipedia.org/wiki/Georg_Cantor"
+   }
+  },
+  {
+   "after": "b0431",
+   "id": "m-peano",
+   "type": "person",
+   "fields": {
+    "name": "Giuseppe Peano",
+    "years": "1858–1932",
+    "bio": "An Italian mathematician, professor at the University of Turin, and one of the founders of mathematical logic. The symbols $\\in$, $\\cap$ and $\\cup$ spread through his writings.",
+    "image": "local:uni-peano.jpg",
+    "credit": "Wikimedia Commons, unknown photographer (about 1910), Public domain",
+    "url": "https://en.wikipedia.org/wiki/Giuseppe_Peano"
+   }
+  },
+  {
+   "after": "b0461",
+   "id": "m-arithmetices",
+   "type": "history",
+   "fields": {
+    "body": "In 1888 Richard Dedekind proposed a system of axioms for the natural numbers. A year later Peano published a simpler version of it in a treatise in Latin, *Arithmetices principia, nova methodo exposita* (The Principles of Arithmetic, Presented by a New Method).",
+    "image": "local:uni-arithmetices.jpg",
+    "credit": "A few lines of Peano's treatise. Wikimedia Commons, Giuseppe Peano (1889), Public domain"
+   }
+  },
+  {
+   "after": "b0522",
+   "id": "m-pair",
+   "type": "history",
+   "fields": {
+    "body": "In 1914 Norbert Wiener was the first to define the ordered pair by means of sets alone. The definition $\\{\\{a\\},\\{a,b\\}\\}$ used in this book is due to the Polish mathematician Kazimierz Kuratowski, who proposed it in 1921.",
+    "image": "local:uni-kuratowski.jpg",
+    "credit": "Kazimierz Kuratowski. Wikimedia Commons, unknown photographer (1959), Public domain"
+   }
+  },
+  {
+   "after": "b0915",
+   "id": "m-ybc7289",
+   "type": "history",
+   "fields": {
+    "body": "The Babylonian clay tablet YBC 7289, written between 1800 and 1600 BC, shows a square with its two diagonals. Beside the diagonal stands an approximation of $\\sqrt2$ in base sixty, whose accuracy is equal to six decimal digits.",
+    "image": "local:uni-ybc7289.jpg",
+    "credit": "The tablet YBC 7289. Wikimedia Commons, Yale Peabody Museum, A. Urcia (2019), CC0"
+   }
+  },
+  {
+   "after": "b1003",
+   "id": "m-hamilton",
+   "type": "person",
+   "fields": {
+    "name": "William Rowan Hamilton",
+    "years": "1805–1865",
+    "bio": "An Irish mathematician, physicist and astronomer. In 1833 he presented the complex numbers as ordered pairs of real numbers, which is the way we follow in this section. In 1843 he discovered the quaternions.",
+    "image": "local:uni-hamilton.jpg",
+    "credit": "Wikimedia Commons, unknown photographer, Public domain",
+    "url": "https://en.wikipedia.org/wiki/William_Rowan_Hamilton"
+   }
+  },
+  {
+   "after": "b1052",
+   "id": "m-choice",
+   "type": "history",
+   "fields": {
+    "body": "Does the axiom of choice follow from the other axioms of set theory? In 1938 Kurt Gödel showed that, if those axioms are consistent, the negation of the axiom of choice cannot be derived from them. In 1963 Paul Cohen showed that the axiom of choice itself cannot be derived from them either.",
+    "image": "local:uni-godel.jpg",
+    "credit": "Kurt Gödel. Wikimedia Commons, unknown photographer (about 1926), Public domain"
+   }
+  },
+  {
+   "after": "b1070",
+   "id": "m-zermelo",
+   "type": "person",
+   "fields": {
+    "name": "Ernst Zermelo",
+    "years": "1871–1953",
+    "bio": "A German logician and mathematician. He formulated the axiom of choice in 1904, and in 1908 he published a system of axioms for set theory.",
+    "image": "local:uni-zermelo.jpg",
+    "credit": "Wikimedia Commons, unknown photographer (1900s), Public domain",
+    "url": "https://en.wikipedia.org/wiki/Ernst_Zermelo"
+   }
+  },
+  {
+   "after": "b1241",
+   "id": "m-continuum",
+   "type": "history",
+   "fields": {
+    "body": "Cantor put forward the continuum hypothesis in 1878. In 1900 David Hilbert made it the first problem of his famous list. In 1940 Kurt Gödel showed that the usual axioms of set theory cannot disprove it, and in 1963 Paul Cohen showed that they cannot prove it either.",
+    "image": "local:uni-hilbert.jpg",
+    "credit": "David Hilbert. Wikimedia Commons, unknown photographer (before 1912), Public domain"
+   }
+  }
+ ],
+ "pictures": [
+  "uni-hausdorff.jpg",
+  "uni-schroder.jpg",
+  "uni-bernstein.jpg",
+  "uni-dirichlet.jpg",
+  "uni-banach.jpg",
+  "uni-knaster.jpg",
+  "uni-tarski.jpg",
+  "uni-smith.jpg",
+  "uni-aristotle.jpg",
+  "uni-peano.jpg",
+  "uni-pascal.jpg",
+  "uni-descartes.jpg",
+  "uni-dedekind.jpg",
+  "uni-halmos.jpg",
+  "uni-hilbert.jpg",
+  "uni-leibniz.jpg",
+  "uni-rota.jpg",
+  "uni-einstein.jpg",
+  "uni-pythagoras.jpg",
+  "uni-hardy.jpg",
+  "uni-lehmer.jpg",
+  "uni-hafez.jpg",
+  "uni-cantor.jpg",
+  "uni-turan.jpg",
+  "uni-zermelo.jpg",
+  "uni-augustine.jpg",
+  "uni-wittgenstein.jpg",
+  "uni-jacobi.jpg",
+  "uni-euler.jpg",
+  "uni-kronecker.jpg",
+  "uni-landau.jpg",
+  "uni-dalembert.jpg",
+  "uni-thom.jpg",
+  "uni-gauss.jpg",
+  "uni-dirac.jpg",
+  "uni-yang.jpg",
+  "uni-frege.jpg",
+  "uni-boole.jpg",
+  "uni-russell.jpg",
+  "uni-arithmetices.jpg",
+  "uni-kuratowski.jpg",
+  "uni-ybc7289.jpg",
+  "uni-hamilton.jpg",
+  "uni-godel.jpg"
+ ]
+}

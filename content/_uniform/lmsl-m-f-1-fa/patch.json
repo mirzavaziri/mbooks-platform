@@ -1,0 +1,51 @@
+{
+ "slug": "lmsl-m-f-1-fa",
+ "set": [
+  {
+   "id": "b0008",
+   "field": "years",
+   "value": "۱۸۸۳–۱۹۶۰",
+   "was": null
+  },
+  {
+   "id": "b0745",
+   "field": "image",
+   "value": "local:uni-plato.jpg",
+   "was": null
+  },
+  {
+   "id": "b0745",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، سردیس رومی، عکس از Marie-Lan Nguyen (۲۰۰۹)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0745",
+   "field": "years",
+   "value": "حدود ۴۲۷–۳۴۸ پ.م.",
+   "was": null
+  },
+  {
+   "id": "b0702",
+   "field": "image",
+   "value": "local:uni-aristotle.jpg",
+   "was": null
+  },
+  {
+   "id": "b0702",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، نسخه‌ی رومی تندیس کار لوسیپوس، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0702",
+   "field": "years",
+   "value": "۳۸۴–۳۲۲ پ.م.",
+   "was": null
+  }
+ ],
+ "pictures": [
+  "uni-plato.jpg",
+  "uni-aristotle.jpg"
+ ]
+}

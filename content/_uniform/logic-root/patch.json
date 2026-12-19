@@ -1,0 +1,92 @@
+{
+ "slug": "logic-root",
+ "set": [
+  {
+   "id": "b0017",
+   "field": "image",
+   "value": "local:uni-plato.jpg",
+   "was": null
+  },
+  {
+   "id": "b0017",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، سردیس رومی، عکس از Marie-Lan Nguyen (۲۰۰۹)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0017",
+   "field": "years",
+   "value": "حدود ۴۲۷–۳۴۸ پ.م.",
+   "was": null
+  },
+  {
+   "id": "b0045",
+   "field": "image",
+   "value": "local:uni-aristotle.jpg",
+   "was": null
+  },
+  {
+   "id": "b0045",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، نسخه‌ی رومی تندیس کار لوسیپوس، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0045",
+   "field": "years",
+   "value": "۳۸۴–۳۲۲ پ.م.",
+   "was": null
+  },
+  {
+   "id": "b0033",
+   "field": "image",
+   "value": "local:uni-cantor.jpg",
+   "was": null
+  },
+  {
+   "id": "b0033",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۱۰)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0033",
+   "field": "years",
+   "value": "۱۸۴۵–۱۹۱۸",
+   "was": null
+  },
+  {
+   "id": "b0076",
+   "field": "image",
+   "value": "local:uni-anaxagoras.jpg",
+   "was": null
+  },
+  {
+   "id": "b0076",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، تصویر خیالی کار Eduard Lebiedzki (حدود ۱۸۸۸)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0076",
+   "field": "years",
+   "value": "حدود ۵۰۰–۴۲۸ پ.م.",
+   "was": null
+  },
+  {
+   "id": "b0076",
+   "field": "author",
+   "value": "آناکساگوراس",
+   "was": "آنـاکســاگــوراس"
+  }
+ ],
+ "pictures": [
+  "uni-plato.jpg",
+  "uni-aristotle.jpg",
+  "uni-cantor.jpg",
+  "uni-anaxagoras.jpg"
+ ],
+ "settings": {
+  "align": "justify"
+ }
+}

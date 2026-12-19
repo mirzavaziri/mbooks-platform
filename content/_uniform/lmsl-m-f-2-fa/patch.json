@@ -1,0 +1,51 @@
+{
+ "slug": "lmsl-m-f-2-fa",
+ "set": [
+  {
+   "id": "b0008",
+   "field": "years",
+   "value": "۱۸۸۳–۱۹۶۰",
+   "was": null
+  },
+  {
+   "id": "b0434",
+   "field": "image",
+   "value": "local:uni-pythagoras.jpg",
+   "was": null
+  },
+  {
+   "id": "b0434",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، سردیس رومی، عکاس ناشناس، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0434",
+   "field": "years",
+   "value": "حدود ۵۷۰–۴۹۵ پ.م.",
+   "was": null
+  },
+  {
+   "id": "b0844",
+   "field": "image",
+   "value": "local:uni-halmos.jpg",
+   "was": null
+  },
+  {
+   "id": "b0844",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، George Bergman (۱۹۸۶)، CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b0844",
+   "field": "years",
+   "value": "۱۹۱۶–۲۰۰۶",
+   "was": null
+  }
+ ],
+ "pictures": [
+  "uni-pythagoras.jpg",
+  "uni-halmos.jpg"
+ ]
+}

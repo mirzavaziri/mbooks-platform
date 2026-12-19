@@ -1,0 +1,1225 @@
+{
+ "slug": "logic-sets-numbers-fa",
+ "set": [
+  {
+   "id": "b1071",
+   "field": "latin",
+   "value": "Felix Hausdorff",
+   "was": null
+  },
+  {
+   "id": "b1071",
+   "field": "image",
+   "value": "local:uni-hausdorff.jpg",
+   "was": null
+  },
+  {
+   "id": "b1071",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (بین ۱۹۱۳ و ۱۹۲۱)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b1226",
+   "field": "latin",
+   "value": "Ernst Schröder",
+   "was": null
+  },
+  {
+   "id": "b1226",
+   "field": "image",
+   "value": "local:uni-schroder.jpg",
+   "was": null
+  },
+  {
+   "id": "b1226",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b1228",
+   "field": "latin",
+   "value": "Felix Bernstein",
+   "was": null
+  },
+  {
+   "id": "b1228",
+   "field": "image",
+   "value": "local:uni-bernstein.jpg",
+   "was": null
+  },
+  {
+   "id": "b1228",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b1164",
+   "field": "latin",
+   "value": "Peter Gustav Lejeune Dirichlet",
+   "was": null
+  },
+  {
+   "id": "b1164",
+   "field": "image",
+   "value": "local:uni-dirichlet.jpg",
+   "was": null
+  },
+  {
+   "id": "b1164",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، نقاش ناشناس (پیش از ۱۸۵۹)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0759",
+   "field": "latin",
+   "value": "Stefan Banach",
+   "was": null
+  },
+  {
+   "id": "b0759",
+   "field": "image",
+   "value": "local:uni-banach.jpg",
+   "was": null
+  },
+  {
+   "id": "b0759",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (۱۹۴۵)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0765",
+   "field": "latin",
+   "value": "Bronisław Knaster",
+   "was": null
+  },
+  {
+   "id": "b0765",
+   "field": "image",
+   "value": "local:uni-knaster.jpg",
+   "was": null
+  },
+  {
+   "id": "b0765",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Konrad Jacobs، CC BY-SA 2.0 de",
+   "was": null
+  },
+  {
+   "id": "b0766",
+   "field": "latin",
+   "value": "Alfred Tarski",
+   "was": null
+  },
+  {
+   "id": "b0766",
+   "field": "image",
+   "value": "local:uni-tarski.jpg",
+   "was": null
+  },
+  {
+   "id": "b0766",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، George Bergman (۱۹۶۸)، CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b1071",
+   "field": "name",
+   "value": "فلیکس هاوسدورف",
+   "was": "Felix Hausdorff"
+  },
+  {
+   "id": "b1071",
+   "field": "years",
+   "value": "۱۸۶۸–۱۹۴۲",
+   "was": "8 Nov 1868 – 26 Jan 1942"
+  },
+  {
+   "id": "b1071",
+   "field": "bio",
+   "value": "ریاضیدان آلمانی و یکی از بنیان‌گذاران توپولوژی نوین که در نظریه‌ی مجموعه‌ها نیز سهم بزرگی دارد. او قضیه‌ی زیر را در سال ۱۹۱۴ اثبات کرد و امروز این قضیه *اصل ماکزیمال هاوسدورف* نام دارد.",
+   "was": ""
+  },
+  {
+   "id": "b1226",
+   "field": "name",
+   "value": "ارنست شرودر",
+   "was": "Friedrich Wilhelm Karl Ernst Schröder"
+  },
+  {
+   "id": "b1226",
+   "field": "years",
+   "value": "۱۸۴۱–۱۹۰۲",
+   "was": "25 Nov 1841 – 16 June 1902"
+  },
+  {
+   "id": "b1226",
+   "field": "bio",
+   "value": "ریاضیدان آلمانی که در کتاب سه‌جلدی خود، *درس‌هایی درباره‌ی جبر منطق*، دستگاه‌های گوناگون منطق صوری زمانش را سامان داد. قضیه‌ی زیر به نام او و برنشتاین است، هرچند برهانی که شرودر برای آن نوشت درست نبود.",
+   "was": ""
+  },
+  {
+   "id": "b1228",
+   "field": "name",
+   "value": "فلیکس برنشتاین",
+   "was": "Felix Bernstein"
+  },
+  {
+   "id": "b1228",
+   "field": "years",
+   "value": "۱۸۷۸–۱۹۵۶",
+   "was": "24 Feb 1878 – 3 Dec 1956"
+  },
+  {
+   "id": "b1228",
+   "field": "bio",
+   "value": "ریاضیدان آلمانی. امیل بورل برهان او برای این قضیه را در سال ۱۸۹۸ در یکی از کتاب‌های خود منتشر کرد. برنشتاین در سال ۱۹۲۴ الگوی درست وراثت گروه‌های خونی را نیز به کمک آمار نشان داد.",
+   "was": ""
+  },
+  {
+   "id": "b1164",
+   "field": "name",
+   "value": "پتر گوستاو لژون دیریکله",
+   "was": "Johann Peter Gustav Lejeune Dirichlet"
+  },
+  {
+   "id": "b1164",
+   "field": "years",
+   "value": "۱۸۰۵–۱۸۵۹",
+   "was": "13 Feb 1805 – 5 May 1859"
+  },
+  {
+   "id": "b1164",
+   "field": "bio",
+   "value": "ریاضیدان آلمانی و بنیان‌گذار نظریه‌ی تحلیلی اعداد. او در سال ۱۸۳۴ اصل زیر را با نام آلمانی *Schubfachprinzip*، یعنی اصل کشوها، به کار برد.",
+   "was": ""
+  },
+  {
+   "id": "b0759",
+   "field": "name",
+   "value": "استفان باناخ",
+   "was": "Stefan Banach"
+  },
+  {
+   "id": "b0759",
+   "field": "years",
+   "value": "۱۸۹۲–۱۹۴۵",
+   "was": "30 March 1892 – 31 Aug 1945"
+  },
+  {
+   "id": "b0759",
+   "field": "bio",
+   "value": "ریاضیدان لهستانی و یکی از بنیان‌گذاران آنالیز تابعی نوین. کتاب *نظریه‌ی عملگرهای خطی* (۱۹۳۲) او نخستین کتابی است که به نظریه‌ی عمومی آنالیز تابعی اختصاص دارد.",
+   "was": ""
+  },
+  {
+   "id": "b0765",
+   "field": "name",
+   "value": "برونیسواف کناستر",
+   "was": "Bronislaw Knaster"
+  },
+  {
+   "id": "b0765",
+   "field": "years",
+   "value": "۱۸۹۳–۱۹۸۰",
+   "was": "1893 – 1980"
+  },
+  {
+   "id": "b0765",
+   "field": "bio",
+   "value": "ریاضیدان لهستانی و استاد دانشگاه وروتسواف که بیشتر در توپولوژی کار می‌کرد. او و تارسکی یک قضیه‌ی نقطه ثابت را برای خانواده‌ی زیرمجموعه‌های یک مجموعه اثبات کردند و تارسکی بعدها آن را به شبکه‌های کامل تعمیم داد.",
+   "was": ""
+  },
+  {
+   "id": "b0766",
+   "field": "name",
+   "value": "آلفرد تارسکی",
+   "was": "Alfred Tarski"
+  },
+  {
+   "id": "b0766",
+   "field": "years",
+   "value": "۱۹۰۱–۱۹۸۳",
+   "was": "14 Jan 1902 – 26 Oct 1983"
+  },
+  {
+   "id": "b0766",
+   "field": "bio",
+   "value": "منطق‌دان و ریاضیدان لهستانی که در ورشو درس خواند و از سال ۱۹۴۲ در دانشگاه برکلی درس داد. او را بیش از همه با کارهایش در نظریه‌ی مدل‌ها، فراریاضیات و جبر منطق می‌شناسند.",
+   "was": ""
+  },
+  {
+   "id": "b0605",
+   "field": "image",
+   "value": "local:uni-smith.jpg",
+   "was": null
+  },
+  {
+   "id": "b0605",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۸۶۰)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0605",
+   "field": "years",
+   "value": "۱۸۲۶–۱۸۸۳",
+   "was": "2 Nov 1826 – 9 Feb 1883"
+  },
+  {
+   "id": "b0605",
+   "field": "author",
+   "value": "هنری جان استیون اسمیت",
+   "was": "Henry John Stephen Smith"
+  },
+  {
+   "id": "b0354",
+   "field": "image",
+   "value": "local:uni-aristotle.jpg",
+   "was": null
+  },
+  {
+   "id": "b0354",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، نسخه‌ی رومی تندیس کار لوسیپوس، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0354",
+   "field": "years",
+   "value": "۳۸۴–۳۲۲ پ.م.",
+   "was": "384 BC – 322 BC"
+  },
+  {
+   "id": "b0354",
+   "field": "author",
+   "value": "ارسطو",
+   "was": "Aristotle"
+  },
+  {
+   "id": "b0430",
+   "field": "image",
+   "value": "local:uni-peano.jpg",
+   "was": null
+  },
+  {
+   "id": "b0430",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۱۰)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0430",
+   "field": "years",
+   "value": "۱۸۵۸–۱۹۳۲",
+   "was": "27 Aug 1858 – 20 April 1932"
+  },
+  {
+   "id": "b0430",
+   "field": "author",
+   "value": "جوزپه پئانو",
+   "was": "Giuseppe Peano"
+  },
+  {
+   "id": "b0655",
+   "field": "image",
+   "value": "local:uni-pascal.jpg",
+   "was": null
+  },
+  {
+   "id": "b0655",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، نقاش ناشناس (حدود ۱۶۹۰)، ورسای، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0655",
+   "field": "years",
+   "value": "۱۶۲۳–۱۶۶۲",
+   "was": "19 June 1623 – 19 Aug 1662"
+  },
+  {
+   "id": "b0655",
+   "field": "author",
+   "value": "بلز پاسکال",
+   "was": "Blaise Pascal"
+  },
+  {
+   "id": "b0267",
+   "field": "image",
+   "value": "local:uni-descartes.jpg",
+   "was": null
+  },
+  {
+   "id": "b0267",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، از روی کار Frans Hals (۱۶۴۹)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0267",
+   "field": "years",
+   "value": "۱۵۹۶–۱۶۵۰",
+   "was": "31 March 1596 – 11 Feb 1650"
+  },
+  {
+   "id": "b0267",
+   "field": "author",
+   "value": "رنه دکارت",
+   "was": "René Descartes"
+  },
+  {
+   "id": "b0906",
+   "field": "image",
+   "value": "local:uni-dedekind.jpg",
+   "was": null
+  },
+  {
+   "id": "b0906",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (دهه‌ی ۱۹۰۰)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0906",
+   "field": "years",
+   "value": "۱۸۳۱–۱۹۱۶",
+   "was": "6 Oct 1831 – 12 Feb 1916"
+  },
+  {
+   "id": "b0906",
+   "field": "author",
+   "value": "ریشارت ددکیند",
+   "was": "Julius Wilhelm Richard Dedekind"
+  },
+  {
+   "id": "b0516",
+   "field": "image",
+   "value": "local:uni-descartes.jpg",
+   "was": null
+  },
+  {
+   "id": "b0516",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، از روی کار Frans Hals (۱۶۴۹)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0516",
+   "field": "years",
+   "value": "۱۵۹۶–۱۶۵۰",
+   "was": null
+  },
+  {
+   "id": "b0516",
+   "field": "author",
+   "value": "رنه دکارت",
+   "was": "René Descartes"
+  },
+  {
+   "id": "b1107",
+   "field": "image",
+   "value": "local:uni-pascal.jpg",
+   "was": null
+  },
+  {
+   "id": "b1107",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، نقاش ناشناس (حدود ۱۶۹۰)، ورسای، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b1107",
+   "field": "years",
+   "value": "۱۶۲۳–۱۶۶۲",
+   "was": null
+  },
+  {
+   "id": "b1107",
+   "field": "author",
+   "value": "بلز پاسکال",
+   "was": "Blaise Pascal"
+  },
+  {
+   "id": "b0356",
+   "field": "image",
+   "value": "local:uni-halmos.jpg",
+   "was": null
+  },
+  {
+   "id": "b0356",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، George Bergman (۱۹۸۶)، CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b0356",
+   "field": "years",
+   "value": "۱۹۱۶–۲۰۰۶",
+   "was": "3 March 1916 – 2 Oct 2006"
+  },
+  {
+   "id": "b0356",
+   "field": "author",
+   "value": "پل هالموس",
+   "was": "Paul Richard Halmos"
+  },
+  {
+   "id": "b0310",
+   "field": "image",
+   "value": "local:uni-hilbert.jpg",
+   "was": null
+  },
+  {
+   "id": "b0310",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (پیش از ۱۹۱۲)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0310",
+   "field": "years",
+   "value": "۱۸۶۲–۱۹۴۳",
+   "was": "23 Jan 1862 – 14 Feb 1943"
+  },
+  {
+   "id": "b0310",
+   "field": "author",
+   "value": "داوید هیلبرت",
+   "was": "David Hilbert"
+  },
+  {
+   "id": "b0658",
+   "field": "image",
+   "value": "local:uni-leibniz.jpg",
+   "was": null
+  },
+  {
+   "id": "b0658",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Christoph Bernhard Francke (۱۶۹۵)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0658",
+   "field": "years",
+   "value": "۱۶۴۶–۱۷۱۶",
+   "was": "1 July 1646 – 14 Nov 1716"
+  },
+  {
+   "id": "b0658",
+   "field": "author",
+   "value": "گوتفرید ویلهلم لایبنیتس",
+   "was": "Gottfried Wilhelm von Leibniz"
+  },
+  {
+   "id": "b1120",
+   "field": "image",
+   "value": "local:uni-rota.jpg",
+   "was": null
+  },
+  {
+   "id": "b1120",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Konrad Jacobs (۱۹۷۰)، CC BY-SA 2.0 de",
+   "was": null
+  },
+  {
+   "id": "b1120",
+   "field": "years",
+   "value": "۱۹۳۲–۱۹۹۹",
+   "was": "27 April 1932 – 18 April 1999"
+  },
+  {
+   "id": "b1120",
+   "field": "author",
+   "value": "جان کارلو روتا",
+   "was": "Gian-Carlo Rota"
+  },
+  {
+   "id": "b1129",
+   "field": "years",
+   "value": "۱۹۳۲–۱۹۹۹",
+   "was": null
+  },
+  {
+   "id": "b1129",
+   "field": "author",
+   "value": "جان کارلو روتا",
+   "was": "Gian-Carlo Rota"
+  },
+  {
+   "id": "b0029",
+   "field": "image",
+   "value": "local:uni-einstein.jpg",
+   "was": null
+  },
+  {
+   "id": "b0029",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Oren Jack Turner (۱۹۴۷)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0029",
+   "field": "years",
+   "value": "۱۸۷۹–۱۹۵۵",
+   "was": "14 March 1879 – 18 April 1955"
+  },
+  {
+   "id": "b0029",
+   "field": "author",
+   "value": "آلبرت اینشتین",
+   "was": "Albert Einstein"
+  },
+  {
+   "id": "b0424",
+   "field": "image",
+   "value": "local:uni-pythagoras.jpg",
+   "was": null
+  },
+  {
+   "id": "b0424",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، سردیس رومی، عکاس ناشناس، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0424",
+   "field": "years",
+   "value": "حدود ۵۷۰–۴۹۵ پ.م.",
+   "was": "c. 569 BC – c. 475 BC"
+  },
+  {
+   "id": "b0424",
+   "field": "author",
+   "value": "فیثاغورس",
+   "was": "Pythagoras of Samos"
+  },
+  {
+   "id": "b0038",
+   "field": "image",
+   "value": "local:uni-hardy.jpg",
+   "was": null
+  },
+  {
+   "id": "b0038",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۲۷)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0038",
+   "field": "years",
+   "value": "۱۸۷۷–۱۹۴۷",
+   "was": "7 Feb 1877 – 1 Dec 1947"
+  },
+  {
+   "id": "b0038",
+   "field": "author",
+   "value": "گادفری هارولد هاردی",
+   "was": "Godfrey Harold Hardy"
+  },
+  {
+   "id": "b1111",
+   "field": "image",
+   "value": "local:uni-lehmer.jpg",
+   "was": null
+  },
+  {
+   "id": "b1111",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، George Bergman (۱۹۸۴)، CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b1111",
+   "field": "years",
+   "value": "۱۹۰۵–۱۹۹۱",
+   "was": "23 Feb 1905 – 22 May 1991"
+  },
+  {
+   "id": "b1111",
+   "field": "author",
+   "value": "دریک هنری لمر",
+   "was": "Derrick Henry Lehmer"
+  },
+  {
+   "id": "b0110",
+   "field": "image",
+   "value": "local:uni-hafez.jpg",
+   "was": null
+  },
+  {
+   "id": "b0110",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، تصویر خیالی در نسخه‌ای از دیوان او، شیراز (۱۵۷۰)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0110",
+   "field": "years",
+   "value": "۱۳۲۵–۱۳۹۰ میلادی",
+   "was": null
+  },
+  {
+   "id": "b1073",
+   "field": "image",
+   "value": "local:uni-banach.jpg",
+   "was": null
+  },
+  {
+   "id": "b1073",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (۱۹۴۵)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b1073",
+   "field": "years",
+   "value": "۱۸۹۲–۱۹۴۵",
+   "was": null
+  },
+  {
+   "id": "b1073",
+   "field": "author",
+   "value": "استفان باناخ",
+   "was": "Stefan Banach"
+  },
+  {
+   "id": "b1177",
+   "field": "image",
+   "value": "local:uni-cantor.jpg",
+   "was": null
+  },
+  {
+   "id": "b1177",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۱۰)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b1177",
+   "field": "years",
+   "value": "۱۸۴۵–۱۹۱۸",
+   "was": null
+  },
+  {
+   "id": "b1177",
+   "field": "author",
+   "value": "گئورگ کانتور",
+   "was": "Georg Ferdinand Ludwig Philipp Cantor"
+  },
+  {
+   "id": "b0275",
+   "field": "image",
+   "value": "local:uni-turan.jpg",
+   "was": null
+  },
+  {
+   "id": "b0275",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Bundesarchiv, Bild 183-33149-0001 (۱۹۵۵)، CC BY-SA 3.0 de",
+   "was": null
+  },
+  {
+   "id": "b0275",
+   "field": "years",
+   "value": "۱۹۱۰–۱۹۷۶",
+   "was": "28 Aug 1910 – 26 Sept 1976"
+  },
+  {
+   "id": "b0275",
+   "field": "author",
+   "value": "پال توران",
+   "was": "Paul Turán"
+  },
+  {
+   "id": "b0365",
+   "field": "image",
+   "value": "local:uni-zermelo.jpg",
+   "was": null
+  },
+  {
+   "id": "b0365",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (دهه‌ی ۱۹۰۰)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0365",
+   "field": "years",
+   "value": "۱۸۷۱–۱۹۵۳",
+   "was": "27 July 1871 – 21 May 1953"
+  },
+  {
+   "id": "b0365",
+   "field": "author",
+   "value": "ارنست تسرملو",
+   "was": "Ernst Friedrich Ferdinand Zermelo"
+  },
+  {
+   "id": "b0279",
+   "field": "image",
+   "value": "local:uni-augustine.jpg",
+   "was": null
+  },
+  {
+   "id": "b0279",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، تصویر خیالی کار Philippe de Champaigne (حدود ۱۶۴۵)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0279",
+   "field": "years",
+   "value": "۳۵۴–۴۳۰",
+   "was": "354-430"
+  },
+  {
+   "id": "b0279",
+   "field": "author",
+   "value": "آگوستین قدیس",
+   "was": "St. Augustine"
+  },
+  {
+   "id": "b0171",
+   "field": "image",
+   "value": "local:uni-wittgenstein.jpg",
+   "was": null
+  },
+  {
+   "id": "b0171",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Moritz Nähr (۱۹۳۰)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0171",
+   "field": "years",
+   "value": "۱۸۸۹–۱۹۵۱",
+   "was": "26 April 1889 – 29 April 1951"
+  },
+  {
+   "id": "b0171",
+   "field": "author",
+   "value": "لودویگ ویتگنشتاین",
+   "was": "Ludwig Josef Johann Wittgenstein"
+  },
+  {
+   "id": "b1320",
+   "field": "image",
+   "value": "local:uni-jacobi.jpg",
+   "was": null
+  },
+  {
+   "id": "b1320",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، نقاش ناشناس، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b1320",
+   "field": "years",
+   "value": "۱۸۰۴–۱۸۵۱",
+   "was": "10 Dec 1804 – 18 Feb 1851"
+  },
+  {
+   "id": "b1320",
+   "field": "author",
+   "value": "کارل گوستاف یاکوب یاکوبی",
+   "was": "Carl Gustav Jacob Jacobi"
+  },
+  {
+   "id": "b0847",
+   "field": "image",
+   "value": "local:uni-euler.jpg",
+   "was": null
+  },
+  {
+   "id": "b0847",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Jakob Emanuel Handmann (۱۷۵۳)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0847",
+   "field": "years",
+   "value": "۱۷۰۷–۱۷۸۳",
+   "was": "15 April 1707 – 18 Sept 1783"
+  },
+  {
+   "id": "b0847",
+   "field": "author",
+   "value": "لئونارد اویلر",
+   "was": "Leonhard Euler"
+  },
+  {
+   "id": "b1268",
+   "field": "image",
+   "value": "local:uni-kronecker.jpg",
+   "was": null
+  },
+  {
+   "id": "b1268",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (۱۸۶۵)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b1268",
+   "field": "years",
+   "value": "۱۸۲۳–۱۸۹۱",
+   "was": "7 Dec 1823 – 29 Dec 1891"
+  },
+  {
+   "id": "b1268",
+   "field": "author",
+   "value": "لئوپولد کرونکر",
+   "was": "Leopold Kronecker"
+  },
+  {
+   "id": "b0182",
+   "field": "image",
+   "value": "local:uni-landau.jpg",
+   "was": null
+  },
+  {
+   "id": "b0182",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0182",
+   "field": "years",
+   "value": "۱۸۷۷–۱۹۳۸",
+   "was": "14 Feb 1877 – 19 Feb 1938"
+  },
+  {
+   "id": "b0182",
+   "field": "author",
+   "value": "ادموند لانداو",
+   "was": "Edmund Georg Hermann Landau"
+  },
+  {
+   "id": "b0938",
+   "field": "image",
+   "value": "local:uni-dalembert.jpg",
+   "was": null
+  },
+  {
+   "id": "b0938",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، از روی کار Maurice Quentin de La Tour، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0938",
+   "field": "years",
+   "value": "۱۷۱۷–۱۷۸۳",
+   "was": "17 Nov 1717 – 29 Oct 1783"
+  },
+  {
+   "id": "b0938",
+   "field": "author",
+   "value": "ژان لو رون دالامبر",
+   "was": "Jean Le Rond d'Alembert"
+  },
+  {
+   "id": "b1281",
+   "field": "image",
+   "value": "local:uni-thom.jpg",
+   "was": null
+  },
+  {
+   "id": "b1281",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Konrad Jacobs (۱۹۷۰)، CC BY-SA 2.0 de",
+   "was": null
+  },
+  {
+   "id": "b1281",
+   "field": "years",
+   "value": "۱۹۲۳–۲۰۰۲",
+   "was": "2 Sept 1923 – 25 Oct 2002"
+  },
+  {
+   "id": "b1281",
+   "field": "author",
+   "value": "رنه توم",
+   "was": "René Thom"
+  },
+  {
+   "id": "b0953",
+   "field": "image",
+   "value": "local:uni-gauss.jpg",
+   "was": null
+  },
+  {
+   "id": "b0953",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Christian Albrecht Jensen (۱۸۴۰)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0953",
+   "field": "years",
+   "value": "۱۷۷۷–۱۸۵۵",
+   "was": "30 April 1777 – 23 Feb 1855"
+  },
+  {
+   "id": "b0953",
+   "field": "author",
+   "value": "کارل فریدریش گاوس",
+   "was": "Johann Carl Friedrich Gauss"
+  },
+  {
+   "id": "b1296",
+   "field": "image",
+   "value": "local:uni-dirac.jpg",
+   "was": null
+  },
+  {
+   "id": "b1296",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Nobel Foundation (۱۹۳۳)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b1296",
+   "field": "years",
+   "value": "۱۹۰۲–۱۹۸۴",
+   "was": "8 Aug 1902 – 20 Oct 1984"
+  },
+  {
+   "id": "b1296",
+   "field": "author",
+   "value": "پل دیراک",
+   "was": "Paul Adrien Maurice Dirac"
+  },
+  {
+   "id": "b0486",
+   "field": "image",
+   "value": "local:uni-yang.jpg",
+   "was": null
+  },
+  {
+   "id": "b0486",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، U.S. Department of Energy، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0486",
+   "field": "years",
+   "value": "۱۹۲۲–۲۰۲۵",
+   "was": "22 Sept 1922 – 18 Oct 2025"
+  },
+  {
+   "id": "b0486",
+   "field": "author",
+   "value": "چن نینگ یانگ",
+   "was": "Chen Ning Yang"
+  },
+  {
+   "id": "b0486",
+   "field": "source",
+   "value": "برنده‌ی جایزه‌ی نوبل فیزیک ۱۹۵۷",
+   "was": "The Nobel Prize in Physics 1957"
+  }
+ ],
+ "insert": [
+  {
+   "after": "b0031",
+   "id": "m-frege",
+   "type": "person",
+   "fields": {
+    "name": "گوتلوب فرگه",
+    "years": "۱۸۴۸–۱۹۲۵",
+    "bio": "منطق‌دان، فیلسوف و ریاضیدان آلمانی و استاد دانشگاه ینا. کتاب او، *مفهوم‌نگاری* (Begriffsschrift، ۱۸۷۹)، نقطه‌ی عطفی در تاریخ منطق است. متغیرهای سوردار نخستین بار در همین کتاب آمدند.",
+    "image": "local:uni-frege.jpg",
+    "credit": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۸۷۹)، مالکیت عمومی",
+    "url": "https://en.wikipedia.org/wiki/Gottlob_Frege",
+    "latin": "Gottlob Frege"
+   }
+  },
+  {
+   "after": "b0112",
+   "id": "m-boole",
+   "type": "history",
+   "fields": {
+    "body": "جورج بول، ریاضیدان انگلیسی، در کتاب *پژوهشی در قوانین اندیشه* (۱۸۵۴) استدلال‌های منطقی را به زبان جبر نوشت. امروز جبری را که با دو مقدار ۰ و ۱ سر و کار دارد به نام او *جبر بولی* می‌خوانند.",
+    "image": "local:uni-boole.jpg",
+    "credit": "جورج بول. ویکی‌مدیا کامنز، گراوور (۱۸۶۵)، مالکیت عمومی"
+   }
+  },
+  {
+   "after": "b0309",
+   "id": "m-russell",
+   "type": "history",
+   "fields": {
+    "body": "پرسش درباره‌ی مجموعه‌ی همه‌ی مجموعه‌هایی که شامل خودشان نیستند *پارادوکس راسل* نام دارد. برتراند راسل آن را در سال ۱۹۰۱ یافت و یک سال بعد در نامه‌ای برای گوتلوب فرگه نوشت. جلد دوم کتاب *قوانین اساسی حساب* فرگه در آن هنگام رو به انتشار بود. فرگه پیوستی به کتاب افزود و تناقض را پذیرفت.",
+    "image": "local:uni-russell.jpg",
+    "credit": "برتراند راسل. ویکی‌مدیا کامنز، Bassano Ltd (۱۹۳۶)، مالکیت عمومی"
+   }
+  },
+  {
+   "after": "b0311",
+   "id": "m-cantor",
+   "type": "person",
+   "fields": {
+    "name": "گئورگ کانتور",
+    "years": "۱۸۴۵–۱۹۱۸",
+    "bio": "ریاضیدان آلمانی و بنیان‌گذار نظریه‌ی مجموعه‌ها. او عددهای اصلی و ترتیبی را تعریف کرد و نشان داد که تعداد اعداد حقیقی از تعداد اعداد طبیعی بیشتر است.",
+    "image": "local:uni-cantor.jpg",
+    "credit": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۱۰)، مالکیت عمومی",
+    "url": "https://en.wikipedia.org/wiki/Georg_Cantor",
+    "latin": "Georg Cantor"
+   }
+  },
+  {
+   "after": "b0429",
+   "id": "m-peano",
+   "type": "person",
+   "fields": {
+    "name": "جوزپه پئانو",
+    "years": "۱۸۵۸–۱۹۳۲",
+    "bio": "ریاضیدان ایتالیایی و استاد دانشگاه تورینو که از بنیان‌گذاران منطق ریاضی است. نمادهای $\\in$، $\\cap$ و $\\cup$ در نوشته‌های او رواج یافتند.",
+    "image": "local:uni-peano.jpg",
+    "credit": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۱۰)، مالکیت عمومی",
+    "url": "https://en.wikipedia.org/wiki/Giuseppe_Peano",
+    "latin": "Giuseppe Peano"
+   }
+  },
+  {
+   "after": "b0459",
+   "id": "m-arithmetices",
+   "type": "history",
+   "fields": {
+    "body": "ریشارت ددکیند در سال ۱۸۸۸ دستگاهی از اصول برای اعداد طبیعی پیشنهاد کرد. پئانو یک سال بعد صورت ساده‌تری از آن را در رساله‌ای به زبان لاتین با نام *Arithmetices principia, nova methodo exposita*، یعنی اصول حساب به روشی نو، منتشر کرد.",
+    "image": "local:uni-arithmetices.jpg",
+    "credit": "چند سطر از رساله‌ی پئانو. ویکی‌مدیا کامنز، Giuseppe Peano (۱۸۸۹)، مالکیت عمومی"
+   }
+  },
+  {
+   "after": "b0520",
+   "id": "m-pair",
+   "type": "history",
+   "fields": {
+    "body": "نوربرت وینر در سال ۱۹۱۴ نخستین بار زوج مرتب را تنها به کمک مجموعه‌ها تعریف کرد. تعریف $\\{\\{a\\},\\{a,b\\}\\}$ که در این کتاب آمده از کازیمیر کوراتوفسکی، ریاضیدان لهستانی، است که آن را در سال ۱۹۲۱ پیشنهاد کرد.",
+    "image": "local:uni-kuratowski.jpg",
+    "credit": "کازیمیر کوراتوفسکی. ویکی‌مدیا کامنز، عکاس ناشناس (۱۹۵۹)، مالکیت عمومی"
+   }
+  },
+  {
+   "after": "b0913",
+   "id": "m-ybc7289",
+   "type": "history",
+   "fields": {
+    "body": "بر لوح گلی بابلی YBC 7289، که بین سال‌های ۱۸۰۰ و ۱۶۰۰ پیش از میلاد نوشته شده است، مربعی با دو قطرش دیده می‌شود. کنار قطر، تقریبی از $\\sqrt2$ در مبنای شصت آمده که دقت آن برابر شش رقم اعشار است.",
+    "image": "local:uni-ybc7289.jpg",
+    "credit": "لوح YBC 7289. ویکی‌مدیا کامنز، Yale Peabody Museum, A. Urcia (۲۰۱۹)، CC0"
+   }
+  },
+  {
+   "after": "b1001",
+   "id": "m-hamilton",
+   "type": "person",
+   "fields": {
+    "name": "ویلیام روان همیلتون",
+    "years": "۱۸۰۵–۱۸۶۵",
+    "bio": "ریاضیدان، فیزیکدان و اخترشناس ایرلندی. او در سال ۱۸۳۳ اعداد مختلط را به صورت زوج‌های مرتب از اعداد حقیقی معرفی کرد و این همان راهی است که در این بخش می‌پیماییم. او در سال ۱۸۴۳ چهارگان‌ها را یافت.",
+    "image": "local:uni-hamilton.jpg",
+    "credit": "ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی",
+    "url": "https://en.wikipedia.org/wiki/William_Rowan_Hamilton",
+    "latin": "William Rowan Hamilton"
+   }
+  },
+  {
+   "after": "b1050",
+   "id": "m-choice",
+   "type": "history",
+   "fields": {
+    "body": "آیا اصل انتخاب از اصول دیگر نظریه‌ی مجموعه‌ها نتیجه می‌شود؟ کورت گودل در سال ۱۹۳۸ نشان داد که اگر آن اصول با هم سازگار باشند، نقیض اصل انتخاب را نمی‌توان از آن‌ها به دست آورد. پل کوهن در سال ۱۹۶۳ نشان داد که خود اصل انتخاب را نیز نمی‌توان از آن‌ها نتیجه گرفت.",
+    "image": "local:uni-godel.jpg",
+    "credit": "کورت گودل. ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۲۶)، مالکیت عمومی"
+   }
+  },
+  {
+   "after": "b1068",
+   "id": "m-zermelo",
+   "type": "person",
+   "fields": {
+    "name": "ارنست تسرملو",
+    "years": "۱۸۷۱–۱۹۵۳",
+    "bio": "منطق‌دان و ریاضیدان آلمانی که نام او به صورت زرملو نیز نوشته می‌شود. او در سال ۱۹۰۴ اصل انتخاب را صورت‌بندی کرد و در سال ۱۹۰۸ دستگاهی از اصول برای نظریه‌ی مجموعه‌ها منتشر کرد.",
+    "image": "local:uni-zermelo.jpg",
+    "credit": "ویکی‌مدیا کامنز، عکاس ناشناس (دهه‌ی ۱۹۰۰)، مالکیت عمومی",
+    "url": "https://en.wikipedia.org/wiki/Ernst_Zermelo",
+    "latin": "Ernst Zermelo"
+   }
+  },
+  {
+   "after": "b1239",
+   "id": "m-continuum",
+   "type": "history",
+   "fields": {
+    "body": "کانتور فرضیه‌ی پیوستار را در سال ۱۸۷۸ مطرح کرد. داوید هیلبرت در سال ۱۹۰۰ آن را نخستین مسأله‌ی فهرست مشهور خود قرار داد. کورت گودل در سال ۱۹۴۰ نشان داد که این فرضیه را نمی‌توان با اصول متداول نظریه‌ی مجموعه‌ها رد کرد و پل کوهن در سال ۱۹۶۳ نشان داد که آن را نمی‌توان اثبات هم کرد.",
+    "image": "local:uni-hilbert.jpg",
+    "credit": "داوید هیلبرت. ویکی‌مدیا کامنز، عکاس ناشناس (پیش از ۱۹۱۲)، مالکیت عمومی"
+   }
+  }
+ ],
+ "pictures": [
+  "uni-hausdorff.jpg",
+  "uni-schroder.jpg",
+  "uni-bernstein.jpg",
+  "uni-dirichlet.jpg",
+  "uni-banach.jpg",
+  "uni-knaster.jpg",
+  "uni-tarski.jpg",
+  "uni-smith.jpg",
+  "uni-aristotle.jpg",
+  "uni-peano.jpg",
+  "uni-pascal.jpg",
+  "uni-descartes.jpg",
+  "uni-dedekind.jpg",
+  "uni-halmos.jpg",
+  "uni-hilbert.jpg",
+  "uni-leibniz.jpg",
+  "uni-rota.jpg",
+  "uni-einstein.jpg",
+  "uni-pythagoras.jpg",
+  "uni-hardy.jpg",
+  "uni-lehmer.jpg",
+  "uni-hafez.jpg",
+  "uni-cantor.jpg",
+  "uni-turan.jpg",
+  "uni-zermelo.jpg",
+  "uni-augustine.jpg",
+  "uni-wittgenstein.jpg",
+  "uni-jacobi.jpg",
+  "uni-euler.jpg",
+  "uni-kronecker.jpg",
+  "uni-landau.jpg",
+  "uni-dalembert.jpg",
+  "uni-thom.jpg",
+  "uni-gauss.jpg",
+  "uni-dirac.jpg",
+  "uni-yang.jpg",
+  "uni-frege.jpg",
+  "uni-boole.jpg",
+  "uni-russell.jpg",
+  "uni-arithmetices.jpg",
+  "uni-kuratowski.jpg",
+  "uni-ybc7289.jpg",
+  "uni-hamilton.jpg",
+  "uni-godel.jpg"
+ ]
+}

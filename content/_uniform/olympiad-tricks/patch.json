@@ -1,0 +1,293 @@
+{
+ "slug": "olympiad-tricks",
+ "replace": [
+  {
+   "id": "b0012",
+   "field": "body",
+   "old": " (تصویر، چهره‌ای خیالی از هیپاسوس در کتابی از قرن شانزدهم است.)",
+   "new": "",
+   "times": 1
+  },
+  {
+   "id": "b0184",
+   "field": "body",
+   "old": " (تصویر رامانوجان از کتابخانه‌ی کالج ترینیتی کیمبریج، CC BY 4.0)",
+   "new": "",
+   "times": 1
+  }
+ ],
+ "set": [
+  {
+   "id": "b0014",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Raymond_Smullyan",
+   "was": null
+  },
+  {
+   "id": "b0014",
+   "field": "latin",
+   "value": "Raymond Smullyan",
+   "was": ""
+  },
+  {
+   "id": "b0014",
+   "field": "image",
+   "value": "local:uni-smullyan.jpg",
+   "was": "a528e3f9-8dac-4d91-9ed5-2b40c58201d2"
+  },
+  {
+   "id": "b0014",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Gonzalcg (۲۰۱۹)، CC BY-SA 4.0",
+   "was": ""
+  },
+  {
+   "id": "b0065",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss",
+   "was": null
+  },
+  {
+   "id": "b0065",
+   "field": "latin",
+   "value": "Carl Friedrich Gauss",
+   "was": ""
+  },
+  {
+   "id": "b0065",
+   "field": "image",
+   "value": "local:uni-gauss.jpg",
+   "was": "eb16dbca-7fc9-43d5-a5c7-776367739b7d"
+  },
+  {
+   "id": "b0065",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Christian Albrecht Jensen (۱۸۴۰)، مالکیت عمومی",
+   "was": ""
+  },
+  {
+   "id": "b0195",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Leonhard_Euler",
+   "was": null
+  },
+  {
+   "id": "b0195",
+   "field": "latin",
+   "value": "Leonhard Euler",
+   "was": null
+  },
+  {
+   "id": "b0153",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss",
+   "was": null
+  },
+  {
+   "id": "b0153",
+   "field": "latin",
+   "value": "Carl Friedrich Gauss",
+   "was": null
+  },
+  {
+   "id": "b0238",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Ernst_Zermelo",
+   "was": null
+  },
+  {
+   "id": "b0238",
+   "field": "latin",
+   "value": "Ernst Zermelo",
+   "was": null
+  },
+  {
+   "id": "b0260",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Charles_L._Bouton",
+   "was": null
+  },
+  {
+   "id": "b0260",
+   "field": "latin",
+   "value": "Charles Leonard Bouton",
+   "was": null
+  },
+  {
+   "id": "b0179",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Pierre_de_Fermat",
+   "was": null
+  },
+  {
+   "id": "b0179",
+   "field": "latin",
+   "value": "Pierre de Fermat",
+   "was": null
+  },
+  {
+   "id": "b0071",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Solomon_W._Golomb",
+   "was": null
+  },
+  {
+   "id": "b0071",
+   "field": "latin",
+   "value": "Solomon W. Golomb",
+   "was": ""
+  },
+  {
+   "id": "b0071",
+   "field": "image",
+   "value": "local:uni-golomb.jpg",
+   "was": "13d45f26-a3b7-4bde-9c84-9be9385ebd1d"
+  },
+  {
+   "id": "b0071",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، National Science Foundation (حدود ۲۰۱۱)، مالکیت عمومی",
+   "was": ""
+  },
+  {
+   "id": "b0139",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Eugène_Charles_Catalan",
+   "was": null
+  },
+  {
+   "id": "b0139",
+   "field": "latin",
+   "value": "Eugène Charles Catalan",
+   "was": null
+  },
+  {
+   "id": "b0049",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Euclid",
+   "was": null
+  },
+  {
+   "id": "b0049",
+   "field": "latin",
+   "value": "Euclid",
+   "was": ""
+  },
+  {
+   "id": "b0049",
+   "field": "image",
+   "value": "local:uni-euclid.jpg",
+   "was": "8eda1f22-bb4e-41c7-b22c-d9d26344466f"
+  },
+  {
+   "id": "b0049",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، تصویر خیالی کار Jusepe de Ribera (حدود ۱۶۳۰)، مالکیت عمومی",
+   "was": ""
+  },
+  {
+   "id": "b0210",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Frank_Ramsey_(mathematician)",
+   "was": null
+  },
+  {
+   "id": "b0210",
+   "field": "latin",
+   "value": "Frank Ramsey",
+   "was": null
+  },
+  {
+   "id": "b0009",
+   "field": "image",
+   "value": "local:uni-hardy.jpg",
+   "was": "6f58019e-b24c-4aae-b366-dfb41ae79959"
+  },
+  {
+   "id": "b0009",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۲۷)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0009",
+   "field": "years",
+   "value": "۱۸۷۷–۱۹۴۷",
+   "was": ""
+  },
+  {
+   "id": "b0249",
+   "field": "image",
+   "value": "local:uni-gale.jpg",
+   "was": null
+  },
+  {
+   "id": "b0249",
+   "field": "credit",
+   "value": "دیوید گیل. ویکی‌مدیا کامنز، George Bergman (۲۰۰۳)، CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b0165",
+   "field": "image",
+   "value": "local:uni-imo.jpg",
+   "was": null
+  },
+  {
+   "id": "b0165",
+   "field": "credit",
+   "value": "نشان المپیاد جهانی ریاضی. ویکی‌مدیا کامنز، International Mathematical Olympiad، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0120",
+   "field": "image",
+   "value": "local:uni-pascaltri.jpg",
+   "was": null
+  },
+  {
+   "id": "b0120",
+   "field": "credit",
+   "value": "مثلث حسابی در رساله‌ی پاسکال، ۱۶۶۵. ویکی‌مدیا کامنز، Blaise Pascal (۱۶۶۵)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0076",
+   "field": "image",
+   "value": "local:uni-lucas.jpg",
+   "was": "5e7dfdea-feb7-4446-b443-1fdc06f9d76c"
+  },
+  {
+   "id": "b0076",
+   "field": "credit",
+   "value": "ادوارد لوکا. ویکی‌مدیا کامنز، عکاس ناشناس (قرن نوزدهم)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0012",
+   "field": "credit",
+   "value": "چهره‌ی خیالی هیپاسوس در کتابی از قرن شانزدهم. ویکی‌مدیا کامنز، Girolamo Olgiati (۱۵۸۰)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0184",
+   "field": "credit",
+   "value": "سرینیواسا رامانوجان. کتابخانه‌ی کالج ترینیتی کیمبریج، CC BY 4.0",
+   "was": null
+  }
+ ],
+ "pictures": [
+  "uni-smullyan.jpg",
+  "uni-gauss.jpg",
+  "uni-golomb.jpg",
+  "uni-euclid.jpg",
+  "uni-hardy.jpg",
+  "uni-gale.jpg",
+  "uni-imo.jpg",
+  "uni-pascaltri.jpg",
+  "uni-lucas.jpg"
+ ],
+ "settings": {
+  "description": "شش ترفند سی‌ثانیه‌ای، نوشته‌ی مجید میرزاوزیری: منطق، استقرا، شمارش، نظریه‌ی اعداد، گراف و بازی برای دانش‌آموزان المپیاد در دوازده جلسه، با مثال‌های حل‌شده، تمرین‌های راهنمایی‌دار، آزمایشگاه‌های تعاملی و برنامه‌ها."
+ }
+}

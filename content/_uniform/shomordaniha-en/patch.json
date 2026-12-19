@@ -1,0 +1,378 @@
+{
+ "slug": "shomordaniha-en",
+ "set": [
+  {
+   "id": "pref1386-000",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/George_Pólya",
+   "was": null
+  },
+  {
+   "id": "c3-05-001",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/James_Stirling_(mathematician)",
+   "was": null
+  },
+  {
+   "id": "pref1386-003",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Paul_Erdős",
+   "was": null
+  },
+  {
+   "id": "c1-02-005",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Al-Karaji",
+   "was": null
+  },
+  {
+   "id": "c1-02-005",
+   "field": "image",
+   "value": "local:uni-karaji.jpg",
+   "was": null
+  },
+  {
+   "id": "c1-02-005",
+   "field": "credit",
+   "value": "Wikimedia Commons, a page of his book on the extraction of hidden waters, Public domain",
+   "was": null
+  },
+  {
+   "id": "c1-00-007",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Kurt_Gödel",
+   "was": null
+  },
+  {
+   "id": "c1-02-015",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Édouard_Lucas",
+   "was": null
+  },
+  {
+   "id": "c1-02-018",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Augustus_De_Morgan",
+   "was": null
+  },
+  {
+   "id": "c3-03-018",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/August_Ferdinand_Möbius",
+   "was": null
+  },
+  {
+   "id": "c1-04-031",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Fibonacci",
+   "was": null
+  },
+  {
+   "id": "c1-02-034",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/L._E._J._Brouwer",
+   "was": null
+  },
+  {
+   "id": "c1-04-038",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Pierre_de_Fermat",
+   "was": null
+  },
+  {
+   "id": "c4-06-040",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Peter_Gustav_Lejeune_Dirichlet",
+   "was": null
+  },
+  {
+   "id": "c2-02-041",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Blaise_Pascal",
+   "was": null
+  },
+  {
+   "id": "c4-06-042",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Bernhard_Riemann",
+   "was": null
+  },
+  {
+   "id": "c1-02-070",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Eugène_Charles_Catalan",
+   "was": null
+  },
+  {
+   "id": "pref2026-000",
+   "field": "image",
+   "value": "local:polya.jpg",
+   "was": null
+  },
+  {
+   "id": "pref2026-000",
+   "field": "credit",
+   "value": "Wikimedia Commons, ETH-Bibliothek Zürich, Portr_13887-19-AL, Public domain",
+   "was": null
+  },
+  {
+   "id": "c2-05-000",
+   "field": "image",
+   "value": "local:polya.jpg",
+   "was": null
+  },
+  {
+   "id": "c2-05-000",
+   "field": "credit",
+   "value": "Wikimedia Commons, ETH-Bibliothek Zürich, Portr_13887-19-AL, Public domain",
+   "was": null
+  },
+  {
+   "id": "c1-00-000",
+   "field": "image",
+   "value": "local:polya.jpg",
+   "was": null
+  },
+  {
+   "id": "c1-00-000",
+   "field": "credit",
+   "value": "Wikimedia Commons, ETH-Bibliothek Zürich, Portr_13887-19-AL, Public domain",
+   "was": null
+  },
+  {
+   "id": "c2-01-000",
+   "field": "image",
+   "value": "local:polya.jpg",
+   "was": null
+  },
+  {
+   "id": "c2-01-000",
+   "field": "credit",
+   "value": "Wikimedia Commons, ETH-Bibliothek Zürich, Portr_13887-19-AL, Public domain",
+   "was": null
+  },
+  {
+   "id": "guide-000",
+   "field": "image",
+   "value": "local:halmos.jpg",
+   "was": null
+  },
+  {
+   "id": "guide-000",
+   "field": "credit",
+   "value": "Wikimedia Commons, George Bergman (1986), CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "c2-04-000",
+   "field": "image",
+   "value": "local:halmos.jpg",
+   "was": null
+  },
+  {
+   "id": "c2-04-000",
+   "field": "credit",
+   "value": "Wikimedia Commons, George Bergman (1986), CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "c1-06-000",
+   "field": "image",
+   "value": "local:polya.jpg",
+   "was": null
+  },
+  {
+   "id": "c1-06-000",
+   "field": "credit",
+   "value": "Wikimedia Commons, ETH-Bibliothek Zürich, Portr_13887-19-AL, Public domain",
+   "was": null
+  },
+  {
+   "id": "c1-00-003",
+   "field": "image",
+   "value": "local:uni-khayyam.jpg",
+   "was": null
+  },
+  {
+   "id": "c1-00-003",
+   "field": "credit",
+   "value": "Wikimedia Commons, statue, photograph by Alireza Javaheri (2011), CC BY 3.0",
+   "was": null
+  },
+  {
+   "id": "c1-05-005",
+   "field": "image",
+   "value": "local:uni-fermatpage.jpg",
+   "was": null
+  },
+  {
+   "id": "c1-05-005",
+   "field": "credit",
+   "value": "Fermat's remark in the 1670 edition of the Arithmetica of Diophantus. Wikimedia Commons, a book edited by Claude-Gaspard Bachet and Samuel de Fermat (1670), Public domain",
+   "was": null
+  },
+  {
+   "id": "c4-03-009",
+   "field": "image",
+   "value": "local:euler.jpg",
+   "was": null
+  },
+  {
+   "id": "c4-03-009",
+   "field": "credit",
+   "value": "Leonhard Euler. Wikimedia Commons, Jakob Emanuel Handmann (1753), Public domain",
+   "was": null
+  },
+  {
+   "id": "c1-03-011",
+   "field": "image",
+   "value": "local:uni-switchboard.jpg",
+   "was": null
+  },
+  {
+   "id": "c1-03-011",
+   "field": "credit",
+   "value": "Operators at an American telephone exchange. Wikimedia Commons, The U.S. National Archives, Public domain",
+   "was": null
+  },
+  {
+   "id": "c2-03-013",
+   "field": "image",
+   "value": "local:uni-yanghui.jpg",
+   "was": null
+  },
+  {
+   "id": "c2-03-013",
+   "field": "credit",
+   "value": "The arithmetical triangle in a book by Zhu Shijie, 1303. Wikimedia Commons, the book of Zhu Shijie (1303), Public domain",
+   "was": null
+  },
+  {
+   "id": "c1-04-017",
+   "field": "image",
+   "value": "local:uni-pajitnov.jpg",
+   "was": null
+  },
+  {
+   "id": "c1-04-017",
+   "field": "credit",
+   "value": "Alexey Pajitnov. Wikimedia Commons, Official GDC (2024), CC BY 2.0",
+   "was": null
+  },
+  {
+   "id": "c4-01-022",
+   "field": "image",
+   "value": "local:uni-genjiko.jpg",
+   "was": null
+  },
+  {
+   "id": "c4-01-022",
+   "field": "credit",
+   "value": "A table of the symbols of genji-ko. Wikimedia Commons, AnonMoos, Public domain",
+   "was": null
+  },
+  {
+   "id": "c2-04-023",
+   "field": "image",
+   "value": "local:uni-cassini.jpg",
+   "was": null
+  },
+  {
+   "id": "c2-04-023",
+   "field": "credit",
+   "value": "Giovanni Domenico Cassini. Wikimedia Commons, unknown painter (17th century), Public domain",
+   "was": null
+  },
+  {
+   "id": "c4-02-025",
+   "field": "image",
+   "value": "local:uni-macmahon.jpg",
+   "was": null
+  },
+  {
+   "id": "c4-02-025",
+   "field": "credit",
+   "value": "Percy MacMahon. Wikimedia Commons, unknown photographer, Public domain",
+   "was": null
+  },
+  {
+   "id": "c4-04-029",
+   "field": "image",
+   "value": "local:uni-demoivre.jpg",
+   "was": null
+  },
+  {
+   "id": "c4-04-029",
+   "field": "credit",
+   "value": "Abraham de Moivre. Wikimedia Commons, Joseph Highmore (1736), Public domain",
+   "was": null
+  },
+  {
+   "id": "c3-02-041",
+   "field": "image",
+   "value": "local:uni-tait.jpg",
+   "was": null
+  },
+  {
+   "id": "c3-02-041",
+   "field": "credit",
+   "value": "Peter Guthrie Tait. Wikimedia Commons, Dr Adamson of St Andrews (1870), Public domain",
+   "was": null
+  },
+  {
+   "id": "c2-04-053",
+   "field": "image",
+   "value": "local:uni-montmort.jpg",
+   "was": null
+  },
+  {
+   "id": "c2-04-053",
+   "field": "credit",
+   "value": "Pierre Rémond de Montmort. Wikimedia Commons, Alexis Simon Belle (about 1715), Public domain",
+   "was": null
+  },
+  {
+   "id": "c1-02-063",
+   "field": "image",
+   "value": "local:uni-josephus.jpg",
+   "was": null
+  },
+  {
+   "id": "c1-02-063",
+   "field": "credit",
+   "value": "An imaginary portrait of Josephus. Wikimedia Commons, engraving (1880), New York Public Library, Public domain",
+   "was": null
+  },
+  {
+   "id": "c4-05-075",
+   "field": "image",
+   "value": "local:uni-glaisher.jpg",
+   "was": null
+  },
+  {
+   "id": "c4-05-075",
+   "field": "credit",
+   "value": "James Whitbread Lee Glaisher. Wikimedia Commons, unknown photographer, Public domain",
+   "was": null
+  }
+ ],
+ "pictures": [
+  "uni-karaji.jpg",
+  "uni-khayyam.jpg",
+  "uni-fermatpage.jpg",
+  "uni-switchboard.jpg",
+  "uni-yanghui.jpg",
+  "uni-pajitnov.jpg",
+  "uni-genjiko.jpg",
+  "uni-cassini.jpg",
+  "uni-macmahon.jpg",
+  "uni-demoivre.jpg",
+  "uni-tait.jpg",
+  "uni-montmort.jpg",
+  "uni-josephus.jpg",
+  "uni-glaisher.jpg"
+ ],
+ "settings": {
+  "align": "justify"
+ }
+}

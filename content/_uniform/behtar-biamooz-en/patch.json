@@ -1,0 +1,333 @@
+{
+ "slug": "behtar-biamooz-en",
+ "replace": [
+  {
+   "id": "b0033",
+   "field": "body",
+   "old": "\n\n*Picture: Ernst Zermelo. Wikimedia Commons, unknown photographer (1900s), Public domain.*",
+   "new": "",
+   "times": 1
+  },
+  {
+   "id": "b0556",
+   "field": "body",
+   "old": "\n\n*Picture: Christiaan Huygens. Wikimedia Commons, Caspar Netscher (1671), Public domain.*",
+   "new": "",
+   "times": 1
+  },
+  {
+   "id": "b0398",
+   "field": "body",
+   "old": "\n\n*Picture: Jeannette Wing. Wikimedia Commons, World Economic Forum (2013), CC BY-SA 2.0.*",
+   "new": "",
+   "times": 1
+  },
+  {
+   "id": "b0157",
+   "field": "body",
+   "old": "\n\n*Picture: Whitfield Diffie. Wikimedia Commons, Duncan Hull (2017), CC BY-SA 4.0.*",
+   "new": "",
+   "times": 1
+  },
+  {
+   "id": "b0409",
+   "field": "body",
+   "old": "\n\n*Picture: Alcuin, in the middle, with his pupil. Wikimedia Commons, a manuscript of the 9th century, Fulda, Public domain.*",
+   "new": "",
+   "times": 1
+  },
+  {
+   "id": "b0335",
+   "field": "body",
+   "old": "\n\n*Picture: A part of the Rhind papyrus. Wikimedia Commons, British Museum, Public domain.*",
+   "new": "",
+   "times": 1
+  },
+  {
+   "id": "b0249",
+   "field": "body",
+   "old": "\n\n*Picture: A fragment of an ancient copy of the \"Elements\". Wikimedia Commons, Oxyrhynchus Papyrus 29, Public domain.*",
+   "new": "",
+   "times": 1
+  },
+  {
+   "id": "b0419",
+   "field": "body",
+   "old": "\n\n*Picture: A beaver. Wikimedia Commons, Steve (2008), CC BY-SA 2.0.*",
+   "new": "",
+   "times": 1
+  }
+ ],
+ "set": [
+  {
+   "id": "b0019",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Johan_Huizinga",
+   "was": null
+  },
+  {
+   "id": "b0354",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Paul_Erdős",
+   "was": null
+  },
+  {
+   "id": "b0396",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+   "was": null
+  },
+  {
+   "id": "b0440",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/George_Pólya",
+   "was": null
+  },
+  {
+   "id": "b0500",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Johann_Berger",
+   "was": null
+  },
+  {
+   "id": "b0500",
+   "field": "image",
+   "value": "local:uni-berger.jpg",
+   "was": null
+  },
+  {
+   "id": "b0500",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (before 1931), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0281",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss",
+   "was": null
+  },
+  {
+   "id": "b0187",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Étienne_Bézout",
+   "was": null
+  },
+  {
+   "id": "b0372",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Solomon_W._Golomb",
+   "was": null
+  },
+  {
+   "id": "b0228",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Pierre_Rémond_de_Montmort",
+   "was": null
+  },
+  {
+   "id": "b0297",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Hermann_Minkowski",
+   "was": null
+  },
+  {
+   "id": "b0494",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Gerolamo_Cardano",
+   "was": null
+  },
+  {
+   "id": "b0135",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Lewis_Carroll",
+   "was": null
+  },
+  {
+   "id": "b0136",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/John_Forbes_Nash_Jr.",
+   "was": null
+  },
+  {
+   "id": "b0341",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Fibonacci",
+   "was": null
+  },
+  {
+   "id": "b0043",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Willem_Abraham_Wythoff",
+   "was": null
+  },
+  {
+   "id": "b0263",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Peter_Gustav_Lejeune_Dirichlet",
+   "was": null
+  },
+  {
+   "id": "b0106",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Paul_Halmos",
+   "was": null
+  },
+  {
+   "id": "b0476",
+   "field": "years",
+   "value": "1916–2001",
+   "was": null
+  },
+  {
+   "id": "b0324",
+   "field": "years",
+   "value": "1642–1727",
+   "was": null
+  },
+  {
+   "id": "b0105",
+   "field": "years",
+   "value": "1916–2006",
+   "was": null
+  },
+  {
+   "id": "b0454",
+   "field": "image",
+   "value": "local:uni-gauss2.jpg",
+   "was": null
+  },
+  {
+   "id": "b0454",
+   "field": "credit",
+   "value": "Carl Friedrich Gauss. Wikimedia Commons, Siegfried Detlev Bendixen (1828), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0478",
+   "field": "image",
+   "value": "local:uni-kelley.jpg",
+   "was": null
+  },
+  {
+   "id": "b0478",
+   "field": "credit",
+   "value": "David Kelley. Wikimedia Commons, Cmichel67 (2026), CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b0532",
+   "field": "image",
+   "value": "local:uni-crayon.jpg",
+   "was": null
+  },
+  {
+   "id": "b0532",
+   "field": "credit",
+   "value": "Wax crayons. Wikimedia Commons, Jorge Barrios (2007), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0451",
+   "field": "image",
+   "value": "local:uni-gardner.jpg",
+   "was": null
+  },
+  {
+   "id": "b0451",
+   "field": "credit",
+   "value": "Martin Gardner. Wikimedia Commons, Konrad Jacobs, CC BY-SA 2.0 de",
+   "was": null
+  },
+  {
+   "id": "b0151",
+   "field": "image",
+   "value": "local:uni-sunzi.jpg",
+   "was": null
+  },
+  {
+   "id": "b0151",
+   "field": "credit",
+   "value": "A page of the Sunzi Suanjing. Wikimedia Commons, a printed edition of the Qing dynasty, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0203",
+   "field": "image",
+   "value": "local:uni-imo.jpg",
+   "was": null
+  },
+  {
+   "id": "b0203",
+   "field": "credit",
+   "value": "The emblem of the International Mathematical Olympiad. Wikimedia Commons, International Mathematical Olympiad, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0033",
+   "field": "credit",
+   "value": "Ernst Zermelo. Wikimedia Commons, unknown photographer (1900s), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0556",
+   "field": "credit",
+   "value": "Christiaan Huygens. Wikimedia Commons, Caspar Netscher (1671), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0398",
+   "field": "credit",
+   "value": "Jeannette Wing. Wikimedia Commons, World Economic Forum (2013), CC BY-SA 2.0",
+   "was": null
+  },
+  {
+   "id": "b0157",
+   "field": "credit",
+   "value": "Whitfield Diffie. Wikimedia Commons, Duncan Hull (2017), CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b0409",
+   "field": "credit",
+   "value": "Alcuin, in the middle, with his pupil. Wikimedia Commons, a manuscript of the 9th century, Fulda, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0335",
+   "field": "credit",
+   "value": "A part of the Rhind papyrus. Wikimedia Commons, British Museum, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0249",
+   "field": "credit",
+   "value": "A fragment of an ancient copy of the \"Elements\". Wikimedia Commons, Oxyrhynchus Papyrus 29, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0419",
+   "field": "credit",
+   "value": "A beaver. Wikimedia Commons, Steve (2008), CC BY-SA 2.0",
+   "was": null
+  },
+  {
+   "id": "b0529",
+   "field": "author",
+   "value": "Marilyn Strathern's formulation (1997) of \"Goodhart's law\"; Charles Goodhart",
+   "was": "Marilyn Strathern's formulation (1997) of \"[Goodhart's law]{.gls key=g-15}\"; Charles Goodhart"
+  }
+ ],
+ "pictures": [
+  "uni-berger.jpg",
+  "uni-gauss2.jpg",
+  "uni-kelley.jpg",
+  "uni-crayon.jpg",
+  "uni-gardner.jpg",
+  "uni-sunzi.jpg",
+  "uni-imo.jpg"
+ ],
+ "settings": {
+  "align": "justify"
+ }
+}

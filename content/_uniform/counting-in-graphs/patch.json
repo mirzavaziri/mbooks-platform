@@ -1,0 +1,698 @@
+{
+ "slug": "counting-in-graphs",
+ "set": [
+  {
+   "id": "c3-02-001",
+   "field": "image",
+   "value": "local:uni-kirchhoff.jpg",
+   "was": "767cc0ee5bf14ba56ecd87780613ba4f"
+  },
+  {
+   "id": "c3-02-001",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (19th century), Public domain",
+   "was": ""
+  },
+  {
+   "id": "pref-002",
+   "field": "image",
+   "value": "local:uni-cayley.jpg",
+   "was": "4eb10bd4495ec0c6db7750d24255a359"
+  },
+  {
+   "id": "pref-002",
+   "field": "credit",
+   "value": "Wikimedia Commons, Herbert Barraud (before 1883), Public domain",
+   "was": ""
+  },
+  {
+   "id": "c1-01-005",
+   "field": "image",
+   "value": "local:uni-euler.jpg",
+   "was": "13b53c775ff63d7c69274dc044b2046c"
+  },
+  {
+   "id": "c1-01-005",
+   "field": "credit",
+   "value": "Wikimedia Commons, Jakob Emanuel Handmann (1753), Public domain",
+   "was": ""
+  },
+  {
+   "id": "c1-01-017",
+   "field": "image",
+   "value": "local:uni-sylvester.jpg",
+   "was": "6248ab26fd63645a8472b453b4071522"
+  },
+  {
+   "id": "c1-01-017",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer, Public domain",
+   "was": ""
+  },
+  {
+   "id": "c3-01-010",
+   "field": "image",
+   "value": "local:uni-collatz.jpg",
+   "was": "1debdae9949f16fb56f32114e1f4272b"
+  },
+  {
+   "id": "c3-01-010",
+   "field": "credit",
+   "value": "Wikimedia Commons, Konrad Jacobs, CC BY-SA 2.0 de",
+   "was": ""
+  },
+  {
+   "id": "use-000",
+   "field": "image",
+   "value": "local:uni-halmos.jpg",
+   "was": null
+  },
+  {
+   "id": "use-000",
+   "field": "credit",
+   "value": "Wikimedia Commons, George Bergman (1986), CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "pref-000",
+   "field": "image",
+   "value": "local:uni-hardy.jpg",
+   "was": null
+  },
+  {
+   "id": "pref-000",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (about 1927), Public domain",
+   "was": null
+  },
+  {
+   "id": "g11",
+   "field": "image",
+   "value": "local:uni-polya.jpg",
+   "was": null
+  },
+  {
+   "id": "g11",
+   "field": "credit",
+   "value": "Wikimedia Commons, ETH-Bibliothek Zürich, Portr_13887-19-AL, Public domain",
+   "was": null
+  },
+  {
+   "id": "c2-07-001",
+   "field": "image",
+   "value": "local:uni-rota.jpg",
+   "was": ""
+  },
+  {
+   "id": "c2-07-001",
+   "field": "credit",
+   "value": "Wikimedia Commons, Konrad Jacobs (1970), CC BY-SA 2.0 de",
+   "was": ""
+  },
+  {
+   "id": "c5-01-001",
+   "field": "image",
+   "value": "local:uni-demoivre.jpg",
+   "was": ""
+  },
+  {
+   "id": "c5-01-001",
+   "field": "credit",
+   "value": "Wikimedia Commons, Joseph Highmore (1736), Public domain",
+   "was": ""
+  },
+  {
+   "id": "c4-02-001",
+   "field": "image",
+   "value": "local:uni-lucas.jpg",
+   "was": ""
+  },
+  {
+   "id": "c4-02-001",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (19th century), Public domain",
+   "was": ""
+  },
+  {
+   "id": "c3-05-001",
+   "field": "image",
+   "value": "local:uni-valiant.jpg",
+   "was": ""
+  },
+  {
+   "id": "c3-05-001",
+   "field": "credit",
+   "value": "Wikimedia Commons, Dennis Hamilton (2012), CC BY 2.0",
+   "was": ""
+  },
+  {
+   "id": "c5-03-002",
+   "field": "image",
+   "value": "local:uni-lagrange.jpg",
+   "was": ""
+  },
+  {
+   "id": "c5-03-002",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown artist, CC0",
+   "was": ""
+  },
+  {
+   "id": "c7-04-003",
+   "field": "image",
+   "value": "local:uni-hall.jpg",
+   "was": ""
+  },
+  {
+   "id": "c7-04-003",
+   "field": "credit",
+   "value": "Wikimedia Commons, Konrad Jacobs, CC BY-SA 2.0 de",
+   "was": ""
+  },
+  {
+   "id": "c3-08-004",
+   "field": "image",
+   "value": "local:uni-polya.jpg",
+   "was": ""
+  },
+  {
+   "id": "c3-08-004",
+   "field": "credit",
+   "value": "Wikimedia Commons, ETH-Bibliothek Zürich, Portr_13887-19-AL, Public domain",
+   "was": ""
+  },
+  {
+   "id": "c6-02-005",
+   "field": "image",
+   "value": "local:uni-erdos.jpg",
+   "was": ""
+  },
+  {
+   "id": "c6-02-005",
+   "field": "credit",
+   "value": "Wikimedia Commons, Kmhkmh (1992), CC BY 3.0",
+   "was": ""
+  },
+  {
+   "id": "c1-07-005",
+   "field": "image",
+   "value": "local:uni-birkhoff.jpg",
+   "was": ""
+  },
+  {
+   "id": "c1-07-005",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (1910), Public domain",
+   "was": ""
+  },
+  {
+   "id": "c5-04-005",
+   "field": "image",
+   "value": "local:uni-harary.jpg",
+   "was": ""
+  },
+  {
+   "id": "c5-04-005",
+   "field": "credit",
+   "value": "Wikimedia Commons, Konrad Jacobs (1972), CC BY-SA 2.0 de",
+   "was": ""
+  },
+  {
+   "id": "pref-006",
+   "field": "image",
+   "value": "local:uni-wilf.jpg",
+   "was": ""
+  },
+  {
+   "id": "pref-006",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer, CC BY-SA 3.0",
+   "was": ""
+  },
+  {
+   "id": "c6-01-007",
+   "field": "image",
+   "value": "local:uni-flajolet.jpg",
+   "was": ""
+  },
+  {
+   "id": "c6-01-007",
+   "field": "credit",
+   "value": "Wikimedia Commons, Luc Devroye (2006), CC BY-SA 3.0",
+   "was": ""
+  },
+  {
+   "id": "c7-01-007",
+   "field": "image",
+   "value": "local:uni-turan.jpg",
+   "was": ""
+  },
+  {
+   "id": "c7-01-007",
+   "field": "credit",
+   "value": "Wikimedia Commons, Bundesarchiv, Bild 183-33149-0001 (1955), CC BY-SA 3.0 de",
+   "was": ""
+  },
+  {
+   "id": "c5-03-008",
+   "field": "image",
+   "value": "local:uni-abel.jpg",
+   "was": ""
+  },
+  {
+   "id": "c5-03-008",
+   "field": "credit",
+   "value": "Wikimedia Commons, Johan Gørbitz, Public domain",
+   "was": ""
+  },
+  {
+   "id": "g09",
+   "field": "image",
+   "value": "local:uni-cayley.jpg",
+   "was": null
+  },
+  {
+   "id": "g09",
+   "field": "credit",
+   "value": "Wikimedia Commons, Herbert Barraud (before 1883), Public domain",
+   "was": ""
+  },
+  {
+   "id": "c3-04-009",
+   "field": "image",
+   "value": "local:uni-macmahon.jpg",
+   "was": ""
+  },
+  {
+   "id": "c3-04-009",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer, Public domain",
+   "was": ""
+  },
+  {
+   "id": "c1-09-010",
+   "field": "image",
+   "value": "local:uni-catalan.jpg",
+   "was": ""
+  },
+  {
+   "id": "c1-09-010",
+   "field": "credit",
+   "value": "Wikimedia Commons, Émile Delperée (painting, 1884), Public domain",
+   "was": ""
+  },
+  {
+   "id": "c5-05-010",
+   "field": "image",
+   "value": "local:uni-lieb.jpg",
+   "was": ""
+  },
+  {
+   "id": "c5-05-010",
+   "field": "credit",
+   "value": "Wikimedia Commons, Elieb, CC BY-SA 3.0",
+   "was": ""
+  },
+  {
+   "id": "c2-06-011",
+   "field": "image",
+   "value": "local:uni-whitney.jpg",
+   "was": ""
+  },
+  {
+   "id": "c2-06-011",
+   "field": "credit",
+   "value": "Wikimedia Commons, Sally Thurston (1973), CC BY 3.0",
+   "was": ""
+  },
+  {
+   "id": "c1-04-012",
+   "field": "image",
+   "value": "local:uni-ulam.jpg",
+   "was": ""
+  },
+  {
+   "id": "c1-04-012",
+   "field": "credit",
+   "value": "Wikimedia Commons, Los Alamos National Laboratory (about 1945), Public domain",
+   "was": ""
+  },
+  {
+   "id": "c2-08-013",
+   "field": "image",
+   "value": "local:uni-debruijn.jpg",
+   "was": ""
+  },
+  {
+   "id": "c2-08-013",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (1947), Public domain",
+   "was": ""
+  },
+  {
+   "id": "c1-03-013",
+   "field": "image",
+   "value": "local:uni-renyi.jpg",
+   "was": ""
+  },
+  {
+   "id": "c1-03-013",
+   "field": "credit",
+   "value": "Wikimedia Commons, Konrad Jacobs (1966), CC BY-SA 4.0",
+   "was": ""
+  },
+  {
+   "id": "c7-05-015",
+   "field": "image",
+   "value": "local:uni-sperner.jpg",
+   "was": ""
+  },
+  {
+   "id": "c7-05-015",
+   "field": "credit",
+   "value": "Wikimedia Commons, Konrad Jacobs (1973), CC BY-SA 2.0 de",
+   "was": ""
+  },
+  {
+   "id": "c2-04-016",
+   "field": "image",
+   "value": "local:uni-prufer.jpg",
+   "was": ""
+  },
+  {
+   "id": "c2-04-016",
+   "field": "credit",
+   "value": "Wikimedia Commons, GFHund (1930), CC BY 3.0",
+   "was": ""
+  },
+  {
+   "id": "c6-05-017",
+   "field": "image",
+   "value": "local:uni-lovasz.jpg",
+   "was": ""
+  },
+  {
+   "id": "c6-05-017",
+   "field": "credit",
+   "value": "Wikimedia Commons, Európa Pont (2017), CC BY 2.0",
+   "was": ""
+  },
+  {
+   "id": "c2-06-018",
+   "field": "image",
+   "value": "local:uni-ryser.jpg",
+   "was": ""
+  },
+  {
+   "id": "c2-06-018",
+   "field": "credit",
+   "value": "Wikimedia Commons, Konrad Jacobs, CC BY-SA 2.0 de",
+   "was": ""
+  },
+  {
+   "id": "c4-01-020",
+   "field": "image",
+   "value": "local:uni-stanley.jpg",
+   "was": ""
+  },
+  {
+   "id": "c4-01-020",
+   "field": "credit",
+   "value": "Wikimedia Commons, George Bergman (1996), CC BY-SA 2.0 de",
+   "was": ""
+  },
+  {
+   "id": "c1-02-024",
+   "field": "image",
+   "value": "local:uni-konig.jpg",
+   "was": ""
+  },
+  {
+   "id": "c1-02-024",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (1928), Public domain",
+   "was": ""
+  },
+  {
+   "id": "c2-04-034",
+   "field": "image",
+   "value": "local:uni-joyal.jpg",
+   "was": ""
+  },
+  {
+   "id": "c2-04-034",
+   "field": "credit",
+   "value": "Wikimedia Commons, Andrej Bauer (2007), CC BY-SA 2.5",
+   "was": ""
+  },
+  {
+   "id": "c6-03-001",
+   "field": "image",
+   "value": "local:uni-renyi.jpg",
+   "was": null
+  },
+  {
+   "id": "c6-03-001",
+   "field": "credit",
+   "value": "Alfréd Rényi. Wikimedia Commons, Konrad Jacobs (1966), CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "c1-10-001",
+   "field": "image",
+   "value": "local:uni-wilf.jpg",
+   "was": null
+  },
+  {
+   "id": "c1-10-001",
+   "field": "credit",
+   "value": "Herbert Wilf. Wikimedia Commons, unknown photographer, CC BY-SA 3.0",
+   "was": null
+  },
+  {
+   "id": "nzr-pxy3-",
+   "field": "image",
+   "value": "local:uni-redei.jpg",
+   "was": null
+  },
+  {
+   "id": "nzr-pxy3-",
+   "field": "credit",
+   "value": "László Rédei. Wikimedia Commons, University of Szeged library (about 1970), CC BY-SA 3.0",
+   "was": null
+  },
+  {
+   "id": "c5-02-003",
+   "field": "image",
+   "value": "local:uni-uhlenbeck.jpg",
+   "was": null
+  },
+  {
+   "id": "c5-02-003",
+   "field": "credit",
+   "value": "George Uhlenbeck. Wikimedia Commons, University of Michigan, CC BY 4.0",
+   "was": null
+  },
+  {
+   "id": "c2-06-003",
+   "field": "image",
+   "value": "local:uni-montmort.jpg",
+   "was": null
+  },
+  {
+   "id": "c2-06-003",
+   "field": "credit",
+   "value": "Pierre Rémond de Montmort. Wikimedia Commons, Alexis Simon Belle (about 1715), Public domain",
+   "was": null
+  },
+  {
+   "id": "c3-09-003",
+   "field": "image",
+   "value": "local:uni-debruijn.jpg",
+   "was": null
+  },
+  {
+   "id": "c3-09-003",
+   "field": "credit",
+   "value": "Nicolaas Govert de Bruijn. Wikimedia Commons, unknown photographer (1947), Public domain",
+   "was": null
+  },
+  {
+   "id": "c4-07-003",
+   "field": "image",
+   "value": "local:uni-euler.jpg",
+   "was": null
+  },
+  {
+   "id": "c4-07-003",
+   "field": "credit",
+   "value": "Leonhard Euler. Wikimedia Commons, Jakob Emanuel Handmann (1753), Public domain",
+   "was": null
+  },
+  {
+   "id": "c3-07-004",
+   "field": "image",
+   "value": "local:uni-frobenius.jpg",
+   "was": null
+  },
+  {
+   "id": "c3-07-004",
+   "field": "credit",
+   "value": "Ferdinand Georg Frobenius. Wikimedia Commons, Furfur (about 1900), CC BY-SA 3.0",
+   "was": null
+  },
+  {
+   "id": "c3-08-005",
+   "field": "image",
+   "value": "local:uni-redfield.jpg",
+   "was": null
+  },
+  {
+   "id": "c3-08-005",
+   "field": "credit",
+   "value": "John Howard Redfield. Wikimedia Commons, unknown photographer (before 1895), Public domain",
+   "was": null
+  },
+  {
+   "id": "c1-01-007",
+   "field": "image",
+   "value": "local:uni-laplace.jpg",
+   "was": null
+  },
+  {
+   "id": "c1-01-007",
+   "field": "credit",
+   "value": "Pierre-Simon Laplace. Wikimedia Commons, James Posselwhite (engraving), Public domain",
+   "was": null
+  },
+  {
+   "id": "c3-03-010",
+   "field": "image",
+   "value": "local:uni-aardenne.jpg",
+   "was": null
+  },
+  {
+   "id": "c3-03-010",
+   "field": "credit",
+   "value": "Tatyana van Aardenne-Ehrenfest. Wikimedia Commons, Peter van Emde Boas (1977), Public domain",
+   "was": null
+  },
+  {
+   "id": "g10",
+   "field": "image",
+   "value": "local:uni-borchardt.jpg",
+   "was": null
+  },
+  {
+   "id": "g10",
+   "field": "credit",
+   "value": "Carl Wilhelm Borchardt. Wikimedia Commons, unknown photographer (about 1870), Public domain",
+   "was": null
+  },
+  {
+   "id": "c3-09-011",
+   "field": "image",
+   "value": "local:uni-harary.jpg",
+   "was": null
+  },
+  {
+   "id": "c3-09-011",
+   "field": "credit",
+   "value": "Frank Harary and Klaus Wagner. Wikimedia Commons, Konrad Jacobs (1972), CC BY-SA 2.0 de",
+   "was": null
+  },
+  {
+   "id": "c2-04-012",
+   "field": "image",
+   "value": "local:uni-borchardt.jpg",
+   "was": null
+  },
+  {
+   "id": "c2-04-012",
+   "field": "credit",
+   "value": "Carl Wilhelm Borchardt. Wikimedia Commons, unknown photographer (about 1870), Public domain",
+   "was": null
+  },
+  {
+   "id": "c1-08-012",
+   "field": "image",
+   "value": "local:uni-rota.jpg",
+   "was": null
+  },
+  {
+   "id": "c1-08-012",
+   "field": "credit",
+   "value": "Gian-Carlo Rota. Wikimedia Commons, Konrad Jacobs (1970), CC BY-SA 2.0 de",
+   "was": null
+  },
+  {
+   "id": "c2-03-016",
+   "field": "image",
+   "value": "local:uni-stanley.jpg",
+   "was": null
+  },
+  {
+   "id": "c2-03-016",
+   "field": "credit",
+   "value": "Richard Stanley. Wikimedia Commons, George Bergman (1996), CC BY-SA 2.0 de",
+   "was": null
+  },
+  {
+   "id": "c3-01-023",
+   "field": "image",
+   "value": "local:uni-kirchhoff.jpg",
+   "was": null
+  },
+  {
+   "id": "c3-01-023",
+   "field": "credit",
+   "value": "Gustav Kirchhoff. Wikimedia Commons, unknown photographer (19th century), Public domain",
+   "was": null
+  }
+ ],
+ "pictures": [
+  "uni-kirchhoff.jpg",
+  "uni-cayley.jpg",
+  "uni-euler.jpg",
+  "uni-sylvester.jpg",
+  "uni-collatz.jpg",
+  "uni-halmos.jpg",
+  "uni-hardy.jpg",
+  "uni-polya.jpg",
+  "uni-rota.jpg",
+  "uni-demoivre.jpg",
+  "uni-lucas.jpg",
+  "uni-valiant.jpg",
+  "uni-lagrange.jpg",
+  "uni-hall.jpg",
+  "uni-erdos.jpg",
+  "uni-birkhoff.jpg",
+  "uni-harary.jpg",
+  "uni-wilf.jpg",
+  "uni-flajolet.jpg",
+  "uni-turan.jpg",
+  "uni-abel.jpg",
+  "uni-macmahon.jpg",
+  "uni-catalan.jpg",
+  "uni-lieb.jpg",
+  "uni-whitney.jpg",
+  "uni-ulam.jpg",
+  "uni-debruijn.jpg",
+  "uni-renyi.jpg",
+  "uni-sperner.jpg",
+  "uni-prufer.jpg",
+  "uni-lovasz.jpg",
+  "uni-ryser.jpg",
+  "uni-stanley.jpg",
+  "uni-konig.jpg",
+  "uni-joyal.jpg",
+  "uni-redei.jpg",
+  "uni-uhlenbeck.jpg",
+  "uni-montmort.jpg",
+  "uni-frobenius.jpg",
+  "uni-redfield.jpg",
+  "uni-laplace.jpg",
+  "uni-aardenne.jpg",
+  "uni-borchardt.jpg"
+ ]
+}

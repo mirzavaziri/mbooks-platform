@@ -1,0 +1,51 @@
+{
+ "slug": "lmsl-m-f-2-en",
+ "set": [
+  {
+   "id": "b0008",
+   "field": "years",
+   "value": "1883–1960",
+   "was": null
+  },
+  {
+   "id": "b0435",
+   "field": "image",
+   "value": "local:uni-pythagoras.jpg",
+   "was": null
+  },
+  {
+   "id": "b0435",
+   "field": "credit",
+   "value": "Wikimedia Commons, Roman bust, unknown photographer, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0435",
+   "field": "years",
+   "value": "c. 570–495 BC",
+   "was": null
+  },
+  {
+   "id": "b0845",
+   "field": "image",
+   "value": "local:uni-halmos.jpg",
+   "was": null
+  },
+  {
+   "id": "b0845",
+   "field": "credit",
+   "value": "Wikimedia Commons, George Bergman (1986), CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b0845",
+   "field": "years",
+   "value": "1916–2006",
+   "was": null
+  }
+ ],
+ "pictures": [
+  "uni-pythagoras.jpg",
+  "uni-halmos.jpg"
+ ]
+}

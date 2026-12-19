@@ -1,0 +1,86 @@
+{
+ "slug": "logic-root-en",
+ "set": [
+  {
+   "id": "b0019",
+   "field": "image",
+   "value": "local:uni-plato.jpg",
+   "was": null
+  },
+  {
+   "id": "b0019",
+   "field": "credit",
+   "value": "Wikimedia Commons, Roman head, photograph by Marie-Lan Nguyen (2009), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0019",
+   "field": "years",
+   "value": "c. 427–348 BC",
+   "was": null
+  },
+  {
+   "id": "b0047",
+   "field": "image",
+   "value": "local:uni-aristotle.jpg",
+   "was": null
+  },
+  {
+   "id": "b0047",
+   "field": "credit",
+   "value": "Wikimedia Commons, Roman copy of a statue by Lysippos, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0047",
+   "field": "years",
+   "value": "384–322 BC",
+   "was": null
+  },
+  {
+   "id": "b0035",
+   "field": "image",
+   "value": "local:uni-cantor.jpg",
+   "was": null
+  },
+  {
+   "id": "b0035",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (about 1910), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0035",
+   "field": "years",
+   "value": "1845–1918",
+   "was": null
+  },
+  {
+   "id": "b0078",
+   "field": "image",
+   "value": "local:uni-anaxagoras.jpg",
+   "was": null
+  },
+  {
+   "id": "b0078",
+   "field": "credit",
+   "value": "Wikimedia Commons, an imaginary portrait by Eduard Lebiedzki (about 1888), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0078",
+   "field": "years",
+   "value": "c. 500–428 BC",
+   "was": null
+  }
+ ],
+ "pictures": [
+  "uni-plato.jpg",
+  "uni-aristotle.jpg",
+  "uni-cantor.jpg",
+  "uni-anaxagoras.jpg"
+ ],
+ "settings": {
+  "align": "justify"
+ }
+}

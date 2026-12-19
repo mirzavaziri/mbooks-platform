@@ -1,0 +1,227 @@
+{
+ "slug": "olympiad-tricks-en",
+ "replace": [
+  {
+   "id": "b0012",
+   "field": "body",
+   "old": " (The picture is an imaginary portrait of Hippasus from a book of the sixteenth century.)",
+   "new": "",
+   "times": 1
+  },
+  {
+   "id": "b0184",
+   "field": "body",
+   "old": " (The picture of Ramanujan is from the library of Trinity College, Cambridge, CC BY 4.0.)",
+   "new": "",
+   "times": 1
+  }
+ ],
+ "set": [
+  {
+   "id": "b0014",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Raymond_Smullyan",
+   "was": null
+  },
+  {
+   "id": "b0014",
+   "field": "image",
+   "value": "local:uni-smullyan.jpg",
+   "was": "local:oly-smullyan"
+  },
+  {
+   "id": "b0014",
+   "field": "credit",
+   "value": "Wikimedia Commons, Gonzalcg (2019), CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b0065",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss",
+   "was": null
+  },
+  {
+   "id": "b0065",
+   "field": "image",
+   "value": "local:uni-gauss.jpg",
+   "was": "local:oly-gauss"
+  },
+  {
+   "id": "b0065",
+   "field": "credit",
+   "value": "Wikimedia Commons, Christian Albrecht Jensen (1840), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0195",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Leonhard_Euler",
+   "was": null
+  },
+  {
+   "id": "b0153",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss",
+   "was": null
+  },
+  {
+   "id": "b0238",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Ernst_Zermelo",
+   "was": null
+  },
+  {
+   "id": "b0260",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Charles_L._Bouton",
+   "was": null
+  },
+  {
+   "id": "b0179",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Pierre_de_Fermat",
+   "was": null
+  },
+  {
+   "id": "b0071",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Solomon_W._Golomb",
+   "was": null
+  },
+  {
+   "id": "b0071",
+   "field": "image",
+   "value": "local:uni-golomb.jpg",
+   "was": "local:oly-golomb"
+  },
+  {
+   "id": "b0071",
+   "field": "credit",
+   "value": "Wikimedia Commons, National Science Foundation (about 2011), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0139",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Eugène_Charles_Catalan",
+   "was": null
+  },
+  {
+   "id": "b0049",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Euclid",
+   "was": null
+  },
+  {
+   "id": "b0049",
+   "field": "image",
+   "value": "local:uni-euclid.jpg",
+   "was": "local:oly-euclid"
+  },
+  {
+   "id": "b0049",
+   "field": "credit",
+   "value": "Wikimedia Commons, an imaginary portrait by Jusepe de Ribera (about 1630), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0210",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Frank_Ramsey_(mathematician)",
+   "was": null
+  },
+  {
+   "id": "b0009",
+   "field": "image",
+   "value": "local:uni-hardy.jpg",
+   "was": "local:oly-hardy"
+  },
+  {
+   "id": "b0009",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (about 1927), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0009",
+   "field": "years",
+   "value": "1877–1947",
+   "was": null
+  },
+  {
+   "id": "b0249",
+   "field": "image",
+   "value": "local:uni-gale.jpg",
+   "was": null
+  },
+  {
+   "id": "b0249",
+   "field": "credit",
+   "value": "David Gale. Wikimedia Commons, George Bergman (2003), CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b0165",
+   "field": "image",
+   "value": "local:uni-imo.jpg",
+   "was": null
+  },
+  {
+   "id": "b0165",
+   "field": "credit",
+   "value": "The emblem of the International Mathematical Olympiad. Wikimedia Commons, International Mathematical Olympiad, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0120",
+   "field": "image",
+   "value": "local:uni-pascaltri.jpg",
+   "was": null
+  },
+  {
+   "id": "b0120",
+   "field": "credit",
+   "value": "The arithmetical triangle in the treatise of Pascal, 1665. Wikimedia Commons, Blaise Pascal (1665), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0076",
+   "field": "image",
+   "value": "local:uni-lucas.jpg",
+   "was": "local:oly-lucas"
+  },
+  {
+   "id": "b0076",
+   "field": "credit",
+   "value": "Édouard Lucas. Wikimedia Commons, unknown photographer (19th century), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0012",
+   "field": "credit",
+   "value": "An imaginary portrait of Hippasus from a book of the sixteenth century. Wikimedia Commons, Girolamo Olgiati (1580), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0184",
+   "field": "credit",
+   "value": "Srinivasa Ramanujan. Library of Trinity College, Cambridge, CC BY 4.0",
+   "was": null
+  }
+ ],
+ "pictures": [
+  "uni-smullyan.jpg",
+  "uni-gauss.jpg",
+  "uni-golomb.jpg",
+  "uni-euclid.jpg",
+  "uni-hardy.jpg",
+  "uni-gale.jpg",
+  "uni-imo.jpg",
+  "uni-pascaltri.jpg",
+  "uni-lucas.jpg"
+ ],
+ "settings": {
+  "align": "justify"
+ }
+}

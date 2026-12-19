@@ -1,0 +1,614 @@
+{
+ "slug": "tabiee-bash-en",
+ "set": [
+  {
+   "id": "b0221",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss",
+   "was": null
+  },
+  {
+   "id": "b0221",
+   "field": "image",
+   "value": "local:uni-gauss.jpg",
+   "was": null
+  },
+  {
+   "id": "b0221",
+   "field": "credit",
+   "value": "Wikimedia Commons, Christian Albrecht Jensen (1840), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0028",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Al-Karaji",
+   "was": null
+  },
+  {
+   "id": "b0028",
+   "field": "image",
+   "value": "local:uni-karaji.jpg",
+   "was": null
+  },
+  {
+   "id": "b0028",
+   "field": "credit",
+   "value": "Wikimedia Commons, a page of his book on the extraction of hidden waters, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0549",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/François_Viète",
+   "was": null
+  },
+  {
+   "id": "b0549",
+   "field": "image",
+   "value": "local:uni-viete.jpg",
+   "was": null
+  },
+  {
+   "id": "b0549",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown engraver, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0057",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Pierre_de_Fermat",
+   "was": null
+  },
+  {
+   "id": "b0057",
+   "field": "image",
+   "value": "local:uni-fermat.jpg",
+   "was": null
+  },
+  {
+   "id": "b0057",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown artist (17th century), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0154",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Kamāl_al-Dīn_al-Fārisī",
+   "was": null
+  },
+  {
+   "id": "b0154",
+   "field": "image",
+   "value": "local:uni-farisi.jpg",
+   "was": null
+  },
+  {
+   "id": "b0154",
+   "field": "credit",
+   "value": "Wikimedia Commons, a page of his book on optics, Tanqih al-Manazir (1309), CC BY-SA 3.0",
+   "was": null
+  },
+  {
+   "id": "b0460",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Kurt_Hensel",
+   "was": null
+  },
+  {
+   "id": "b0460",
+   "field": "image",
+   "value": "local:uni-hensel.jpg",
+   "was": null
+  },
+  {
+   "id": "b0460",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (about 1925), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0283",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Leonhard_Euler",
+   "was": null
+  },
+  {
+   "id": "b0283",
+   "field": "image",
+   "value": "local:uni-euler.jpg",
+   "was": null
+  },
+  {
+   "id": "b0283",
+   "field": "credit",
+   "value": "Wikimedia Commons, Jakob Emanuel Handmann (1753), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0377",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Marin_Mersenne",
+   "was": null
+  },
+  {
+   "id": "b0377",
+   "field": "image",
+   "value": "local:uni-mersenne.jpg",
+   "was": null
+  },
+  {
+   "id": "b0377",
+   "field": "credit",
+   "value": "Wikimedia Commons, Claude Duflos (engraving), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0497",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss",
+   "was": null
+  },
+  {
+   "id": "b0497",
+   "field": "image",
+   "value": "local:uni-gauss.jpg",
+   "was": null
+  },
+  {
+   "id": "b0497",
+   "field": "credit",
+   "value": "Wikimedia Commons, Christian Albrecht Jensen (1840), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0104",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Euclid",
+   "was": null
+  },
+  {
+   "id": "b0104",
+   "field": "image",
+   "value": "local:uni-euclid.jpg",
+   "was": null
+  },
+  {
+   "id": "b0104",
+   "field": "credit",
+   "value": "Wikimedia Commons, an imaginary portrait by Jusepe de Ribera (about 1630), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0208",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Adrien-Marie_Legendre",
+   "was": null
+  },
+  {
+   "id": "b0208",
+   "field": "image",
+   "value": "local:uni-legendre.jpg",
+   "was": null
+  },
+  {
+   "id": "b0208",
+   "field": "credit",
+   "value": "Wikimedia Commons, caricature by Julien-Léopold Boilly (1820), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0362",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/August_Ferdinand_Möbius",
+   "was": null
+  },
+  {
+   "id": "b0362",
+   "field": "image",
+   "value": "local:uni-mobius.jpg",
+   "was": null
+  },
+  {
+   "id": "b0362",
+   "field": "credit",
+   "value": "Wikimedia Commons, Adolf Neumann (engraving), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0139",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/James_Joseph_Sylvester",
+   "was": null
+  },
+  {
+   "id": "b0139",
+   "field": "image",
+   "value": "local:uni-sylvester.jpg",
+   "was": null
+  },
+  {
+   "id": "b0139",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0582",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Édouard_Lucas",
+   "was": null
+  },
+  {
+   "id": "b0582",
+   "field": "image",
+   "value": "local:uni-lucas.jpg",
+   "was": null
+  },
+  {
+   "id": "b0582",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (19th century), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0039",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Giovanni_Domenico_Cassini",
+   "was": null
+  },
+  {
+   "id": "b0039",
+   "field": "image",
+   "value": "local:uni-cassini.jpg",
+   "was": null
+  },
+  {
+   "id": "b0039",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown painter (17th century), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0112",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Étienne_Bézout",
+   "was": null
+  },
+  {
+   "id": "b0112",
+   "field": "image",
+   "value": "local:uni-bezout.jpg",
+   "was": null
+  },
+  {
+   "id": "b0112",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown artist (18th century), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0191",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Eratosthenes",
+   "was": null
+  },
+  {
+   "id": "b0191",
+   "field": "image",
+   "value": "local:uni-eratosthenes.jpg",
+   "was": null
+  },
+  {
+   "id": "b0191",
+   "field": "credit",
+   "value": "Wikimedia Commons, an old engraving, an imaginary portrait, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0312",
+   "field": "image",
+   "value": "local:uni-hardy.jpg",
+   "was": null
+  },
+  {
+   "id": "b0312",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (about 1927), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0312",
+   "field": "years",
+   "value": "1877–1947",
+   "was": null
+  },
+  {
+   "id": "b0002",
+   "field": "image",
+   "value": "local:uni-kronecker.jpg",
+   "was": null
+  },
+  {
+   "id": "b0002",
+   "field": "credit",
+   "value": "Wikimedia Commons, unknown photographer (1865), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0002",
+   "field": "years",
+   "value": "1823–1891",
+   "was": null
+  },
+  {
+   "id": "b0172",
+   "field": "image",
+   "value": "local:uni-zagier.jpg",
+   "was": null
+  },
+  {
+   "id": "b0172",
+   "field": "credit",
+   "value": "Wikimedia Commons, Bert Seghers (2014), CC0",
+   "was": null
+  },
+  {
+   "id": "b0172",
+   "field": "years",
+   "value": "born 1951",
+   "was": null
+  },
+  {
+   "id": "b0498",
+   "field": "image",
+   "value": "local:uni-gauss2.jpg",
+   "was": null
+  },
+  {
+   "id": "b0498",
+   "field": "credit",
+   "value": "Wikimedia Commons, Siegfried Detlev Bendixen (1828), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0498",
+   "field": "years",
+   "value": "1777–1855",
+   "was": null
+  },
+  {
+   "id": "b0260",
+   "field": "image",
+   "value": "local:uni-sunzi.jpg",
+   "was": null
+  },
+  {
+   "id": "b0260",
+   "field": "credit",
+   "value": "A page of the book of Sunzi. Wikimedia Commons, a printed edition of the Qing dynasty, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0523",
+   "field": "image",
+   "value": "local:uni-plimpton.jpg",
+   "was": null
+  },
+  {
+   "id": "b0523",
+   "field": "credit",
+   "value": "Plimpton 322. Wikimedia Commons, unknown photographer, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0510",
+   "field": "image",
+   "value": "local:uni-fermat.jpg",
+   "was": null
+  },
+  {
+   "id": "b0510",
+   "field": "credit",
+   "value": "Pierre de Fermat. Wikimedia Commons, unknown artist (17th century), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0538",
+   "field": "image",
+   "value": "local:uni-pell.jpg",
+   "was": null
+  },
+  {
+   "id": "b0538",
+   "field": "credit",
+   "value": "John Pell. Wikimedia Commons, Godfrey Kneller (17th century), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0133",
+   "field": "image",
+   "value": "local:uni-zhangqj.jpg",
+   "was": null
+  },
+  {
+   "id": "b0133",
+   "field": "credit",
+   "value": "A page of the book of Zhang Qiujian. Wikimedia Commons, an old printed copy, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0004",
+   "field": "image",
+   "value": "local:uni-cantor.jpg",
+   "was": null
+  },
+  {
+   "id": "b0004",
+   "field": "credit",
+   "value": "Georg Cantor. Wikimedia Commons, unknown photographer (about 1910), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0598",
+   "field": "image",
+   "value": "local:uni-erdos.jpg",
+   "was": null
+  },
+  {
+   "id": "b0598",
+   "field": "credit",
+   "value": "Paul Erdős. Wikimedia Commons, Kmhkmh (1992), CC BY 3.0",
+   "was": null
+  },
+  {
+   "id": "b0319",
+   "field": "image",
+   "value": "local:uni-rivest.jpg",
+   "was": null
+  },
+  {
+   "id": "b0319",
+   "field": "credit",
+   "value": "Ron Rivest. Wikimedia Commons, Ronald L. Rivest (2015), CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b0611",
+   "field": "image",
+   "value": "local:uni-rabin.jpg",
+   "was": null
+  },
+  {
+   "id": "b0611",
+   "field": "credit",
+   "value": "Michael Rabin. Wikimedia Commons, Konrad Jacobs, CC BY-SA 2.0 de",
+   "was": null
+  },
+  {
+   "id": "b0177",
+   "field": "image",
+   "value": "local:uni-heptadecagon.jpg",
+   "was": null
+  },
+  {
+   "id": "b0177",
+   "field": "credit",
+   "value": "The regular 17-gon. Wikimedia Commons, László Németh (2013), CC0",
+   "was": null
+  },
+  {
+   "id": "b0413",
+   "field": "image",
+   "value": "local:uni-disquisitiones.jpg",
+   "was": null
+  },
+  {
+   "id": "b0413",
+   "field": "credit",
+   "value": "Title page of the Arithmetical Investigations. Wikimedia Commons, Carl Friedrich Gauss (1801), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0305",
+   "field": "image",
+   "value": "local:uni-simerka.jpg",
+   "was": null
+  },
+  {
+   "id": "b0305",
+   "field": "credit",
+   "value": "Václav Šimerka. Wikimedia Commons, Jan Vilímek (1888), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0288",
+   "field": "image",
+   "value": "local:uni-alhazen.jpg",
+   "was": null
+  },
+  {
+   "id": "b0288",
+   "field": "credit",
+   "value": "An imaginary portrait of Ibn al-Haytham. Wikimedia Commons, engraving by Jeremias Falck in a book by Hevelius (1647), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0235",
+   "field": "image",
+   "value": "local:uni-liberabaci.jpg",
+   "was": null
+  },
+  {
+   "id": "b0235",
+   "field": "credit",
+   "value": "A page of a manuscript of Fibonacci's Book of Calculation. Wikimedia Commons, Biblioteca Nazionale Centrale, Florence, Public domain",
+   "was": null
+  },
+  {
+   "id": "b0123",
+   "field": "image",
+   "value": "local:uni-lame.jpg",
+   "was": null
+  },
+  {
+   "id": "b0123",
+   "field": "credit",
+   "value": "Gabriel Lamé. Wikimedia Commons, unknown photographer (19th century), Public domain",
+   "was": null
+  },
+  {
+   "id": "b0382",
+   "field": "image",
+   "value": "local:uni-farisi.jpg",
+   "was": null
+  },
+  {
+   "id": "b0382",
+   "field": "credit",
+   "value": "Kamal al-Din al-Farisi. Wikimedia Commons, a page of his book on optics, Tanqih al-Manazir (1309), CC BY-SA 3.0",
+   "was": null
+  }
+ ],
+ "pictures": [
+  "uni-gauss.jpg",
+  "uni-karaji.jpg",
+  "uni-viete.jpg",
+  "uni-fermat.jpg",
+  "uni-farisi.jpg",
+  "uni-hensel.jpg",
+  "uni-euler.jpg",
+  "uni-mersenne.jpg",
+  "uni-euclid.jpg",
+  "uni-legendre.jpg",
+  "uni-mobius.jpg",
+  "uni-sylvester.jpg",
+  "uni-lucas.jpg",
+  "uni-cassini.jpg",
+  "uni-bezout.jpg",
+  "uni-eratosthenes.jpg",
+  "uni-hardy.jpg",
+  "uni-kronecker.jpg",
+  "uni-zagier.jpg",
+  "uni-gauss2.jpg",
+  "uni-sunzi.jpg",
+  "uni-plimpton.jpg",
+  "uni-pell.jpg",
+  "uni-zhangqj.jpg",
+  "uni-cantor.jpg",
+  "uni-erdos.jpg",
+  "uni-rivest.jpg",
+  "uni-rabin.jpg",
+  "uni-heptadecagon.jpg",
+  "uni-disquisitiones.jpg",
+  "uni-simerka.jpg",
+  "uni-alhazen.jpg",
+  "uni-liberabaci.jpg",
+  "uni-lame.jpg"
+ ],
+ "settings": {
+  "align": "justify"
+ }
+}

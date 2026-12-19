@@ -1,0 +1,660 @@
+{
+ "slug": "shomordaniha",
+ "set": [
+  {
+   "id": "pref1386-000",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/George_Pólya",
+   "was": null
+  },
+  {
+   "id": "c3-05-001",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/James_Stirling_(mathematician)",
+   "was": null
+  },
+  {
+   "id": "pref1386-003",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Paul_Erdős",
+   "was": null
+  },
+  {
+   "id": "c1-02-005",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Al-Karaji",
+   "was": null
+  },
+  {
+   "id": "c1-02-005",
+   "field": "image",
+   "value": "local:uni-karaji.jpg",
+   "was": ""
+  },
+  {
+   "id": "c1-02-005",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، برگی از کتاب او درباره‌ی استخراج آب‌های پنهانی، مالکیت عمومی",
+   "was": ""
+  },
+  {
+   "id": "c1-00-007",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Kurt_Gödel",
+   "was": null
+  },
+  {
+   "id": "c1-02-015",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Édouard_Lucas",
+   "was": null
+  },
+  {
+   "id": "c1-02-018",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Augustus_De_Morgan",
+   "was": null
+  },
+  {
+   "id": "c3-03-018",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/August_Ferdinand_Möbius",
+   "was": null
+  },
+  {
+   "id": "c1-04-031",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Fibonacci",
+   "was": null
+  },
+  {
+   "id": "c1-02-034",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/L._E._J._Brouwer",
+   "was": null
+  },
+  {
+   "id": "c1-04-038",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Pierre_de_Fermat",
+   "was": null
+  },
+  {
+   "id": "c4-06-040",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Peter_Gustav_Lejeune_Dirichlet",
+   "was": null
+  },
+  {
+   "id": "c2-02-041",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Blaise_Pascal",
+   "was": null
+  },
+  {
+   "id": "c4-06-042",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Bernhard_Riemann",
+   "was": null
+  },
+  {
+   "id": "c1-02-070",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Eugène_Charles_Catalan",
+   "was": null
+  },
+  {
+   "id": "pref2026-000",
+   "field": "image",
+   "value": "local:polya.jpg",
+   "was": null
+  },
+  {
+   "id": "pref2026-000",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، ETH-Bibliothek Zürich, Portr_13887-19-AL، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "pref2026-000",
+   "field": "years",
+   "value": "۱۸۸۷–۱۹۸۵",
+   "was": "1887–1985"
+  },
+  {
+   "id": "pref2026-000",
+   "field": "author",
+   "value": "جرج پولیا",
+   "was": "George Pólya"
+  },
+  {
+   "id": "c4-04-000",
+   "field": "years",
+   "value": "۱۸۰۶–۱۸۷۱",
+   "was": "1806–1871"
+  },
+  {
+   "id": "c4-04-000",
+   "field": "author",
+   "value": "آگوستوس دمرگان",
+   "was": "Augustus De Morgan"
+  },
+  {
+   "id": "c2-05-000",
+   "field": "image",
+   "value": "local:polya.jpg",
+   "was": null
+  },
+  {
+   "id": "c2-05-000",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، ETH-Bibliothek Zürich, Portr_13887-19-AL، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "c2-05-000",
+   "field": "years",
+   "value": "۱۸۸۷–۱۹۸۵",
+   "was": "1887–1985"
+  },
+  {
+   "id": "c2-05-000",
+   "field": "author",
+   "value": "جرج پولیا",
+   "was": "George Pólya"
+  },
+  {
+   "id": "c3-04-000",
+   "field": "author",
+   "value": "راجر بیکن",
+   "was": "Roger Bacon"
+  },
+  {
+   "id": "c4-05-000",
+   "field": "years",
+   "value": "۱۸۸۹–۱۹۵۱",
+   "was": "1889–1951"
+  },
+  {
+   "id": "c4-05-000",
+   "field": "author",
+   "value": "لودویگ ویتگنشتاین",
+   "was": "Ludwig Wittgenstein"
+  },
+  {
+   "id": "c1-00-000",
+   "field": "image",
+   "value": "local:polya.jpg",
+   "was": null
+  },
+  {
+   "id": "c1-00-000",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، ETH-Bibliothek Zürich, Portr_13887-19-AL، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "c1-00-000",
+   "field": "years",
+   "value": "۱۸۸۷–۱۹۸۵",
+   "was": "1887–1985"
+  },
+  {
+   "id": "c1-00-000",
+   "field": "author",
+   "value": "جرج پولیا",
+   "was": "George Pólya"
+  },
+  {
+   "id": "c2-01-000",
+   "field": "image",
+   "value": "local:polya.jpg",
+   "was": null
+  },
+  {
+   "id": "c2-01-000",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، ETH-Bibliothek Zürich, Portr_13887-19-AL، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "c2-01-000",
+   "field": "years",
+   "value": "۱۸۸۷–۱۹۸۵",
+   "was": "1887–1985"
+  },
+  {
+   "id": "c2-01-000",
+   "field": "author",
+   "value": "جرج پولیا",
+   "was": "George Pólya"
+  },
+  {
+   "id": "guide-000",
+   "field": "image",
+   "value": "local:halmos.jpg",
+   "was": null
+  },
+  {
+   "id": "guide-000",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، George Bergman (۱۹۸۶)، CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "guide-000",
+   "field": "years",
+   "value": "۱۹۱۶–۲۰۰۶",
+   "was": "1916–2006"
+  },
+  {
+   "id": "guide-000",
+   "field": "author",
+   "value": "پال هالموس",
+   "was": "Paul Halmos"
+  },
+  {
+   "id": "c2-04-000",
+   "field": "image",
+   "value": "local:halmos.jpg",
+   "was": null
+  },
+  {
+   "id": "c2-04-000",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، George Bergman (۱۹۸۶)، CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "c2-04-000",
+   "field": "years",
+   "value": "۱۹۱۶–۲۰۰۶",
+   "was": "1916–2006"
+  },
+  {
+   "id": "c2-04-000",
+   "field": "author",
+   "value": "پال ریچارد هالموس",
+   "was": "Paul Richard Halmos"
+  },
+  {
+   "id": "c4-00-000",
+   "field": "years",
+   "value": "۱۸۰۲–۱۸۶۰",
+   "was": "1802–1860"
+  },
+  {
+   "id": "c4-00-000",
+   "field": "author",
+   "value": "یانوش بویویی",
+   "was": "János Bolyai"
+  },
+  {
+   "id": "c4-01-000",
+   "field": "years",
+   "value": "۱۸۹۴–۱۹۶۴",
+   "was": "1894–1964"
+  },
+  {
+   "id": "c4-01-000",
+   "field": "author",
+   "value": "نوربرت وینر",
+   "was": "Norbert Wiener"
+  },
+  {
+   "id": "c3-00-000",
+   "field": "years",
+   "value": "۱۹۰۳–۱۹۳۰",
+   "was": "1903–1930"
+  },
+  {
+   "id": "c3-00-000",
+   "field": "author",
+   "value": "فرانک پلامپتون رمزی",
+   "was": "Frank Plumpton Ramsey"
+  },
+  {
+   "id": "c2-02-000",
+   "field": "years",
+   "value": "۱۸۵۴–۱۹۱۲",
+   "was": "1854–1912"
+  },
+  {
+   "id": "c2-02-000",
+   "field": "author",
+   "value": "آنری پوانکاره",
+   "was": "Henri Poincaré"
+  },
+  {
+   "id": "c2-00-000",
+   "field": "years",
+   "value": "۱۹۱۶–۲۰۰۶",
+   "was": "1916–2006"
+  },
+  {
+   "id": "c2-00-000",
+   "field": "author",
+   "value": "پال ریچارد هالموس",
+   "was": "Paul Richard Halmos"
+  },
+  {
+   "id": "c3-01-000",
+   "field": "years",
+   "value": "زاده‌ی ۱۹۳۸",
+   "was": "1938–"
+  },
+  {
+   "id": "c3-01-000",
+   "field": "author",
+   "value": "دونالد اروین کنوت",
+   "was": "Donald Ervin Knuth"
+  },
+  {
+   "id": "c1-06-000",
+   "field": "image",
+   "value": "local:polya.jpg",
+   "was": null
+  },
+  {
+   "id": "c1-06-000",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، ETH-Bibliothek Zürich, Portr_13887-19-AL، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "c1-06-000",
+   "field": "years",
+   "value": "۱۸۸۷–۱۹۸۵",
+   "was": "1887–1985"
+  },
+  {
+   "id": "c1-06-000",
+   "field": "author",
+   "value": "جرج پولیا",
+   "was": "George Pólya"
+  },
+  {
+   "id": "c1-00-003",
+   "field": "image",
+   "value": "local:uni-khayyam.jpg",
+   "was": null
+  },
+  {
+   "id": "c1-00-003",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، تندیس، عکس از Alireza Javaheri (۲۰۱۱)، CC BY 3.0",
+   "was": null
+  },
+  {
+   "id": "c1-00-003",
+   "field": "years",
+   "value": "۱۰۴۸–۱۱۳۱",
+   "was": "1048–1131"
+  },
+  {
+   "id": "c1-00-003",
+   "field": "author",
+   "value": "عمر خیام",
+   "was": "Omar Khayyam"
+  },
+  {
+   "id": "c3-00-004",
+   "field": "years",
+   "value": "۱۸۸۵–۱۹۷۷",
+   "was": "1885–1977"
+  },
+  {
+   "id": "c3-00-004",
+   "field": "author",
+   "value": "جان ادنزور لیتلوود",
+   "was": "John Edensor Littlewood"
+  },
+  {
+   "id": "c3-03-037",
+   "field": "years",
+   "value": "زاده‌ی ۱۹۵۳",
+   "was": "1953–"
+  },
+  {
+   "id": "c3-03-037",
+   "field": "author",
+   "value": "اندرو جان وایلز",
+   "was": "Andrew John Wiles"
+  },
+  {
+   "id": "c3-02-037",
+   "field": "years",
+   "value": "۱۶۵۷–۱۷۵۷",
+   "was": "1657–1757"
+  },
+  {
+   "id": "c3-02-037",
+   "field": "author",
+   "value": "برنار لو بوویه دو فونتنل",
+   "was": "Bernard le Bouyer de Fontenelle"
+  },
+  {
+   "id": "c2-03-051",
+   "field": "years",
+   "value": "۱۹۰۹–۱۹۸۴",
+   "was": "1909–1984"
+  },
+  {
+   "id": "c2-03-051",
+   "field": "author",
+   "value": "استانیسلاو اولام",
+   "was": "Stanisław Ulam"
+  },
+  {
+   "id": "c3-02-056",
+   "field": "years",
+   "value": "۱۷۰۷–۱۷۸۳",
+   "was": "1707–1783"
+  },
+  {
+   "id": "c3-02-056",
+   "field": "author",
+   "value": "لئونارد اویلر",
+   "was": "Leonhard Euler"
+  },
+  {
+   "id": "c4-05-078",
+   "field": "years",
+   "value": "۱۸۲۱–۱۸۹۵",
+   "was": "1821–1895"
+  },
+  {
+   "id": "c4-05-078",
+   "field": "author",
+   "value": "آرتور کیلی",
+   "was": "Arthur Cayley"
+  },
+  {
+   "id": "c2-04-098",
+   "field": "years",
+   "value": "۱۷۷۷–۱۸۵۵",
+   "was": "1777–1855"
+  },
+  {
+   "id": "c2-04-098",
+   "field": "author",
+   "value": "کارل فریدریش گاوس",
+   "was": "Carl Friedrich Gauss"
+  },
+  {
+   "id": "c1-05-005",
+   "field": "image",
+   "value": "local:uni-fermatpage.jpg",
+   "was": null
+  },
+  {
+   "id": "c1-05-005",
+   "field": "credit",
+   "value": "یادداشت فرما در چاپ ۱۶۷۰ کتاب حساب دیوفانتوس. ویکی‌مدیا کامنز، کتابی از کلود گاسپار باشه و سموئل دو فرما (۱۶۷۰)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "c4-03-009",
+   "field": "image",
+   "value": "local:euler.jpg",
+   "was": null
+  },
+  {
+   "id": "c4-03-009",
+   "field": "credit",
+   "value": "لئونارد اویلر. ویکی‌مدیا کامنز، Jakob Emanuel Handmann (۱۷۵۳)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "c1-03-011",
+   "field": "image",
+   "value": "local:uni-switchboard.jpg",
+   "was": null
+  },
+  {
+   "id": "c1-03-011",
+   "field": "credit",
+   "value": "تلفنچی‌های یک مرکز تلفن آمریکایی. ویکی‌مدیا کامنز، The U.S. National Archives، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "c2-03-013",
+   "field": "image",
+   "value": "local:uni-yanghui.jpg",
+   "was": null
+  },
+  {
+   "id": "c2-03-013",
+   "field": "credit",
+   "value": "مثلث حسابی در کتابی از ژو شیجیه، ۱۳۰۳. ویکی‌مدیا کامنز، کتاب ژو شیجیه (۱۳۰۳)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "c1-04-017",
+   "field": "image",
+   "value": "local:uni-pajitnov.jpg",
+   "was": null
+  },
+  {
+   "id": "c1-04-017",
+   "field": "credit",
+   "value": "الکسی پاجیتنوف. ویکی‌مدیا کامنز، Official GDC (۲۰۲۴)، CC BY 2.0",
+   "was": null
+  },
+  {
+   "id": "c4-01-022",
+   "field": "image",
+   "value": "local:uni-genjiko.jpg",
+   "was": null
+  },
+  {
+   "id": "c4-01-022",
+   "field": "credit",
+   "value": "جدول نمادهای گنجی‌کو. ویکی‌مدیا کامنز، AnonMoos، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "c2-04-023",
+   "field": "image",
+   "value": "local:uni-cassini.jpg",
+   "was": null
+  },
+  {
+   "id": "c2-04-023",
+   "field": "credit",
+   "value": "جووانی دومنیکو کاسینی. ویکی‌مدیا کامنز، نقاش ناشناس (قرن هفدهم)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "c4-02-025",
+   "field": "image",
+   "value": "local:uni-macmahon.jpg",
+   "was": null
+  },
+  {
+   "id": "c4-02-025",
+   "field": "credit",
+   "value": "پرسی مک‌ماهون. ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "c4-04-029",
+   "field": "image",
+   "value": "local:uni-demoivre.jpg",
+   "was": null
+  },
+  {
+   "id": "c4-04-029",
+   "field": "credit",
+   "value": "آبراهام دو موآور. ویکی‌مدیا کامنز، Joseph Highmore (۱۷۳۶)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "c3-02-041",
+   "field": "image",
+   "value": "local:uni-tait.jpg",
+   "was": null
+  },
+  {
+   "id": "c3-02-041",
+   "field": "credit",
+   "value": "پیتر گاتری تیت. ویکی‌مدیا کامنز، Dr Adamson of St Andrews (۱۸۷۰)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "c2-04-053",
+   "field": "image",
+   "value": "local:uni-montmort.jpg",
+   "was": null
+  },
+  {
+   "id": "c2-04-053",
+   "field": "credit",
+   "value": "پی‌یر رمون دو مونمور. ویکی‌مدیا کامنز، Alexis Simon Belle (حدود ۱۷۱۵)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "c1-02-063",
+   "field": "image",
+   "value": "local:uni-josephus.jpg",
+   "was": null
+  },
+  {
+   "id": "c1-02-063",
+   "field": "credit",
+   "value": "چهره‌ی خیالی یوسفوس. ویکی‌مدیا کامنز، گراوور (۱۸۸۰)، New York Public Library، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "c4-05-075",
+   "field": "image",
+   "value": "local:uni-glaisher.jpg",
+   "was": null
+  },
+  {
+   "id": "c4-05-075",
+   "field": "credit",
+   "value": "جیمز ویتبرد لی گلیشر. ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی",
+   "was": null
+  }
+ ],
+ "pictures": [
+  "uni-karaji.jpg",
+  "uni-khayyam.jpg",
+  "uni-fermatpage.jpg",
+  "uni-switchboard.jpg",
+  "uni-yanghui.jpg",
+  "uni-pajitnov.jpg",
+  "uni-genjiko.jpg",
+  "uni-cassini.jpg",
+  "uni-macmahon.jpg",
+  "uni-demoivre.jpg",
+  "uni-tait.jpg",
+  "uni-montmort.jpg",
+  "uni-josephus.jpg",
+  "uni-glaisher.jpg"
+ ],
+ "settings": {
+  "description": "شمردنی‌ها را بشمار!، نوشته‌ی مجید میرزاوزیری: کتاب درسی ترکیبیات شمارشی برای دانش‌آموزان المپیاد و دانشجویان، با مثال‌های حل‌شده، تمرین‌های راهنمایی‌دار، آزمایشگاه‌های تعاملی و برنامه‌ها."
+ }
+}

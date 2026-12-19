@@ -1,0 +1,219 @@
+{
+ "slug": "single-digit-puzzles",
+ "set": [
+  {
+   "id": "b0031",
+   "field": "image",
+   "value": "local:uni-rhind.jpg",
+   "was": null
+  },
+  {
+   "id": "b0031",
+   "field": "credit",
+   "value": "بخشی از پاپیروس ریند. ویکی‌مدیا کامنز، موزه‌ی بریتانیا، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0054",
+   "field": "image",
+   "value": "local:uni-tictac.jpg",
+   "was": null
+  },
+  {
+   "id": "b0054",
+   "field": "credit",
+   "value": "یک بازی دوز. ویکی‌مدیا کامنز، Symode09، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0038",
+   "field": "image",
+   "value": "local:uni-loshu.jpg",
+   "was": null
+  },
+  {
+   "id": "b0038",
+   "field": "credit",
+   "value": "الگوی نقطه‌های لوشو. ویکی‌مدیا کامنز، AnonMoos، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0010",
+   "field": "image",
+   "value": "local:uni-smullyan.jpg",
+   "was": null
+  },
+  {
+   "id": "b0010",
+   "field": "credit",
+   "value": "ریموند اسمالیان. ویکی‌مدیا کامنز، Gonzalcg (۲۰۱۹)، CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b0060",
+   "field": "image",
+   "value": "local:uni-bouton.jpg",
+   "was": null
+  },
+  {
+   "id": "b0060",
+   "field": "credit",
+   "value": "چارلز بوتون. ویکی‌مدیا کامنز، عکاس ناشناس (۱۹۲۲)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0079",
+   "field": "image",
+   "value": "local:uni-josephus.jpg",
+   "was": null
+  },
+  {
+   "id": "b0079",
+   "field": "credit",
+   "value": "چهره‌ی خیالی ژوزفوس. ویکی‌مدیا کامنز، گراوور (۱۸۸۰)، New York Public Library، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0077",
+   "field": "image",
+   "value": "local:uni-carroll.jpg",
+   "was": null
+  },
+  {
+   "id": "b0077",
+   "field": "credit",
+   "value": "لوئیس کارول. ویکی‌مدیا کامنز، خودنگاره با دوربین (۱۸۵۷)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0020",
+   "field": "image",
+   "value": "local:uni-dirichlet.jpg",
+   "was": null
+  },
+  {
+   "id": "b0020",
+   "field": "credit",
+   "value": "پتر گوستاو لژون دیریکله. ویکی‌مدیا کامنز، نقاش ناشناس (پیش از ۱۸۵۹)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0049",
+   "field": "image",
+   "value": "local:uni-hemachandra.jpg",
+   "was": null
+  },
+  {
+   "id": "b0049",
+   "field": "credit",
+   "value": "هماچاندرا، دانشمند هندی قرن دوازدهم. ویکی‌مدیا کامنز، अनुनाद सिंह، CC BY-SA 3.0",
+   "was": null
+  },
+  {
+   "id": "b0065",
+   "field": "image",
+   "value": "local:uni-wythoff.jpg",
+   "was": null
+  },
+  {
+   "id": "b0065",
+   "field": "credit",
+   "value": "ویلم آبراهام وایتهاف. ویکی‌مدیا کامنز، Indisch Thee en Familiearchief، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0044",
+   "field": "image",
+   "value": "local:uni-blocks.jpg",
+   "was": null
+  },
+  {
+   "id": "b0044",
+   "field": "credit",
+   "value": "مکعب‌های رنگی. ویکی‌مدیا کامنز، Polylerus، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0057",
+   "field": "image",
+   "value": "local:uni-graham.jpg",
+   "was": null
+  },
+  {
+   "id": "b0057",
+   "field": "credit",
+   "value": "رونالد گراهام. ویکی‌مدیا کامنز، Cheryl Graham (۱۹۹۸)، CC BY 3.0",
+   "was": null
+  },
+  {
+   "id": "b0072",
+   "field": "image",
+   "value": "local:uni-bachet.jpg",
+   "was": null
+  },
+  {
+   "id": "b0072",
+   "field": "credit",
+   "value": "کلود گاسپار باشه دو مزیریاک. ویکی‌مدیا کامنز، نقاش ناشناس (قرن هفدهم)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0015",
+   "field": "image",
+   "value": "local:uni-freudenthal.jpg",
+   "was": null
+  },
+  {
+   "id": "b0015",
+   "field": "credit",
+   "value": "هانس فرویدنتال. ویکی‌مدیا کامنز، L.H. Hofland, Het Utrechts Archief (۱۹۵۷)، CC BY 4.0",
+   "was": null
+  },
+  {
+   "id": "b0069",
+   "field": "image",
+   "value": "local:uni-ulam.jpg",
+   "was": null
+  },
+  {
+   "id": "b0069",
+   "field": "credit",
+   "value": "استانیسلاو اولام. ویکی‌مدیا کامنز، آزمایشگاه ملی Los Alamos (حدود ۱۹۴۵)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0052",
+   "field": "image",
+   "value": "local:uni-euclid.jpg",
+   "was": null
+  },
+  {
+   "id": "b0052",
+   "field": "credit",
+   "value": "چهره‌ی خیالی اقلیدس. ویکی‌مدیا کامنز، تصویر خیالی کار Jusepe de Ribera (حدود ۱۶۳۰)، مالکیت عمومی",
+   "was": null
+  }
+ ],
+ "pictures": [
+  "uni-rhind.jpg",
+  "uni-tictac.jpg",
+  "uni-loshu.jpg",
+  "uni-smullyan.jpg",
+  "uni-bouton.jpg",
+  "uni-josephus.jpg",
+  "uni-carroll.jpg",
+  "uni-dirichlet.jpg",
+  "uni-hemachandra.jpg",
+  "uni-wythoff.jpg",
+  "uni-blocks.jpg",
+  "uni-graham.jpg",
+  "uni-bachet.jpg",
+  "uni-freudenthal.jpg",
+  "uni-ulam.jpg",
+  "uni-euclid.jpg"
+ ],
+ "settings": {
+  "align": "justify",
+  "description": "معماهای یک‌رقمی، نوشته‌ی مجید میرزاوزیری: ۴۵ معما در منطق، نظریه‌ی اعداد، ترکیبیات، بازی و الگوریتم که در آنها فقط عددهای یک‌رقمی به کار رفته است، هر یک با راهنمایی و حل کامل."
+ }
+}

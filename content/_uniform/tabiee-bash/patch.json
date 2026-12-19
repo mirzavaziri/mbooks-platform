@@ -1,0 +1,717 @@
+{
+ "slug": "tabiee-bash",
+ "set": [
+  {
+   "id": "b0221",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss",
+   "was": null
+  },
+  {
+   "id": "b0221",
+   "field": "latin",
+   "value": "Carl Friedrich Gauss",
+   "was": null
+  },
+  {
+   "id": "b0221",
+   "field": "image",
+   "value": "local:uni-gauss.jpg",
+   "was": null
+  },
+  {
+   "id": "b0221",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Christian Albrecht Jensen (۱۸۴۰)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0028",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Al-Karaji",
+   "was": null
+  },
+  {
+   "id": "b0028",
+   "field": "latin",
+   "value": "al-Karaji",
+   "was": null
+  },
+  {
+   "id": "b0028",
+   "field": "image",
+   "value": "local:uni-karaji.jpg",
+   "was": null
+  },
+  {
+   "id": "b0028",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، برگی از کتاب او درباره‌ی استخراج آب‌های پنهانی، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0549",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/François_Viète",
+   "was": null
+  },
+  {
+   "id": "b0549",
+   "field": "latin",
+   "value": "François Viète",
+   "was": null
+  },
+  {
+   "id": "b0549",
+   "field": "image",
+   "value": "local:uni-viete.jpg",
+   "was": null
+  },
+  {
+   "id": "b0549",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، طراح ناشناس، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0057",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Pierre_de_Fermat",
+   "was": null
+  },
+  {
+   "id": "b0057",
+   "field": "latin",
+   "value": "Pierre de Fermat",
+   "was": null
+  },
+  {
+   "id": "b0057",
+   "field": "image",
+   "value": "local:uni-fermat.jpg",
+   "was": null
+  },
+  {
+   "id": "b0057",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، نقاش ناشناس (قرن هفدهم)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0154",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Kamāl_al-Dīn_al-Fārisī",
+   "was": null
+  },
+  {
+   "id": "b0154",
+   "field": "latin",
+   "value": "Kamal al-Din al-Farisi",
+   "was": null
+  },
+  {
+   "id": "b0154",
+   "field": "image",
+   "value": "local:uni-farisi.jpg",
+   "was": null
+  },
+  {
+   "id": "b0154",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، برگی از کتاب تنقیح المناظر او (۱۳۰۹)، CC BY-SA 3.0",
+   "was": null
+  },
+  {
+   "id": "b0460",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Kurt_Hensel",
+   "was": null
+  },
+  {
+   "id": "b0460",
+   "field": "latin",
+   "value": "Kurt Hensel",
+   "was": null
+  },
+  {
+   "id": "b0460",
+   "field": "image",
+   "value": "local:uni-hensel.jpg",
+   "was": null
+  },
+  {
+   "id": "b0460",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۲۵)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0283",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Leonhard_Euler",
+   "was": null
+  },
+  {
+   "id": "b0283",
+   "field": "latin",
+   "value": "Leonhard Euler",
+   "was": null
+  },
+  {
+   "id": "b0283",
+   "field": "image",
+   "value": "local:uni-euler.jpg",
+   "was": null
+  },
+  {
+   "id": "b0283",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Jakob Emanuel Handmann (۱۷۵۳)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0377",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Marin_Mersenne",
+   "was": null
+  },
+  {
+   "id": "b0377",
+   "field": "latin",
+   "value": "Marin Mersenne",
+   "was": null
+  },
+  {
+   "id": "b0377",
+   "field": "image",
+   "value": "local:uni-mersenne.jpg",
+   "was": null
+  },
+  {
+   "id": "b0377",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Claude Duflos (گراوور)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0497",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss",
+   "was": null
+  },
+  {
+   "id": "b0497",
+   "field": "latin",
+   "value": "Carl Friedrich Gauss",
+   "was": null
+  },
+  {
+   "id": "b0497",
+   "field": "image",
+   "value": "local:uni-gauss.jpg",
+   "was": null
+  },
+  {
+   "id": "b0497",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Christian Albrecht Jensen (۱۸۴۰)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0104",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Euclid",
+   "was": null
+  },
+  {
+   "id": "b0104",
+   "field": "latin",
+   "value": "Euclid",
+   "was": null
+  },
+  {
+   "id": "b0104",
+   "field": "image",
+   "value": "local:uni-euclid.jpg",
+   "was": null
+  },
+  {
+   "id": "b0104",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، تصویر خیالی کار Jusepe de Ribera (حدود ۱۶۳۰)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0208",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Adrien-Marie_Legendre",
+   "was": null
+  },
+  {
+   "id": "b0208",
+   "field": "latin",
+   "value": "Adrien-Marie Legendre",
+   "was": null
+  },
+  {
+   "id": "b0208",
+   "field": "image",
+   "value": "local:uni-legendre.jpg",
+   "was": null
+  },
+  {
+   "id": "b0208",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، کاریکاتور کار Julien-Léopold Boilly (۱۸۲۰)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0362",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/August_Ferdinand_Möbius",
+   "was": null
+  },
+  {
+   "id": "b0362",
+   "field": "latin",
+   "value": "August Ferdinand Möbius",
+   "was": null
+  },
+  {
+   "id": "b0362",
+   "field": "image",
+   "value": "local:uni-mobius.jpg",
+   "was": null
+  },
+  {
+   "id": "b0362",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Adolf Neumann (گراوور)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0139",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/James_Joseph_Sylvester",
+   "was": null
+  },
+  {
+   "id": "b0139",
+   "field": "latin",
+   "value": "James Joseph Sylvester",
+   "was": null
+  },
+  {
+   "id": "b0139",
+   "field": "image",
+   "value": "local:uni-sylvester.jpg",
+   "was": null
+  },
+  {
+   "id": "b0139",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0582",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Édouard_Lucas",
+   "was": null
+  },
+  {
+   "id": "b0582",
+   "field": "latin",
+   "value": "Édouard Lucas",
+   "was": null
+  },
+  {
+   "id": "b0582",
+   "field": "image",
+   "value": "local:uni-lucas.jpg",
+   "was": null
+  },
+  {
+   "id": "b0582",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (قرن نوزدهم)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0039",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Giovanni_Domenico_Cassini",
+   "was": null
+  },
+  {
+   "id": "b0039",
+   "field": "latin",
+   "value": "Giovanni Domenico Cassini",
+   "was": null
+  },
+  {
+   "id": "b0039",
+   "field": "image",
+   "value": "local:uni-cassini.jpg",
+   "was": null
+  },
+  {
+   "id": "b0039",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، نقاش ناشناس (قرن هفدهم)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0112",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Étienne_Bézout",
+   "was": null
+  },
+  {
+   "id": "b0112",
+   "field": "latin",
+   "value": "Étienne Bézout",
+   "was": null
+  },
+  {
+   "id": "b0112",
+   "field": "image",
+   "value": "local:uni-bezout.jpg",
+   "was": null
+  },
+  {
+   "id": "b0112",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، طراح ناشناس (قرن هجدهم)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0191",
+   "field": "url",
+   "value": "https://en.wikipedia.org/wiki/Eratosthenes",
+   "was": null
+  },
+  {
+   "id": "b0191",
+   "field": "latin",
+   "value": "Eratosthenes",
+   "was": null
+  },
+  {
+   "id": "b0191",
+   "field": "image",
+   "value": "local:uni-eratosthenes.jpg",
+   "was": null
+  },
+  {
+   "id": "b0191",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، گراوور قدیمی، چهره‌ی خیالی، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0312",
+   "field": "image",
+   "value": "local:uni-hardy.jpg",
+   "was": null
+  },
+  {
+   "id": "b0312",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۲۷)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0312",
+   "field": "years",
+   "value": "۱۸۷۷–۱۹۴۷",
+   "was": null
+  },
+  {
+   "id": "b0002",
+   "field": "image",
+   "value": "local:uni-kronecker.jpg",
+   "was": null
+  },
+  {
+   "id": "b0002",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، عکاس ناشناس (۱۸۶۵)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0002",
+   "field": "years",
+   "value": "۱۸۲۳–۱۸۹۱",
+   "was": null
+  },
+  {
+   "id": "b0172",
+   "field": "image",
+   "value": "local:uni-zagier.jpg",
+   "was": null
+  },
+  {
+   "id": "b0172",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Bert Seghers (۲۰۱۴)، CC0",
+   "was": null
+  },
+  {
+   "id": "b0172",
+   "field": "years",
+   "value": "زاده‌ی ۱۹۵۱",
+   "was": null
+  },
+  {
+   "id": "b0498",
+   "field": "image",
+   "value": "local:uni-gauss2.jpg",
+   "was": null
+  },
+  {
+   "id": "b0498",
+   "field": "credit",
+   "value": "ویکی‌مدیا کامنز، Siegfried Detlev Bendixen (۱۸۲۸)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0498",
+   "field": "years",
+   "value": "۱۷۷۷–۱۸۵۵",
+   "was": null
+  },
+  {
+   "id": "b0260",
+   "field": "image",
+   "value": "local:uni-sunzi.jpg",
+   "was": null
+  },
+  {
+   "id": "b0260",
+   "field": "credit",
+   "value": "صفحه‌ای از کتاب حساب سون‌زی. ویکی‌مدیا کامنز، چاپی از دوران چینگ، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0523",
+   "field": "image",
+   "value": "local:uni-plimpton.jpg",
+   "was": null
+  },
+  {
+   "id": "b0523",
+   "field": "credit",
+   "value": "لوح پلیمپتون ۳۲۲. ویکی‌مدیا کامنز، عکاس ناشناس، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0510",
+   "field": "image",
+   "value": "local:uni-fermat.jpg",
+   "was": null
+  },
+  {
+   "id": "b0510",
+   "field": "credit",
+   "value": "پیر دو فرما. ویکی‌مدیا کامنز، نقاش ناشناس (قرن هفدهم)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0538",
+   "field": "image",
+   "value": "local:uni-pell.jpg",
+   "was": null
+  },
+  {
+   "id": "b0538",
+   "field": "credit",
+   "value": "جان پل. ویکی‌مدیا کامنز، Godfrey Kneller (قرن هفدهم)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0133",
+   "field": "image",
+   "value": "local:uni-zhangqj.jpg",
+   "was": null
+  },
+  {
+   "id": "b0133",
+   "field": "credit",
+   "value": "صفحه‌ای از کتاب حساب ژانگ چیوجیان. ویکی‌مدیا کامنز، نسخه‌ای چاپی و قدیمی، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0004",
+   "field": "image",
+   "value": "local:uni-cantor.jpg",
+   "was": null
+  },
+  {
+   "id": "b0004",
+   "field": "credit",
+   "value": "گئورگ کانتور. ویکی‌مدیا کامنز، عکاس ناشناس (حدود ۱۹۱۰)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0598",
+   "field": "image",
+   "value": "local:uni-erdos.jpg",
+   "was": null
+  },
+  {
+   "id": "b0598",
+   "field": "credit",
+   "value": "پال اردوش. ویکی‌مدیا کامنز، Kmhkmh (۱۹۹۲)، CC BY 3.0",
+   "was": null
+  },
+  {
+   "id": "b0319",
+   "field": "image",
+   "value": "local:uni-rivest.jpg",
+   "was": null
+  },
+  {
+   "id": "b0319",
+   "field": "credit",
+   "value": "ران ریوست. ویکی‌مدیا کامنز، Ronald L. Rivest (۲۰۱۵)، CC BY-SA 4.0",
+   "was": null
+  },
+  {
+   "id": "b0611",
+   "field": "image",
+   "value": "local:uni-rabin.jpg",
+   "was": null
+  },
+  {
+   "id": "b0611",
+   "field": "credit",
+   "value": "مایکل رابین. ویکی‌مدیا کامنز، Konrad Jacobs، CC BY-SA 2.0 de",
+   "was": null
+  },
+  {
+   "id": "b0177",
+   "field": "image",
+   "value": "local:uni-heptadecagon.jpg",
+   "was": null
+  },
+  {
+   "id": "b0177",
+   "field": "credit",
+   "value": "هفده‌ضلعی منتظم. ویکی‌مدیا کامنز، László Németh (۲۰۱۳)، CC0",
+   "was": null
+  },
+  {
+   "id": "b0413",
+   "field": "image",
+   "value": "local:uni-disquisitiones.jpg",
+   "was": null
+  },
+  {
+   "id": "b0413",
+   "field": "credit",
+   "value": "صفحه‌ی عنوان پژوهش‌های حسابی. ویکی‌مدیا کامنز، Carl Friedrich Gauss (۱۸۰۱)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0305",
+   "field": "image",
+   "value": "local:uni-simerka.jpg",
+   "was": null
+  },
+  {
+   "id": "b0305",
+   "field": "credit",
+   "value": "واتسلاو شیملرژکا. ویکی‌مدیا کامنز، Jan Vilímek (۱۸۸۸)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0288",
+   "field": "image",
+   "value": "local:uni-alhazen.jpg",
+   "was": null
+  },
+  {
+   "id": "b0288",
+   "field": "credit",
+   "value": "چهره‌ی خیالی ابن هیثم. ویکی‌مدیا کامنز، گراوور Jeremias Falck در کتابی از هولیوس (۱۶۴۷)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0235",
+   "field": "image",
+   "value": "local:uni-liberabaci.jpg",
+   "was": null
+  },
+  {
+   "id": "b0235",
+   "field": "credit",
+   "value": "صفحه‌ای از یک نسخه‌ی خطی کتاب حساب فیبوناچی. ویکی‌مدیا کامنز، کتابخانه‌ی ملی مرکزی فلورانس، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0123",
+   "field": "image",
+   "value": "local:uni-lame.jpg",
+   "was": null
+  },
+  {
+   "id": "b0123",
+   "field": "credit",
+   "value": "گابریل لامه. ویکی‌مدیا کامنز، عکاس ناشناس (قرن نوزدهم)، مالکیت عمومی",
+   "was": null
+  },
+  {
+   "id": "b0382",
+   "field": "image",
+   "value": "local:uni-farisi.jpg",
+   "was": null
+  },
+  {
+   "id": "b0382",
+   "field": "credit",
+   "value": "کمال‌الدین فارسی. ویکی‌مدیا کامنز، برگی از کتاب تنقیح المناظر او (۱۳۰۹)، CC BY-SA 3.0",
+   "was": null
+  }
+ ],
+ "pictures": [
+  "uni-gauss.jpg",
+  "uni-karaji.jpg",
+  "uni-viete.jpg",
+  "uni-fermat.jpg",
+  "uni-farisi.jpg",
+  "uni-hensel.jpg",
+  "uni-euler.jpg",
+  "uni-mersenne.jpg",
+  "uni-euclid.jpg",
+  "uni-legendre.jpg",
+  "uni-mobius.jpg",
+  "uni-sylvester.jpg",
+  "uni-lucas.jpg",
+  "uni-cassini.jpg",
+  "uni-bezout.jpg",
+  "uni-eratosthenes.jpg",
+  "uni-hardy.jpg",
+  "uni-kronecker.jpg",
+  "uni-zagier.jpg",
+  "uni-gauss2.jpg",
+  "uni-sunzi.jpg",
+  "uni-plimpton.jpg",
+  "uni-pell.jpg",
+  "uni-zhangqj.jpg",
+  "uni-cantor.jpg",
+  "uni-erdos.jpg",
+  "uni-rivest.jpg",
+  "uni-rabin.jpg",
+  "uni-heptadecagon.jpg",
+  "uni-disquisitiones.jpg",
+  "uni-simerka.jpg",
+  "uni-alhazen.jpg",
+  "uni-liberabaci.jpg",
+  "uni-lame.jpg"
+ ],
+ "settings": {
+  "align": "justify",
+  "description": "طبیعی باش!، نوشته‌ی مجید میرزاوزیری: کتاب درسی نظریه‌ی مقدماتی اعداد برای دانش‌آموزان المپیاد و دانشجویان، با مثال‌های حل‌شده، تمرین‌های راهنمایی‌دار، آزمایشگاه‌های تعاملی و برنامه‌ها."
+ }
+}
