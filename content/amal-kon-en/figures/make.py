@@ -9,6 +9,8 @@ for a, b in (("H=os.path.dirname(os.path.abspath(__file__)); ", f"H={H!r}; "), (
     assert s.count(a) == 1, a; s = s.replace(a, b)
 assert not re.search('[؀-ۿ]', s); exec(compile(s, 'make2', 'exec'), {})
 for n in ('six-motions', 'two-orders', 'square-rectangle'): shutil.copy(P + n + '.svg', H)
+# the label of the second mirror and P″ lie above the frame in the Persian drawing
+m = open(H + '/two-mirrors.svg').read(); a = 'viewBox="0 0 560 320"'; assert a in m; open(H + '/two-mirrors.svg', 'w').write(m.replace(a, 'viewBox="0 -42 560 362"'))
 for n in os.listdir(H):
     if n.endswith('.svg'): assert not re.search('[؀-ۿ]', open(f'{H}/{n}').read()), n
 print(len([n for n in os.listdir(H) if n.endswith('.svg')]), 'figures')
