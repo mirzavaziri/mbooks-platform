@@ -1,0 +1,25 @@
+<div class="row"><label>عدد: <select data-m><option>12</option><option>18</option><option>24</option><option>30</option><option>36</option><option>48</option><option selected>60</option><option>72</option><option>90</option><option>120</option><option>210</option></select></label><button data-close>بستار</button><button data-rnd>یک توپولوژی تصادفی</button><button data-clear>از نو</button></div>
+<div data-d></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x).replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})};
+var M,D,S,ALL,FULL,msg="";
+function g(a,b){while(b){var t=a%b;a=b;b=t}return a}function l(a,b){return a/g(a,b)*b}
+function isp(p){if(p<2)return false;for(var i=2;i*i<=p;i++)if(p%i===0)return false;return true}
+function bad(T){var a=Object.keys(T).map(Number);for(var i=0;i<a.length;i++)for(var j=i+1;j<a.length;j++){if(!T[g(a[i],a[j])])return [a[i],a[j],"بزرگ‌ترین مقسوم‌علیه مشترک",g(a[i],a[j])];if(!T[l(a[i],a[j])])return [a[i],a[j],"کوچک‌ترین مضرب مشترک",l(a[i],a[j])]}return null}
+function omega(n){var c=0,d=2;while(n>1){while(n%d===0){n/=d;c++}d++}return c}
+function full(T){var r={1:1};for(var k=0;k<omega(M);k++){var nr={};for(var d in r)D.forEach(function(e){if(T[e]&&e%d===0&&isp(e/d))nr[e]=1});r=nr}return !!r[M]}
+function enumerate(){ALL=[];var mid=D.slice(1,-1);for(var k=0;k<(1<<mid.length);k++){var T={};T[1]=1;T[M]=1;mid.forEach(function(d,i){if(k>>i&1)T[d]=1});if(!bad(T))ALL.push(T)}FULL=ALL.filter(full).length}
+function pp(){return D.filter(function(d){if(d<2)return false;var p=2;while(d%p)p++;var e=d;while(e%p===0)e/=p;return e===1})}
+function classes(T){var P=pp(),sig=function(x){return D.filter(function(d){return T[d]&&d%x===0}).join(",")},c={};P.forEach(function(x){var s="";P.forEach(function(y){var a=sig(x),b=sig(y);if(a===b)s+=y+"|"});c[s]=s.split("|").filter(Boolean)});return Object.values(c)}
+function load(){M=+q("[data-m]").value;D=[];for(var d=1;d<=M;d++)if(M%d===0)D.push(d);S={};S[1]=1;S[M]=1;msg="";enumerate();draw()}
+function draw(){var h="";D.forEach(function(d){var on=!!S[d];h+="<button class='chip' data-v='"+d+"' style='min-width:3em;background:"+(on?"#1f6f5c;color:#fff":"#fbeec2")+"'>"+FA(d)+"</button> "});q("[data-d]").innerHTML=h;
+ var t=msg+" ";if(!S[1]||!S[M])t+="مجموعه باید ۱ و "+FA(M)+" را داشته باشد.";else{var b=bad(S);
+  if(b)t+="این مجموعه توپولوژی مقسوم‌علیه‌ای نیست، چون "+b[2]+" "+FA(b[0])+" و "+FA(b[1])+"، یعنی "+FA(b[3])+"، در مجموعه نیست.";
+  else{var c=classes(S);t+="این مجموعه یک توپولوژی مقسوم‌علیه‌ای است. کلاس‌های پیش‌ترتیب روی توان‌های اول این‌ها هستند: "+c.map(function(x){return "{"+FA(x.join("، "))+"}"}).join(" ")+". "+(full(S)?"این توپولوژی کامل است.":"این توپولوژی کامل نیست.")}}
+ t+=" روی "+FA(M)+" روی هم "+FA(ALL.length)+" توپولوژی مقسوم‌علیه‌ای هست که "+FA(FULL)+" تا از آن‌ها کامل‌اند.";
+ q("[data-o]").textContent=t;R.querySelectorAll("[data-d] button").forEach(function(b){b.onclick=function(){var v=+b.dataset.v;if(S[v])delete S[v];else S[v]=1;msg="";draw()}})}
+q("[data-m]").onchange=load;q("[data-clear]").onclick=function(){S={};S[1]=1;S[M]=1;msg="";draw()};
+q("[data-close]").onclick=function(){S[1]=1;S[M]=1;var b;while(b=bad(S))S[b[3]]=1;msg="بستار ساخته شد.";draw()};
+q("[data-rnd]").onclick=function(){var T=ALL[Math.floor(Math.random()*ALL.length)];S={};for(var d in T)S[d]=1;msg="";draw()};
+load()})();</script>

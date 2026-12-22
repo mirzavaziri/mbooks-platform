@@ -18,4 +18,12 @@ OLD={'cayley':('آرتور کیلی','Arthur Cayley',(1821,1895),'Arthur_Cayley'
 'gauss':('کارل فریدریش گاوس','Carl Friedrich Gauss',(1777,1855),'Carl_Friedrich_Gauss')}
 cr={x['file'][:-4]:x['credit_fa'] for x in json.load(open(S+'portraits.json'))}; out={}
 for k,(fa,la,y,wp) in OLD.items(): shutil.copy(S+k+'.jpg',D); out[fa]=dict(image=k,latin=la,years=yr(y),url='https://en.wikipedia.org/wiki/'+wp,credit=cr[k])
+# portraits that only the quotations book has (content/math-quotes/portraits, its own credit lines): cropped to 4:5 from the top, grey, 360x450
+Q=D+'/../../math-quotes/portraits/'; qc=json.load(open(Q+'people.json'))
+NEW={'rota':('جیان‌کارلو روتا','Gian-Carlo Rota',(1932,1999),'Gian-Carlo_Rota','gian-carlo-rota','Gian-Carlo Rota')}
+from PIL import Image
+for k,(fa,la,y,wp,src,qk) in NEW.items():
+    im=Image.open(Q+src+'.jpg'); w,h=im.size; ch=min(h,round(w*5/4)); cw=round(ch*4/5); x0=(w-cw)//2; y0=min(10,h-ch)
+    im.crop((x0,y0,x0+cw,y0+ch)).convert('L').resize((360,450),Image.LANCZOS).save(D+'/'+k+'.jpg',quality=88)
+    out[fa]=dict(image=k,latin=la,years=yr(y),url='https://en.wikipedia.org/wiki/'+wp,credit=qc[qk]['credit'])
 json.dump(out,open(D+'/people.json','w'),ensure_ascii=False,indent=1); print(len(out),'people')
