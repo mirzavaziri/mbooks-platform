@@ -1,0 +1,78 @@
+<div class="lab" id="lab-symbol">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>نماد به نماد</h3></div>
+<style>
+#lab-symbol [hidden]{display:none!important}
+#lab-symbol .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-symbol button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-symbol button:disabled{opacity:.45;cursor:default}
+#lab-symbol input,#lab-symbol select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-symbol input.num{width:4.5em;direction:ltr}
+#lab-symbol svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-symbol svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-symbol .out{margin:.4rem 0}
+#lab-symbol .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-symbol .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-symbol table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-symbol table.ct th,#lab-symbol table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-symbol table.ct td{color:#1f2a44;border-radius:3px}
+#lab-symbol table.big{font-size:1.15rem}
+#lab-symbol button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-symbol .set{direction:ltr;unicode-bidi:isolate}
+#lab-symbol .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-symbol .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-symbol .two>div{min-width:0}
+#lab-symbol label{max-width:100%;min-width:0}
+#lab-symbol select{max-width:min(100%,17rem)}
+#lab-symbol .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>اندازه‌ی جدول را برگزینید و روی خانه‌ها بزنید تا نماد جاری را بگذارید یا بردارید. آزمایشگاه نشان می‌دهد که نماد جاری به چند راه کامل می‌شود و نماد بعدی، پس از کامل شدن نماد جاری، چند راه دارد. پس از دو نماد، شکل دوری جایگشتی را که دو نماد نخست را به هم می‌برد و پیش‌بینی فرمول بخش ۷.۵ را هم می‌آورد. دکمه‌ی «یک گزینه‌ی تصادفی» نماد جاری را به یکی از راه‌های ممکن کامل می‌کند.</p>
+<div data-lab-body>
+<div class="row"><label>اندازه‌ی جدول: <select data-n><option value="4">۴</option><option value="5" selected>۵</option><option value="6">۶</option></select></label><button data-rnd>یک گزینه‌ی تصادفی</button><button data-undo>برداشتن نماد جاری</button><button data-reset>از نو</button></div>
+<div class="tw"><table class="ct big" data-m></table></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-symbol"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x).replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})};
+var N=5,B,S=1,msg="",COL=["#fbeec2","#1f6f5c","#2b4a8f","#b5525c","#6b5a2b","#4a7a3a","#7a4a8a"];
+function fact(m){var f=1;for(var i=2;i<=m;i++)f*=i;return f}
+function C(a,b){if(b<0||b>a)return 0;return fact(a)/(fact(b)*fact(a-b))}
+function U(s){if(s===0)return 2;var t=0;for(var k=0;k<=s;k++)t+=Math.pow(-1,k)*2*s/(2*s-k)*C(2*s-k,k)*fact(s-k);return Math.round(t)}
+function fresh(){B=[];for(var i=0;i<N;i++){B.push([]);for(var j=0;j<N;j++)B[i].push(0)}S=1;msg="";draw()}
+function count(s){var rows=[],cm=0;for(var i=0;i<N;i++){var has=false;for(var j=0;j<N;j++)if(B[i][j]===s){has=true;cm|=1<<j}if(!has)rows.push(i)}
+ var dp={};dp[cm]=1;rows.forEach(function(i){var nd={};for(var m in dp){var mm=+m;for(var j=0;j<N;j++)if(!B[i][j]&&!(mm>>j&1)){var t=mm|1<<j;nd[t]=(nd[t]||0)+dp[m]}}dp=nd});return dp[(1<<N)-1]||0}
+function placed(s){var c=0;for(var i=0;i<N;i++)for(var j=0;j<N;j++)if(B[i][j]===s)c++;return c}
+function perm(s){var p=[];for(var i=0;i<N;i++)for(var j=0;j<N;j++)if(B[i][j]===s)p[i]=j;return p}
+function predict(){var x=perm(1),y=perm(2),xi=[];for(var i=0;i<N;i++)xi[x[i]]=i;var z=y.map(function(c){return xi[c]}),seen=[],L=[];
+ for(var i=0;i<N;i++)if(!seen[i]){var l=0,j=i;while(!seen[j]){seen[j]=1;j=z[j];l++}L.push(l)}L.sort(function(a,b){return b-a});
+ var tot=0;(function go(k,sum){if(k===L.length){tot+=U(Math.abs(sum));return}var e=L[k]>=2?[-1,1]:[-1,0,1];e.forEach(function(v){go(k+1,sum+v*L[k])})})(0,0);
+ return [L,tot/2]}
+function draw(){var h="";for(var i=0;i<N;i++){h+="<tr>";for(var j=0;j<N;j++){var v=B[i][j];
+ h+="<td style='padding:0'><button class='cell' data-i='"+i+"' data-j='"+j+"' style='background:"+COL[v?Math.min(v,6):0]+";"+(v?"color:#fff":"")+"'>"+(v?FA(v):"")+"</button></td>"}h+="</tr>"}
+ q("[data-m]").innerHTML=h;var t=msg;
+ if(S>N)t+=" جدول کامل شد و یک مربع لاتین است.";
+ else{var p=placed(S),c=count(S);t+=" نماد جاری "+FA(S)+" است و "+FA(p)+" بار از "+FA(N)+" بار گذاشته شده است. ";
+  t+=c?"این نماد به "+FA(c)+" راه کامل می‌شود.":"این نماد دیگر کامل نمی‌شود. یکی از خانه‌هایش را بردارید.";
+  if(S===3&&p===0){var r=predict();t+=" طول دورهای جایگشت میان دو نماد نخست "+FA(r[0].join(" و "))+" است و فرمول بخش ۷.۵ عدد "+FA(r[1])+" را پیش‌بینی می‌کند."}}
+ q("[data-o]").textContent=t;
+ R.querySelectorAll("[data-m] button").forEach(function(b){b.onclick=function(){click(+b.dataset.i,+b.dataset.j)}})}
+function done(){if(S<=N&&placed(S)===N){S++;msg="نماد "+FA(S-1)+" کامل شد."+(S<=N?" نماد "+FA(S)+" به "+FA(count(S))+" راه گذاشته می‌شود.":"")}}
+function click(i,j){msg="";if(S>N)return;var v=B[i][j];
+ if(v===S){B[i][j]=0}else if(v){msg="این خانه پر است."}
+ else{var ok=true;for(var k=0;k<N;k++)if(B[i][k]===S||B[k][j]===S)ok=false;if(ok)B[i][j]=S;else msg="نماد در این سطر یا ستون آمده است."}
+ done();draw()}
+function rnd(){msg="";if(S>N){draw();return}var rows=[];for(var i=0;i<N;i++){var h=false;for(var j=0;j<N;j++)if(B[i][j]===S)h=true;if(!h)rows.push(i)}
+ var used={};for(var i=0;i<N;i++)for(var j=0;j<N;j++)if(B[i][j]===S)used[j]=1;
+ function go(k){if(k===rows.length)return true;var i=rows[k],js=[];for(var j=0;j<N;j++)if(!B[i][j]&&!used[j])js.push(j);js.sort(function(){return Math.random()-0.5});
+  for(var a=0;a<js.length;a++){var j=js[a];B[i][j]=S;used[j]=1;if(go(k+1))return true;B[i][j]=0;delete used[j]}return false}
+ if(!go(0))msg="نماد جاری کامل نمی‌شود.";done();draw()}
+q("[data-n]").onchange=function(){N=+q("[data-n]").value;fresh()};q("[data-rnd]").onclick=rnd;q("[data-reset]").onclick=fresh;
+q("[data-undo]").onclick=function(){if(S>N)S=N;for(var i=0;i<N;i++)for(var j=0;j<N;j++)if(B[i][j]===S)B[i][j]=0;msg="";draw()};
+fresh()})();</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-symbol [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>
