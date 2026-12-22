@@ -326,5 +326,15 @@ for N in range(1,6):     # 3 * sum (u_x - d_x)^2 = 2 (N+1) * sum C(P) over the p
         lhs+=3*sum((u[x]-d[x])**2 for x in range(N)); rhs+=2*(N+1)*sum(d)
     assert lhs==rhs
 has(s,'$1,15,331,10767$','$\\ell(n)\\equiv(-1)^n$')
+# the 2022 paper (J. Algebraic Systems 10(1) 111-119): semi-divisor topologies, the tau recursion and its inversion by mu*mu
+def semi(m):
+    D=divs(m); return [S for k in range(1<<len(D)) for S in [frozenset(D[i] for i in range(len(D)) if k>>i&1)] if closed(S)]
+tau=lambda n: len(divs(n))
+def mumu(n): return prod({1:-2,2:1}.get(e,0) for e in Counter(bottom(n)).values()) if n>1 else 1
+ms=[m for m in range(1,121) if len(divs(m))<=16]; SD={m:len(semi(m)) for m in ms}; TD={m:len(topologies(m)) if m>1 else 1 for m in ms}
+assert all(SD[m]==1+sum(tau(m//d)*TD[d] for d in divs(m)) for m in ms) and all(TD[m]==sum(mumu(m//d)*(SD[d]-1) for d in divs(m)) for m in ms)
+assert all(sum(tau(n//d)*mumu(d) for d in divs(n))==(n==1) for n in range(1,200)) and SD[12]==38 and TD[12]==12 and SD[6]==13
+assert all(SD[2**a*3]==2**a*(a*a+9*a+16)//4 and TD[2**a*3]==2**a*(a*a+13*a+18)//16 for a in range(1,6)) and all(SD[2**a]==2**(a+1) for a in range(1,7))
+has(s,'جلد ۱۰، شماره‌ی ۱، صفحه‌های ۱۱۱ تا ۱۱۹','|\\Delta\'(12)|=38','2^\\alpha\\frac{\\alpha^2+9\\alpha+16}{4}')
 compare(s,ANS)
 print('chapter 8: all numbers agree')
