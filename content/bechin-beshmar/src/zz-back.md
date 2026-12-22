@@ -51,3 +51,11 @@
 - **نمودار فررز**: نمایش یک افراز با سطرهایی از خانه که طول سطر iام جزء iام افراز است. — https://en.wikipedia.org/wiki/Young_diagram
 - **ترتیب تسلط**: ترتیب جزئی روی افرازهای یک عدد که در آن هر مجموع جزئی یک افراز از مجموع جزئی متناظر دیگری کمتر نیست. — https://en.wikipedia.org/wiki/Dominance_order
 - **تجزیه‌ی ضربی**: نوشتن یک عدد به شکل حاصل‌ضرب نامرتب عددهای بزرگ‌تر از یک. — https://en.wikipedia.org/wiki/Multiplicative_partition
+- **مربع لاتین**: جدولی n×n که هر یک از n نماد در هر سطر و هر ستون آن درست یک بار می‌آید. — https://en.wikipedia.org/wiki/Latin_square
+- **ایزوتوپی**: تبدیل یک مربع لاتین با جابه‌جا کردن سطرها، ستون‌ها و نام نمادها. — https://en.wikipedia.org/wiki/Latin_square#Equivalence_classes_of_Latin_squares
+- **شبه‌گروه**: مجموعه‌ای با یک عمل دوتایی که در آن معادله‌های ax=b و ya=b جواب یکتا دارند؛ جدول آن یک مربع لاتین است. — https://en.wikipedia.org/wiki/Quasigroup
+- **ترانسورسال**: n خانه از یک مربع لاتین n×n، یکی از هر سطر و هر ستون، با نمادهای متفاوت. — https://en.wikipedia.org/wiki/Transversal_(combinatorics)
+- **متعامد**: دو مربع لاتین که اگر روی هم گذاشته شوند، همه‌ی جفت‌های نماد درست یک بار بیایند. — https://en.wikipedia.org/wiki/Mutually_orthogonal_Latin_squares
+- **دستگاه سه‌تایی اشتاینر**: خانواده‌ای از سه‌تایی‌ها که هر دو نقطه در درست یکی از آن‌ها هستند. — https://en.wikipedia.org/wiki/Steiner_system
+- **طرح بلوکی**: خانواده‌ای از زیرمجموعه‌های هم‌اندازه که هر دو نقطه در تعداد یکسانی از آن‌ها هستند. — https://en.wikipedia.org/wiki/Block_design
+- **ماتریس هادامار**: ماتریسی با درایه‌های ۱ و منفی ۱ که سطرهایش دوبه‌دو بر هم عمودند. — https://en.wikipedia.org/wiki/Hadamard_matrix

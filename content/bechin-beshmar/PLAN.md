@@ -73,14 +73,14 @@
 - مقاله‌ها: Partitions with designated summands: k-tuples and their congruences؛ Graph binomial coefficients and a positivity conjecture of Guo and Krattenthaler؛ Parity-unimodality, reflections of graphs, and a conjecture of Guo and Krattenthaler؛ Some results on ordered and unordered factorization of a positive integer (J. Alg. Systems 2025)؛ Distinguishing partitions and squarefree factorizations؛ Collisions among factorizations and the equal-sum-product problem؛ Moving one box down: an impartial game on the dominance lattice (بازی MajPartio).
 - مرحله‌ها: (۱) دوسویی فرد به متمایز را روی یک افراز اجرا کن؛ (۲) در مشبکه‌ی تسلط حرکت برنده را پیدا کن؛ (۳) نمودار فررز را مزدوج کن و یک اتحاد را با آن ثابت کن.
 
-## فصل ۱۰. مربع‌های لاتین
+## فصل ۱۰. مربع‌های لاتین (نوشته شد)
 - داستان: جدول تمرین هفتگی یک تیم XiBall: هر بازیکن هر روز یک تمرین متفاوت و هر تمرین هر روز یک بازیکن.
 - تعریف‌ها: مربع و مستطیل لاتین، مربع لاتین کاهش‌یافته، شبه‌گروه (پیوند با «عمل کن!»)، ترانسورسال، صعود ستونی.
 - قضیه‌ها: گسترش مستطیل‌ها با هال، کران پایین تعداد مربع‌های لاتین، جدول کیلی گروه و مربع لاتین، پرکردن نماد به نماد، عددهای اویلری لاتین و کران‌های $n-1\le\Sigma(L)\le(n-1)^2$.
 - مقاله‌ها: Latin Eulerian Numbers (arXiv:2609.25100)؛ Latin Eulerian Polynomials؛ Cyclic Latin Eulerian Numbers (arXiv:2609.28808)؛ Latin squares one symbol at a time (بازی LatStep).
 - مرحله‌ها: (۱) مربع لاتین با تعداد صعود داده‌شده بساز؛ (۲) ثابت کن که مقدارهای $n$ و $(n-1)^2-1$ به دست نمی‌آیند (با جست‌وجوی مثال نقض در حالت کوچک)؛ (۳) مستطیل را نماد به نماد کامل کن.
 
-## فصل ۱۱. مربع‌های متعامد، طرح‌ها و ماتریس‌های هادامار
+## فصل ۱۱. مربع‌های متعامد، طرح‌ها و ماتریس‌های هادامار (نوشته شد)
 - داستان: سی‌وشش افسر اویلر؛ مسابقه‌ی دوره‌ای که هر دو تیم درست یک بار روبه‌رو شوند.
 - تعریف‌ها: مربع‌های لاتین متعامد، دستگاه سه‌تایی اشتاینر، دنباله‌ی لنگفورد و اسکولم، طرح بلوکی، صفحه‌ی تصویری متناهی (کوتاه)، ماتریس هادامار.
 - قضیه‌ها: حداکثر $n-1$ مربع دوبه‌دو متعامد و ساخت با میدان متناهی، ضرب مستقیم مربع‌ها و قضیه‌ی بوز و شریخانده و پارکر (فقط صورت)، شرط $n\equiv0,3\pmod4$ لنگفورد، نابرابری فیشر و اردوش و دو بروین (کوتاه)، هادامار: مرتبه‌ی ۱ و ۲ و $4k$، ساخت سیلوستر، پیوند با طرح‌ها، حدس هادامار.

@@ -1,0 +1,15 @@
+<div class="row"><label>مرتبه: <select data-n><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option></select></label><button data-cyc>مربع دوری</button><button data-rev>وارونه کردن سطرها</button><button data-shuf>جابه‌جایی تصادفی سطرها</button><button data-sw>عوض کردن دو نماد</button></div>
+<div class="tw"><table class="ct big" data-t></table></div><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)},n=4,L=[];
+function fa(x){return String(x).replace(/\d/g,function(c){return"۰۱۲۳۴۵۶۷۸۹"[c]})}
+function cyc(){L=[];for(var i=0;i<n;i++){L.push([]);for(var j=0;j<n;j++)L[i].push((i+j)%n)}}
+function isLatin(){for(var i=0;i<n;i++){var r={},c={};for(var j=0;j<n;j++){if(r[L[i][j]]||c[L[j][i]])return false;r[L[i][j]]=1;c[L[j][i]]=1}}return true}
+function draw(){var asc=[],S=0;for(var j=0;j<n;j++){var a=0;for(var i=0;i+1<n;i++)if(L[i+1][j]>L[i][j])a++;asc.push(a);S+=a}
+ var t="";for(var i=0;i<n;i++){t+="<tr>";for(var j=0;j<n;j++){var up=i>0&&L[i][j]>L[i-1][j];t+='<td><button class="cell" data-i="'+i+'" data-j="'+j+'" style="border:1px solid #c9bb94;border-radius:4px;background:'+(up?"#e6f1ec":"transparent")+'">'+fa(L[i][j])+"</button></td>"}t+="</tr>"}
+ t+="<tr>"+asc.map(function(a){return'<td style="color:#1f6f5c">'+fa(a)+"</td>"}).join("")+"</tr>";q("[data-t]").innerHTML=t;
+ q("[data-t]").querySelectorAll("button").forEach(function(b){b.onclick=function(){var i=+b.dataset.i,j=+b.dataset.j;L[i][j]=(L[i][j]+1)%n;draw()}});
+ var ok=isLatin();q("[data-o]").textContent=(ok?"جدول یک مربع لاتین است. ":"جدول مربع لاتین نیست، چون نمادی در یک سطر یا ستون تکرار شده است. ")+"خانه‌های سبز صعودند و سطر آخر تعداد صعودهای هر ستون است. مجموع صعودها "+fa(S)+" است؛ کمترین و بیشترین مقدار ممکن برای مربع لاتین "+fa(n-1)+" و "+fa((n-1)*(n-1))+" است."}
+q("[data-n]").onchange=function(){n=+q("[data-n]").value;cyc();draw()};q("[data-cyc]").onclick=function(){cyc();draw()};
+q("[data-rev]").onclick=function(){L.reverse();draw()};
+q("[data-shuf]").onclick=function(){for(var i=n-1;i>0;i--){var k=Math.floor(Math.random()*(i+1)),t=L[i];L[i]=L[k];L[k]=t}draw()};
+q("[data-sw]").onclick=function(){var a=Math.floor(Math.random()*n),b=(a+1+Math.floor(Math.random()*(n-1)))%n;L=L.map(function(r){return r.map(function(x){return x===a?b:x===b?a:x})});draw()};cyc();draw()})();</script>

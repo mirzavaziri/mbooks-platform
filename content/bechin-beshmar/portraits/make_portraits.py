@@ -9,6 +9,7 @@ OLD={'cayley':('آرتور کیلی','Arthur Cayley',(1821,1895),'Arthur_Cayley'
 'polya':('جورج پولیا','George Pólya',(1887,1985),'George_Pólya'),
 'erdos':('پال اردوش','Paul Erdős',(1913,1996),'Paul_Erdős'),
 'halmos':('پال هالموس','Paul Halmos',(1916,2006),'Paul_Halmos'),
+'poincare':('هانری پوانکاره','Henri Poincaré',(1854,1912),'Henri_Poincaré'),
 'littlewood':('جان لیتلوود','John Edensor Littlewood',(1885,1977),'John_Edensor_Littlewood'),
 'ulam':('استانیسلاو اولام','Stanisław Ulam',(1909,1984),'Stanislaw_Ulam'),
 'knuth':('دونالد کنوث','Donald Knuth',(1938,None),'Donald_Knuth'),

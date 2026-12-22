@@ -1,0 +1,12 @@
+<div class="row"><label>n: <select data-n><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="7">7</option><option value="8">8</option></select></label><label>نوع: <select data-k><option value="1">لنگفورد</option><option value="0">اسکولم</option></select></label><button data-next>دنباله‌ی بعدی</button></div>
+<svg data-s viewBox="0 0 340 120" style="width:100%;max-height:10rem" role="img" aria-label="یک دنباله"></svg><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)},n=4,lang=1,all=[],idx=0;
+function fa(x){return String(x).replace(/\d/g,function(c){return"۰۱۲۳۴۵۶۷۸۹"[c]})}
+var cols=["#c0392b","#1f6f5c","#2b4a8f","#b8860b","#7d3c98","#16a085","#d35400","#2c3e50"];
+function search(){all=[];var s=new Array(2*n).fill(0);(function go(k){if(k===0){all.push(s.slice());return}for(var i=0;i+k+lang<2*n;i++){var j=i+k+lang;if(!s[i]&&!s[j]){s[i]=s[j]=k;go(k-1);s[i]=s[j]=0}}})(n);idx=0}
+function draw(){if(!all.length){q("svg").innerHTML="";q("[data-o]").textContent="برای این n هیچ دنباله‌ای نیست. شرط وجود "+(lang?"n به پیمانه‌ی ۴ برابر ۰ یا ۳":"n به پیمانه‌ی ۴ برابر ۰ یا ۱")+" است.";return}
+ var s=all[idx],u=320/(2*n),h="";for(var k=1;k<=n;k++){var a=s.indexOf(k),b=s.lastIndexOf(k),x1=10+u*(a+.5),x2=10+u*(b+.5),top=88-(b-a)*6;h+='<path d="M'+x1+' 80Q'+(x1+x2)/2+" "+top+" "+x2+' 80" fill="none" stroke="'+cols[(k-1)%8]+'" stroke-width="2"/>'}
+ s.forEach(function(v,i){var x=10+u*(i+.5);h+='<circle cx="'+x+'" cy="96" r="'+Math.min(12,u/2-1)+'" fill="#fff" stroke="'+cols[(v-1)%8]+'" stroke-width="3"/><text x="'+x+'" y="101" text-anchor="middle" font-size="13">'+fa(v)+"</text>"});
+ q("svg").innerHTML=h;q("[data-o]").textContent="دنباله‌ی "+fa(idx+1)+" از "+fa(all.length)+" (هر دنباله و وارونه‌اش جدا شمرده شده‌اند): "+s.map(fa).join("، ")+"."}
+function reset(){n=+q("[data-n]").value;lang=+q("[data-k]").value;search();draw()}
+q("[data-n]").onchange=reset;q("[data-k]").onchange=reset;q("[data-next]").onclick=function(){if(all.length){idx=(idx+1)%all.length;draw()}};reset()})();</script>
