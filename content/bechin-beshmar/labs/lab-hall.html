@@ -1,0 +1,57 @@
+<div class="lab" id="lab-hall">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>کارگاه هال</h3></div>
+<style>
+#lab-hall [hidden]{display:none!important}
+#lab-hall .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-hall button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-hall button:disabled{opacity:.45;cursor:default}
+#lab-hall input,#lab-hall select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-hall input.num{width:4.5em;direction:ltr}
+#lab-hall svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-hall svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-hall .out{margin:.4rem 0}
+#lab-hall .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-hall .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-hall table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-hall table.ct th,#lab-hall table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-hall table.ct td{color:#1f2a44;border-radius:3px}
+#lab-hall table.big{font-size:1.15rem}
+#lab-hall button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-hall .set{direction:ltr;unicode-bidi:isolate}
+#lab-hall .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-hall .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-hall .two>div{min-width:0}
+#lab-hall label{max-width:100%;min-width:0}
+#lab-hall select{max-width:min(100%,17rem)}
+#lab-hall .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>خانه‌های جدول عضویت را روشن و خاموش کنید یا یک جدول تصادفی بسازید. آزمایشگاه با مسیرهای افزایشی بیشترین تعداد نماینده‌ها را پیدا می‌کند. اگر همه‌ی سطرها نماینده نگیرند، مجموعه‌ای از سطرها را نشان می‌دهد که شرط هال را نقض می‌کند.</p>
+<div data-lab-body>
+<div class="row"><button data-rand>جدول تصادفی</button><button data-club>باشگاه‌های بخش ۳.۱</button><button data-clear>پاک کردن</button></div>
+<div class="tw"><table class="ct big" data-t></table></div><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-hall"),q=function(s){return R.querySelector(s)},m=5,n=6,A=[];
+function match(){var mr=new Array(m).fill(-1),mc=new Array(n).fill(-1);
+ function aug(i,seen){for(var j=0;j<n;j++)if(A[i][j]&&!seen[j]){seen[j]=1;if(mc[j]<0||aug(mc[j],seen)){mr[i]=j;mc[j]=i;return true}}return false}
+ for(var i=0;i<m;i++)aug(i,{});return[mr,mc]}
+function violator(mr,mc){var r=mr.indexOf(-1),Z={},todo=[r];Z[r]=1;while(todo.length){var i=todo.pop();for(var j=0;j<n;j++)if(A[i][j]&&mc[j]>=0&&!Z[mc[j]]){Z[mc[j]]=1;todo.push(mc[j])}}return Object.keys(Z).map(Number).sort()}
+function draw(){var x=match(),mr=x[0],mc=x[1],bad=mr.indexOf(-1)>=0?violator(mr,mc):[],s="<tr><th></th>";
+ for(var j=0;j<n;j++)s+="<th>"+(j+1)+"</th>";s+="</tr>";
+ for(var i=0;i<m;i++){s+='<tr><th style="color:'+(bad.indexOf(i)>=0?"var(--clay)":"inherit")+'">'+(i+1)+"</th>";for(j=0;j<n;j++)s+='<td><button class="cell" data-i="'+i+'" data-j="'+j+'" style="background:'+(mr[i]===j?"var(--moss)":A[i][j]?"var(--sheet)":"transparent")+';color:'+(mr[i]===j?"#fff":"inherit")+'">'+(A[i][j]?1:0)+"</button></td>";s+="</tr>"}
+ q("[data-t]").innerHTML=s;q("[data-t]").querySelectorAll("button").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-i"),j=+b.getAttribute("data-j");A[i][j]=1-A[i][j];draw()}});
+ var got=mr.filter(function(v){return v>=0}).length;
+ if(!bad.length)q("[data-o]").textContent="همه‌ی "+m+" سطر نماینده دارند. نماینده‌ها با رنگ سبز نشان داده شده‌اند.";
+ else{var U={};bad.forEach(function(i){for(var j=0;j<n;j++)if(A[i][j])U[j]=1});q("[data-o]").textContent="بیشترین تعداد نماینده‌ها "+got+" است. سطرهای "+bad.map(function(i){return i+1}).join(" و ")+" روی هم فقط در "+Object.keys(U).length+" ستون عدد ۱ دارند، پس شرط هال برای آن‌ها برقرار نیست."}}
+function set(f){A=[];for(var i=0;i<m;i++){A.push([]);for(var j=0;j<n;j++)A[i].push(f(i,j))}draw()}
+var CL=[[1,2],[2,3],[1,3],[1,2,3],[3,4,5,6]];
+q("[data-rand]").onclick=function(){set(function(){return Math.random()<.32?1:0})};
+q("[data-club]").onclick=function(){set(function(i,j){return CL[i].indexOf(j+1)>=0?1:0})};
+q("[data-clear]").onclick=function(){set(function(){return 0})};q("[data-club]").onclick()})();</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-hall [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>
