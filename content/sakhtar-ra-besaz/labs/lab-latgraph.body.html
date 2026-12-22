@@ -1,0 +1,27 @@
+<div class="row"><label>مرتبه: <select data-n><option value="3">۳</option><option value="4" selected>۴</option><option value="5">۵</option></select></label><label>کار: <select data-m><option value="e">عوض کردن نماد</option><option value="s">همسایه‌ها</option></select></label></div>
+<div class="row"><button data-c>مربع دوری</button><button data-k>جدول جمع دودویی</button><button data-r>بررسی</button></div>
+<div class="tw"><table class="ct big" data-t></table></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x).replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})};
+var n=4,L,sel=[],msg="";
+function cyc(){L=[];for(var i=0;i<n;i++){L.push([]);for(var j=0;j<n;j++)L[i].push((i+j)%n)}}
+function latin(){for(var i=0;i<n;i++){var r={},c={};for(var j=0;j<n;j++){if(r[L[i][j]]||c[L[j][i]])return false;r[L[i][j]]=1;c[L[j][i]]=1}}return true}
+function adj(a,b){var i=Math.floor(a/n),j=a%n,k=Math.floor(b/n),l=b%n;return a!==b&&(i===k||j===l||L[i][j]===L[k][l])}
+function draw(){var h="",N=n*n;for(var i=0;i<n;i++){h+="<tr>";for(var j=0;j<n;j++){var c=i*n+j,col="#fbeec2";
+ if(sel.length===1&&adj(sel[0],c))col="#b9dccf";if(sel.length===2&&adj(sel[0],c)&&adj(sel[1],c))col="#b9dccf";if(sel.indexOf(c)>=0)col="#d9a52b";
+ h+="<td style='padding:0'><button class='cell' data-c='"+c+"' style='background:"+col+"'>"+FA(L[i][j]+1)+"</button></td>"}h+="</tr>"}
+ q("[data-t]").innerHTML=h;R.querySelectorAll("[data-t] button").forEach(function(b){b.onclick=function(){click(+b.dataset.c)}});
+ var t=msg;if(sel.length===1){var d=0;for(var c=0;c<N;c++)if(adj(sel[0],c))d++;t+=" این خانه "+FA(d)+" همسایه دارد."}
+ if(sel.length===2){var m=0;for(var c=0;c<N;c++)if(adj(sel[0],c)&&adj(sel[1],c))m++;t+=" دو خانه "+(adj(sel[0],sel[1])?"همسایه‌اند":"همسایه نیستند")+" و "+FA(m)+" همسایه‌ی مشترک دارند."}
+ if(!latin())t+=" جدول هنوز مربع لاتین نیست.";q("[data-o]").textContent=t.trim()}
+function click(c){msg="";if(q("[data-m]").value==="e"){L[Math.floor(c/n)][c%n]=(L[Math.floor(c/n)][c%n]+1)%n;sel=[]}else{if(sel.length>=2)sel=[];if(sel.indexOf(c)<0)sel.push(c)}draw()}
+function check(){sel=[];if(!latin()){msg="جدول مربع لاتین نیست. در هر سطر و هر ستون هر نماد باید یک بار بیاید.";draw();return}
+ var N=n*n,D={},Lm={},M={};for(var a=0;a<N;a++){var d=0;for(var b=0;b<N;b++)if(adj(a,b))d++;D[d]=1}
+ for(var a=0;a<N;a++)for(var b=a+1;b<N;b++){var m=0;for(var c=0;c<N;c++)if(adj(a,c)&&adj(b,c))m++;(adj(a,b)?Lm:M)[m]=1}
+ msg="همه‌ی جفت‌ها شمرده شدند. درجه‌ها "+FA(Object.keys(D).join("، "))+"، همسایه‌های مشترک جفت‌های همسایه "+FA(Object.keys(Lm).join("، "))+" و جفت‌های ناهمسایه "+FA(Object.keys(M).join("، "))+" است.";draw()}
+q("[data-n]").onchange=function(){n=+q("[data-n]").value;cyc();sel=[];msg="";draw()};
+q("[data-m]").onchange=function(){sel=[];msg="";draw()};
+q("[data-c]").onclick=function(){cyc();sel=[];msg="مربع دوری ساخته شد.";draw()};
+q("[data-k]").onclick=function(){if(n!==4){n=4;q("[data-n]").value="4"}L=[];for(var i=0;i<4;i++){L.push([]);for(var j=0;j<4;j++)L[i].push(i^j)}sel=[];msg="جدول جمع دودویی دو بیتی ساخته شد.";draw()};
+q("[data-r]").onclick=check;cyc();draw()})();</script>

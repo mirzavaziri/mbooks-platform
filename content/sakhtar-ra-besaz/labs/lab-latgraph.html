@@ -1,0 +1,65 @@
+<div class="lab" id="lab-latgraph">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>گراف مربع لاتین</h3></div>
+<style>
+#lab-latgraph [hidden]{display:none!important}
+#lab-latgraph .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-latgraph button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-latgraph button:disabled{opacity:.45;cursor:default}
+#lab-latgraph input,#lab-latgraph select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-latgraph input.num{width:4.5em;direction:ltr}
+#lab-latgraph svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-latgraph svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-latgraph .out{margin:.4rem 0}
+#lab-latgraph .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-latgraph .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-latgraph table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-latgraph table.ct th,#lab-latgraph table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-latgraph table.ct td{color:#1f2a44;border-radius:3px}
+#lab-latgraph table.big{font-size:1.15rem}
+#lab-latgraph button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-latgraph .set{direction:ltr;unicode-bidi:isolate}
+#lab-latgraph .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-latgraph .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-latgraph .two>div{min-width:0}
+#lab-latgraph label{max-width:100%;min-width:0}
+#lab-latgraph select{max-width:min(100%,17rem)}
+#lab-latgraph .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>مرتبه را برگزینید. وقتی کار «عوض کردن نماد» است، با زدن هر خانه نماد آن یکی جلو می‌رود و می‌توانید مربعی لاتین بسازید. وقتی کار «همسایه‌ها» است، با زدن یک خانه همسایه‌هایش و با زدن دو خانه همسایه‌های مشترکشان رنگ می‌گیرند. پیش از زدن خانه‌ی دوم حدس بزنید که دو خانه چند همسایه‌ی مشترک دارند. دکمه‌ی «بررسی» همه‌ی جفت‌ها را می‌شمارد و دکمه‌ی «جدول جمع دودویی» جدول جمع گروه چهارعضوی کلاین را می‌سازد.</p>
+<div data-lab-body>
+<div class="row"><label>مرتبه: <select data-n><option value="3">۳</option><option value="4" selected>۴</option><option value="5">۵</option></select></label><label>کار: <select data-m><option value="e">عوض کردن نماد</option><option value="s">همسایه‌ها</option></select></label></div>
+<div class="row"><button data-c>مربع دوری</button><button data-k>جدول جمع دودویی</button><button data-r>بررسی</button></div>
+<div class="tw"><table class="ct big" data-t></table></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-latgraph"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x).replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})};
+var n=4,L,sel=[],msg="";
+function cyc(){L=[];for(var i=0;i<n;i++){L.push([]);for(var j=0;j<n;j++)L[i].push((i+j)%n)}}
+function latin(){for(var i=0;i<n;i++){var r={},c={};for(var j=0;j<n;j++){if(r[L[i][j]]||c[L[j][i]])return false;r[L[i][j]]=1;c[L[j][i]]=1}}return true}
+function adj(a,b){var i=Math.floor(a/n),j=a%n,k=Math.floor(b/n),l=b%n;return a!==b&&(i===k||j===l||L[i][j]===L[k][l])}
+function draw(){var h="",N=n*n;for(var i=0;i<n;i++){h+="<tr>";for(var j=0;j<n;j++){var c=i*n+j,col="#fbeec2";
+ if(sel.length===1&&adj(sel[0],c))col="#b9dccf";if(sel.length===2&&adj(sel[0],c)&&adj(sel[1],c))col="#b9dccf";if(sel.indexOf(c)>=0)col="#d9a52b";
+ h+="<td style='padding:0'><button class='cell' data-c='"+c+"' style='background:"+col+"'>"+FA(L[i][j]+1)+"</button></td>"}h+="</tr>"}
+ q("[data-t]").innerHTML=h;R.querySelectorAll("[data-t] button").forEach(function(b){b.onclick=function(){click(+b.dataset.c)}});
+ var t=msg;if(sel.length===1){var d=0;for(var c=0;c<N;c++)if(adj(sel[0],c))d++;t+=" این خانه "+FA(d)+" همسایه دارد."}
+ if(sel.length===2){var m=0;for(var c=0;c<N;c++)if(adj(sel[0],c)&&adj(sel[1],c))m++;t+=" دو خانه "+(adj(sel[0],sel[1])?"همسایه‌اند":"همسایه نیستند")+" و "+FA(m)+" همسایه‌ی مشترک دارند."}
+ if(!latin())t+=" جدول هنوز مربع لاتین نیست.";q("[data-o]").textContent=t.trim()}
+function click(c){msg="";if(q("[data-m]").value==="e"){L[Math.floor(c/n)][c%n]=(L[Math.floor(c/n)][c%n]+1)%n;sel=[]}else{if(sel.length>=2)sel=[];if(sel.indexOf(c)<0)sel.push(c)}draw()}
+function check(){sel=[];if(!latin()){msg="جدول مربع لاتین نیست. در هر سطر و هر ستون هر نماد باید یک بار بیاید.";draw();return}
+ var N=n*n,D={},Lm={},M={};for(var a=0;a<N;a++){var d=0;for(var b=0;b<N;b++)if(adj(a,b))d++;D[d]=1}
+ for(var a=0;a<N;a++)for(var b=a+1;b<N;b++){var m=0;for(var c=0;c<N;c++)if(adj(a,c)&&adj(b,c))m++;(adj(a,b)?Lm:M)[m]=1}
+ msg="همه‌ی جفت‌ها شمرده شدند. درجه‌ها "+FA(Object.keys(D).join("، "))+"، همسایه‌های مشترک جفت‌های همسایه "+FA(Object.keys(Lm).join("، "))+" و جفت‌های ناهمسایه "+FA(Object.keys(M).join("، "))+" است.";draw()}
+q("[data-n]").onchange=function(){n=+q("[data-n]").value;cyc();sel=[];msg="";draw()};
+q("[data-m]").onchange=function(){sel=[];msg="";draw()};
+q("[data-c]").onclick=function(){cyc();sel=[];msg="مربع دوری ساخته شد.";draw()};
+q("[data-k]").onclick=function(){if(n!==4){n=4;q("[data-n]").value="4"}L=[];for(var i=0;i<4;i++){L.push([]);for(var j=0;j<4;j++)L[i].push(i^j)}sel=[];msg="جدول جمع دودویی دو بیتی ساخته شد.";draw()};
+q("[data-r]").onclick=check;cyc();draw()})();</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-latgraph [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>

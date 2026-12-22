@@ -22,7 +22,9 @@ for k,(fa,la,y,wp) in OLD.items(): shutil.copy(S+k+'.jpg',D); out[fa]=dict(image
 Q=D+'/../../math-quotes/portraits/'; qc=json.load(open(Q+'people.json'))
 NEW={'rota':('جیان‌کارلو روتا','Gian-Carlo Rota',(1932,1999),'Gian-Carlo_Rota','gian-carlo-rota','Gian-Carlo Rota'),
 'hardy':('گادفری هارولد هاردی','Godfrey Harold Hardy',(1877,1947),'G._H._Hardy','g-h-hardy','Godfrey Harold Hardy'),
-'jacobi':('کارل گوستاو یاکوب ژاکوبی','Carl Gustav Jacob Jacobi',(1804,1851),'Carl_Gustav_Jacob_Jacobi','carl-gustav-jacob-jacobi','Carl Gustav Jacob Jacobi')}
+'jacobi':('کارل گوستاو یاکوب ژاکوبی','Carl Gustav Jacob Jacobi',(1804,1851),'Carl_Gustav_Jacob_Jacobi','carl-gustav-jacob-jacobi','Carl Gustav Jacob Jacobi'),
+'sylvester':('جیمز جوزف سیلوستر','James Joseph Sylvester',(1814,1897),'James_Joseph_Sylvester','james-joseph-sylvester','James Joseph Sylvester'),
+'tait':('پیتر گاتری تایت','Peter Guthrie Tait',(1831,1901),'Peter_Guthrie_Tait','peter-guthrie-tait','Peter Guthrie Tait')}
 from PIL import Image
 for k,(fa,la,y,wp,src,qk) in NEW.items():
     im=Image.open(Q+src+'.jpg'); w,h=im.size; ch=min(h,round(w*5/4)); cw=round(ch*4/5); x0=(w-cw)//2; y0=min(10,h-ch)

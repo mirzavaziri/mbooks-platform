@@ -1,0 +1,75 @@
+<div class="lab" id="lab-spectrum">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>طیف یک گراف</h3></div>
+<style>
+#lab-spectrum [hidden]{display:none!important}
+#lab-spectrum .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-spectrum button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-spectrum button:disabled{opacity:.45;cursor:default}
+#lab-spectrum input,#lab-spectrum select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-spectrum input.num{width:4.5em;direction:ltr}
+#lab-spectrum svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-spectrum svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-spectrum .out{margin:.4rem 0}
+#lab-spectrum .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-spectrum .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-spectrum table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-spectrum table.ct th,#lab-spectrum table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-spectrum table.ct td{color:#1f2a44;border-radius:3px}
+#lab-spectrum table.big{font-size:1.15rem}
+#lab-spectrum button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-spectrum .set{direction:ltr;unicode-bidi:isolate}
+#lab-spectrum .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-spectrum .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-spectrum .two>div{min-width:0}
+#lab-spectrum label{max-width:100%;min-width:0}
+#lab-spectrum select{max-width:min(100%,17rem)}
+#lab-spectrum .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>یکی از گراف‌های نمونه را برگزینید. آزمایشگاه درجه‌ها را بررسی می‌کند و برای جفت‌های همسایه و ناهمسایه همسایه‌های مشترک را می‌شمارد. اگر گراف قویاً منتظم باشد، مقدارهای ویژه و تکرارها را از قضیه‌ی مقدارهای ویژه پیش‌بینی می‌کند. دکمه‌ی «طیف» مقدارهای ویژه‌ی ماتریس مجاورت را با روش عددی حساب می‌کند. پیش از زدن آن، طیف را خودتان پیش‌بینی کنید.</p>
+<div data-lab-body>
+<div class="row"><label>گراف: <select data-s><option value="c5">پنج‌ضلعی</option><option value="pet" selected>پترسن</option><option value="p9">پیلی با ۹ رأس</option><option value="p13">پیلی با ۱۳ رأس</option><option value="rook">رخ ۴ در ۴</option><option value="shr">شریخنده</option><option value="cl">کلبش</option><option value="hs">هافمن و سینگلتون</option><option value="cube">مکعب سه‌بعدی</option><option value="wag">واگنر</option></select></label><button data-g>طیف</button></div>
+<p class="out" aria-live="polite" data-p></p>
+<div class="tw" data-t></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-spectrum"),q=function(s){return R.querySelector(s)};
+var FA=function(x){var t=String(x).replace(/-/g,"−").replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]});return /[−,(]/.test(t)?"\u2066"+t+"\u2069":t};
+function mk(n,f){var A=[];for(var i=0;i<n;i++){A.push([]);for(var j=0;j<n;j++)A[i].push(i!==j&&f(i,j)?1:0)}return A}
+function bits(x){var c=0;while(x){c+=x&1;x>>=1}return c}
+function sq(p){var s={};for(var x=1;x<p;x++)s[x*x%p]=1;return s}
+var G={c5:function(){return mk(5,function(i,j){var d=(i-j+5)%5;return d===1||d===4})},
+pet:function(){var P=[];for(var a=0;a<5;a++)for(var b=a+1;b<5;b++)P.push([a,b]);return mk(10,function(i,j){return P[i].indexOf(P[j][0])<0&&P[i].indexOf(P[j][1])<0})},
+p9:function(){var S={"1,0":1,"2,0":1,"0,1":1,"0,2":1};return mk(9,function(i,j){return S[((Math.floor(i/3)-Math.floor(j/3)+3)%3)+","+((i%3-j%3+3)%3)]})},
+p13:function(){var S=sq(13);return mk(13,function(i,j){return S[(i-j+13)%13]})},
+rook:function(){return mk(16,function(i,j){return Math.floor(i/4)===Math.floor(j/4)||i%4===j%4})},
+shr:function(){return mk(16,function(i,j){var x=(Math.floor(j/4)-Math.floor(i/4)+4)%4,y=(j%4-i%4+4)%4;return (x===0&&(y===1||y===3))||(y===0&&(x===1||x===3))||(x===y&&(x===1||x===3))})},
+cl:function(){return mk(16,function(i,j){var b=bits(i^j);return b===1||b===4})},
+hs:function(){var A=mk(50,function(){return 0}),V=function(t,h,j){return 25*t+5*h+((j%5)+5)%5},e=function(a,b){A[a][b]=A[b][a]=1};
+ for(var h=0;h<5;h++)for(var j=0;j<5;j++){e(V(0,h,j),V(0,h,j+1));e(V(1,h,j),V(1,h,j+2));for(var i=0;i<5;i++)e(V(0,h,j),V(1,i,h*i+j))}return A},
+cube:function(){return mk(8,function(i,j){return bits(i^j)===1})},
+wag:function(){return mk(8,function(i,j){var d=(i-j+8)%8;return d===1||d===7||d===4})}};
+var A;
+function params(){var n=A.length,deg={},L={},M={};for(var i=0;i<n;i++){var d=0;for(var j=0;j<n;j++)d+=A[i][j];deg[d]=1}
+ for(var i=0;i<n;i++)for(var j=i+1;j<n;j++){var c=0;for(var k=0;k<n;k++)c+=A[i][k]*A[j][k];(A[i][j]?L:M)[c]=1}
+ var ks=Object.keys(deg),ls=Object.keys(L),ms=Object.keys(M),t="تعداد رأس‌ها "+FA(n)+" است. ";
+ if(ks.length>1){q("[data-p]").textContent=t+"گراف منتظم نیست.";return null}
+ t+="هر رأس "+FA(ks[0])+" همسایه دارد. جفت‌های همسایه "+FA(ls.join("، "))+" و جفت‌های ناهمسایه "+FA(ms.join("، "))+" همسایه‌ی مشترک دارند. ";
+ if(ls.length>1||ms.length>1){q("[data-p]").textContent=t+"پس گراف قویاً منتظم نیست.";return null}
+ var k=+ks[0],l=ls.length?+ls[0]:0,m=+ms[0],D=(l-m)*(l-m)+4*(k-m),r=(l-m+Math.sqrt(D))/2,s=(l-m-Math.sqrt(D))/2,f=((n-1)-(2*k+(n-1)*(l-m))/Math.sqrt(D))/2;
+ q("[data-p]").textContent=t+"پس گراف قویاً منتظم با پارامترهای ("+FA([n,k,l,m].join("، "))+") است. پیش‌بینی: مقدار ویژه‌ی "+FA(k)+" یک بار، "+FA(+r.toFixed(3))+" به تعداد "+FA(Math.round(f))+" بار و "+FA(+s.toFixed(3))+" به تعداد "+FA(Math.round(n-1-f))+" بار.";return true}
+function eig(){var n=A.length,a=A.map(function(r){return r.slice()});for(var sw=0;sw<100;sw++){var off=0;for(var p=0;p<n;p++)for(var qq=p+1;qq<n;qq++)off+=a[p][qq]*a[p][qq];if(off<1e-22)break;
+ for(var p=0;p<n;p++)for(var qq=p+1;qq<n;qq++){if(Math.abs(a[p][qq])<1e-15)continue;var th=(a[qq][qq]-a[p][p])/(2*a[p][qq]),t=(th>=0?1:-1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+ for(var k=0;k<n;k++){var x=a[k][p],y=a[k][qq];a[k][p]=c*x-s*y;a[k][qq]=s*x+c*y}for(var k=0;k<n;k++){var x=a[p][k],y=a[qq][k];a[p][k]=c*x-s*y;a[qq][k]=s*x+c*y}}}
+ var v=[];for(var i=0;i<n;i++)v.push(a[i][i]);v.sort(function(x,y){return y-x});var g=[];v.forEach(function(x){if(g.length&&Math.abs(g[g.length-1][0]-x)<1e-6)g[g.length-1][1]++;else g.push([x,1])});return g}
+function spec(){var g=eig(),h="<table class='ct big'><tr><th>θ</th><th>×</th></tr>";g.forEach(function(x){h+="<tr><td>"+FA(+x[0].toFixed(4))+"</td><td>"+FA(x[1])+"</td></tr>"});
+ q("[data-t]").innerHTML=h+"</table>";var tr=0;g.forEach(function(x){tr+=x[0]*x[1]});q("[data-o]").textContent="ماتریس مجاورت "+FA(g.length)+" مقدار ویژه‌ی متمایز دارد. مجموع مقدارهای ویژه با تکرارشان "+FA(Math.abs(tr)<1e-6?0:+tr.toFixed(4))+" است که اثر ماتریس است."}
+function pick(){A=G[q("[data-s]").value]();params();q("[data-t]").innerHTML="";q("[data-o]").textContent="طیف را پیش‌بینی کنید و سپس دکمه را بزنید."}
+q("[data-s]").onchange=pick;q("[data-g]").onclick=spec;pick()})();</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-spectrum [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>
