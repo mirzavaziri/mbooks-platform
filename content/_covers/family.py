@@ -213,6 +213,7 @@ BOOKS = {
     'bechin-beshmar': ('fa', '#eef5f2', '#1e4d5c', '#ef8354', 'بچین و بشمار!', 'ترکیبیات و کاربردها', 'مجید میرزاوزیری', m_arrange),
     'sakhtar-ra-besaz': ('fa', '#eef0f8', '#2b3a67', '#e9a23b', 'ساختار را بساز!', 'آنالیز ترکیبی', 'مجید میرزاوزیری', m_build),
     'bechin-beshmar-en': ('en', '#eef5f2', '#1e4d5c', '#ef8354', 'Arrange and Count!', 'Combinatorics and Its Applications', 'Madjid Mirzavaziri', lambda d, *a: m_arrange(d, *a, 'en')),
+    'sakhtar-ra-besaz-en': ('en', '#eef0f8', '#2b3a67', '#e9a23b', 'Build the Structure!', 'Combinatorial Analysis', 'Madjid Mirzavaziri', m_build),
     'amal-kon-en': ('en', '#fbf1e4', '#274060', '#f2a541', 'Take Action!', 'A First Course in Groups', 'Madjid Mirzavaziri', lambda d, *a: m_act(d, *a, 'en')),
     'behtar-biamooz': ('fa', '#fff4e6', '#5c3d2e', '#2a9d8f', 'بهتر بیاموز!', 'مجموعه کارگاه‌های ده‌گانه آموزش اثربخش', 'مجید میرزاوزیری', m_steps),
     'girihbench': ('fa', '#eef2f7', '#1d3557', '#e76f51', 'مجموعه سؤالات گره', 'مسئله‌هایی تازه برای سنجش استدلال هوش مصنوعی', 'مجید میرزاوزیری', m_girih),
