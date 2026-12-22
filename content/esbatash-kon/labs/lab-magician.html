@@ -1,0 +1,75 @@
+<div class="lab" id="lab-magician">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>جادوگر و سه کلاس</h3></div>
+<style>
+#lab-magician [hidden]{display:none!important}
+#lab-magician .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-magician button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-magician button:disabled{opacity:.45;cursor:default}
+#lab-magician input,#lab-magician select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-magician input.num{width:4.5em;direction:ltr}
+#lab-magician svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-magician svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-magician .out{margin:.4rem 0}
+#lab-magician .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-magician .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-magician table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-magician table.ct th,#lab-magician table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-magician table.ct td{color:#1f2a44;border-radius:3px}
+#lab-magician table.big{font-size:1.15rem}
+#lab-magician button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-magician .set{direction:ltr;unicode-bidi:isolate}
+#lab-magician .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-magician .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-magician .two>div{min-width:0}
+#lab-magician label{max-width:100%;min-width:0}
+#lab-magician select{max-width:min(100%,17rem)}
+#lab-magician .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>تعداد کارت‌ها را برگزینید و با زدن روی هر کارت کلاس آن را میان A و B و C عوض کنید. کلاس A یعنی کارت‌هایی که در جعبه‌ی ۱ نیستند و به همین ترتیب برای B و C. آزمایشگاه مجموعه‌های جمع‌های محدود را حساب می‌کند و اگر عددی در دو تا از آن‌ها باشد، اتحادی از نوع لم گام را نشان می‌دهد که ترفند را خراب می‌کند. اگر ترفند کار کند، نوع سه‌تایی را هم می‌گوید. دکمه‌ی تماشاگر دو جعبه و دو کارت را تصادفی برمی‌گزیند و پاسخ جادوگر را نشان می‌دهد. پیش از هر تغییر حدس بزنید که ترفند خراب می‌شود یا نه.</p>
+<div data-lab-body>
+<div class="row"><label>تعداد کارت‌ها: <select data-n><option>6</option><option>8</option><option>10</option><option selected>12</option><option>14</option><option>16</option></select></label><button data-res>پیمانه‌ی ۳</button><button data-blk>کلمه‌ی بلوکی</button><button data-rnd>تصادفی و پذیرفتنی</button><button data-clr>همه در A</button></div>
+<div data-g style="display:flex;flex-wrap:wrap;gap:5px;direction:ltr;justify-content:center;margin:10px 0"></div>
+<p class="out" aria-live="polite" data-o></p><div class="inf" data-s></div>
+<div class="row"><button data-spec>تماشاگر کارت می‌کشد</button></div><p class="inf" data-m></p>
+<script>(function(){var R=document.getElementById("lab-magician"),q=function(s){return R.querySelector(s)};
+var L="ABC",COL=["#c0392b","#1f6f5c","#2b4a8f"],BG=["#f6d9d4","#d6ebe4","#d9e1f2"],n=12,w=[];
+function lt(s){return '<span class="set">'+s+'</span>'}
+function cls(){var C=[[],[],[]];for(var i=1;i<=n;i++)C[w[i]].push(i);return C}
+function sums(c){var S={};for(var i=0;i<c.length;i++)for(var j=i+1;j<c.length;j++){var t=c[i]+c[j];if(!S[t])S[t]=[c[i],c[j]]}return S}
+function clash(C){var S=C.map(sums);for(var a=0;a<3;a++)for(var b=a+1;b<3;b++)for(var t in S[a])if(S[b][t])return [t,a,b,S[a][t],S[b][t]];return null}
+function kind(C){var z=C.map(function(c){return c.length}).sort(function(x,y){return x-y});if(z[1]<=1)return "A";if(z[0]<=1)return "B";if(z[1]==2)return "C2";if(z[0]==2)return "C1";return "C0"}
+function draw(){var g=q("[data-g]");g.innerHTML="";for(var i=1;i<=n;i++)(function(i){var b=document.createElement("button");b.style.cssText="min-width:40px;font-size:16px;line-height:1.25;border:2px solid "+COL[w[i]]+";background:"+BG[w[i]]+";color:#1f2a44";b.innerHTML="<b>"+i+"</b><br><i>"+L[w[i]]+"</i>";b.setAttribute("aria-label","کارت "+i+" در کلاس "+L[w[i]]);b.onclick=function(){w[i]=(w[i]+1)%3;draw()};g.appendChild(b)})(i);
+ var C=cls(),k=clash(C),full=C.some(function(c){return c.length==n});
+ q("[data-s]").innerHTML=C.map(function(c,j){var s=Object.keys(sums(c)).map(Number).sort(function(x,y){return x-y});return "کلاس "+L[j]+" با "+c.length+" کارت؛ مجموع‌های محدود: "+(s.length?lt(s.join(", ")):"هیچ")}).join("<br>");
+ if(full)q("[data-o]").textContent="یک جعبه خالی است، چون همه‌ی کارت‌ها در یک کلاس‌اند. کارتی را به کلاس دیگری ببرید.";
+ else if(k)q("[data-o]").innerHTML="ترفند کار نمی‌کند: "+lt(k[3][0]+" + "+k[3][1]+" = "+k[4][0]+" + "+k[4][1]+" = "+k[0])+". دو کارت اول هر دو در کلاس "+L[k[1]]+" و دو کارت دوم در کلاس "+L[k[2]]+" هستند.";
+ else{var t=kind(C);q("[data-o]").innerHTML="ترفند کار می‌کند. نوع این سه‌تایی <span data-tex dir=\"ltr\">"+t[0]+(t[1]?"<sub>"+t[1]+"</sub>":"")+"</span> است."}
+ q("[data-m]").textContent=""}
+function reset(f){n=+q("[data-n]").value;w=[0];for(var i=1;i<=n;i++)w.push(f(i));draw()}
+function rnd(){n=+q("[data-n]").value;for(var t=0;t<500;t++){var C=[[],[],[]],S=[{},{},{}],ok=true;w=[0];
+ for(var x=1;x<=n&&ok;x++){var o=[0,1,2].sort(function(){return Math.random()-.5}),put=false;
+  for(var a=0;a<3&&!put;a++){var c=o[a],bad=false;for(var y=0;y<C[c].length;y++){var t=x+C[c][y];if(S[(c+1)%3][t]||S[(c+2)%3][t])bad=true}
+   if(!bad){C[c].forEach(function(y){S[c][x+y]=1});C[c].push(x);w.push(c);put=true}}ok=put}
+ if(ok&&!C.some(function(c){return c.length==n})&&C.every(function(c){return c.length>=2}))break}draw()}
+q("[data-spec]").onclick=function(){var C=cls();if(C.some(function(c){return c.length==n})){q("[data-m]").textContent="نخست کلاس‌ها را درست کنید.";return}
+ var j=Math.floor(Math.random()*3),bx=[0,1,2].filter(function(i){return i!=j}),x,y,g=0;
+ do{x=1+Math.floor(Math.random()*n);y=1+Math.floor(Math.random()*n);g++}while((w[x]==bx[0]||w[y]==bx[1]||x==y)&&g<999);
+ var s=x+y,S=C.map(sums),hit=[0,1,2].filter(function(c){return S[c][s]}),ans;
+ if(hit.length>1)ans="جادوگر در دردسر است: "+s+" هم در کلاس "+L[hit[0]]+" مجموع دو کارت است و هم در کلاس "+L[hit[1]]+".";
+ else if(hit.length==1)ans="جادوگر می‌گوید: کارت‌ها از دو جعبه‌ای آمده‌اند که جعبه‌ی "+(hit[0]+1)+" نیستند. این پاسخ درست است، چون "+s+" فقط در کلاس "+L[hit[0]]+" مجموع دو کارت است.";
+ else ans="عدد "+s+" در هیچ مجموعه‌ی جمع‌های محدودی نیست، پس هر جفتی از جعبه‌ها پاسخ درستی است.";
+ q("[data-m]").innerHTML="تماشاگر جعبه‌های "+(bx[0]+1)+" و "+(bx[1]+1)+" را برگزید، کارت‌های "+x+" و "+y+" را کشید و مجموع "+s+" را اعلام کرد. "+ans};
+q("[data-n]").onchange=function(){reset(function(i){return i%3==1?0:i%3==2?1:2})};
+q("[data-res]").onclick=function(){reset(function(i){return (i-1)%3})};
+q("[data-blk]").onclick=function(){var m=+q("[data-n]").value,p=Math.floor(m/3),r=Math.floor(2*m/3);reset(function(i){var c=i<=p?0:i<=r?1:2;if(i==p)c=1;if(i==p+1)c=0;return c})};
+q("[data-rnd]").onclick=rnd;q("[data-clr]").onclick=function(){reset(function(){return 0})};
+reset(function(i){return (i-1)%3})})();</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-magician [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>

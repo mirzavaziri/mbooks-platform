@@ -1,0 +1,68 @@
+<div class="lab" id="lab-host">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>مجموعه‌های میزبان</h3></div>
+<style>
+#lab-host [hidden]{display:none!important}
+#lab-host .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-host button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-host button:disabled{opacity:.45;cursor:default}
+#lab-host input,#lab-host select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-host input.num{width:4.5em;direction:ltr}
+#lab-host svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-host svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-host .out{margin:.4rem 0}
+#lab-host .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-host .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-host table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-host table.ct th,#lab-host table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-host table.ct td{color:#1f2a44;border-radius:3px}
+#lab-host table.big{font-size:1.15rem}
+#lab-host button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-host .set{direction:ltr;unicode-bidi:isolate}
+#lab-host .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-host .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-host .two>div{min-width:0}
+#lab-host label{max-width:100%;min-width:0}
+#lab-host select{max-width:min(100%,17rem)}
+#lab-host .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>چهار جعبه و کارت‌های ۱ تا ۸ داریم. نوع ترفند را برگزینید: سه نسخه یا دو نسخه از هر کارت. با زدن روی هر کارت، جعبه‌هایی را که آن کارت در آن‌ها نیست عوض کنید. سپس سه کارت را به عنوان کارت‌های کشیده‌شده برگزینید. آزمایشگاه برای هر جعبه با جست‌وجوی همه‌ی تطابق‌ها می‌آزماید که آیا آن جعبه می‌توانسته دست‌نخورده بماند و نتیجه را با پیش‌بینی دو قضیه‌ی این بخش مقایسه می‌کند. در پایان برای همه‌ی مجموع‌ها می‌گوید که آیا ترفند کار می‌کند.</p>
+<div data-lab-body>
+<div class="row"><label>نوع ترفند: <select data-k><option value="3">سه نسخه از هر کارت</option><option value="2">دو نسخه از هر کارت</option></select></label><button data-rnd>برچسب‌های تصادفی</button></div>
+<p class="inf">روی شماره‌ی هر کارت بزنید تا جعبه‌هایی که آن کارت در آن‌ها نیست عوض شوند. با دکمه‌ی «بکش» سه کارت را برای کشیدن برگزینید.</p>
+<div data-g style="display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:center;margin:10px 0"></div>
+<p class="out" aria-live="polite" data-o></p><p class="inf" data-w></p>
+<script>(function(){var R=document.getElementById("lab-host"),q=function(s){return R.querySelector(s)};
+var N=8,k=3,lab=[],sel=[],E=[[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]];
+function lt(s){return '<span class="set">'+s+'</span>'}
+function miss(x){return k==3?[lab[x]+1]:E[lab[x]]}
+function inbox(x,b){return miss(x).indexOf(b)<0}
+function perms(a){if(a.length<2)return [a];var o=[];a.forEach(function(v,i){perms(a.slice(0,i).concat(a.slice(i+1))).forEach(function(p){o.push([v].concat(p))})});return o}
+function host(D){var H=[];for(var j=1;j<=4;j++){var bx=[1,2,3,4].filter(function(b){return b!=j});if(perms(bx).some(function(p){return D.every(function(x,i){return inbox(x,p[i])})}))H.push(j)}return H}
+function predict(D){if(k==3){var c=miss(D[0])[0];return D.every(function(x){return miss(x)[0]==c})?[c]:[1,2,3,4]}
+ var es=D.map(function(x){return E[lab[x]]}),key=function(e){return e.join("")};
+ if(es.every(function(e){return key(e)==key(es[0])}))return [];
+ var I=[1,2,3,4].filter(function(v){return es.every(function(e){return e.indexOf(v)>=0})});if(I.length==1)return I;
+ for(var a=0;a<3;a++){var c=es.filter(function(e){return key(e)==key(es[a])}).length;if(c==2)return es[a].slice()}return [1,2,3,4]}
+function name(H){return H.length?lt("{"+H.join(", ")+"}"):"تهی"}
+function draw(){var g=q("[data-g]");g.innerHTML="";for(var x=1;x<=N;x++)(function(x){var d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:3px;align-items:center";
+ var b=document.createElement("button");b.style.cssText="min-width:58px;font-size:15px;line-height:1.25";b.innerHTML="<b>"+x+"</b><br><small>نیست در "+miss(x).join(" و ")+"</small>";b.onclick=function(){lab[x]=(lab[x]+1)%(k==3?4:6);draw()};
+ var t=document.createElement("button");t.textContent=sel.indexOf(x)>=0?"کشیده شد":"بکش";if(sel.indexOf(x)>=0){t.style.background="#1f6f5c";t.style.color="#fff"}
+ t.onclick=function(){var i=sel.indexOf(x);if(i>=0)sel.splice(i,1);else{sel.push(x);if(sel.length>3)sel.shift()}draw()};d.appendChild(b);d.appendChild(t);g.appendChild(d)})(x);
+ if(sel.length==3){var D=sel.slice().sort(function(a,b){return a-b}),H=host(D),P=predict(D);
+  q("[data-o]").innerHTML="کارت‌های "+lt(D.join(", "))+" با مجموع "+(D[0]+D[1]+D[2])+": با جست‌وجوی همه‌ی تطابق‌ها، مجموعه‌ی میزبان "+name(H)+" است و پیش‌بینی قضیه "+name(P)+(H.join()==P.join()?". این دو برابرند.":". این دو برابر نیستند.")}
+ else q("[data-o]").textContent="سه کارت را برای کشیدن برگزینید.";
+ var by={},bad=null;for(var a=1;a<=N;a++)for(var b=a+1;b<=N;b++)for(var c=b+1;c<=N;c++){var h=host([a,b,c]);if(h.length){var s=a+b+c;(by[s]=by[s]||[]).push(h)}}
+ for(var s in by){var com=[1,2,3,4].filter(function(v){return by[s].every(function(h){return h.indexOf(v)>=0})});if(!com.length){bad=s;break}}
+ q("[data-w]").innerHTML=bad?("ترفند کار نمی‌کند: برای مجموع "+bad+" مجموعه‌های میزبان "+by[bad].map(name).filter(function(v,i,a){return a.indexOf(v)==i}).join("، ")+" عضو مشترکی ندارند."):"ترفند برای همه‌ی مجموع‌ها کار می‌کند."}
+function rnd(){for(var x=1;x<=N;x++)lab[x]=Math.floor(Math.random()*(k==3?4:6));draw()}
+q("[data-k]").onchange=function(){k=+q("[data-k]").value;sel=[];rnd()};q("[data-rnd]").onclick=rnd;
+for(var x=1;x<=N;x++)lab[x]=x%4;sel=[1,2,3];draw()})();</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-host [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>

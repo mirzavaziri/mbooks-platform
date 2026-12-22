@@ -1,0 +1,30 @@
+<div class="row"><label>نوع ترفند: <select data-k><option value="3">سه نسخه از هر کارت</option><option value="2">دو نسخه از هر کارت</option></select></label><button data-rnd>برچسب‌های تصادفی</button></div>
+<p class="inf">روی شماره‌ی هر کارت بزنید تا جعبه‌هایی که آن کارت در آن‌ها نیست عوض شوند. با دکمه‌ی «بکش» سه کارت را برای کشیدن برگزینید.</p>
+<div data-g style="display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:center;margin:10px 0"></div>
+<p class="out" aria-live="polite" data-o></p><p class="inf" data-w></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+var N=8,k=3,lab=[],sel=[],E=[[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]];
+function lt(s){return '<span class="set">'+s+'</span>'}
+function miss(x){return k==3?[lab[x]+1]:E[lab[x]]}
+function inbox(x,b){return miss(x).indexOf(b)<0}
+function perms(a){if(a.length<2)return [a];var o=[];a.forEach(function(v,i){perms(a.slice(0,i).concat(a.slice(i+1))).forEach(function(p){o.push([v].concat(p))})});return o}
+function host(D){var H=[];for(var j=1;j<=4;j++){var bx=[1,2,3,4].filter(function(b){return b!=j});if(perms(bx).some(function(p){return D.every(function(x,i){return inbox(x,p[i])})}))H.push(j)}return H}
+function predict(D){if(k==3){var c=miss(D[0])[0];return D.every(function(x){return miss(x)[0]==c})?[c]:[1,2,3,4]}
+ var es=D.map(function(x){return E[lab[x]]}),key=function(e){return e.join("")};
+ if(es.every(function(e){return key(e)==key(es[0])}))return [];
+ var I=[1,2,3,4].filter(function(v){return es.every(function(e){return e.indexOf(v)>=0})});if(I.length==1)return I;
+ for(var a=0;a<3;a++){var c=es.filter(function(e){return key(e)==key(es[a])}).length;if(c==2)return es[a].slice()}return [1,2,3,4]}
+function name(H){return H.length?lt("{"+H.join(", ")+"}"):"تهی"}
+function draw(){var g=q("[data-g]");g.innerHTML="";for(var x=1;x<=N;x++)(function(x){var d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:3px;align-items:center";
+ var b=document.createElement("button");b.style.cssText="min-width:58px;font-size:15px;line-height:1.25";b.innerHTML="<b>"+x+"</b><br><small>نیست در "+miss(x).join(" و ")+"</small>";b.onclick=function(){lab[x]=(lab[x]+1)%(k==3?4:6);draw()};
+ var t=document.createElement("button");t.textContent=sel.indexOf(x)>=0?"کشیده شد":"بکش";if(sel.indexOf(x)>=0){t.style.background="#1f6f5c";t.style.color="#fff"}
+ t.onclick=function(){var i=sel.indexOf(x);if(i>=0)sel.splice(i,1);else{sel.push(x);if(sel.length>3)sel.shift()}draw()};d.appendChild(b);d.appendChild(t);g.appendChild(d)})(x);
+ if(sel.length==3){var D=sel.slice().sort(function(a,b){return a-b}),H=host(D),P=predict(D);
+  q("[data-o]").innerHTML="کارت‌های "+lt(D.join(", "))+" با مجموع "+(D[0]+D[1]+D[2])+": با جست‌وجوی همه‌ی تطابق‌ها، مجموعه‌ی میزبان "+name(H)+" است و پیش‌بینی قضیه "+name(P)+(H.join()==P.join()?". این دو برابرند.":". این دو برابر نیستند.")}
+ else q("[data-o]").textContent="سه کارت را برای کشیدن برگزینید.";
+ var by={},bad=null;for(var a=1;a<=N;a++)for(var b=a+1;b<=N;b++)for(var c=b+1;c<=N;c++){var h=host([a,b,c]);if(h.length){var s=a+b+c;(by[s]=by[s]||[]).push(h)}}
+ for(var s in by){var com=[1,2,3,4].filter(function(v){return by[s].every(function(h){return h.indexOf(v)>=0})});if(!com.length){bad=s;break}}
+ q("[data-w]").innerHTML=bad?("ترفند کار نمی‌کند: برای مجموع "+bad+" مجموعه‌های میزبان "+by[bad].map(name).filter(function(v,i,a){return a.indexOf(v)==i}).join("، ")+" عضو مشترکی ندارند."):"ترفند برای همه‌ی مجموع‌ها کار می‌کند."}
+function rnd(){for(var x=1;x<=N;x++)lab[x]=Math.floor(Math.random()*(k==3?4:6));draw()}
+q("[data-k]").onchange=function(){k=+q("[data-k]").value;sel=[];rnd()};q("[data-rnd]").onclick=rnd;
+for(var x=1;x<=N;x++)lab[x]=x%4;sel=[1,2,3];draw()})();</script>
