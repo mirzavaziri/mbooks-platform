@@ -1,0 +1,59 @@
+<div class="lab" id="lab-shadow">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>سایه‌ها</h3></div>
+<style>
+#lab-shadow [hidden]{display:none!important}
+#lab-shadow .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-shadow button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-shadow button:disabled{opacity:.45;cursor:default}
+#lab-shadow input,#lab-shadow select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-shadow input.num{width:4.5em;direction:ltr}
+#lab-shadow svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-shadow svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-shadow .out{margin:.4rem 0}
+#lab-shadow .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-shadow .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-shadow table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-shadow table.ct th,#lab-shadow table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-shadow table.ct td{color:#1f2a44;border-radius:3px}
+#lab-shadow table.big{font-size:1.15rem}
+#lab-shadow button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-shadow .set{direction:ltr;unicode-bidi:isolate}
+#lab-shadow .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-shadow .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-shadow .two>div{min-width:0}
+#lab-shadow label{max-width:100%;min-width:0}
+#lab-shadow select{max-width:min(100%,17rem)}
+#lab-shadow .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>زیرمجموعه‌های سه‌عضوی را با زدن روی آن‌ها برگزینید. آزمایشگاه سایه‌ی خانواده را می‌شمارد و آن را با کران کروسکال و کاتونا مقایسه می‌کند. سعی کنید خانواده‌ای بسازید که سایه‌اش به کران برسد ولی نخستین زیرمجموعه‌ها در ترتیب هم‌واژگانی نباشد.</p>
+<div data-lab-body>
+<div class="row"><label>تعداد عضوها: <select data-n><option value="5">۵</option><option value="6" selected>۶</option></select></label><button data-colex>نخستین‌ها در ترتیب هم‌واژگانی</button><button data-rand>خانواده‌ی تصادفی</button><button data-clear>پاک کردن</button></div>
+<div data-g style="display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:center;margin:10px 0"></div>
+<div data-s style="display:flex;flex-wrap:wrap;gap:4px;direction:ltr;justify-content:center;margin:6px 0"></div>
+<p class="out" aria-live="polite" data-o></p><p class="inf" data-m></p>
+<script>(function(){var R=document.getElementById("lab-shadow"),q=function(s){return R.querySelector(s)},n=6,S=[],on=[],msg="";
+function C(a,b){if(b<0||b>a)return 0;var r=1;for(var i=0;i<b;i++)r=r*(a-i)/(i+1);return Math.round(r)}
+function build(){S=[];for(var c=2;c<n;c++)for(var b=1;b<c;b++)for(var a=0;a<b;a++)S.push([a,b,c]);on=S.map(function(){return 0})}
+function bound(m){if(m===0)return 0;var k=3,t=0;while(m>0&&k>0){var a=k;while(C(a+1,k)<=m)a++;t+=C(a,k-1);m-=C(a,k);k--}return t}
+function shadow(){var h={};S.forEach(function(A,i){if(on[i]){h[A[0]+","+A[1]]=1;h[A[0]+","+A[2]]=1;h[A[1]+","+A[2]]=1}});return Object.keys(h).sort()}
+function nm(A){return A.map(function(x){return x+1}).join("")}
+function draw(){var g=q("[data-g]");g.innerHTML="";S.forEach(function(A,i){var b=document.createElement("button");b.textContent=nm(A);b.style.minWidth="52px";b.style.fontSize="17px";
+ if(on[i]){b.style.background="#1f6f5c";b.style.color="#fff"}b.onclick=function(){on[i]=1-on[i];msg="";draw()};g.appendChild(b)});
+ var sh=shadow(),m=on.reduce(function(x,y){return x+y},0),bd=bound(m),s=q("[data-s]");s.innerHTML="";
+ sh.forEach(function(k){var e=document.createElement("span");e.textContent=k.split(",").map(function(x){return +x+1}).join("");e.style.cssText="padding:2px 7px;border:1px solid #c0392b;border-radius:6px;color:#c0392b";s.appendChild(e)});
+ var first=true;for(var i=0;i<S.length;i++)if((i<m)!==(on[i]===1))first=false;
+ q("[data-o]").textContent="شما "+m+" زیرمجموعه برگزیده‌اید و سایه‌ی آن‌ها "+sh.length+" عضو دارد. کران کروسکال و کاتونا برای "+m+" زیرمجموعه "+bd+" است. "+(m===0?"":sh.length===bd?(first?"این خانواده همان نخستین زیرمجموعه‌ها در ترتیب هم‌واژگانی است.":"سایه‌ی این خانواده به کران رسیده است، ولی خانواده نخستین زیرمجموعه‌ها در ترتیب هم‌واژگانی نیست."):"سایه "+(sh.length-bd)+" عضو از کران بیشتر است.");
+ q("[data-m]").textContent=msg}
+q("[data-n]").onchange=function(){n=+q("[data-n]").value;build();msg="";draw()};
+q("[data-colex]").onclick=function(){var m=on.reduce(function(x,y){return x+y},0)||5;on=S.map(function(A,i){return i<m?1:0});msg="نخستین "+m+" زیرمجموعه در ترتیب هم‌واژگانی برگزیده شدند. ترتیب دکمه‌ها همین ترتیب است.";draw()};
+q("[data-rand]").onclick=function(){on=S.map(function(){return Math.random()<.35?1:0});msg="یک خانواده‌ی تصادفی برگزیده شد.";draw()};
+q("[data-clear]").onclick=function(){on=S.map(function(){return 0});msg="";draw()};build();draw()})();</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-shadow [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>

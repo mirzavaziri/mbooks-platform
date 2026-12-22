@@ -8,7 +8,7 @@ from graphs import *
 s=chapter('ch01.md'); ANS={}
 # 1.1 Mantel: the table, the extremal graphs and their number
 ex3=[extremal(n,tri_new) for n in range(1,9)]; assert ex3==[0,1,2,4,6,9,12,16]==[n*n//4 for n in range(1,9)]
-for n,v in zip(range(1,9),ex3): has(f'| ${n}$ | ${v}$ | ${n*n//4}$ |')
+for n,v in zip(range(1,9),ex3): has(s,f'| ${n}$ | ${v}$ | ${n*n//4}$ |')
 P4=list(combinations(range(4),2)); assert all(triangles(from_edges(4,E))==2 for E in combinations(P4,5))
 def count_free(n,m,bad):
     return sum(1 for E in combinations(list(combinations(range(n),2)),m) if not bad(from_edges(n,E)))
@@ -25,7 +25,7 @@ def count_ext(n,m,bad_new):
         A[a]&=~(1<<b); A[b]&=~(1<<a); go(i+1,e)
     go(0,0); return c[0]
 ANS['ex-mantel-seven']=count_ext(7,12,tri_new); assert ANS['ex-mantel-seven']==comb(7,3)==35
-has('$1,3,3,10,10,35$')
+has(s,'$1,3,3,10,10,35$')
 # Petersen: outer cycle 1..5, inner i' joined to i, inner star i'~(i+2)'
 PV=[('o',i) for i in range(1,6)]+[('i',i) for i in range(1,6)]; ix={v:k for k,v in enumerate(PV)}
 PE=[(ix['o',i],ix['o',i%5+1]) for i in range(1,6)]+[(ix['o',i],ix['i',i]) for i in range(1,6)]+[(ix['i',i],ix['i',(i+1)%5+1]) for i in range(1,6)]
@@ -51,7 +51,7 @@ for n in (5,6):
 # 1.2 Turán
 def t(n,r): q,s0=divmod(n,r); return comb(n,2)-s0*comb(q+1,2)-(r-s0)*comb(q,2)
 ex4=[extremal(n,k4_new) for n in range(3,9)]; assert ex4==[t(n,3) for n in range(3,9)]==[3,5,8,12,16,21]
-for n,v in zip(range(3,9),ex4): has(f'| ${n}$ | ${v}$ | ${v}$ |')
+for n,v in zip(range(3,9),ex4): has(s,f'| ${n}$ | ${v}$ | ${v}$ |')
 assert t(7,3)==16 and comb(7,2)==21; ANS['ex-turan-ten']=t(10,3); assert ANS['ex-turan-ten']==33
 isk4=lambda A:has_K(A,4)
 ANS['ex-turan-count']=count_free(6,12,isk4); assert ANS['ex-turan-count']==15==factorial(6)//(8*6)
@@ -76,7 +76,7 @@ for _ in range(30):
         x=[random.random()**3 for _ in range(n)]; S0=sum(x); x=[v/S0 for v in x]; assert f(x)<=(1-1/w)/2+1e-9
 # 1.3 C4
 ex4c=[extremal(n,c4_new) for n in range(3,9)]; assert ex4c==[3,4,6,7,9,11]
-for n,v in zip(range(3,9),ex4c): has(f'| ${n}$ | ${v}$ |')
+for n,v in zip(range(3,9),ex4c): has(s,f'| ${n}$ | ${v}$ |')
 bound=lambda n:n/4*(1+sqrt(4*n-3))
 assert bound(7)==10.5 and abs(bound(8)-12.77)<0.01 and floor(bound(13))==26
 assert all(ex4c[n-3]<=bound(n) for n in range(3,9))
@@ -109,7 +109,7 @@ R=[{1,2,3},{1,4},{2,4},{3,4}]; assert sum(map(len,R))==9 and all(len(a&b)<=1 for
 # 1.4 supersaturation: table, bound, exercises
 def min_tri(n,m): return min(triangles(from_edges(n,E)) for E in combinations(list(combinations(range(n),2)),m))
 T=[(n,n*n//4+1,min_tri(n,n*n//4+1)) for n in range(4,8)]; assert [x[2] for x in T]==[2,2,3,3]==[n//2 for n in range(4,8)]
-for n,m,v in T: has(f'| ${n}$ | ${m}$ | ${v}$ |')
+for n,m,v in T: has(s,f'| ${n}$ | ${m}$ | ${v}$ |')
 for _ in range(300):
     n=random.randint(3,9); A=from_edges(n,[e for e in combinations(range(n),2) if random.random()<random.random()]); e=len(edges(A))
     assert triangles(A)>=e*(4*e-n*n)/(3*n)-1e-9
