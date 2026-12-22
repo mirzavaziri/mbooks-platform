@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""copies the portraits this book uses from content/shomordaniha/portraits (already 4:5, grey, 360x450) and writes people.json (picture, credit line, years, Latin name, link) for post_export.py"""
+import os,json,shutil
+D=os.path.dirname(os.path.abspath(__file__)); S=D+'/../../shomordaniha/portraits/'
+FA=lambda s:''.join('۰۱۲۳۴۵۶۷۸۹'[int(c)] if c.isdigit() else c for c in str(s))
+yr=lambda y:'زاده‌ی '+FA(y[0]) if y[1] is None else FA(y[0])+'–'+FA(y[1])
+# file: Persian name as written in the book, Latin name, years, Wikipedia page
+OLD={'cayley':('آرتور کیلی','Arthur Cayley',(1821,1895),'Arthur_Cayley'),
+'polya':('جورج پولیا','George Pólya',(1887,1985),'George_Pólya')}
+cr={x['file'][:-4]:x['credit_fa'] for x in json.load(open(S+'portraits.json'))}; out={}
+for k,(fa,la,y,wp) in OLD.items(): shutil.copy(S+k+'.jpg',D); out[fa]=dict(image=k,latin=la,years=yr(y),url='https://en.wikipedia.org/wiki/'+wp,credit=cr[k])
+json.dump(out,open(D+'/people.json','w'),ensure_ascii=False,indent=1); print(len(out),'people')
