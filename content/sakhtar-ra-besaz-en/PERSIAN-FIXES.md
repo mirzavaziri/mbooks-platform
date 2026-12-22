@@ -38,3 +38,5 @@
 - **fig-ferrers** (ch06 6.1): the Persian figure fills the rows from the right (fix 16 makes the text say so). The English figure is mirrored and the English text says "from the left".
 - **lab-lyndon** (ch05): its Persian message also says «نانزولی» for a non-increasing factorisation (fixes 13 and 14 are in the text only).
 - **«مسأله» / «مسئله»**: the book uses both spellings (about 11 «مسأله» in chapters 4 and 6 to 12, about 22 «مسئله»). A choice for the whole book, left to the owner.
+
+**Done 2026-12-22 (mbooks-platform 0b40cce):** fig-k5-k33 redrawn at `SVG(560,330,b)` and re-uploaded, lab-lyndon says «ناصعودی», and the owner chose «مسئله» for the whole book (11 «مسأله» replaced). fig-ferrers needs nothing more: the Persian text and figure agree (from the right), and the English pair agree (from the left).
