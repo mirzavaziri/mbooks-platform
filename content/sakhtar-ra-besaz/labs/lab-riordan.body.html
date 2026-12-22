@@ -1,0 +1,31 @@
+<div class="row"><label>آرایه: <select data-s><option value="0">مثلث پاسکال</option><option value="1" selected>پیشوندهای موتسکین</option><option value="2">کاتالان (C، xC)</option><option value="3">فیبوناچی (۱، x+x²)</option></select></label><button data-i>وارون</button></div>
+<p>روی یک درایه از سطر دوم به بعد بزنید.</p>
+<div class="tw" data-t></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x).replace(/-/g,"−").replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})};
+var N=9,inv=false,M=[],A=[],Z=[];
+function mul(a,b){var c=[];for(var n=0;n<N;n++){var s=0;for(var i=0;i<=n;i++)s+=a[i]*b[n-i];c.push(s)}return c}
+function ser(k){var g=[],f=[0];if(k==0){for(var n=0;n<N;n++){g.push(1);if(n)f.push(1)}}
+ else if(k==1||k==2){var m=[1];for(var n=1;n<N;n++){var s=0;if(k==1){s=m[n-1];for(var i=0;i<=n-2;i++)s+=m[i]*m[n-2-i]}else{for(var i=0;i<=n-1;i++)s+=m[i]*m[n-1-i]}m.push(s)}g=m;for(var n=1;n<N;n++)f.push(m[n-1])}
+ else{g=[1];for(var n=1;n<N;n++)g.push(0);f=[0,1,1];for(var n=3;n<N;n++)f.push(0)}
+ return [g,f]}
+function build(){var k=+q("[data-s]").value,gf=ser(k),g=gf[0],f=gf[1];M=[];var p=g.slice();for(var c=0;c<N;c++){for(var n=0;n<N;n++){M[n]=M[n]||[];M[n][c]=p[n]}p=mul(p,f)}
+ if(inv)M=invert(M);
+ A=[];Z=[];for(var j=0;j<N-1;j++){A.push(0);Z.push(0)}
+ // solve D[n+1][k+1]=sum a_j D[n][k+j] from the diagonal rows k=n-j... using row n = k + j
+ for(var j=0;j<N-2;j++){var s=M[j+1][1];for(var i=0;i<j;i++)s-=A[i]*M[j][i];A[j]=M[j][j]?s/M[j][j]:0}
+ for(var j=0;j<N-2;j++){var s=M[j+1][0];for(var i=0;i<j;i++)s-=Z[i]*M[j][i];Z[j]=M[j][j]?s/M[j][j]:0}
+ draw("")}
+function invert(D){var X=[];for(var i=0;i<N;i++){X[i]=[];for(var j=0;j<N;j++)X[i][j]=0;X[i][i]=1/D[i][i]}for(var i=0;i<N;i++)for(var j=i-1;j>=0;j--){var s=0;for(var l=j;l<i;l++)s+=D[i][l]*X[l][j];X[i][j]=-s/D[i][i]}for(var i=0;i<N;i++)for(var j=0;j<N;j++)X[i][j]=Math.round(X[i][j]*1e6)/1e6;return X}
+function draw(m){var h="<table class='ct big'><tr><th></th>";for(var c=0;c<N;c++)h+="<th>"+FA(c)+"</th>";h+="<th>Σ</th></tr>";
+ for(var n=0;n<N;n++){var s=0;h+="<tr><th>"+FA(n)+"</th>";for(var c=0;c<N;c++){var v=c<=n?M[n][c]:"";if(c<=n)s+=v;h+="<td>"+(c<=n?"<button class='cell' data-n='"+n+"' data-c='"+c+"'>"+FA(v)+"</button>":"")+"</td>"}h+="<td style='background:#fbeec2'>"+FA(s)+"</td></tr>"}
+ q("[data-t]").innerHTML=h+"</table>";
+ var tr=function(L){var o=[];for(var j=0;j<6;j++)o.push(FA(L[j]));return o.join("، ")+"، …"};
+ q("[data-o]").textContent=(m?m+" ":"")+"دنباله‌ی A: "+tr(A)+". دنباله‌ی Z: "+tr(Z)+".";
+ R.querySelectorAll("[data-t] button").forEach(function(b){b.onclick=function(){var n=+b.dataset.n,c=+b.dataset.c;if(n==0){draw("سطر صفر فقط درایه‌ی ۱ را دارد.");return}
+  var L=c?A:Z,k=c?c-1:0,t=[],s=0;for(var j=0;k+j<=n-1;j++){if(L[j]){t.push(FA(L[j])+"×"+FA(M[n-1][k+j]));s+=L[j]*M[n-1][k+j]}}
+  draw("درایه‌ی سطر "+FA(n)+" و ستون "+FA(c)+" با دنباله‌ی "+(c?"A":"Z")+" از سطر "+FA(n-1)+" ساخته می‌شود: "+(t.join(" + ")||FA(0))+" = "+FA(s)+".")}})}
+q("[data-s]").onchange=function(){inv=false;build()};
+q("[data-i]").onclick=function(){inv=!inv;build()};
+build()})();</script>

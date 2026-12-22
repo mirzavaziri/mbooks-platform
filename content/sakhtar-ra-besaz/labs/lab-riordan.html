@@ -1,0 +1,69 @@
+<div class="lab" id="lab-riordan">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>آرایه‌ی ریوردان</h3></div>
+<style>
+#lab-riordan [hidden]{display:none!important}
+#lab-riordan .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-riordan button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-riordan button:disabled{opacity:.45;cursor:default}
+#lab-riordan input,#lab-riordan select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-riordan input.num{width:4.5em;direction:ltr}
+#lab-riordan svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-riordan svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-riordan .out{margin:.4rem 0}
+#lab-riordan .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-riordan .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-riordan table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-riordan table.ct th,#lab-riordan table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-riordan table.ct td{color:#1f2a44;border-radius:3px}
+#lab-riordan table.big{font-size:1.15rem}
+#lab-riordan button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-riordan .set{direction:ltr;unicode-bidi:isolate}
+#lab-riordan .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-riordan .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-riordan .two>div{min-width:0}
+#lab-riordan label{max-width:100%;min-width:0}
+#lab-riordan select{max-width:min(100%,17rem)}
+#lab-riordan .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>یکی از آرایه‌های نمونه را برگزینید. آزمایشگاه چند سطر نخست آرایه، دنباله‌ی A و دنباله‌ی Z و مجموع سطرها را نشان می‌دهد. روی یک درایه بزنید تا ببینید این درایه چگونه از درایه‌های سطر قبل با ضریب‌های دنباله‌ی A یا Z ساخته می‌شود. دکمه‌ی «وارون» آرایه‌ی وارون را می‌سازد و دوباره زدن آن آرایه‌ی اصلی را برمی‌گرداند.</p>
+<div data-lab-body>
+<div class="row"><label>آرایه: <select data-s><option value="0">مثلث پاسکال</option><option value="1" selected>پیشوندهای موتسکین</option><option value="2">کاتالان (C، xC)</option><option value="3">فیبوناچی (۱، x+x²)</option></select></label><button data-i>وارون</button></div>
+<p>روی یک درایه از سطر دوم به بعد بزنید.</p>
+<div class="tw" data-t></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-riordan"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x).replace(/-/g,"−").replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})};
+var N=9,inv=false,M=[],A=[],Z=[];
+function mul(a,b){var c=[];for(var n=0;n<N;n++){var s=0;for(var i=0;i<=n;i++)s+=a[i]*b[n-i];c.push(s)}return c}
+function ser(k){var g=[],f=[0];if(k==0){for(var n=0;n<N;n++){g.push(1);if(n)f.push(1)}}
+ else if(k==1||k==2){var m=[1];for(var n=1;n<N;n++){var s=0;if(k==1){s=m[n-1];for(var i=0;i<=n-2;i++)s+=m[i]*m[n-2-i]}else{for(var i=0;i<=n-1;i++)s+=m[i]*m[n-1-i]}m.push(s)}g=m;for(var n=1;n<N;n++)f.push(m[n-1])}
+ else{g=[1];for(var n=1;n<N;n++)g.push(0);f=[0,1,1];for(var n=3;n<N;n++)f.push(0)}
+ return [g,f]}
+function build(){var k=+q("[data-s]").value,gf=ser(k),g=gf[0],f=gf[1];M=[];var p=g.slice();for(var c=0;c<N;c++){for(var n=0;n<N;n++){M[n]=M[n]||[];M[n][c]=p[n]}p=mul(p,f)}
+ if(inv)M=invert(M);
+ A=[];Z=[];for(var j=0;j<N-1;j++){A.push(0);Z.push(0)}
+ // solve D[n+1][k+1]=sum a_j D[n][k+j] from the diagonal rows k=n-j... using row n = k + j
+ for(var j=0;j<N-2;j++){var s=M[j+1][1];for(var i=0;i<j;i++)s-=A[i]*M[j][i];A[j]=M[j][j]?s/M[j][j]:0}
+ for(var j=0;j<N-2;j++){var s=M[j+1][0];for(var i=0;i<j;i++)s-=Z[i]*M[j][i];Z[j]=M[j][j]?s/M[j][j]:0}
+ draw("")}
+function invert(D){var X=[];for(var i=0;i<N;i++){X[i]=[];for(var j=0;j<N;j++)X[i][j]=0;X[i][i]=1/D[i][i]}for(var i=0;i<N;i++)for(var j=i-1;j>=0;j--){var s=0;for(var l=j;l<i;l++)s+=D[i][l]*X[l][j];X[i][j]=-s/D[i][i]}for(var i=0;i<N;i++)for(var j=0;j<N;j++)X[i][j]=Math.round(X[i][j]*1e6)/1e6;return X}
+function draw(m){var h="<table class='ct big'><tr><th></th>";for(var c=0;c<N;c++)h+="<th>"+FA(c)+"</th>";h+="<th>Σ</th></tr>";
+ for(var n=0;n<N;n++){var s=0;h+="<tr><th>"+FA(n)+"</th>";for(var c=0;c<N;c++){var v=c<=n?M[n][c]:"";if(c<=n)s+=v;h+="<td>"+(c<=n?"<button class='cell' data-n='"+n+"' data-c='"+c+"'>"+FA(v)+"</button>":"")+"</td>"}h+="<td style='background:#fbeec2'>"+FA(s)+"</td></tr>"}
+ q("[data-t]").innerHTML=h+"</table>";
+ var tr=function(L){var o=[];for(var j=0;j<6;j++)o.push(FA(L[j]));return o.join("، ")+"، …"};
+ q("[data-o]").textContent=(m?m+" ":"")+"دنباله‌ی A: "+tr(A)+". دنباله‌ی Z: "+tr(Z)+".";
+ R.querySelectorAll("[data-t] button").forEach(function(b){b.onclick=function(){var n=+b.dataset.n,c=+b.dataset.c;if(n==0){draw("سطر صفر فقط درایه‌ی ۱ را دارد.");return}
+  var L=c?A:Z,k=c?c-1:0,t=[],s=0;for(var j=0;k+j<=n-1;j++){if(L[j]){t.push(FA(L[j])+"×"+FA(M[n-1][k+j]));s+=L[j]*M[n-1][k+j]}}
+  draw("درایه‌ی سطر "+FA(n)+" و ستون "+FA(c)+" با دنباله‌ی "+(c?"A":"Z")+" از سطر "+FA(n-1)+" ساخته می‌شود: "+(t.join(" + ")||FA(0))+" = "+FA(s)+".")}})}
+q("[data-s]").onchange=function(){inv=false;build()};
+q("[data-i]").onclick=function(){inv=!inv;build()};
+build()})();</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-riordan [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>

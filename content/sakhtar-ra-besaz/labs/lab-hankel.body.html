@@ -1,0 +1,25 @@
+<div class="row"><label>دنباله: <select data-s><option value="1,1,2,5,14,42,132,429,1430,4862,16796,58786,208012,742900,2674440,9694845,35357670,129644790,477638700,1767263190">کاتالان</option><option value="1,1,2,4,9,21,51,127,323,835,2188,5798,15511,41835,113634,310572,853467,2356779,6536382,18199284">موتسکین</option><option value="1,1,2,5,15,52,203,877,4140,21147,115975,678570,4213597,27644437,190899322,1382958545,10480142147,82864869804,682076806159,5832742205057">بل</option><option value="1,1,2,5,13,35,96,267,750,2123,6046,17303,49721,143365,414584,1201917,3492117,10165779,29643870,86574831" selected>A005773</option><option value="1,0,1,0,2,0,5,0,14,0,42,0,132,0,429,0,1430,0,4862,0">کاتالان با صفرها</option><option value="c">دنباله‌ی خودتان</option></select></label></div>
+<div class="row"><label>جمله‌ها: <input data-v dir="ltr" style="width:min(100%,24rem)"></label><button data-g>حساب کن</button></div>
+<div class="tw" data-t></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x).replace(/-/g,"−").replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})};
+function ab(x){return x<0n?-x:x}
+function gcd(a,b){a=ab(a);b=ab(b);while(b){var t=a%b;a=b;b=t}return a}
+function F(n,d){if(d===undefined)d=1n;if(d<0n){n=-n;d=-d}var g=gcd(n,d)||1n;return [n/g,d/g]}
+function add(a,b){return F(a[0]*b[1]+b[0]*a[1],a[1]*b[1])}function mu(a,b){return F(a[0]*b[0],a[1]*b[1])}function dv(a,b){return F(a[0]*b[1],a[1]*b[0])}
+function sh(a){return a[1]===1n?FA(a[0]):FA(a[0])+"/"+FA(a[1])}
+function det(m){var n=m.length;if(!n)return 1n;var A=m.map(function(r){return r.slice()}),s=1n,prev=1n;for(var k=0;k<n-1;k++){if(A[k][k]===0n){var p=-1;for(var r=k+1;r<n;r++)if(A[r][k]!==0n){p=r;break}if(p<0)return 0n;var t=A[k];A[k]=A[p];A[p]=t;s=-s}for(var i=k+1;i<n;i++)for(var j=k+1;j<n;j++)A[i][j]=(A[i][j]*A[k][k]-A[i][k]*A[k][j])/prev;prev=A[k][k]}return s*A[n-1][n-1]}
+function run(){var mu_=q("[data-v]").value.split(/[ ,،]+/).filter(function(x){return x.length}).map(function(x){return BigInt(x.replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)}))});
+ var K=Math.floor((mu_.length+1)/2),h="<table class='ct big'><tr><th>n</th><th>det Hₙ</th><th>bₙ₋₁</th><th>λₙ₋₁</th></tr>";
+ // orthogonal polynomials from the moments
+ var L=function(P){var s=[0n,1n];P.forEach(function(c,i){s=add(s,mu(c,[mu_[i],1n]))});return s};
+ var xP=function(P){return [[0n,1n]].concat(P)},lin=function(P,Q,a,b){var n=Math.max(P.length,Q.length),o=[];for(var i=0;i<n;i++)o.push(add(mu(a,P[i]||[0n,1n]),mu(b,Q[i]||[0n,1n])));return o};
+ var Pm=[],P=[[1n,1n]],nP=L(P),stop=false,bs=[],ls=[];
+ for(var n=0;n<K;n++){if(stop||nP[0]===0n){stop=true;break}var x=xP(P),pr=function(A,B){var o=[];for(var i=0;i<A.length;i++)for(var j=0;j<B.length;j++){o[i+j]=add(o[i+j]||[0n,1n],mu(A[i],B[j]))}return o};
+  if(2*P.length>mu_.length){stop=true;break}var bn=dv(L(pr(x,P)),nP);bs.push(bn);var Q=lin(x,P,[1n,1n],[-bn[0],bn[1]]);if(n){var ln=dv(nP,L(pr(Pm,Pm)));ls.push(ln);Q=lin(Q,Pm,[1n,1n],[-ln[0],ln[1]])}Pm=P;P=Q;if(2*P.length-1>mu_.length){stop=true;break}nP=L(pr(P,P))}
+ var out=[];for(var n=1;n<=K;n++){var m=[];for(var i=0;i<n;i++){m.push([]);for(var j=0;j<n;j++)m[i].push(mu_[i+j])}var d=det(m);out.push(d);h+="<tr><td>"+FA(n)+"</td><td>"+FA(d)+"</td><td>"+(bs[n-1]?sh(bs[n-1]):"")+"</td><td>"+(n>1&&ls[n-2]?sh(ls[n-2]):"")+"</td></tr>"}
+ q("[data-t]").innerHTML=h+"</table>";
+ var z=out.indexOf(0n);q("[data-o]").textContent=z<0?"همه‌ی دترمینان‌ها ناصفرند و وزن‌های کسر مسلسل تا جایی که جمله‌ها کافی‌اند حساب شدند.":"دترمینان "+FA(z+1)+"×"+FA(z+1)+" صفر است، پس دنباله کسر مسلسل ژاکوبی معمولی ندارد و وزن‌ها پس از آن حساب نمی‌شوند."}
+function pick(){var v=q("[data-s]").value;if(v!=="c")q("[data-v]").value=v.split(",").join("، ");run()}
+q("[data-s]").onchange=pick;q("[data-g]").onclick=run;pick()})();</script>
