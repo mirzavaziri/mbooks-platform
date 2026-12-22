@@ -1,0 +1,21 @@
+<div class="row"><label>سالن: <select data-h><option value="c">سینما</option><option value="t">تئاتر</option></select></label><label>صندلی‌ها: <select data-n><option>8</option><option selected>10</option><option>12</option><option>15</option><option>18</option><option>24</option></select></label><button data-auto>انتخاب تصادفی برای بقیه</button><button data-reset>از نو</button></div>
+<div data-g style="display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:center;margin:10px 0"></div>
+<p class="out" aria-live="polite" data-o></p><p class="inf" data-m></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+var MB=[0,0,1,1,2,2,3,3,3,4,5,5,5,5,6,7,7,7,8,8,8,9,10,10,10];
+var n=10,hall="c",seat=[],who=[],order=[],k=0,out=[],msg="";
+function isP(p){if(p<2)return false;for(var d=2;d*d<=p;d++)if(p%d===0)return false;return true}
+function bound(){var P=0;for(var p=Math.floor(n/2)+1;p<=n;p++)if(isP(p))P++;return Math.floor((n-P+1)/2)}
+function allowed(i){var r=[];for(var s=1;s<=n;s++)if((hall==="c"?s%i===0:i%s===0)&&!who[s])r.push(s);return r}
+function advance(){while(k<n){var i=order[k];if(allowed(i).length)return;out.push(i);msg="تماشاگر "+i+" صندلی مجاز خالی‌ای نیافت و به خانه رفت.";k++}}
+function sit(s){var i=order[k];who[s]=i;seat[i]=s;msg="تماشاگر "+i+" روی صندلی "+s+" نشست.";k++;advance();draw()}
+function draw(){var g=q("[data-g]");g.innerHTML="";var cur=k<n?order[k]:0,al=cur?allowed(cur):[];
+ for(var s=1;s<=n;s++){(function(s){var b=document.createElement("button");b.style.cssText="min-width:46px;font-size:16px;line-height:1.3";
+  b.innerHTML="<b>"+s+"</b><br><small>"+(who[s]?"تماشاگر "+who[s]:"خالی")+"</small>";
+  if(al.indexOf(s)>=0){b.style.background="#1f6f5c";b.style.color="#fff";b.onclick=function(){sit(s)}}else b.disabled=true;g.appendChild(b)})(s)}
+ var empty=0;for(s=1;s<=n;s++)if(!who[s])empty++;
+ q("[data-o]").textContent=k<n?("نوبت تماشاگر "+cur+" است. صندلی‌های سبز برای او مجاز و خالی‌اند."):("همه وارد شدند. "+out.length+" نفر به خانه رفتند و "+empty+" صندلی خالی ماند. بیشترین عدد ممکن برای "+n+" صندلی "+MB[n]+" است و کران عددهای اول "+bound()+" است."+(out.length===MB[n]?" شما به بهترین عدد رسیدید.":""));
+ q("[data-m]").textContent=msg}
+function reset(){n=+q("[data-n]").value;hall=q("[data-h]").value;seat=[];who=[];out=[];k=0;msg="";order=[];for(var i=1;i<=n;i++)order.push(hall==="c"?i:n+1-i);advance();draw()}
+q("[data-auto]").onclick=function(){while(k<n){var a=allowed(order[k]);who[a[Math.floor(Math.random()*a.length)]]=order[k];k++;advance()}msg="بقیه‌ی تماشاگرها صندلی‌هایشان را تصادفی برگزیدند.";draw()};
+q("[data-h]").onchange=reset;q("[data-n]").onchange=reset;q("[data-reset]").onclick=reset;reset()})();</script>
