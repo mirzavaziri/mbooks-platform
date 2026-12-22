@@ -20,7 +20,8 @@ cr={x['file'][:-4]:x['credit_fa'] for x in json.load(open(S+'portraits.json'))};
 for k,(fa,la,y,wp) in OLD.items(): shutil.copy(S+k+'.jpg',D); out[fa]=dict(image=k,latin=la,years=yr(y),url='https://en.wikipedia.org/wiki/'+wp,credit=cr[k])
 # portraits that only the quotations book has (content/math-quotes/portraits, its own credit lines): cropped to 4:5 from the top, grey, 360x450
 Q=D+'/../../math-quotes/portraits/'; qc=json.load(open(Q+'people.json'))
-NEW={'rota':('جیان‌کارلو روتا','Gian-Carlo Rota',(1932,1999),'Gian-Carlo_Rota','gian-carlo-rota','Gian-Carlo Rota')}
+NEW={'rota':('جیان‌کارلو روتا','Gian-Carlo Rota',(1932,1999),'Gian-Carlo_Rota','gian-carlo-rota','Gian-Carlo Rota'),
+'hardy':('گادفری هارولد هاردی','Godfrey Harold Hardy',(1877,1947),'G._H._Hardy','g-h-hardy','Godfrey Harold Hardy')}
 from PIL import Image
 for k,(fa,la,y,wp,src,qk) in NEW.items():
     im=Image.open(Q+src+'.jpg'); w,h=im.size; ch=min(h,round(w*5/4)); cw=round(ch*4/5); x0=(w-cw)//2; y0=min(10,h-ch)

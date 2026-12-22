@@ -1,0 +1,57 @@
+<div class="lab" id="lab-maya">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>نمودار مایا</h3></div>
+<style>
+#lab-maya [hidden]{display:none!important}
+#lab-maya .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-maya button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-maya button:disabled{opacity:.45;cursor:default}
+#lab-maya input,#lab-maya select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-maya input.num{width:4.5em;direction:ltr}
+#lab-maya svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-maya svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-maya .out{margin:.4rem 0}
+#lab-maya .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-maya .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-maya table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-maya table.ct th,#lab-maya table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-maya table.ct td{color:#1f2a44;border-radius:3px}
+#lab-maya table.big{font-size:1.15rem}
+#lab-maya button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-maya .set{direction:ltr;unicode-bidi:isolate}
+#lab-maya .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-maya .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-maya .two>div{min-width:0}
+#lab-maya label{max-width:100%;min-width:0}
+#lab-maya select{max-width:min(100%,17rem)}
+#lab-maya .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>یک بار برگزینید و از حالت پایه‌ی آن آغاز کنید. روی یک ذره بزنید و سپس روی یک جای خالی تا ذره به آن‌جا برود. آزمایشگاه ذره‌های مثبت، حفره‌ها، بار، انرژی و نمودار فررز افراز متناظر را نشان می‌دهد. پیش از هر جابه‌جایی حدس بزنید که انرژی و افراز چگونه تغییر می‌کنند.</p>
+<div data-lab-body>
+<div class="row"><label>بار حالت پایه: <select data-k><option>-2</option><option>-1</option><option>0</option><option selected>1</option><option>2</option></select></label><button data-g>حالت پایه</button><button data-r>یک حالت تصادفی</button></div>
+<p>روی یک ذره (دایره‌ی پر) بزنید تا برگزیده شود و سپس روی یک جای خالی بزنید تا ذره به آن‌جا برود.</p>
+<div class="tw" data-d></div>
+<div class="tw" data-f></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-maya"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x).replace(/-/g,"−").replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})};
+var LO=-7,HI=8,S={},sel=null,msg="";
+function ground(k){S={};for(var t=LO;t<=k;t++)S[t]=1;sel=null}
+function stats(){var A=[],B=[];for(var t=1;t<=HI;t++)if(S[t])A.push(t);for(var t=0;t>=LO;t--)if(!S[t])B.push(-t);var k=A.length-B.length,E=0;A.forEach(function(a){E+=a});B.forEach(function(b){E+=b});
+ var s=[];for(var t=HI;t>=LO;t--)if(S[t])s.push(t);var L=[];s.forEach(function(x,i){var v=x-(k-i);if(v>0)L.push(v)});return {A:A,B:B,k:k,E:E,L:L}}
+function draw(){var h="<table class='ct'><tr><td>…</td>";for(var t=LO;t<=HI;t++){var on=!!S[t],c=sel===t;h+="<td><button class='cell' data-t='"+t+"' style='border-radius:50%;width:2.1em;height:2.1em;border:2px solid #6b5a2b;background:"+(c?"#b5525c":on?"#1f6f5c":"#fff")+"'></button></td>"}h+="<td>…</td></tr><tr><td></td>";for(var t=LO;t<=HI;t++)h+="<td style='"+(t===1?"border-left:2px dashed #6b5a2b;":"")+"'>"+FA(t)+"</td>";h+="<td></td></tr></table>";q("[data-d]").innerHTML=h;
+ var st=stats(),f="<table class='ct'>";st.L.forEach(function(v){f+="<tr>";for(var j=0;j<v;j++)f+="<td style='width:1.4em;height:1.4em;border:1px solid #6b5a2b;background:#fbeec2'></td>";f+="</tr>"});f+="</table>";q("[data-f]").innerHTML=st.L.length?f:"";
+ var T=st.k*(st.k+1)/2,sz=st.L.reduce(function(a,b){return a+b},0);
+ q("[data-o]").textContent=(msg?msg+" ":"")+"A = {"+FA(st.A.join("، "))+"} و B = {"+FA(st.B.join("، "))+"}. بار "+FA(st.k)+" و انرژی "+FA(st.E)+" است. افراز ("+FA(st.L.join("، ")||"تهی")+") اندازه‌ی "+FA(sz)+" دارد و "+FA(T)+" + "+FA(sz)+" = "+FA(T+sz)+".";
+ R.querySelectorAll("[data-d] button").forEach(function(b){b.onclick=function(){var t=+b.dataset.t;msg="";if(S[t]){sel=sel===t?null:t}else if(sel!==null){delete S[sel];S[t]=1;msg="ذره از "+FA(sel)+" به "+FA(t)+" رفت. بار تغییر نکرد.";sel=null}else msg="نخست یک ذره را برگزینید.";draw()}})}
+q("[data-g]").onclick=function(){ground(+q("[data-k]").value);msg="";draw()};
+q("[data-r]").onclick=function(){var k=+q("[data-k]").value;ground(k);for(var i=0;i<4;i++){var top=[];for(var t=LO+3;t<=HI;t++)if(S[t])top.push(t);var x=top[Math.floor(Math.random()*top.length)],ys=[];for(var t=x+1;t<=HI;t++)if(!S[t])ys.push(t);if(ys.length){delete S[x];S[ys[Math.floor(Math.random()*ys.length)]]=1}}msg="";draw()};
+ground(1);draw()})();</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-maya [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>
