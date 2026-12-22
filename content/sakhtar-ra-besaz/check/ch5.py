@@ -298,5 +298,30 @@ lab=open(os.path.dirname(os.path.abspath(__file__))+'/../labs/lab-lock.body.html
 assert 'var M=[[2,3],[2,4],[3,2],[3,3]]' in lab
 lab2=open(os.path.dirname(os.path.abspath(__file__))+'/../labs/lab-lyndon.body.html').read()
 for w in re.search(r'var EX=\[(.*?)\]',lab2).group(1).replace('"','').split(','): assert len(cfl(w))>=1
+# the k-combinations paper (Creat. Math. Inform. 2015): its examples and corollaries, by brute force over automorphisms
+def autg(n,E):
+    E={frozenset(e) for e in E}
+    return [p for p in permutations(range(n)) if {frozenset((p[a],p[b])) for a,b in map(tuple,E)}==E]
+def gbin(n,E,k,H=None):
+    A=autg(n,E); seen=set(); c=0
+    for S in combinations(range(n) if H is None else H,k):
+        if S in seen: continue
+        c+=1
+        for p in A: seen.add(tuple(sorted(p[x] for x in S)))
+    return c
+gpoly=lambda n,E,H=None:[gbin(n,E,k,H) for k in range(len(H) if H else n,-1,-1)]
+for n in range(3,7): assert [gbin(n,[(0,i) for i in range(1,n)],k) for k in range(n+1)]==[1]+[2]*(n-1)+[1]   # Example 2.1 holds for k<n only
+assert gbin(8,cube,2)==3
+for n in range(3,10):
+    for k in range(1,n+1):
+        r=comb(n//2-1,k//2) if (n%2==0 and k%2) else comb(n//2,k//2)
+        assert 2*n*gbin(n,[(i,(i+1)%n) for i in range(n)],k)==Nnk(n,k)*n+n*r
+G45=[(0,1),(1,2),(2,0),(2,3),(3,4),(4,5),(5,6),(6,3)]; G46=[(0,1),(0,2),(1,2),(1,3),(2,4),(3,4)]
+assert gpoly(7,G45)==[1,5,12,18,18,12,5,1]==pmul(gpoly(7,G45,[0,1]),gpoly(7,G45,[2,3,4,5,6]))==pmul([1,1],gpoly(7,G45,[0,1,2,3,4,6]))
+assert gpoly(7,G45,[2,3,4,5,6])==[1,4,7,7,4,1] and gpoly(7,G45,[0,1,2,3,4,6])==[1,4,8,10,8,4,1]
+assert gpoly(5,G46)==[1,3,6,6,3,1] and pmul(gpoly(5,G46,[3,4]),gpoly(5,G46,[0,1,2]))!=gpoly(5,G46)
+assert gbin(6,[(0,1),(1,2),(2,0),(2,3),(3,4),(4,5),(5,3)],1,[0,1,2])==2
+assert len(autg(4,[(0,1),(1,2),(2,3)]))==len(autg(4,[(0,1),(1,2)]))==2 and gbin(4,[(0,1),(1,2),(2,3)],1)==2!=gbin(4,[(0,1),(1,2)],1)   # Proposition 2.2 needs the same action, not only isomorphic groups
+has(s,'k-Combinations of an unlabelled graph','(a^2+ab+b^2)(a^5+4a^4b+7a^3b^2+7a^2b^3+4ab^4+b^5)')
 compare(s,ANS)
 print('chapter 5: all numbers agree')
