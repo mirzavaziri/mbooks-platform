@@ -1,0 +1,19 @@
+<div class="row"><label>کلمه: <input data-w value="0101100100" style="direction:ltr;width:12em"></label><button data-go>تجزیه</button><button data-ex>نمونه‌ی دیگر</button><button data-rand>کلمه‌ی تصادفی</button></div>
+<div data-f style="display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:center;margin:10px 0"></div>
+<p class="out" aria-live="polite" data-o></p><p class="inf" data-m></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+var EX=["1101011","0010110010","0011011","2102012","001001"],ei=0,msg="";
+function norm(s){return s.replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)}).replace(/[^012]/g,"")}
+function duval(s){var out=[],i=0,n=s.length;while(i<n){var j=i+1,k=i;while(j<n&&s[k]<=s[j]){k=s[k]<s[j]?i:k+1;j++}while(i<=k){out.push(s.substr(i,j-k));i+=j-k}}return out}
+function minrot(s){var b=s;for(var i=1;i<s.length;i++){var r=s.slice(i)+s.slice(0,i);if(r<b)b=r}return b}
+function draw(){var s=norm(q("[data-w]").value).slice(0,40),f=q("[data-f]");f.innerHTML="";
+ if(!s){q("[data-o]").textContent="کلمه‌ای از حرف‌های ۰ و ۱ و ۲ بنویسید.";q("[data-m]").textContent=msg;return}
+ var F=duval(s);F.forEach(function(w,i){var e=document.createElement("span");e.textContent=w;e.style.cssText="padding:3px 9px;border-radius:6px;font-size:1.1rem;color:#fff;background:"+(i===F.length-1?"#c0392b":"#1f6f5c");f.appendChild(e)});
+ var ly=F.length===1,mr=minrot(s);
+ q("[data-o]").textContent="این کلمه "+s.length+" حرف دارد و به "+F.length+" کلمه‌ی لیندن نانزولی تجزیه می‌شود. "+(ly?"پس خودش یک کلمه‌ی لیندن است.":"پس لیندن نیست.")+" تکه‌ی قرمز کوچک‌ترین پسوند کلمه است. کوچک‌ترین چرخش کلمه "+mr+" است"+(mr===s?" و با خود کلمه برابر است.":".");
+ q("[data-m]").textContent=msg}
+q("[data-go]").onclick=function(){msg="";draw()};
+q("[data-w]").oninput=function(){msg="";draw()};
+q("[data-ex]").onclick=function(){q("[data-w]").value=EX[ei];ei=(ei+1)%EX.length;msg="";draw()};
+q("[data-rand]").onclick=function(){var s="";for(var i=0;i<10;i++)s+=Math.floor(Math.random()*3);q("[data-w]").value=s;msg="پیش از نگاه کردن، تکه‌ی آخر را حدس بزنید.";draw()};
+draw()})();</script>

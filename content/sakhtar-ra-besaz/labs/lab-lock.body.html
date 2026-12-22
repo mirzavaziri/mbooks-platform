@@ -1,0 +1,23 @@
+<div class="row"><label>قفل: <select data-mode><option value="0">دو کلید و رمز سه‌رقمی</option><option value="1" selected>دو کلید و رمز چهاررقمی</option><option value="2">سه کلید و رمز دورقمی</option><option value="3">سه کلید و رمز سه‌رقمی</option></select></label><button data-undo>برگرداندن</button><button data-fkm>یک دنباله‌ی آماده</button><button data-clear>پاک کردن</button></div>
+<div class="row" data-keys style="justify-content:center;direction:ltr"></div>
+<div class="mono" data-seq style="text-align:center;min-height:1.6em"></div>
+<div data-codes style="display:flex;flex-wrap:wrap;gap:4px;direction:ltr;justify-content:center;margin:8px 0"></div>
+<p class="out" aria-live="polite" data-o></p><p class="inf" data-m></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+var M=[[2,3],[2,4],[3,2],[3,3]],k=2,n=4,seq=[],msg="";
+function fkm(k,n){var a=[],out=[];for(var i=0;i<=n;i++)a.push(0);
+ (function db(t,p){if(t>n){if(n%p===0)for(var j=1;j<=p;j++)out.push(a[j])}else{a[t]=a[t-p];db(t+1,p);for(var c=a[t-p]+1;c<k;c++){a[t]=c;db(t+1,t)}}})(1,1);return out}
+function codes(){var L=[],N=Math.pow(k,n);for(var x=0;x<N;x++){var w="",y=x;for(var i=0;i<n;i++){w=(y%k)+w;y=Math.floor(y/k)}L.push(w)}return L}
+function draw(){var kb=q("[data-keys]");kb.innerHTML="";for(var c=0;c<k;c++)(function(c){var b=document.createElement("button");b.textContent=c;b.style.cssText="min-width:3em;font-size:1.2rem";b.onclick=function(){seq.push(c);msg="";draw()};kb.appendChild(b)})(c);
+ var cnt={},i;for(i=0;i+n<=seq.length;i++){var w=seq.slice(i,i+n).join("");cnt[w]=(cnt[w]||0)+1}
+ q("[data-seq]").textContent=seq.length?seq.join(""):"…";
+ var cv=q("[data-codes]");cv.innerHTML="";var miss=0,rep=0;codes().forEach(function(w){var e=document.createElement("span");e.textContent=w;e.style.cssText="padding:2px 6px;border-radius:5px;border:1px solid #6b5a2b";
+  if(cnt[w]){e.style.background=cnt[w]>1?"#c0392b":"#1f6f5c";e.style.color="#fff";if(cnt[w]>1)rep++}else miss++;cv.appendChild(e)});
+ var N=Math.pow(k,n),best=N+n-1;
+ q("[data-o]").textContent="شما "+seq.length+" بار کلید فشرده‌اید. "+(miss===0?"همه‌ی "+N+" رمز آزموده شده‌اند"+(seq.length===best?" و این کمترین تعداد ممکن است.":". کمترین تعداد ممکن "+best+" است."):"هنوز "+miss+" رمز از "+N+" رمز آزموده نشده است. کمترین تعداد فشار برای همه‌ی رمزها "+best+" است.")+(rep?" رمزهای قرمز بیش از یک بار آزموده شده‌اند.":"");
+ q("[data-m]").textContent=msg}
+q("[data-mode]").onchange=function(){var m=M[+q("[data-mode]").value];k=m[0];n=m[1];seq=[];msg="";draw()};
+q("[data-undo]").onclick=function(){seq.pop();msg="";draw()};
+q("[data-clear]").onclick=function(){seq=[];msg="";draw()};
+q("[data-fkm]").onclick=function(){var s=fkm(k,n);seq=s.concat(s.slice(0,n-1));msg="این دنباله از کلمه‌های لیندن ساخته شده است. "+(n-1===1?"حرف نخست":(n-1)+" حرف نخست")+" آن در آخر تکرار شده‌اند تا رمزهایی که دور می‌زنند هم آزموده شوند.";draw()};
+draw()})();</script>

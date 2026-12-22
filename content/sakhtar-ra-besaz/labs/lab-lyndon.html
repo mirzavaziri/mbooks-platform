@@ -1,0 +1,57 @@
+<div class="lab" id="lab-lyndon">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>تجزیه به کلمه‌های لیندن</h3></div>
+<style>
+#lab-lyndon [hidden]{display:none!important}
+#lab-lyndon .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-lyndon button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-lyndon button:disabled{opacity:.45;cursor:default}
+#lab-lyndon input,#lab-lyndon select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-lyndon input.num{width:4.5em;direction:ltr}
+#lab-lyndon svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-lyndon svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-lyndon .out{margin:.4rem 0}
+#lab-lyndon .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-lyndon .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-lyndon table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-lyndon table.ct th,#lab-lyndon table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-lyndon table.ct td{color:#1f2a44;border-radius:3px}
+#lab-lyndon table.big{font-size:1.15rem}
+#lab-lyndon button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-lyndon .set{direction:ltr;unicode-bidi:isolate}
+#lab-lyndon .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-lyndon .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-lyndon .two>div{min-width:0}
+#lab-lyndon label{max-width:100%;min-width:0}
+#lab-lyndon select{max-width:min(100%,17rem)}
+#lab-lyndon .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>کلمه‌ای از حرف‌های ۰ و ۱ و ۲ بنویسید. آزمایشگاه تجزیه‌ی چن، فاکس و لیندن آن را نشان می‌دهد، می‌گوید که کلمه لیندن است یا نه و کوچک‌ترین چرخش آن را می‌نویسد. پیش از دیدن پاسخ، تکه‌ی آخر را حدس بزنید. تکه‌ی آخر کوچک‌ترین پسوند کلمه است.</p>
+<div data-lab-body>
+<div class="row"><label>کلمه: <input data-w value="0101100100" style="direction:ltr;width:12em"></label><button data-go>تجزیه</button><button data-ex>نمونه‌ی دیگر</button><button data-rand>کلمه‌ی تصادفی</button></div>
+<div data-f style="display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:center;margin:10px 0"></div>
+<p class="out" aria-live="polite" data-o></p><p class="inf" data-m></p>
+<script>(function(){var R=document.getElementById("lab-lyndon"),q=function(s){return R.querySelector(s)};
+var EX=["1101011","0010110010","0011011","2102012","001001"],ei=0,msg="";
+function norm(s){return s.replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)}).replace(/[^012]/g,"")}
+function duval(s){var out=[],i=0,n=s.length;while(i<n){var j=i+1,k=i;while(j<n&&s[k]<=s[j]){k=s[k]<s[j]?i:k+1;j++}while(i<=k){out.push(s.substr(i,j-k));i+=j-k}}return out}
+function minrot(s){var b=s;for(var i=1;i<s.length;i++){var r=s.slice(i)+s.slice(0,i);if(r<b)b=r}return b}
+function draw(){var s=norm(q("[data-w]").value).slice(0,40),f=q("[data-f]");f.innerHTML="";
+ if(!s){q("[data-o]").textContent="کلمه‌ای از حرف‌های ۰ و ۱ و ۲ بنویسید.";q("[data-m]").textContent=msg;return}
+ var F=duval(s);F.forEach(function(w,i){var e=document.createElement("span");e.textContent=w;e.style.cssText="padding:3px 9px;border-radius:6px;font-size:1.1rem;color:#fff;background:"+(i===F.length-1?"#c0392b":"#1f6f5c");f.appendChild(e)});
+ var ly=F.length===1,mr=minrot(s);
+ q("[data-o]").textContent="این کلمه "+s.length+" حرف دارد و به "+F.length+" کلمه‌ی لیندن نانزولی تجزیه می‌شود. "+(ly?"پس خودش یک کلمه‌ی لیندن است.":"پس لیندن نیست.")+" تکه‌ی قرمز کوچک‌ترین پسوند کلمه است. کوچک‌ترین چرخش کلمه "+mr+" است"+(mr===s?" و با خود کلمه برابر است.":".");
+ q("[data-m]").textContent=msg}
+q("[data-go]").onclick=function(){msg="";draw()};
+q("[data-w]").oninput=function(){msg="";draw()};
+q("[data-ex]").onclick=function(){q("[data-w]").value=EX[ei];ei=(ei+1)%EX.length;msg="";draw()};
+q("[data-rand]").onclick=function(){var s="";for(var i=0;i<10;i++)s+=Math.floor(Math.random()*3);q("[data-w]").value=s;msg="پیش از نگاه کردن، تکه‌ی آخر را حدس بزنید.";draw()};
+draw()})();</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-lyndon [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>

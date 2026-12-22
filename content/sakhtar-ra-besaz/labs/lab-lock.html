@@ -1,0 +1,61 @@
+<div class="lab" id="lab-lock">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>قفل کتابخانه</h3></div>
+<style>
+#lab-lock [hidden]{display:none!important}
+#lab-lock .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-lock button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-lock button:disabled{opacity:.45;cursor:default}
+#lab-lock input,#lab-lock select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-lock input.num{width:4.5em;direction:ltr}
+#lab-lock svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-lock svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-lock .out{margin:.4rem 0}
+#lab-lock .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-lock .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-lock table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-lock table.ct th,#lab-lock table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-lock table.ct td{color:#1f2a44;border-radius:3px}
+#lab-lock table.big{font-size:1.15rem}
+#lab-lock button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-lock .set{direction:ltr;unicode-bidi:isolate}
+#lab-lock .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-lock .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-lock .two>div{min-width:0}
+#lab-lock label{max-width:100%;min-width:0}
+#lab-lock select{max-width:min(100%,17rem)}
+#lab-lock .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>تعداد کلیدها و طول رمز را برگزینید و کلیدها را بفشارید. آزمایشگاه همه‌ی رمزها را نشان می‌دهد و هر رمزی را که آزموده‌اید رنگی می‌کند. رمزهایی که بیش از یک بار آزموده شده‌اند، قرمز می‌شوند. هدف این است که با کمترین تعداد فشار همه‌ی رمزها را بیازمایید. دکمه‌ی «یک دنباله‌ی آماده» دنباله‌ای را می‌سازد که در بخش ۵.۴ می‌آید.</p>
+<div data-lab-body>
+<div class="row"><label>قفل: <select data-mode><option value="0">دو کلید و رمز سه‌رقمی</option><option value="1" selected>دو کلید و رمز چهاررقمی</option><option value="2">سه کلید و رمز دورقمی</option><option value="3">سه کلید و رمز سه‌رقمی</option></select></label><button data-undo>برگرداندن</button><button data-fkm>یک دنباله‌ی آماده</button><button data-clear>پاک کردن</button></div>
+<div class="row" data-keys style="justify-content:center;direction:ltr"></div>
+<div class="mono" data-seq style="text-align:center;min-height:1.6em"></div>
+<div data-codes style="display:flex;flex-wrap:wrap;gap:4px;direction:ltr;justify-content:center;margin:8px 0"></div>
+<p class="out" aria-live="polite" data-o></p><p class="inf" data-m></p>
+<script>(function(){var R=document.getElementById("lab-lock"),q=function(s){return R.querySelector(s)};
+var M=[[2,3],[2,4],[3,2],[3,3]],k=2,n=4,seq=[],msg="";
+function fkm(k,n){var a=[],out=[];for(var i=0;i<=n;i++)a.push(0);
+ (function db(t,p){if(t>n){if(n%p===0)for(var j=1;j<=p;j++)out.push(a[j])}else{a[t]=a[t-p];db(t+1,p);for(var c=a[t-p]+1;c<k;c++){a[t]=c;db(t+1,t)}}})(1,1);return out}
+function codes(){var L=[],N=Math.pow(k,n);for(var x=0;x<N;x++){var w="",y=x;for(var i=0;i<n;i++){w=(y%k)+w;y=Math.floor(y/k)}L.push(w)}return L}
+function draw(){var kb=q("[data-keys]");kb.innerHTML="";for(var c=0;c<k;c++)(function(c){var b=document.createElement("button");b.textContent=c;b.style.cssText="min-width:3em;font-size:1.2rem";b.onclick=function(){seq.push(c);msg="";draw()};kb.appendChild(b)})(c);
+ var cnt={},i;for(i=0;i+n<=seq.length;i++){var w=seq.slice(i,i+n).join("");cnt[w]=(cnt[w]||0)+1}
+ q("[data-seq]").textContent=seq.length?seq.join(""):"…";
+ var cv=q("[data-codes]");cv.innerHTML="";var miss=0,rep=0;codes().forEach(function(w){var e=document.createElement("span");e.textContent=w;e.style.cssText="padding:2px 6px;border-radius:5px;border:1px solid #6b5a2b";
+  if(cnt[w]){e.style.background=cnt[w]>1?"#c0392b":"#1f6f5c";e.style.color="#fff";if(cnt[w]>1)rep++}else miss++;cv.appendChild(e)});
+ var N=Math.pow(k,n),best=N+n-1;
+ q("[data-o]").textContent="شما "+seq.length+" بار کلید فشرده‌اید. "+(miss===0?"همه‌ی "+N+" رمز آزموده شده‌اند"+(seq.length===best?" و این کمترین تعداد ممکن است.":". کمترین تعداد ممکن "+best+" است."):"هنوز "+miss+" رمز از "+N+" رمز آزموده نشده است. کمترین تعداد فشار برای همه‌ی رمزها "+best+" است.")+(rep?" رمزهای قرمز بیش از یک بار آزموده شده‌اند.":"");
+ q("[data-m]").textContent=msg}
+q("[data-mode]").onchange=function(){var m=M[+q("[data-mode]").value];k=m[0];n=m[1];seq=[];msg="";draw()};
+q("[data-undo]").onclick=function(){seq.pop();msg="";draw()};
+q("[data-clear]").onclick=function(){seq=[];msg="";draw()};
+q("[data-fkm]").onclick=function(){var s=fkm(k,n);seq=s.concat(s.slice(0,n-1));msg="این دنباله از کلمه‌های لیندن ساخته شده است. "+(n-1===1?"حرف نخست":(n-1)+" حرف نخست")+" آن در آخر تکرار شده‌اند تا رمزهایی که دور می‌زنند هم آزموده شوند.";draw()};
+draw()})();</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-lock [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>
