@@ -163,6 +163,24 @@ def m_act(d, cx, cy, r, ink, acc, lang='fa'):
         b = [(x - 30 * math.cos(u) + s * 30 * math.sin(u), y - 30 * math.sin(u) - s * 30 * math.cos(u)) for s in (1, -1)]
         d.polygon([tip] + b, fill=acc)
 
+def m_arrange(d, cx, cy, r, ink, acc, lang='fa'):
+    """«بچین و بشمار!»: a Latin square of order 3 (chapter 10) inside a necklace of eight beads (chapter 12, Burnside and Polya)."""
+    s = r * .36
+    L = [[1, 2, 3], [2, 3, 1], [3, 1, 2]]
+    for i in range(3):
+        for j in range(3):
+            x = cx + ((1 - j) if lang == 'fa' else (j - 1)) * s; y = cy + (i - 1) * s
+            v = L[i][j]
+            d.rounded_rectangle([x - s * .44, y - s * .44, x + s * .44, y + s * .44], 16, fill=(acc if v == 1 else ink))
+            text(d, lang, (x, y - (6 if lang == 'fa' else 4)), fa(v) if lang == 'fa' else str(v), font(lang, 'b', int(s * .6)), '#ffffff')
+    R = r * .88
+    d.ellipse([cx - R, cy - R, cx + R, cy + R], outline=ink, width=8)
+    pat = [1, 0, 0, 1, 0, 1, 1, 0]
+    for k in range(8):
+        a = math.pi / 4 * k - math.pi / 2
+        x, y = cx + R * math.cos(a), cy + R * math.sin(a); b = r * .15
+        d.ellipse([x - b, y - b, x + b, y + b], fill=(acc if pat[k] else '#ffffff'), outline=ink, width=8)
+
 BOOKS = {
     # slug: lang, colour, ink, accent, title, subtitle, author, motif
     'arithland-manifesto': ('fa', '#f7f1e3', '#1f3a5f', '#d4a017', 'مانیفست آریث‌لند', 'نوشته‌هایی از سی سال آموزش ریاضی، و قانون اساسی آریث‌لند', 'مجید میرزاوزیری', m_seal),
@@ -177,6 +195,7 @@ BOOKS = {
     'shomordaniha': ('fa', '#f1ecfa', '#3c2a6b', '#f28482', 'شمردنی‌ها را بشمار!', 'ترکیبیات شمارشی', 'مجید میرزاوزیری', m_pascal),
     'tabiee-bash': ('fa', '#eaf4f4', '#264653', '#e9c46a', 'طبیعی باش!', 'نظریه‌ی مقدماتی اعداد؛ المپیادی و دانشگاهی', 'مجید میرزاوزیری', m_sieve),
     'amal-kon': ('fa', '#fbf1e4', '#274060', '#f2a541', 'عمل کن!', 'مبانی جبر: نخستین آشنایی با گروه‌ها', 'مجید میرزاوزیری', m_act),
+    'bechin-beshmar': ('fa', '#eef5f2', '#1e4d5c', '#ef8354', 'بچین و بشمار!', 'ترکیبیات و کاربردها', 'مجید میرزاوزیری', m_arrange),
     'amal-kon-en': ('en', '#fbf1e4', '#274060', '#f2a541', 'Take Action!', 'A First Course in Groups', 'Madjid Mirzavaziri', lambda d, *a: m_act(d, *a, 'en')),
     'behtar-biamooz': ('fa', '#fff4e6', '#5c3d2e', '#2a9d8f', 'بهتر بیاموز!', 'مجموعه کارگاه‌های ده‌گانه آموزش اثربخش', 'مجید میرزاوزیری', m_steps),
     'girihbench': ('fa', '#eef2f7', '#1d3557', '#e76f51', 'مجموعه سؤالات گره', 'مسئله‌هایی تازه برای سنجش استدلال هوش مصنوعی', 'مجید میرزاوزیری', m_girih),
