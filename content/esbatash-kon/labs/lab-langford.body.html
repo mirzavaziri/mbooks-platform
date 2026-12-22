@@ -1,0 +1,34 @@
+<div class="row"><label>مجموعه‌ی مرتب: <select data-p></select></label></div>
+<p class="inf">نخست عضوی را برگزینید و سپس روی خانه‌ای خالی بزنید. زدن روی خانه‌ی پر، آن عضو را برمی‌دارد.</p>
+<div data-e style="display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:center;margin:8px 0"></div>
+<div data-g style="display:flex;flex-wrap:wrap;gap:3px;direction:ltr;justify-content:center;margin:10px 0"></div>
+<div class="row"><button data-s>یک دنباله</button><button data-c>پاک کن</button></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+var PS=[["زنجیر چهارعضوی",["1","2","3","4"],[[0,1],[1,2],[2,3]]],
+["عنکبوت (۱،۲)",["a","b₁","b₂","t"],[[0,3],[1,2],[2,3]]],
+["عنکبوت (۲،۴)",["a₁","a₂","b₁","b₂","b₃","b₄","t"],[[0,1],[1,6],[2,3],[3,4],[4,5],[5,6]]],
+["مقسوم‌علیه‌های ۵۴",["1","2","3","6","9","18","27","54"],[[0,1],[0,2],[1,3],[2,3],[2,4],[3,5],[4,5],[4,6],[5,7],[6,7]]],
+["مثال بخش ۳.۲",["a","b","c","d","e"],[[0,4],[1,4],[2,3],[3,4]]],
+["B₂ با سر تازه",["0","x","y","1","t"],[[0,1],[0,2],[1,3],[2,3],[3,4]]],
+["عنکبوت (۱،۱،۳)",["a","b","c₁","c₂","c₃","t"],[[0,5],[1,5],[2,3],[3,4],[4,5]]]];
+var nm,n,le,d;
+function load(k){var p=PS[k];nm=p[1];n=nm.length;le=[];for(var i=0;i<n;i++){le.push([]);for(var j=0;j<n;j++)le[i].push(i==j)}p[2].forEach(function(e){le[e[0]][e[1]]=true});
+ for(var m=0;m<n;m++)for(var i=0;i<n;i++)for(var j=0;j<n;j++)if(le[i][m]&&le[m][j])le[i][j]=true;d=[];for(var j=0;j<n;j++){var c=0;for(var i=0;i<n;i++)if(le[i][j])c++;d.push(c)}}
+function cmp(x,y){return le[x][y]||le[y][x]}
+function solve(){var w=[];for(var i=0;i<2*n;i++)w.push(-1);var used=[],pl=[];
+ function rec(){var i=w.indexOf(-1);if(i<0)return true;for(var x=0;x<n;x++){if(used[x])continue;var j=i+d[x]+1;if(j>=2*n||w[j]>=0)continue;
+  if(pl.some(function(q){return !cmp(x,q[0])&&!(q[2]<i||q[1]>j)}))continue;w[i]=w[j]=x;used[x]=1;pl.push([x,i,j]);if(rec())return true;pl.pop();used[x]=0;w[i]=w[j]=-1}return false}
+ return rec()?w:null}
+function menu(sel){PS.forEach(function(p,k){var o=document.createElement("option");o.value=k;o.textContent=p[0];sel.appendChild(o)})}
+var w=[],cur=0;
+function clear(){w=[];for(var i=0;i<2*n;i++)w.push(-1)}
+function place(i){if(w[i]>=0){var x=w[i];for(var k=0;k<2*n;k++)if(w[k]==x)w[k]=-1;draw();return}
+ if(w.indexOf(cur)>=0){q("[data-o]").textContent="این عضو را پیش‌تر گذاشته‌اید. نخست آن را بردارید.";return}
+ var j=i+d[cur]+1;if(j>=2*n||w[j]>=0){q("[data-o]").textContent="نسخه‌ی دوم باید "+(d[cur]+1)+" خانه جلوتر بنشیند و آن خانه در دسترس نیست.";return}w[i]=w[j]=cur;draw()}
+function draw(){var e=q("[data-e]");e.innerHTML="";for(var x=0;x<n;x++)(function(x){var b=document.createElement("button");b.innerHTML=nm[x]+" <small>("+d[x]+")</small>";if(x==cur)b.style.cssText="background:#2b4a8f;color:#fff";b.onclick=function(){cur=x;draw()};e.appendChild(b)})(x);
+ var g=q("[data-g]");g.innerHTML="";for(var i=0;i<2*n;i++)(function(i){var b=document.createElement("button");b.className="cell";b.textContent=w[i]>=0?nm[w[i]]:"·";b.style.cssText="border:1px solid #bbb;border-radius:5px;background:"+(w[i]>=0?"#d6ebe4":"#fff");b.onclick=function(){place(i)};g.appendChild(b)})(i);
+ var bad=[];for(var x=0;x<n;x++){var p=[];for(var k=0;k<2*n;k++)if(w[k]==x)p.push(k);if(p.length<2)continue;for(var k=p[0]+1;k<p[1];k++)if(w[k]>=0&&!cmp(x,w[k]))bad.push(nm[w[k]]+" در پنجره‌ی "+nm[x])}
+ var full=w.indexOf(-1)<0;q("[data-o]").textContent=bad.length?("جفت‌های مقایسه‌ناپذیر: "+bad.filter(function(v,i,a){return a.indexOf(v)==i}).join("، ")+"."):full?"دنباله کامل است و در هر دو شرط صدق می‌کند.":"هنوز "+w.filter(function(v){return v<0}).length+" خانه خالی است."}
+var sp=q("[data-p]");menu(sp);sp.onchange=function(){load(+sp.value);cur=0;clear();draw()};
+q("[data-s]").onclick=function(){var s=solve();if(s){w=s;draw()}else q("[data-o]").textContent="جست‌وجوی کامل هیچ دنباله‌ای پیدا نکرد."};q("[data-c]").onclick=function(){clear();draw()};load(0);clear();draw()})();</script>

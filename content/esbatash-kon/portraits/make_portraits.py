@@ -7,7 +7,8 @@ FA=lambda s:''.join('۰۱۲۳۴۵۶۷۸۹'[int(c)] if c.isdigit() else c for c i
 yr=lambda y:'زاده‌ی '+FA(y[0]) if y[1] is None else FA(y[0])+'–'+FA(y[1])
 # file: Persian name as written in the book, Latin name, years, Wikipedia page
 OLD={'polya':('جورج پولیا','George Pólya',(1887,1985),'George_Pólya'),
-'ulam':('استانیسلاو اولام','Stanisław Ulam',(1909,1984),'Stanislaw_Ulam')}
+'ulam':('استانیسلاو اولام','Stanisław Ulam',(1909,1984),'Stanislaw_Ulam'),
+'halmos':('پال هالموس','Paul Halmos',(1916,2006),'Paul_Halmos')}
 cr={x['file'][:-4]:x['credit_fa'] for x in json.load(open(S+'portraits.json'))}; out={}
 for k,(fa,la,y,wp) in OLD.items(): shutil.copy(S+k+'.jpg',D); out[fa]=dict(image=k,latin=la,years=yr(y),url='https://en.wikipedia.org/wiki/'+wp,credit=cr[k])
 qc=json.load(open(Q+'people.json'))
