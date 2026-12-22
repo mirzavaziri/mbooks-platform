@@ -1,0 +1,22 @@
+<div class="row"><label>کار: <select data-m><option value="c">رنگ کردن</option><option value="k">زنجیر کمپه</option></select></label><label>رنگ دوم: <select data-j><option value="0">سرخ</option><option value="1">سبز</option><option value="2">آبی</option><option value="3">زرد</option><option value="4">بنفش</option></select></label></div>
+<div class="row"><button data-g>رنگ‌آمیزی حریصانه</button><button data-x>پاک کردن</button></div>
+<div style="max-width:24rem;margin:.5rem auto"><svg viewBox="-8 -8 356 322" data-svg style="width:100%;height:auto"></svg></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x).replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})};
+var P=[[170,11],[16,293],[324,293],[236,159],[170,91],[104,159],[170,280],[258,253],[196,183],[144,183],[82,253],[170,231]];
+var E=[[0,1],[0,2],[0,3],[0,4],[0,5],[1,2],[1,5],[1,6],[1,10],[2,3],[2,6],[2,7],[3,4],[3,7],[3,8],[4,5],[4,8],[4,9],[5,9],[5,10],[6,7],[6,10],[6,11],[7,8],[7,11],[8,9],[8,11],[9,10],[9,11],[10,11]];
+var COL=["#d9534f","#3c9a5f","#3b6fc4","#e8c23a","#8e5cc4"],NAME=["سرخ","سبز","آبی","زرد","بنفش"],col=[],hl={},msg="";
+var adj=P.map(function(){return []});E.forEach(function(e){adj[e[0]].push(e[1]);adj[e[1]].push(e[0])});
+function greedy(){col=P.map(function(){return -1});for(var v=0;v<12;v++){var u={};adj[v].forEach(function(w){u[col[w]]=1});var c=0;while(u[c])c++;col[v]=c}hl={};msg="رنگ‌آمیزی حریصانه به ترتیب شماره‌ی رأس‌ها انجام شد.";draw()}
+function draw(){var s="";E.forEach(function(e){var bad=col[e[0]]>=0&&col[e[0]]===col[e[1]];s+="<line x1='"+P[e[0]][0]+"' y1='"+P[e[0]][1]+"' x2='"+P[e[1]][0]+"' y2='"+P[e[1]][1]+"' stroke='"+(bad?"#b5525c":"#9a8f78")+"' stroke-width='"+(bad?5:2)+"'/>"});
+ P.forEach(function(p,v){s+="<circle data-v='"+v+"' cx='"+p[0]+"' cy='"+p[1]+"' r='13' fill='"+(col[v]>=0?COL[col[v]]:"#fff")+"' stroke='"+(hl[v]?"#1f2a44":"#6b5a2b")+"' stroke-width='"+(hl[v]?5:2)+"' style='cursor:pointer'/>"});
+ q("[data-svg]").innerHTML=s;R.querySelectorAll("[data-svg] circle").forEach(function(c){c.onclick=function(){click(+c.dataset.v)}});
+ var bad=0,used={};E.forEach(function(e){if(col[e[0]]>=0&&col[e[0]]===col[e[1]])bad++});col.forEach(function(c){if(c>=0)used[c]=1});var none=col.filter(function(c){return c<0}).length;
+ q("[data-o]").textContent=(msg?msg+" ":"")+FA(Object.keys(used).length)+" رنگ به کار رفته است، "+FA(none)+" رأس رنگ ندارد و "+FA(bad)+" یال دو سر هم‌رنگ دارد."+(bad===0&&none===0?" رنگ‌آمیزی درست است.":"")}
+function click(v){msg="";hl={};if(q("[data-m]").value==="c"){col[v]=(col[v]+2)%6-1;if(col[v]>4)col[v]=-1;draw();return}
+ var i=col[v],j=+q("[data-j]").value;if(i<0||i===j){msg="رأسی رنگ‌شده بزنید که رنگش با رنگ دوم فرق دارد.";draw();return}
+ var comp={},st=[v];comp[v]=1;while(st.length){var u=st.pop();adj[u].forEach(function(w){if(!comp[w]&&(col[w]===i||col[w]===j)){comp[w]=1;st.push(w)}})}
+ var n=0;for(var w in comp){col[w]=col[w]===i?j:i;hl[w]=1;n++}msg="زنجیر کمپه‌ی "+NAME[i]+" و "+NAME[j]+" با "+FA(n)+" رأس جابه‌جا شد.";draw()}
+q("[data-g]").onclick=greedy;q("[data-x]").onclick=function(){col=P.map(function(){return -1});hl={};msg="";draw()};q("[data-m]").onchange=function(){msg="";hl={};draw()};
+greedy()})();</script>
