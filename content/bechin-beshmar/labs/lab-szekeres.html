@@ -1,0 +1,55 @@
+<div class="lab" id="lab-szekeres">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>صف قدها</h3></div>
+<style>
+#lab-szekeres [hidden]{display:none!important}
+#lab-szekeres .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-szekeres button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-szekeres button:disabled{opacity:.45;cursor:default}
+#lab-szekeres input,#lab-szekeres select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-szekeres input.num{width:4.5em;direction:ltr}
+#lab-szekeres svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-szekeres svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-szekeres .out{margin:.4rem 0}
+#lab-szekeres .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-szekeres .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-szekeres table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-szekeres table.ct th,#lab-szekeres table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-szekeres table.ct td{color:#1f2a44;border-radius:3px}
+#lab-szekeres table.big{font-size:1.15rem}
+#lab-szekeres button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-szekeres .set{direction:ltr;unicode-bidi:isolate}
+#lab-szekeres .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-szekeres .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-szekeres .two>div{min-width:0}
+#lab-szekeres label{max-width:100%;min-width:0}
+#lab-szekeres select{max-width:min(100%,17rem)}
+#lab-szekeres .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>یک دنباله‌ی تصادفی بسازید یا دنباله‌ی خودتان را بنویسید. آزمایشگاه دو برچسب اثبات قضیه‌ی اردوش و سکرش را زیر هر عدد می‌نویسد و بلندترین زیردنباله‌ی صعودی و نزولی را رنگ می‌کند. سعی کنید دنباله‌ای با ده عدد بسازید که هیچ زیردنباله‌ی یکنوای چهارعضوی نداشته باشد.</p>
+<div data-lab-body>
+<div class="row"><label>تعداد عددها: <select data-n><option>5</option><option>9</option><option selected>10</option><option>17</option></select></label><button data-rand>صف تصادفی</button><button data-bad>صف بدون یکنوای چهارتایی</button></div>
+<div class="row"><label>صف خودتان: <input data-in size="28" dir="ltr" placeholder="7 8 9 4 5 6 1 2 3"></label><button data-use>بساز</button></div>
+<svg data-s viewBox="0 0 640 260" role="img" aria-label="قد دانش‌آموزان صف"></svg><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-szekeres"),q=function(s){return R.querySelector(s)},a=[];
+function best(sign){var n=a.length,L=[],P=[];for(var j=0;j<n;j++){L[j]=1;P[j]=-1;for(var i=0;i<j;i++)if(sign*(a[j]-a[i])>0&&L[i]+1>L[j]){L[j]=L[i]+1;P[j]=i}}var m=0;for(j=1;j<n;j++)if(L[j]>L[m])m=j;var path=[];for(j=m;j>=0;j=P[j])path.push(j);return[L,path]}
+function draw(){var n=a.length;if(!n)return;var U=best(1),D=best(-1),up={},dn={};U[1].forEach(function(i){up[i]=1});D[1].forEach(function(i){dn[i]=1});
+ var mx=Math.max.apply(null,a),w=600/n,s="";
+ for(var i=0;i<n;i++){var j=n-1-i,x=20+j*w,h=20+150*a[i]/mx,c=up[i]&&dn[i]?"#b8860b":up[i]?"#1f6f5c":dn[i]?"#c0392b":"#c9bc98";
+  s+='<rect x="'+(x+w*.15)+'" y="'+(190-h)+'" width="'+(w*.7)+'" height="'+h+'" rx="4" fill="'+c+'"/><text x="'+(x+w/2)+'" y="'+(185-h)+'" text-anchor="middle" font-size="14">'+a[i]+'</text><text x="'+(x+w/2)+'" y="215" text-anchor="middle" font-size="12" direction="ltr">('+U[0][i]+","+D[0][i]+")</text>"}
+ q("svg").innerHTML=s;var k=Math.floor(Math.sqrt(n-1));
+ q("[data-o]").textContent="بلندترین زیردنباله‌ی صعودی "+U[1].length+" عضو دارد (سبز) و بلندترین زیردنباله‌ی نزولی "+D[1].length+" عضو (سرخ). زیر هر قد جفت (u,d) نوشته شده است. صف از راست به چپ خوانده می‌شود."+(n===k*k+1?" چون "+n+" = "+k+"×"+k+"+1، یکی از این دو دست‌کم "+(k+1)+" عضو دارد.":"")}
+function rand(n){a=[];for(var i=1;i<=n;i++)a.push(i);for(i=n-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}draw()}
+q("[data-rand]").onclick=function(){rand(+q("[data-n]").value)};
+q("[data-bad]").onclick=function(){a=[7,8,9,4,5,6,1,2,3];draw()};
+q("[data-use]").onclick=function(){var v=q("[data-in]").value.replace(/[۰-۹]/g,function(c){return"۰۱۲۳۴۵۶۷۸۹".indexOf(c)}).split(/[^0-9.\-]+/).filter(Boolean).map(Number);
+ var seen={},ok=v.length>1&&v.length<=20&&v.every(function(x){if(seen[x])return false;seen[x]=1;return isFinite(x)});
+ if(!ok){q("[data-o]").textContent="از ۲ تا ۲۰ عدد متمایز بنویسید.";return}a=v;draw()};rand(10)})();</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-szekeres [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>

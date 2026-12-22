@@ -29,3 +29,8 @@
 - **شرط هال**: اجتماع هر چند مجموعه از خانواده دست‌کم به همان تعداد عضو دارد. — https://en.wikipedia.org/wiki/Hall%27s_marriage_theorem
 - **ماتریس جایگشتی**: جدول مربعی از صفر و یک که در هر سطر و هر ستون آن درست یک عدد یک آمده است. — https://en.wikipedia.org/wiki/Permutation_matrix
 - **مستطیل لاتین**: جدولی که سطرهایش جایگشت‌هایی از ۱ تا n هستند و در هیچ ستونی عددی تکرار نمی‌شود. — https://en.wikipedia.org/wiki/Latin_rectangle
+- **مجموعه‌ی مرتب جزئی**: مجموعه‌ای با رابطه‌ای بازتابی، پادمتقارن و ترایا، مانند مقسوم‌علیه‌های یک عدد با رابطه‌ی شمردن. — https://en.wikipedia.org/wiki/Partially_ordered_set
+- **زنجیر**: زیرمجموعه‌ای از یک مجموعه‌ی مرتب جزئی که هر دو عضوش مقایسه‌پذیرند. — https://en.wikipedia.org/wiki/Total_order#Chains
+- **پادزنجیر**: زیرمجموعه‌ای از یک مجموعه‌ی مرتب جزئی که هیچ دو عضوش مقایسه‌پذیر نیستند. — https://en.wikipedia.org/wiki/Antichain
+- **چندجمله‌ای رخ**: چندجمله‌ای‌ای که ضریب‌هایش تعداد راه‌های گذاشتن رخ‌های بی‌تهدید روی خانه‌های یک صفحه است. — https://en.wikipedia.org/wiki/Rook_polynomial
+- **تابع موبیوس**: تابعی روی جفت‌های مقایسه‌پذیر یک مجموعه‌ی مرتب جزئی که مجموع‌های روی بازه‌ها را وارون می‌کند. — https://en.wikipedia.org/wiki/Incidence_algebra#Special_elements

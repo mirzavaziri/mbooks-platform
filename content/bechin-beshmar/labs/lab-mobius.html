@@ -1,0 +1,59 @@
+<div class="lab" id="lab-mobius">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>پر کردن موبیوس</h3></div>
+<style>
+#lab-mobius [hidden]{display:none!important}
+#lab-mobius .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-mobius button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-mobius button:disabled{opacity:.45;cursor:default}
+#lab-mobius input,#lab-mobius select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-mobius input.num{width:4.5em;direction:ltr}
+#lab-mobius svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-mobius svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-mobius .out{margin:.4rem 0}
+#lab-mobius .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-mobius .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-mobius table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-mobius table.ct th,#lab-mobius table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-mobius table.ct td{color:#1f2a44;border-radius:3px}
+#lab-mobius table.big{font-size:1.15rem}
+#lab-mobius button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-mobius .set{direction:ltr;unicode-bidi:isolate}
+#lab-mobius .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-mobius .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-mobius .two>div{min-width:0}
+#lab-mobius label{max-width:100%;min-width:0}
+#lab-mobius select{max-width:min(100%,17rem)}
+#lab-mobius .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>یک عدد انتخاب کنید. آزمایشگاه نمودار هاسه‌ی مقسوم‌علیه‌های آن را می‌کشد. مقدارهای تابع موبیوس را گام به گام از پایین به بالا پر کنید و در هر گام ببینید چرا مقدار تازه همان است که هست.</p>
+<div data-lab-body>
+<div class="row"><label>عدد: <select data-n><option>12</option><option selected>60</option><option>72</option><option>36</option><option>210</option><option>48</option></select></label><button data-step>گام بعد</button><button data-all>همه</button><button data-reset>از نو</button></div>
+<svg data-s viewBox="0 0 640 420" role="img" aria-label="نمودار هاسه‌ی مقسوم‌علیه‌ها"></svg><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-mobius"),q=function(s){return R.querySelector(s)},n,D,mu,order,k,pos;
+function Om(x){var c=0;for(var p=2;p*p<=x;p++)while(x%p===0){x/=p;c++}return c+(x>1?1:0)}
+function fa(x){return String(x).replace(/\d/g,function(c){return"۰۱۲۳۴۵۶۷۸۹"[c]})}
+function sg(v){return"\u2066"+(v<0?"\u2212"+fa(-v):fa(v))+"\u2069"}
+function init(){n=+q("[data-n]").value;D=[];for(var d=1;d<=n;d++)if(n%d===0)D.push(d);var top=Om(n),R={};
+ D.forEach(function(d){(R[Om(d)]=R[Om(d)]||[]).push(d)});pos={};
+ Object.keys(R).forEach(function(r){var L=R[r];L.forEach(function(d,i){pos[d]=[320+(i-(L.length-1)/2)*Math.min(110,600/(L.length+.5)),30+(top-r)*(360/Math.max(top,1))]})});
+ order=D.slice().sort(function(x,y){return Om(x)-Om(y)||x-y});mu={};k=0;draw("مقدار μ(۱,۱) برابر ۱ است. «گام بعد» را بزنید.")}
+function draw(msg,hi){var s="";D.forEach(function(a){D.forEach(function(b){if(b%a===0&&a!==b&&Om(b/a)===1)s+='<path d="M'+pos[a]+"L"+pos[b]+'" stroke="'+(hi&&hi.indexOf(a)>=0&&hi.indexOf(b)>=0?"#b8860b":"#c9bc98")+'" stroke-width="'+(hi&&hi.indexOf(a)>=0&&hi.indexOf(b)>=0?3:1.5)+'"/>'})});
+ D.forEach(function(d){var p=pos[d],m=mu[d],c=m===undefined?"#fff":m>0?"#1f6f5c":m<0?"#c0392b":"#8a8a8a";
+  s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="17" fill="var(--paper,#fffaf0)" stroke="'+(hi&&hi[hi.length-1]===d?"#b8860b":"#6b5a2b")+'" stroke-width="'+(hi&&hi[hi.length-1]===d?3.5:1.6)+'"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" font-size="13">'+fa(d)+"</text>";
+  if(m!==undefined)s+='<rect x="'+(p[0]+15)+'" y="'+(p[1]-24)+'" width="30" height="20" rx="10" fill="'+c+'"/><text x="'+(p[0]+30)+'" y="'+(p[1]-9)+'" text-anchor="middle" font-size="13" fill="#fff">'+sg(m)+"</text>"});
+ q("svg").innerHTML=s;q("[data-o]").textContent=msg}
+function step(){if(k>=order.length){draw("همه‌ی مقدارها پر شده‌اند. μ(۱,"+fa(n)+") = "+sg(mu[n])+".");return}var d=order[k++];
+ if(d===1){mu[1]=1;draw("μ(۱,۱) = ۱.",[1]);return}
+ var below=D.filter(function(z){return d%z===0&&z!==d}),sum=below.reduce(function(t,z){return t+mu[z]},0);mu[d]=-sum;
+ draw("مقسوم‌علیه‌های کوچک‌تر "+fa(d)+": "+below.map(fa).join("، ")+". مجموع مقدارهایشان "+sg(sum)+" است، پس μ(۱,"+fa(d)+") = "+sg(-sum)+".",below.concat([d]))}
+q("[data-n]").onchange=init;q("[data-reset]").onclick=init;q("[data-step]").onclick=step;
+q("[data-all]").onclick=function(){while(k<order.length)step()};init()})();</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-mobius [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>
