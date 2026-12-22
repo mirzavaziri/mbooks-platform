@@ -1,0 +1,17 @@
+<div class="row"><label>Parts: <input data-p value="5 3 3 1" inputmode="numeric" dir="ltr" style="width:11rem"></label><button data-c>Conjugate</button><button data-e1>Odd example</button><button data-e2>Distinct example</button></div>
+<div class="two"><div><svg data-a viewBox="0 0 260 200" style="width:100%" role="img" aria-label="Ferrers diagram"></svg></div><div><svg data-b viewBox="0 0 260 200" style="width:100%" role="img" aria-label="The conjugate diagram"></svg></div></div><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+function fa(x){return String(x)}
+function parse(){var t=q("[data-p]").value.replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776}).split(/[^0-9]+/).filter(Boolean).map(Number).filter(function(x){return x>0&&x<=30});return t.sort(function(a,b){return b-a}).slice(0,20)}
+function conj(p){var c=[];for(var i=0;i<(p[0]||0);i++)c.push(p.filter(function(x){return x>i}).length);return c}
+function svg(p,col,el){var c=Math.min(24,240/Math.max(p[0]||1,p.length)),s="";el.setAttribute("viewBox","0 0 260 "+(14+Math.max(1,p.length)*c));p.forEach(function(r,i){for(var j=0;j<r;j++)s+='<rect x="'+(10+j*c)+'" y="'+(8+i*c)+'" width="'+(c-3)+'" height="'+(c-3)+'" rx="3" fill="'+col+'" stroke="#6b5a2b" stroke-width="1.2"/>'});el.innerHTML=s}
+function str(p){return p.length?p.map(fa).join(" + "):"the empty partition"}
+function glaisher(p){var odd=p.every(function(x){return x%2}),dist=p.every(function(x,i){return i===0||x<p[i-1]});
+ if(odd){var m={};p.forEach(function(x){m[x]=(m[x]||0)+1});var r=[];Object.keys(m).forEach(function(a){var k=m[a],e=1;while(k){if(k&1)r.push(e*a);k>>=1;e*=2}});r.sort(function(a,b){return b-a});return" All the parts are odd, and the bijection takes this partition to the partition into distinct parts "+str(r)+"."}
+ if(dist){var r=[];p.forEach(function(x){var e=1;while(x%2===0){x/=2;e*=2}for(var i=0;i<e;i++)r.push(x)});r.sort(function(a,b){return b-a});return" The parts are distinct, and the corresponding partition into odd parts is "+str(r)+"."}
+ return" The parts of this partition are neither all odd nor all distinct."}
+function draw(){var p=parse(),c=conj(p),n=p.reduce(function(a,b){return a+b},0);svg(p,"#fbeec2",q("[data-a]"));svg(c,"#e6f1ec",q("[data-b]"));
+ var same=p.length===c.length&&p.every(function(x,i){return x===c[i]});
+ q("[data-o]").textContent="The yellow diagram is the partition "+str(p)+" of "+fa(n)+", and the green one is its conjugate "+str(c)+"."+(same?" This partition is self-conjugate.":"")+glaisher(p)}
+q("[data-p]").oninput=draw;q("[data-c]").onclick=function(){q("[data-p]").value=conj(parse()).join(" ");draw()};
+q("[data-e1]").onclick=function(){q("[data-p]").value="5 5 5 5 3 1 1 1";draw()};q("[data-e2]").onclick=function(){q("[data-p]").value="20 3 2 1";draw()};draw()})();</script>

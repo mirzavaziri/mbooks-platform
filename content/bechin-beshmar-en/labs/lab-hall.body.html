@@ -1,0 +1,19 @@
+<div class="row"><button data-rand>Random table</button><button data-club>Clubs of Section 3.1</button><button data-clear>Clear</button></div>
+<div class="tw"><table class="ct big" data-t></table></div><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)},m=5,n=6,A=[];
+function match(){var mr=new Array(m).fill(-1),mc=new Array(n).fill(-1);
+ function aug(i,seen){for(var j=0;j<n;j++)if(A[i][j]&&!seen[j]){seen[j]=1;if(mc[j]<0||aug(mc[j],seen)){mr[i]=j;mc[j]=i;return true}}return false}
+ for(var i=0;i<m;i++)aug(i,{});return[mr,mc]}
+function violator(mr,mc){var r=mr.indexOf(-1),Z={},todo=[r];Z[r]=1;while(todo.length){var i=todo.pop();for(var j=0;j<n;j++)if(A[i][j]&&mc[j]>=0&&!Z[mc[j]]){Z[mc[j]]=1;todo.push(mc[j])}}return Object.keys(Z).map(Number).sort()}
+function draw(){var x=match(),mr=x[0],mc=x[1],bad=mr.indexOf(-1)>=0?violator(mr,mc):[],s="<tr><th></th>";
+ for(var j=0;j<n;j++)s+="<th>"+(j+1)+"</th>";s+="</tr>";
+ for(var i=0;i<m;i++){s+='<tr><th style="color:'+(bad.indexOf(i)>=0?"var(--clay)":"inherit")+'">'+(i+1)+"</th>";for(j=0;j<n;j++)s+='<td><button class="cell" data-i="'+i+'" data-j="'+j+'" style="background:'+(mr[i]===j?"var(--moss)":A[i][j]?"var(--sheet)":"transparent")+';color:'+(mr[i]===j?"#fff":"inherit")+'">'+(A[i][j]?1:0)+"</button></td>";s+="</tr>"}
+ q("[data-t]").innerHTML=s;q("[data-t]").querySelectorAll("button").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-i"),j=+b.getAttribute("data-j");A[i][j]=1-A[i][j];draw()}});
+ var got=mr.filter(function(v){return v>=0}).length;
+ if(!bad.length)q("[data-o]").textContent="All "+m+" rows have representatives. The representatives are shown in green.";
+ else{var U={};bad.forEach(function(i){for(var j=0;j<n;j++)if(A[i][j])U[j]=1});q("[data-o]").textContent=(function(){var L=bad.map(function(i){return i+1}),c=Object.keys(U).length,s=L.length>1?L.slice(0,-1).join(", ")+" and "+L[L.length-1]:""+L[0];return"At most "+got+" rows can have representatives. "+(L.length>1?"Rows "+s+" together have":"Row "+s+" has")+" a 1 in only "+c+(c===1?" column":" columns")+", so Hall\u2019s condition fails for "+(L.length>1?"them.":"it.")})()}}
+function set(f){A=[];for(var i=0;i<m;i++){A.push([]);for(var j=0;j<n;j++)A[i].push(f(i,j))}draw()}
+var CL=[[1,2],[2,3],[1,3],[1,2,3],[3,4,5,6]];
+q("[data-rand]").onclick=function(){set(function(){return Math.random()<.32?1:0})};
+q("[data-club]").onclick=function(){set(function(i,j){return CL[i].indexOf(j+1)>=0?1:0})};
+q("[data-clear]").onclick=function(){set(function(){return 0})};q("[data-club]").onclick()})();</script>

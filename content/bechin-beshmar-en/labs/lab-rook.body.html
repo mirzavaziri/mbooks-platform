@@ -1,0 +1,19 @@
+<div class="row"><label>Size: <select data-n><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option></select></label><button data-diag>Main diagonal</button><button data-men>Couples round a table</button><button data-rand>Random</button><button data-clear>Clear</button></div>
+<div class="tw"><table class="ct big" data-t></table></div><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)},n=4,B=[];
+function fa(x){return String(x)}
+function per(M){var m=M.length,t=0;for(var S=1;S<(1<<m);S++){var p=1,c=0;for(var j=0;j<m;j++)if(S>>j&1)c++;for(var i=0;i<m&&p;i++){var s=0;for(j=0;j<m;j++)if(S>>j&1)s+=M[i][j];p*=s}t+=((m-c)%2?-1:1)*p}return t}
+function rooks(){var cells=[];for(var i=0;i<n;i++)for(var j=0;j<n;j++)if(B[i][j])cells.push([i,j]);var r=new Array(n+1).fill(0);
+ (function go(k,rows,cols,cnt){if(k===cells.length){r[cnt]++;return}go(k+1,rows,cols,cnt);var c=cells[k];if(!(rows>>c[0]&1)&&!(cols>>c[1]&1))go(k+1,rows|1<<c[0],cols|1<<c[1],cnt+1)})(0,0,0,0);return r}
+function fact(k){for(var f=1;k>1;k--)f*=k;return f}
+function draw(){var s="";for(var i=0;i<n;i++){s+="<tr>";for(var j=0;j<n;j++)s+='<td><button class="cell" data-i="'+i+'" data-j="'+j+'" style="width:2.4em;height:2.4em;border:1px solid #c9bb94;border-radius:4px;background:'+(B[i][j]?"var(--clay)":"transparent")+';color:'+(B[i][j]?"#fff":"inherit")+'">'+(B[i][j]?"×":"")+"</button></td>";s+="</tr>"}
+ q("[data-t]").innerHTML=s;q("[data-t]").querySelectorAll("button").forEach(function(b){b.onclick=function(){var i=+b.dataset.i,j=+b.dataset.j;B[i][j]=1-B[i][j];draw()}});
+ var r=rooks(),av=0;for(var k=0;k<=n;k++)av+=(k%2?-1:1)*r[k]*fact(n-k);var C=B.map(function(row){return row.map(function(v){return 1-v})});
+ var poly=r.map(function(c,k){return c?(k===0?fa(c):(c===1?"":fa(c))+"x"+(k>1?"<sup>"+fa(k)+"</sup>":"")):""}).filter(Boolean).join(" + ");
+ q("[data-o]").innerHTML="The forbidden cells are marked ×. Rook polynomial: <bdi dir=ltr>R(x) = "+poly+"</bdi>. Permanent of the table of forbidden cells: "+fa(per(B))+". Permutations that avoid every forbidden cell: "+fa(av)+", which is the permanent of the table of free cells, "+fa(per(C))+"."}
+function set(f){B=[];for(var i=0;i<n;i++){B.push([]);for(var j=0;j<n;j++)B[i].push(f(i,j)?1:0)}draw()}
+q("[data-n]").onchange=function(){n=+q("[data-n]").value;set(function(i,j){return i===j})};
+q("[data-diag]").onclick=function(){set(function(i,j){return i===j})};
+q("[data-men]").onclick=function(){set(function(i,j){return j===i||j===(i+1)%n})};
+q("[data-rand]").onclick=function(){set(function(){return Math.random()<.35})};
+q("[data-clear]").onclick=function(){set(function(){return 0})};set(function(i,j){return i===j})})();</script>

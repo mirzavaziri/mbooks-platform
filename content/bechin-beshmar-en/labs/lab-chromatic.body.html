@@ -1,0 +1,19 @@
+<div class="row"><button data-c5>Five-cycle</button><button data-p>Path</button><button data-k>Complete graph</button><button data-clear>No edges</button></div>
+<svg data-s viewBox="0 0 300 280" role="img" aria-label="A graph on five vertices"></svg><div class="tw"><table class="ct" data-t></table></div><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)},n=5,E={};
+function fa(x){return String(x)}
+function P(i){var a=2*Math.PI*i/n;return[150+105*Math.sin(a),140-105*Math.cos(a)]}
+function key(a,b){return a<b?a+"-"+b:b+"-"+a}
+function parts(){var out=[];(function go(i,bl){if(i===n){out.push(bl.map(function(b){return b.slice()}));return}for(var k=0;k<bl.length;k++){if(bl[k].every(function(v){return!E[key(v,i)]})){bl[k].push(i);go(i+1,bl);bl[k].pop()}}bl.push([i]);go(i+1,bl);bl.pop()})(0,[]);return out}
+function ff(x,k){for(var p=1,i=0;i<k;i++)p*=x-i;return p}
+var cols=["#c0392b","#1f6f5c","#2b4a8f","#b8860b","#7d3c98"];
+function draw(){var A=parts(),S=[0,0,0,0,0,0];A.forEach(function(p){S[p.length]++});var chi=1;while(!S[chi])chi++;var best=A.filter(function(p){return p.length===chi})[0],col={};best.forEach(function(b,k){b.forEach(function(v){col[v]=cols[k]})});
+ var s="";for(var a=0;a<n;a++)for(var b=a+1;b<n;b++){var p=P(a),r=P(b),e=key(a,b);s+='<path d="M'+p+"L"+r+'" stroke="'+(E[e]?"#6b5a2b":"#e7dfc8")+'" stroke-width="'+(E[e]?3:1.5)+'"'+(E[e]?"":' stroke-dasharray="4 4"')+'/><path data-e="'+e+'" d="M'+p+"L"+r+'" stroke="transparent" stroke-width="16" style="cursor:pointer"/>'}
+ for(a=0;a<n;a++){p=P(a);s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="16" fill="#fff" stroke="'+col[a]+'" stroke-width="5"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" font-size="14">'+fa(a+1)+"</text>"}
+ q("svg").innerHTML=s;q("svg").querySelectorAll("[data-e]").forEach(function(el){el.onclick=function(){var e=el.dataset.e;E[e]=!E[e];draw()}});
+ var t="<tr><th>k</th>";for(var k=1;k<=n;k++)t+="<th>"+fa(k)+"</th>";t+="</tr><tr><th>S(G,k)</th>";for(k=1;k<=n;k++)t+="<td>"+fa(S[k])+"</td>";t+="</tr><tr><th>P(G,k)</th>";
+ for(var x=1;x<=n;x++){var v=0;for(k=1;k<=n;k++)v+=S[k]*ff(x,k);t+="<td>"+fa(v)+"</td>"}t+="</tr>";q("[data-t]").innerHTML=t;
+ q("[data-o]").textContent="Tap an edge to switch it on or off. The second row gives the number of allowed partitions into k blocks, and the third the number of colourings with k colours. The chromatic number of this graph is "+fa(chi)+", and a partition into "+fa(chi)+(chi===1?" block":" blocks")+" is shown by the colours round the vertices."}
+function set(f){E={};for(var a=0;a<n;a++)for(var b=a+1;b<n;b++)if(f(a,b))E[key(a,b)]=true;draw()}
+q("[data-c5]").onclick=function(){set(function(a,b){return b-a===1||b-a===n-1})};q("[data-p]").onclick=function(){set(function(a,b){return b-a===1})};
+q("[data-k]").onclick=function(){set(function(){return true})};q("[data-clear]").onclick=function(){set(function(){return false})};q("[data-c5]").onclick()})();</script>

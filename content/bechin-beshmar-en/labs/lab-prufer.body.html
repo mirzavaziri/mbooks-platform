@@ -1,0 +1,25 @@
+<div class="row"><label>Number of vertices: <input class="num" type="number" data-n min="3" max="10" value="7"></label><button data-rand>Random tree</button><button data-step>Remove the smallest leaf</button><button data-all>All steps</button></div>
+<div class="row"><label>Code: <input data-code type="text" value="6 1 6 2" style="width:9em;direction:ltr"></label><button data-build>Build the tree from the code</button></div>
+<svg data-k viewBox="0 0 340 340" role="img" aria-label="The tree and the leaves already removed"></svg><p class="out" aria-live="polite" data-o></p><p class="out" data-c></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)},n=7,E=[],gone={},code=[];
+function P(i){var a=2*Math.PI*(i-1)/n;return[170+125*Math.sin(a),170-125*Math.cos(a)]}
+function deg(v){var d=0;E.forEach(function(e){if(!gone[e.k]&&(e[0]===v||e[1]===v))d++});return d}
+function alive(){var l=[];for(var v=1;v<=n;v++)if(!gone["v"+v])l.push(v);return l}
+function draw(hi){var s="";E.forEach(function(e){var a=P(e[0]),b=P(e[1]);s+='<path d="M'+a+"L"+b+'" stroke="'+(gone[e.k]?"var(--rule)":"var(--ink-2)")+'" stroke-width="'+(gone[e.k]?1.5:2.6)+'"'+(gone[e.k]?' stroke-dasharray="5 5"':"")+"/>"});
+ for(var v=1;v<=n;v++){var p=P(v),g=gone["v"+v];s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="17" fill="'+(v===hi?"var(--clay)":g?"var(--sheet)":"var(--paper,#fff)")+'" stroke="var(--ink-2)" stroke-width="1.8" opacity="'+(g&&v!==hi?.45:1)+'"/><text x="'+p[0]+'" y="'+(p[1]+6)+'" text-anchor="middle" font-size="17">'+v+"</text>"}q("svg").innerHTML=s}
+function show(){q("[data-c]").innerHTML="Code so far: <bdi class=set>("+code.join(", ")+")</bdi>"}
+function rd(){n=Math.max(3,Math.min(10,+q("[data-n]").value||7));q("[data-n]").value=n}
+function decode(a){var m=n,cnt={},T=[],used={};for(var v=1;v<=m;v++)cnt[v]=0;a.forEach(function(x){cnt[x]++});
+ for(var i=0;i<a.length;i++){for(v=1;v<=m;v++)if(!used[v]&&cnt[v]===0)break;T.push([v,a[i]]);used[v]=1;cnt[a[i]]--}
+ var r=[];for(v=1;v<=m;v++)if(!used[v])r.push(v);T.push([r[0],r[1]]);return T}
+function load(T){E=T.map(function(e,i){var x=[e[0],e[1]];x.k="e"+i;return x});gone={};code=[];draw();show()}
+function step(){var l=alive();if(l.length<=2){q("[data-o]").textContent="Only two vertices are left, and the code is complete.";return false}
+ var x=l.filter(function(v){return deg(v)===1})[0],e=E.filter(function(e){return!gone[e.k]&&(e[0]===x||e[1]===x)})[0],y=e[0]+e[1]-x;
+ gone[e.k]=1;gone["v"+x]=1;code.push(y);draw(x);show();q("[data-o]").textContent="The smallest leaf is "+x+", and its neighbour "+y+" has been written down.";return true}
+q("[data-rand]").onclick=function(){rd();var a=[];for(var i=0;i<n-2;i++)a.push(1+Math.floor(Math.random()*n));load(decode(a));q("[data-o]").textContent="Before you remove the leaves, guess the code. Which numbers will not appear in it?"};
+q("[data-step]").onclick=function(){step()};
+q("[data-all]").onclick=function(){while(step());};
+q("[data-build]").onclick=function(){var t=q("[data-code]").value.replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776}).match(/\d+/g)||[],a=t.map(Number);
+ n=a.length+2;if(n<3||n>10||a.some(function(x){return x<1||x>n})){q("[data-o]").textContent="Type a code of 1 to 8 numbers. Each number must lie between 1 and the length of the code plus 2.";return}
+ q("[data-n]").value=n;var T=decode(a);load(T);q("[data-o]").textContent="The tree with edges "+T.map(function(e){return"{"+e[0]+","+e[1]+"}"}).join(" ")+" has been built. Now remove the leaves and watch the same code come back."};
+q("[data-n]").onchange=q("[data-rand]").onclick;q("[data-build]").onclick()})();</script>

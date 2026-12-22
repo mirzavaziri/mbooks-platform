@@ -1,0 +1,53 @@
+<div class="lab" id="lab-necklace">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>Necklaces and bracelets</h3></div>
+<style>
+#lab-necklace [hidden]{display:none!important}
+#lab-necklace .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-necklace button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-necklace button:disabled{opacity:.45;cursor:default}
+#lab-necklace input,#lab-necklace select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-necklace input.num{width:4.5em;direction:ltr}
+#lab-necklace svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-necklace svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-necklace .out{margin:.4rem 0}
+#lab-necklace .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-necklace .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-necklace table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-necklace table.ct th,#lab-necklace table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-necklace table.ct td{color:#1f2a44;border-radius:3px}
+#lab-necklace table.big{font-size:1.15rem}
+#lab-necklace button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-necklace .set{direction:ltr;unicode-bidi:isolate}
+#lab-necklace .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-necklace .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-necklace .two>div{min-width:0}
+#lab-necklace label{max-width:100%;min-width:0}
+#lab-necklace select{max-width:min(100%,17rem)}
+#lab-necklace .inf{padding-inline-start:1.2rem;font-size:.95rem}
+#lab-necklace th{text-transform:none!important;font-variant:normal!important;letter-spacing:0!important;font-family:inherit!important}</style>
+<p>Choose the number of beads and of colours, and tap the beads to change their colours. The laboratory shows the size of the orbit and of the stabiliser of the string under rotations, and under rotations and reflections. The button "Next necklace" brings up the representatives of the orbits one by one and compares their number with Burnside’s formula.</p>
+<div data-lab-body>
+<div class="row"><label>Beads: <select data-n><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6" selected>6</option><option value="7">7</option><option value="8">8</option></select></label><label>Colours: <select data-k><option value="2" selected>2</option><option value="3">3</option></select></label><button data-next>Next necklace</button><button data-nextb>Next bracelet</button></div>
+<svg data-s viewBox="0 0 220 220" style="width:100%;max-height:14rem" role="img" aria-label="A necklace"></svg><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-necklace"),q=function(s){return R.querySelector(s)},n=6,k=2,w=[],idx=-1,idxb=-1,reps=[],repsb=[];
+function fa(x){return String(x)}
+var cols=["#ffffff","#1f2a44","#c0392b"];
+function rot(a,r){return a.slice(r).concat(a.slice(0,r))}
+function key(a){return a.join("")}
+function imgs(a,dih){var s={};for(var r=0;r<n;r++){var u=rot(a,r);s[key(u)]=1;if(dih)s[key(u.slice().reverse())]=1}return Object.keys(s)}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function burn(dih){var t=0;for(var r=0;r<n;r++)t+=Math.pow(k,gcd(r,n));if(!dih)return t/n;
+ if(n%2)t+=n*Math.pow(k,(n+1)/2);else t+=n/2*Math.pow(k,n/2+1)+n/2*Math.pow(k,n/2);return t/(2*n)}
+function build(){reps=[];repsb=[];var tot=Math.pow(k,n);for(var m=0;m<tot;m++){var a=[],x=m;for(var i=0;i<n;i++){a.unshift(x%k);x=Math.floor(x/k)}
+ var s=key(a),o=imgs(a,0),ob=imgs(a,1);if(o.every(function(t){return s<=t}))reps.push(a);if(ob.every(function(t){return s<=t}))repsb.push(a)}}
+function draw(){var h='<circle cx="110" cy="110" r="80" fill="none" stroke="#1f6f5c" stroke-width="2"/>';
+ w.forEach(function(c,i){var t=-Math.PI/2+2*Math.PI*i/n,x=110+80*Math.cos(t),y=110+80*Math.sin(t);h+='<circle data-i="'+i+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="16" fill="'+cols[c]+'" stroke="#6b5a2b" stroke-width="2" style="cursor:pointer"/>'});
+ q("svg").innerHTML=h;q("svg").querySelectorAll("circle[data-i]").forEach(function(e){e.onclick=function(){var i=+e.dataset.i;w[i]=(w[i]+1)%k;idx=idxb=-1;draw()}});
+ var o=imgs(w,0).length,ob=imgs(w,1).length;
+ q("[data-o]").textContent="Under the "+fa(n)+" rotations, the orbit of this string has "+fa(o)+(o===1?" element":" elements")+" and its stabiliser has "+fa(n/o)+"."+" Under the "+fa(2*n)+" rotations and reflections, the orbit has "+fa(ob)+(ob===1?" element":" elements")+" and the stabiliser has "+fa(2*n/ob)+". Counting representatives gives "+fa(reps.length)+" necklaces, and Burnside\u2019s formula gives "+fa(burn(0))+". Counting gives "+fa(repsb.length)+" bracelets, and the formula gives "+fa(burn(1))+"."+(idx>=0?" This is necklace number "+fa(idx+1)+".":"")+(idxb>=0?" This is bracelet number "+fa(idxb+1)+".":"")}
+function reset(){n=+q("[data-n]").value;k=+q("[data-k]").value;w=new Array(n).fill(0);idx=idxb=-1;build();draw()}
+q("[data-n]").onchange=reset;q("[data-k]").onchange=reset;
+q("[data-next]").onclick=function(){idx=(idx+1)%reps.length;idxb=-1;w=reps[idx].slice();draw()};
+q("[data-nextb]").onclick=function(){idxb=(idxb+1)%repsb.length;idx=-1;w=repsb[idxb].slice();draw()};reset()})();</script>
+</div>
+</div>

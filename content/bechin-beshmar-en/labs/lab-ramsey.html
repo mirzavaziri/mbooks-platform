@@ -1,0 +1,48 @@
+<div class="lab" id="lab-ramsey">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>A party with no triangle</h3></div>
+<style>
+#lab-ramsey [hidden]{display:none!important}
+#lab-ramsey .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-ramsey button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-ramsey button:disabled{opacity:.45;cursor:default}
+#lab-ramsey input,#lab-ramsey select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-ramsey input.num{width:4.5em;direction:ltr}
+#lab-ramsey svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-ramsey svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-ramsey .out{margin:.4rem 0}
+#lab-ramsey .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-ramsey .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-ramsey table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-ramsey table.ct th,#lab-ramsey table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-ramsey table.ct td{color:#1f2a44;border-radius:3px}
+#lab-ramsey table.big{font-size:1.15rem}
+#lab-ramsey button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-ramsey .set{direction:ltr;unicode-bidi:isolate}
+#lab-ramsey .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-ramsey .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-ramsey .two>div{min-width:0}
+#lab-ramsey label{max-width:100%;min-width:0}
+#lab-ramsey select{max-width:min(100%,17rem)}
+#lab-ramsey .inf{padding-inline-start:1.2rem;font-size:.95rem}
+#lab-ramsey th{text-transform:none!important;font-variant:normal!important;letter-spacing:0!important;font-family:inherit!important}</style>
+<p>Tap an edge to make it red or blue. The lab shows the monochromatic triangles. Make a colouring of five vertices with no monochromatic triangle. Then try with six vertices and see why you fail.</p>
+<div data-lab-body>
+<div class="row"><label>Number of vertices: <select data-n><option value="5">5</option><option value="6" selected>6</option></select></label><button data-rand>Random colouring</button><button data-pent>Pentagon and star</button><button data-clear>All red</button></div>
+<svg data-k viewBox="0 0 340 340" role="img" aria-label="A complete graph with red and blue edges"></svg><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-ramsey"),q=function(s){return R.querySelector(s)},n=6,C={};
+function P(i){var a=2*Math.PI*i/n;return[170+125*Math.sin(a),170-125*Math.cos(a)]}
+function k(a,b){return a<b?a+"-"+b:b+"-"+a}
+function tris(){var t=[];for(var a=0;a<n;a++)for(var b=a+1;b<n;b++)for(var c=b+1;c<n;c++)if(C[k(a,b)]===C[k(b,c)]&&C[k(b,c)]===C[k(a,c)])t.push([a,b,c]);return t}
+function draw(){var t=tris(),hot={};t.forEach(function(x){hot[k(x[0],x[1])]=hot[k(x[1],x[2])]=hot[k(x[0],x[2])]=1});var s="";
+ for(var a=0;a<n;a++)for(var b=a+1;b<n;b++){var p=P(a),r=P(b),e=k(a,b),col=C[e]?"#2b4a8f":"#c0392b";
+  s+='<path d="M'+p+"L"+r+'" stroke="'+col+'" stroke-width="'+(hot[e]?6:3)+'"'+(C[e]?' stroke-dasharray="9 5"':"")+' opacity="'+(t.length&&!hot[e]?.35:1)+'"/><path data-e="'+e+'" d="M'+p+"L"+r+'" stroke="transparent" stroke-width="18" style="cursor:pointer"/>'}
+ for(a=0;a<n;a++){p=P(a);s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="15" fill="var(--paper,#fff)" stroke="var(--ink-2)" stroke-width="1.8"/><text x="'+p[0]+'" y="'+(p[1]+6)+'" text-anchor="middle" font-size="16">'+(a+1)+"</text>"}
+ q("svg").innerHTML=s;q("svg").querySelectorAll("[data-e]").forEach(function(el){el.onclick=function(){var e=el.getAttribute("data-e");C[e]=1-C[e];draw()}});
+ q("[data-o]").textContent=t.length?(t.length===1?"There is 1 monochromatic triangle. Its edges are drawn thick.":"There are "+t.length+" monochromatic triangles. Their edges are drawn thick."):"There is no monochromatic triangle."+(n===6?" That is impossible. Has every edge been coloured?":" With five vertices a monochromatic triangle can be avoided.")}
+function all(f){C={};for(var a=0;a<n;a++)for(var b=a+1;b<n;b++)C[k(a,b)]=f(a,b);draw()}
+q("[data-n]").onchange=function(){n=+q("[data-n]").value;all(function(){return 0})};
+q("[data-rand]").onclick=function(){all(function(){return Math.random()<.5?1:0})};
+q("[data-pent]").onclick=function(){all(function(a,b){var d=Math.abs(a-b);return(d===1||d===n-1)?0:1})};
+q("[data-clear]").onclick=function(){all(function(){return 0})};all(function(){return 0})})();</script>
+</div>
+</div>

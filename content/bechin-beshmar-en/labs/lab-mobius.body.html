@@ -1,0 +1,21 @@
+<div class="row"><label>Number: <select data-n><option value="12">12</option><option value="60" selected>60</option><option value="72">72</option><option value="36">36</option><option value="210">210</option><option value="48">48</option></select></label><button data-step>Next step</button><button data-all>All</button><button data-reset>Start again</button></div>
+<svg data-s viewBox="0 0 640 420" role="img" aria-label="Hasse diagram of the divisors"></svg><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)},n,D,mu,order,k,pos;
+function Om(x){var c=0;for(var p=2;p*p<=x;p++)while(x%p===0){x/=p;c++}return c+(x>1?1:0)}
+function fa(x){return String(x)}
+function sg(v){return"\u2066"+(v<0?"\u2212"+fa(-v):fa(v))+"\u2069"}
+function init(){n=+q("[data-n]").value;D=[];for(var d=1;d<=n;d++)if(n%d===0)D.push(d);var top=Om(n),R={};
+ D.forEach(function(d){(R[Om(d)]=R[Om(d)]||[]).push(d)});pos={};
+ Object.keys(R).forEach(function(r){var L=R[r];L.forEach(function(d,i){pos[d]=[320+(i-(L.length-1)/2)*Math.min(110,600/(L.length+.5)),30+(top-r)*(360/Math.max(top,1))]})});
+ order=D.slice().sort(function(x,y){return Om(x)-Om(y)||x-y});mu={};k=0;draw("The value of μ(1,1) is 1. Press \u201cNext step\u201d.")}
+function draw(msg,hi){var s="";D.forEach(function(a){D.forEach(function(b){if(b%a===0&&a!==b&&Om(b/a)===1)s+='<path d="M'+pos[a]+"L"+pos[b]+'" stroke="'+(hi&&hi.indexOf(a)>=0&&hi.indexOf(b)>=0?"#b8860b":"#c9bc98")+'" stroke-width="'+(hi&&hi.indexOf(a)>=0&&hi.indexOf(b)>=0?3:1.5)+'"/>'})});
+ D.forEach(function(d){var p=pos[d],m=mu[d],c=m===undefined?"#fff":m>0?"#1f6f5c":m<0?"#c0392b":"#8a8a8a";
+  s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="17" fill="var(--paper,#fffaf0)" stroke="'+(hi&&hi[hi.length-1]===d?"#b8860b":"#6b5a2b")+'" stroke-width="'+(hi&&hi[hi.length-1]===d?3.5:1.6)+'"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" font-size="13">'+fa(d)+"</text>";
+  if(m!==undefined)s+='<rect x="'+(p[0]+15)+'" y="'+(p[1]-24)+'" width="30" height="20" rx="10" fill="'+c+'"/><text x="'+(p[0]+30)+'" y="'+(p[1]-9)+'" text-anchor="middle" font-size="13" fill="#fff">'+sg(m)+"</text>"});
+ q("svg").innerHTML=s;q("[data-o]").textContent=msg}
+function step(){if(k>=order.length){draw("All the values are filled in. μ(1,"+fa(n)+") = "+sg(mu[n])+".");return}var d=order[k++];
+ if(d===1){mu[1]=1;draw("μ(1,1) = 1.",[1]);return}
+ var below=D.filter(function(z){return d%z===0&&z!==d}),sum=below.reduce(function(t,z){return t+mu[z]},0);mu[d]=-sum;
+ draw("The proper divisors of "+fa(d)+" are "+(below.length>1?below.slice(0,-1).map(fa).join(", ")+" and "+fa(below[below.length-1]):"only "+fa(below[0]))+". "+(below.length===1?"Its value is ":"The sum of their values is ")+sg(sum)+", so μ(1,"+fa(d)+") = "+sg(-sum)+".",below.concat([d]))}
+q("[data-n]").onchange=init;q("[data-reset]").onclick=init;q("[data-step]").onclick=step;
+q("[data-all]").onclick=function(){while(k<order.length)step()};init()})();</script>

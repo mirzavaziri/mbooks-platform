@@ -1,0 +1,17 @@
+<div class="row"><label>How many numbers: <select data-n><option value="5">5</option><option value="9">9</option><option value="10" selected>10</option><option value="17">17</option></select></label><button data-rand>Random queue</button><button data-bad>A queue with no monotone four</button></div>
+<div class="row"><label>Your own queue: <input data-in size="28" dir="ltr" placeholder="7 8 9 4 5 6 1 2 3"></label><button data-use>Build</button></div>
+<svg data-s viewBox="0 0 640 260" role="img" aria-label="The heights of the pupils in the queue"></svg><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)},a=[];
+function best(sign){var n=a.length,L=[],P=[];for(var j=0;j<n;j++){L[j]=1;P[j]=-1;for(var i=0;i<j;i++)if(sign*(a[j]-a[i])>0&&L[i]+1>L[j]){L[j]=L[i]+1;P[j]=i}}var m=0;for(j=1;j<n;j++)if(L[j]>L[m])m=j;var path=[];for(j=m;j>=0;j=P[j])path.push(j);return[L,path]}
+function draw(){var n=a.length;if(!n)return;var U=best(1),D=best(-1),up={},dn={};U[1].forEach(function(i){up[i]=1});D[1].forEach(function(i){dn[i]=1});
+ var mx=Math.max.apply(null,a),w=600/n,s="";
+ for(var i=0;i<n;i++){var x=20+i*w,h=20+150*a[i]/mx,c=up[i]&&dn[i]?"#b8860b":up[i]?"#1f6f5c":dn[i]?"#c0392b":"#c9bc98";
+  s+='<rect x="'+(x+w*.15)+'" y="'+(190-h)+'" width="'+(w*.7)+'" height="'+h+'" rx="4" fill="'+c+'"/><text x="'+(x+w/2)+'" y="'+(185-h)+'" text-anchor="middle" font-size="14">'+a[i]+'</text><text x="'+(x+w/2)+'" y="215" text-anchor="middle" font-size="12" direction="ltr">('+U[0][i]+","+D[0][i]+")</text>"}
+ q("svg").innerHTML=s;var k=Math.floor(Math.sqrt(n-1));
+ q("[data-o]").textContent="The longest increasing subsequence has "+U[1].length+" terms (green) and the longest decreasing subsequence "+D[1].length+" (red). Under each height the pair (u,d) is written. The queue is read from left to right."+(n===k*k+1?" Since "+n+" = "+k+"×"+k+"+1, one of the two has at least "+(k+1)+" terms.":"")}
+function rand(n){a=[];for(var i=1;i<=n;i++)a.push(i);for(i=n-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}draw()}
+q("[data-rand]").onclick=function(){rand(+q("[data-n]").value)};
+q("[data-bad]").onclick=function(){a=[7,8,9,4,5,6,1,2,3];draw()};
+q("[data-use]").onclick=function(){var v=q("[data-in]").value.replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776}).split(/[^0-9.\-]+/).filter(Boolean).map(Number);
+ var seen={},ok=v.length>1&&v.length<=20&&v.every(function(x){if(seen[x])return false;seen[x]=1;return isFinite(x)});
+ if(!ok){q("[data-o]").textContent="Type from 2 to 20 distinct numbers.";return}a=v;draw()};rand(10)})();</script>

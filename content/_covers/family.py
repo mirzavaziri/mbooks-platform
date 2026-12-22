@@ -172,7 +172,8 @@ def m_arrange(d, cx, cy, r, ink, acc, lang='fa'):
             x = cx + ((1 - j) if lang == 'fa' else (j - 1)) * s; y = cy + (i - 1) * s
             v = L[i][j]
             d.rounded_rectangle([x - s * .44, y - s * .44, x + s * .44, y + s * .44], 16, fill=(acc if v == 1 else ink))
-            text(d, lang, (x, y - (6 if lang == 'fa' else 4)), fa(v) if lang == 'fa' else str(v), font(lang, 'b', int(s * .6)), '#ffffff')
+            if lang == 'fa': text(d, lang, (x, y - 6), fa(v), font(lang, 'b', int(s * .6)), '#ffffff')
+            else: d.text((x, y - 4), str(v), font=ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf', int(s * .56)), fill='#ffffff', anchor='mm')  # lining digits (EB Garamond Bold has only old-style ones, and its 1 looks like I)
     R = r * .88
     d.ellipse([cx - R, cy - R, cx + R, cy + R], outline=ink, width=8)
     pat = [1, 0, 0, 1, 0, 1, 1, 0]
@@ -196,6 +197,7 @@ BOOKS = {
     'tabiee-bash': ('fa', '#eaf4f4', '#264653', '#e9c46a', 'طبیعی باش!', 'نظریه‌ی مقدماتی اعداد؛ المپیادی و دانشگاهی', 'مجید میرزاوزیری', m_sieve),
     'amal-kon': ('fa', '#fbf1e4', '#274060', '#f2a541', 'عمل کن!', 'مبانی جبر: نخستین آشنایی با گروه‌ها', 'مجید میرزاوزیری', m_act),
     'bechin-beshmar': ('fa', '#eef5f2', '#1e4d5c', '#ef8354', 'بچین و بشمار!', 'ترکیبیات و کاربردها', 'مجید میرزاوزیری', m_arrange),
+    'bechin-beshmar-en': ('en', '#eef5f2', '#1e4d5c', '#ef8354', 'Arrange and Count!', 'Combinatorics and Its Applications', 'Madjid Mirzavaziri', lambda d, *a: m_arrange(d, *a, 'en')),
     'amal-kon-en': ('en', '#fbf1e4', '#274060', '#f2a541', 'Take Action!', 'A First Course in Groups', 'Madjid Mirzavaziri', lambda d, *a: m_act(d, *a, 'en')),
     'behtar-biamooz': ('fa', '#fff4e6', '#5c3d2e', '#2a9d8f', 'بهتر بیاموز!', 'مجموعه کارگاه‌های ده‌گانه آموزش اثربخش', 'مجید میرزاوزیری', m_steps),
     'girihbench': ('fa', '#eef2f7', '#1d3557', '#e76f51', 'مجموعه سؤالات گره', 'مسئله‌هایی تازه برای سنجش استدلال هوش مصنوعی', 'مجید میرزاوزیری', m_girih),

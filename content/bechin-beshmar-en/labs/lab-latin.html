@@ -1,0 +1,46 @@
+<div class="lab" id="lab-latin">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>Ascents in a Latin square</h3></div>
+<style>
+#lab-latin [hidden]{display:none!important}
+#lab-latin .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-latin button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-latin button:disabled{opacity:.45;cursor:default}
+#lab-latin input,#lab-latin select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-latin input.num{width:4.5em;direction:ltr}
+#lab-latin svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-latin svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-latin .out{margin:.4rem 0}
+#lab-latin .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-latin .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-latin table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-latin table.ct th,#lab-latin table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-latin table.ct td{color:#1f2a44;border-radius:3px}
+#lab-latin table.big{font-size:1.15rem}
+#lab-latin button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-latin .set{direction:ltr;unicode-bidi:isolate}
+#lab-latin .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-latin .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-latin .two>div{min-width:0}
+#lab-latin label{max-width:100%;min-width:0}
+#lab-latin select{max-width:min(100%,17rem)}
+#lab-latin .inf{padding-inline-start:1.2rem;font-size:.95rem}
+#lab-latin th{text-transform:none!important;font-variant:normal!important;letter-spacing:0!important;font-family:inherit!important}</style>
+<p>Build a Latin square: tap a cell to change its symbol. The laboratory tells you whether the table is Latin, and counts the ascents of each column and their total. The buttons make the cyclic square and squares with their rows rearranged.</p>
+<div data-lab-body>
+<div class="row"><label>Order: <select data-n><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option></select></label><button data-cyc>Cyclic square</button><button data-rev>Reverse the rows</button><button data-shuf>Shuffle the rows</button><button data-sw>Swap two symbols</button></div>
+<div class="tw"><table class="ct big" data-t></table></div><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-latin"),q=function(s){return R.querySelector(s)},n=4,L=[];
+function fa(x){return String(x)}
+function cyc(){L=[];for(var i=0;i<n;i++){L.push([]);for(var j=0;j<n;j++)L[i].push((i+j)%n)}}
+function isLatin(){for(var i=0;i<n;i++){var r={},c={};for(var j=0;j<n;j++){if(r[L[i][j]]||c[L[j][i]])return false;r[L[i][j]]=1;c[L[j][i]]=1}}return true}
+function draw(){var asc=[],S=0;for(var j=0;j<n;j++){var a=0;for(var i=0;i+1<n;i++)if(L[i+1][j]>L[i][j])a++;asc.push(a);S+=a}
+ var t="";for(var i=0;i<n;i++){t+="<tr>";for(var j=0;j<n;j++){var up=i>0&&L[i][j]>L[i-1][j];t+='<td><button class="cell" data-i="'+i+'" data-j="'+j+'" style="border:1px solid #c9bb94;border-radius:4px;background:'+(up?"#e6f1ec":"transparent")+'">'+fa(L[i][j])+"</button></td>"}t+="</tr>"}
+ t+="<tr>"+asc.map(function(a){return'<td style="color:#1f6f5c">'+fa(a)+"</td>"}).join("")+"</tr>";q("[data-t]").innerHTML=t;
+ q("[data-t]").querySelectorAll("button").forEach(function(b){b.onclick=function(){var i=+b.dataset.i,j=+b.dataset.j;L[i][j]=(L[i][j]+1)%n;draw()}});
+ var ok=isLatin();q("[data-o]").textContent=(ok?"The table is a Latin square. ":"The table is not a Latin square, because a symbol is repeated in a row or a column. ")+"The green cells are ascents, and the last row gives the number of ascents in each column. The total number of ascents is "+fa(S)+". For a Latin square the smallest and largest possible values are "+fa(n-1)+" and "+fa((n-1)*(n-1))+"."}
+q("[data-n]").onchange=function(){n=+q("[data-n]").value;cyc();draw()};q("[data-cyc]").onclick=function(){cyc();draw()};
+q("[data-rev]").onclick=function(){L.reverse();draw()};
+q("[data-shuf]").onclick=function(){for(var i=n-1;i>0;i--){var k=Math.floor(Math.random()*(i+1)),t=L[i];L[i]=L[k];L[k]=t}draw()};
+q("[data-sw]").onclick=function(){var a=Math.floor(Math.random()*n),b=(a+1+Math.floor(Math.random()*(n-1)))%n;L=L.map(function(r){return r.map(function(x){return x===a?b:x===b?a:x})});draw()};cyc();draw()})();</script>
+</div>
+</div>

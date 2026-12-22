@@ -1,0 +1,17 @@
+<div class="row"><label>Number of vertices: <select data-n><option value="5">5</option><option value="6" selected>6</option></select></label><button data-rand>Random colouring</button><button data-pent>Pentagon and star</button><button data-clear>All red</button></div>
+<svg data-k viewBox="0 0 340 340" role="img" aria-label="A complete graph with red and blue edges"></svg><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)},n=6,C={};
+function P(i){var a=2*Math.PI*i/n;return[170+125*Math.sin(a),170-125*Math.cos(a)]}
+function k(a,b){return a<b?a+"-"+b:b+"-"+a}
+function tris(){var t=[];for(var a=0;a<n;a++)for(var b=a+1;b<n;b++)for(var c=b+1;c<n;c++)if(C[k(a,b)]===C[k(b,c)]&&C[k(b,c)]===C[k(a,c)])t.push([a,b,c]);return t}
+function draw(){var t=tris(),hot={};t.forEach(function(x){hot[k(x[0],x[1])]=hot[k(x[1],x[2])]=hot[k(x[0],x[2])]=1});var s="";
+ for(var a=0;a<n;a++)for(var b=a+1;b<n;b++){var p=P(a),r=P(b),e=k(a,b),col=C[e]?"#2b4a8f":"#c0392b";
+  s+='<path d="M'+p+"L"+r+'" stroke="'+col+'" stroke-width="'+(hot[e]?6:3)+'"'+(C[e]?' stroke-dasharray="9 5"':"")+' opacity="'+(t.length&&!hot[e]?.35:1)+'"/><path data-e="'+e+'" d="M'+p+"L"+r+'" stroke="transparent" stroke-width="18" style="cursor:pointer"/>'}
+ for(a=0;a<n;a++){p=P(a);s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="15" fill="var(--paper,#fff)" stroke="var(--ink-2)" stroke-width="1.8"/><text x="'+p[0]+'" y="'+(p[1]+6)+'" text-anchor="middle" font-size="16">'+(a+1)+"</text>"}
+ q("svg").innerHTML=s;q("svg").querySelectorAll("[data-e]").forEach(function(el){el.onclick=function(){var e=el.getAttribute("data-e");C[e]=1-C[e];draw()}});
+ q("[data-o]").textContent=t.length?(t.length===1?"There is 1 monochromatic triangle. Its edges are drawn thick.":"There are "+t.length+" monochromatic triangles. Their edges are drawn thick."):"There is no monochromatic triangle."+(n===6?" That is impossible. Has every edge been coloured?":" With five vertices a monochromatic triangle can be avoided.")}
+function all(f){C={};for(var a=0;a<n;a++)for(var b=a+1;b<n;b++)C[k(a,b)]=f(a,b);draw()}
+q("[data-n]").onchange=function(){n=+q("[data-n]").value;all(function(){return 0})};
+q("[data-rand]").onclick=function(){all(function(){return Math.random()<.5?1:0})};
+q("[data-pent]").onclick=function(){all(function(a,b){var d=Math.abs(a-b);return(d===1||d===n-1)?0:1})};
+q("[data-clear]").onclick=function(){all(function(){return 0})};all(function(){return 0})})();</script>

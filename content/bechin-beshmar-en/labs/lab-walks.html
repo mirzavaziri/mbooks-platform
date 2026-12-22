@@ -1,0 +1,46 @@
+<div class="lab" id="lab-walks">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>A walk in the park</h3></div>
+<style>
+#lab-walks [hidden]{display:none!important}
+#lab-walks .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-walks button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-walks button:disabled{opacity:.45;cursor:default}
+#lab-walks input,#lab-walks select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-walks input.num{width:4.5em;direction:ltr}
+#lab-walks svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-walks svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-walks .out{margin:.4rem 0}
+#lab-walks .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-walks .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-walks table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-walks table.ct th,#lab-walks table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-walks table.ct td{color:#1f2a44;border-radius:3px}
+#lab-walks table.big{font-size:1.15rem}
+#lab-walks button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-walks .set{direction:ltr;unicode-bidi:isolate}
+#lab-walks .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-walks .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-walks .two>div{min-width:0}
+#lab-walks label{max-width:100%;min-width:0}
+#lab-walks select{max-width:min(100%,17rem)}
+#lab-walks .inf{padding-inline-start:1.2rem;font-size:.95rem}
+#lab-walks th{text-transform:none!important;font-variant:normal!important;letter-spacing:0!important;font-family:inherit!important}</style>
+<p>Choose the length of the walk. The lab counts all the walks by final height, shows the total of the columns divisible by three, and draws a random walk.</p>
+<div data-lab-body>
+<div class="row"><label>Length of the walk: <select data-n><option value="4">4</option><option value="6">6</option><option value="8" selected>8</option><option value="10">10</option><option value="12">12</option></select></label><button data-go>Random walk</button></div>
+<svg data-s viewBox="0 0 340 150" style="max-height:11rem;width:100%" role="img" aria-label="A walk"></svg><div class="tw"><table class="ct" data-t></table></div><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-walks"),q=function(s){return R.querySelector(s)},n=8,A=[];
+function fa(x){return String(x)}
+function table(n){var a=[[1]];for(var i=1;i<=n;i++){var r=new Array(i+1).fill(0);for(var h=0;h<a[i-1].length;h++){var v=a[i-1][h];r[h+1]+=v;r[h]+=v;if(h>0)r[h-1]+=v}a.push(r)}return a}
+function walk(){var w=[],h=0;for(var i=0;i<n;i++){var s=[1,0,-1].filter(function(d){return h+d>=0});
+ var wt=s.map(function(d){return cnt(n-i-1,h+d)}),T=wt.reduce(function(x,y){return x+y},0),r=Math.random()*T,k=0;while(r>=wt[k]){r-=wt[k];k++}h+=s[k];w.push(h)}return w}
+var memo={};function cnt(m,h){var key=m+","+h;if(key in memo)return memo[key];if(m===0)return 1;var t=cnt(m-1,h+1)+cnt(m-1,h)+(h>0?cnt(m-1,h-1):0);memo[key]=t;return t}
+function draw(){A=table(n);var last=A[n],tot=0,s=[0,0,0];last.forEach(function(v,h){tot+=v;s[h%3]+=v});
+ var t="<tr><th>height</th>";last.forEach(function(v,h){t+="<th>"+fa(h)+"</th>"});t+="</tr><tr><th>number</th>";last.forEach(function(v,h){t+='<td style="background:'+(h%3===0?"#fbeec2":"transparent")+'">'+fa(v)+"</td>"});q("[data-t]").innerHTML=t+"</tr>";
+ var prev=0;A[n-1].forEach(function(v){prev+=v});
+ q("[data-o]").textContent="Of the "+fa(tot)+" walks of length "+fa(n)+", "+fa(s[0])+" end at a height divisible by three (the shaded cells). The number of all walks of length "+fa(n-1)+" is "+fa(prev)+". "+fa(last[0])+" of the walks are Motzkin paths.";
+ var w=walk(),u=320/n,top=Math.max.apply(null,w.concat([1])),v=Math.min(24,110/top),p="M10 130";w.forEach(function(h,i){p+="L"+(10+(i+1)*u)+" "+(130-h*v)});
+ q("svg").innerHTML='<path d="M10 132H330" stroke="#9ec3d6" stroke-width="4"/><path d="'+p+'" fill="none" stroke="#1f6f5c" stroke-width="3" stroke-linejoin="round"/>';q("[data-o]").textContent+=" The walk drawn above ends at height "+fa(w[n-1])+"."}
+q("[data-n]").onchange=function(){n=+q("[data-n]").value;draw()};q("[data-go]").onclick=draw;draw()})();</script>
+</div>
+</div>

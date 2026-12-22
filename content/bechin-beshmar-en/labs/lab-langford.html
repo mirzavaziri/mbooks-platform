@@ -1,0 +1,43 @@
+<div class="lab" id="lab-langford">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>Langford sequences</h3></div>
+<style>
+#lab-langford [hidden]{display:none!important}
+#lab-langford .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-langford button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-langford button:disabled{opacity:.45;cursor:default}
+#lab-langford input,#lab-langford select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-langford input.num{width:4.5em;direction:ltr}
+#lab-langford svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-langford svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-langford .out{margin:.4rem 0}
+#lab-langford .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-langford .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-langford table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-langford table.ct th,#lab-langford table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-langford table.ct td{color:#1f2a44;border-radius:3px}
+#lab-langford table.big{font-size:1.15rem}
+#lab-langford button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-langford .set{direction:ltr;unicode-bidi:isolate}
+#lab-langford .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-langford .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-langford .two>div{min-width:0}
+#lab-langford label{max-width:100%;min-width:0}
+#lab-langford select{max-width:min(100%,17rem)}
+#lab-langford .inf{padding-inline-start:1.2rem;font-size:.95rem}
+#lab-langford th{text-transform:none!important;font-variant:normal!important;letter-spacing:0!important;font-family:inherit!important}</style>
+<p>Choose how many numbers there are. The laboratory searches for all the Langford or Skolem sequences, shows how many there are, and draws them one by one, with arcs joining the two copies of each number.</p>
+<div data-lab-body>
+<div class="row"><label>n: <select data-n><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="7">7</option><option value="8">8</option></select></label><label>Kind: <select data-k><option value="1">Langford</option><option value="0">Skolem</option></select></label><button data-next>Next sequence</button></div>
+<svg data-s viewBox="0 0 340 120" style="width:100%;max-height:10rem" role="img" aria-label="A sequence"></svg><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-langford"),q=function(s){return R.querySelector(s)},n=4,lang=1,all=[],idx=0;
+function fa(x){return String(x)}
+var cols=["#c0392b","#1f6f5c","#2b4a8f","#b8860b","#7d3c98","#16a085","#d35400","#2c3e50"];
+function search(){all=[];var s=new Array(2*n).fill(0);(function go(k){if(k===0){all.push(s.slice());return}for(var i=0;i+k+lang<2*n;i++){var j=i+k+lang;if(!s[i]&&!s[j]){s[i]=s[j]=k;go(k-1);s[i]=s[j]=0}}})(n);idx=0}
+function draw(){if(!all.length){q("svg").innerHTML="";q("[data-o]").textContent="There is no sequence for this n. One exists exactly when "+(lang?"n is 0 or 3 modulo 4":"n is 0 or 1 modulo 4")+".";return}
+ var s=all[idx],u=320/(2*n),h="";for(var k=1;k<=n;k++){var a=s.indexOf(k),b=s.lastIndexOf(k),x1=10+u*(a+.5),x2=10+u*(b+.5),top=88-(b-a)*6;h+='<path d="M'+x1+' 80Q'+(x1+x2)/2+" "+top+" "+x2+' 80" fill="none" stroke="'+cols[(k-1)%8]+'" stroke-width="2"/>'}
+ s.forEach(function(v,i){var x=10+u*(i+.5);h+='<circle cx="'+x+'" cy="96" r="'+Math.min(12,u/2-1)+'" fill="#fff" stroke="'+cols[(v-1)%8]+'" stroke-width="3"/><text x="'+x+'" y="101" text-anchor="middle" font-size="13">'+fa(v)+"</text>"});
+ q("svg").innerHTML=h;q("[data-o]").textContent="Sequence "+fa(idx+1)+" of "+fa(all.length)+" (a sequence and its reverse are counted separately): "+s.map(fa).join(", ")+"."}
+function reset(){n=+q("[data-n]").value;lang=+q("[data-k]").value;search();draw()}
+q("[data-n]").onchange=reset;q("[data-k]").onchange=reset;q("[data-next]").onclick=function(){if(all.length){idx=(idx+1)%all.length;draw()}};reset()})();</script>
+</div>
+</div>
