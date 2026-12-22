@@ -23,8 +23,13 @@ Applied to the Persian sources (`content/bechin-beshmar/src`) and to `bechin-bes
 | 17 | b0726 | ch12 12.2 | علت اینکه | علت این‌که | spelling as in the rest of the book |
 | 18 | b0742 | ch12, margin Pólya | ریاضیدان مجارستانی | ریاضی‌دان مجارستانی | spelling as in the rest of the book |
 
-## For the owner (not changed)
+## Asked by the owner's office (2026-12-22)
 
-- ch09, Section 9.4 and the box «یک حدس مثبت بودن»: «یکنوا» is used for *unimodal* (rising to the middle, then falling). «یکنوا» usually means monotone; «تک‌قله‌ای» is the usual word. The text defines the term, so it is not wrong. The English says "unimodal".
+| # | block | file | old | new | why |
+|---|---|---|---|---|---|
+| 19 | b0585 | ch09 9.4 | ضریب‌ها **یکنوا** هم هستند | ضریب‌ها **تک‌قله‌ای** هم هستند | unimodal, not monotone (the defining clause «یعنی تا وسط افزایش و سپس کاهش می‌یابند» stays) |
+| 20 | b0586 | ch09 9.4, box of Guo–Krattenthaler | متقارن و یکنوا می‌سازند | متقارن و تک‌قله‌ای می‌سازند | same; 10.4 (b0641) already says تک‌قله‌ای |
+
+«یکنوا» in ch04 (lab-szekeres, exercise) means monotone and stays.
 
 The per-chapter notes of the translators are in `fixes/`.

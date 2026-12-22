@@ -16,7 +16,7 @@ Subtitle: Combinatorics and Its Applications. Author: Madjid Mirzavaziri. Britis
 
 ## Names and books
 - آریث‌لند → Arithland (never "City of Mathematics"). دانشجو → student; دانش‌آموز → pupil; بازارچه → the bazaar.
-- «شمردنی‌ها را بشمار!» → *Count the Countables!* (its sections keep their numbers); «عمل کن!» → *Take Action!*; «طبیعی باش!» → *Be Natural!*; «ساختار را بساز!» → *Build the Structure!*; «اثباتش کن!» → *Prove It!*; «نقل‌قول‌های ریاضی» → *Mathematics Quotes* (Kimia Naranjani and Madjid Mirzavaziri). Daniel's manuscript: **Counting in Graphs**, Madjid Mirzavaziri and Daniel Yaghoobi. Course names: «ترکیبیات و کاربردها» Combinatorics and Its Applications (BSc); «آنالیز ترکیبی» Combinatorial Analysis (MSc); «مباحثی در ترکیبیات» Topics in Combinatorics (PhD).
+- «شمردنی‌ها را بشمار!» → *Count the Countables!* (its sections keep their numbers); «عمل کن!» → *Take Action!*; «طبیعی باش!» → *Be Natural!*; «ساختار را بساز!» and «اثباتش کن!»: no English title yet (do not name them in English text); «نقل‌قول‌های ریاضی» → *Mathematics Quotes* (Kimia Naranjani and Madjid Mirzavaziri). Daniel's manuscript: **Counting in Graphs**, Madjid Mirzavaziri and Daniel Yaghoobi. Course names: «ترکیبیات و کاربردها» Combinatorics and Its Applications (BSc); «آنالیز ترکیبی» Combinatorial Analysis (MSc); «مباحثی در ترکیبیات» Topics in Combinatorics (PhD).
 - Book titles in italics *…*; paper titles stay in bold as in the Persian. Person names in their usual Latin spelling (Kőnig, Erdős, Möbius, Pólya, Prüfer, Hadamard, Ryser, Bregman, Lah, Motzkin, Ferrers, Sylvester, Langford, Steiner, Kirkman, Burnside, Schur, Sperner, Dilworth, Mirsky, Szekeres).
 
 ## Chapters and sections (the game cites them)
