@@ -1,0 +1,36 @@
+<div class="row"><label>Number: <input data-n value="60" style="width:6em"></label><button data-go>Show</button><button data-all>Fill all</button><button data-ex>Another example</button></div>
+<div data-list></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x).replace(/-/g,"−")};
+var EX=[60,120,210,72,36,24,144,90,2310,5400],ei=0,N,F,MU,CO,msg="",simple=0;
+function primes(n){var o=[],d=2;while(n>1){while(n%d===0){o.push(d);n/=d}d++}return o}
+function key(x){return x.slice().sort(function(a,b){return b-a}).join("×")}
+function facts(n){var out=[];(function go(n,mn,acc){if(n===1){out.push(acc.slice().sort(function(a,b){return b-a}));return}for(var d=mn;d<=n;d++)if(n%d===0&&(d===n||d*d<=n)){acc.push(d);go(n/d,d,acc);acc.pop()}})(n,2,[]);return out}
+function coars(x){var res={};(function go(i,blocks){if(i===x.length){res[key(blocks.map(function(b){return b}))]=1;return}
+ for(var j=0;j<blocks.length;j++){blocks[j]*=x[i];go(i+1,blocks);blocks[j]/=x[i]}blocks.push(x[i]);go(i+1,blocks);blocks.pop()})(0,[]);return Object.keys(res)}
+function H(m,memo){memo=memo||{};if(m===1)return 1;if(memo[m])return memo[m];var s=0;for(var d=1;d<m;d++)if(m%d===0)s+=H(d,memo);return memo[m]=s}
+function fact(k){var r=1;for(var i=2;i<=k;i++)r*=i;return r}
+function predict(x){var c={},s=0;x.forEach(function(d){if(d%simple){c[d]=(c[d]||0)+1}});var den=1;for(var d in c)den*=fact(c[d]);return (x.length%2?1:-1)*fact(x.length-1)/den}
+function load(n){msg="";N=n;var p=primes(n),cnt={};if(n<2||n>100000){msg="Enter a number between 2 and 100000.";F=[];draw();return}
+ if(p.length>8){msg="This number has more than eight prime factors. Choose a smaller number.";F=[];draw();return}
+ p.forEach(function(d){cnt[d]=(cnt[d]||0)+1});simple=0;for(var d in cnt)if(cnt[d]===1){simple=+d}
+ F=facts(n);if(F.length>300){msg="This number has more than 300 factorisations. Choose a smaller number.";F=[];draw();return}
+ F.sort(function(a,b){return a.length-b.length});MU={};CO={};F.forEach(function(x){CO[key(x)]=coars(x).filter(function(k){return k!==key(x)})});draw()}
+function ready(x){return CO[key(x)].every(function(k){return k in MU})}
+function fill(x){var k=key(x);if(k in MU)return;if(!ready(x)){msg="First fill in all the factorisations that can be reached from "+FA(k)+".";return}
+ var s=0;CO[k].forEach(function(y){s+=MU[y]});MU[k]=x.length===1?1:-s;
+ msg="μ("+FA(k)+") is "+FA(MU[k])+(x.length>1?", because the sum of the "+FA(CO[k].length)+(CO[k].length===1?" higher value is ":" higher values is ")+FA(s)+".":".");
+ if(simple)msg+=" The prediction of the theorem of Section 8.6, with the simple factor "+FA(simple)+", is "+FA(predict(x))+"."}
+function draw(){var h="",by={};F.forEach(function(x){(by[x.length]=by[x.length]||[]).push(x)});
+ Object.keys(by).forEach(function(L){h+="<p>"+FA(L)+(+L===1?" factor: ":" factors: ");by[L].forEach(function(x){var k=key(x),v=k in MU;
+  h+="<button class='chip' data-k='"+k+"' style='background:"+(v?"#1f6f5c;color:#fff":ready(x)?"#fbeec2":"#eee")+"'><span class='set'>"+FA(k)+"</span> : <span class='set'>"+(v?FA(MU[k]):"?")+"</span></button> "});h+="</p>"});
+ q("[data-list]").innerHTML=h;var t=msg;
+ if(F.length){var done=F.every(function(x){return key(x) in MU});t+=" "+FA(N)+" has "+FA(F.length)+(F.length===1?" factorisation.":" factorisations.");
+  if(done){var a=0;F.forEach(function(x){a+=Math.abs(MU[key(x)])});t+=" The sum of the absolute values is "+FA(a)+".";if(simple&&F[F.length-1].length>1)t+=" Twice the number of ordered factorisations of "+FA(N/simple)+" is "+FA(2*H(N/simple))+" too."}}
+ q("[data-o]").textContent=t;
+ R.querySelectorAll("[data-list] button").forEach(function(b){b.onclick=function(){var x=b.dataset.k.split("×").map(Number);fill(x);draw()}})}
+q("[data-go]").onclick=function(){load(parseInt(q("[data-n]").value,10))};
+q("[data-ex]").onclick=function(){ei=(ei+1)%EX.length;q("[data-n]").value=EX[ei];load(EX[ei])};
+q("[data-all]").onclick=function(){msg="";for(var r=0;r<F.length;r++)F.forEach(function(x){if(!(key(x) in MU)&&ready(x)){var s=0;CO[key(x)].forEach(function(y){s+=MU[y]});MU[key(x)]=x.length===1?1:-s}});draw()};
+load(60)})();</script>

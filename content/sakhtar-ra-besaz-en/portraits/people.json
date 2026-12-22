@@ -1,0 +1,114 @@
+{
+ "Arthur Cayley": {
+  "image": "cayley",
+  "latin": "Arthur Cayley",
+  "years": "1821–1895",
+  "url": "https://en.wikipedia.org/wiki/Arthur_Cayley",
+  "credit": "Wikimedia Commons, Herbert Barraud (before 1883), public domain"
+ },
+ "George Pólya": {
+  "image": "polya",
+  "latin": "George Pólya",
+  "years": "1887–1985",
+  "url": "https://en.wikipedia.org/wiki/George_Pólya",
+  "credit": "Wikimedia Commons, ETH-Bibliothek Zürich, Portr_13887-19-AL, public domain"
+ },
+ "Paul Erdős": {
+  "image": "erdos",
+  "latin": "Paul Erdős",
+  "years": "1913–1996",
+  "url": "https://en.wikipedia.org/wiki/Paul_Erdős",
+  "credit": "Wikimedia Commons, Kmhkmh (1992), CC BY 3.0"
+ },
+ "Paul Halmos": {
+  "image": "halmos",
+  "latin": "Paul Halmos",
+  "years": "1916–2006",
+  "url": "https://en.wikipedia.org/wiki/Paul_Halmos",
+  "credit": "Wikimedia Commons, George Bergman (1986), CC BY-SA 4.0"
+ },
+ "Henri Poincaré": {
+  "image": "poincare",
+  "latin": "Henri Poincaré",
+  "years": "1854–1912",
+  "url": "https://en.wikipedia.org/wiki/Henri_Poincaré",
+  "credit": "Wikimedia Commons, Manuel (Paris), public domain"
+ },
+ "John Edensor Littlewood": {
+  "image": "littlewood",
+  "latin": "John Edensor Littlewood",
+  "years": "1885–1977",
+  "url": "https://en.wikipedia.org/wiki/John_Edensor_Littlewood",
+  "credit": "Wikimedia Commons, Stearn, The Illustrated London News (1905), public domain"
+ },
+ "Stanisław Ulam": {
+  "image": "ulam",
+  "latin": "Stanisław Ulam",
+  "years": "1909–1984",
+  "url": "https://en.wikipedia.org/wiki/Stanislaw_Ulam",
+  "credit": "Wikimedia Commons, Los Alamos National Laboratory (c. 1945), public domain"
+ },
+ "Donald Knuth": {
+  "image": "knuth",
+  "latin": "Donald Knuth",
+  "years": "born 1938",
+  "url": "https://en.wikipedia.org/wiki/Donald_Knuth",
+  "credit": "Wikimedia Commons, Alex Handy (2011), CC BY-SA 2.0"
+ },
+ "Leonhard Euler": {
+  "image": "euler",
+  "latin": "Leonhard Euler",
+  "years": "1707–1783",
+  "url": "https://en.wikipedia.org/wiki/Leonhard_Euler",
+  "credit": "Wikimedia Commons, Jakob Emanuel Handmann (1753), public domain"
+ },
+ "Blaise Pascal": {
+  "image": "pascal",
+  "latin": "Blaise Pascal",
+  "years": "1623–1662",
+  "url": "https://en.wikipedia.org/wiki/Blaise_Pascal",
+  "credit": "Wikimedia Commons, unknown artist (c. 1690), Versailles, public domain"
+ },
+ "Carl Friedrich Gauss": {
+  "image": "gauss",
+  "latin": "Carl Friedrich Gauss",
+  "years": "1777–1855",
+  "url": "https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss",
+  "credit": "Wikimedia Commons, Christian Albrecht Jensen (1840), public domain"
+ },
+ "Gian-Carlo Rota": {
+  "image": "rota",
+  "latin": "Gian-Carlo Rota",
+  "years": "1932–1999",
+  "url": "https://en.wikipedia.org/wiki/Gian-Carlo_Rota",
+  "credit": "Wikimedia Commons, Konrad Jacobs, CC BY-SA 2.0 de"
+ },
+ "Godfrey Harold Hardy": {
+  "image": "hardy",
+  "latin": "Godfrey Harold Hardy",
+  "years": "1877–1947",
+  "url": "https://en.wikipedia.org/wiki/G._H._Hardy",
+  "credit": "Wikimedia Commons, public domain"
+ },
+ "Carl Gustav Jacob Jacobi": {
+  "image": "jacobi",
+  "latin": "Carl Gustav Jacob Jacobi",
+  "years": "1804–1851",
+  "url": "https://en.wikipedia.org/wiki/Carl_Gustav_Jacob_Jacobi",
+  "credit": "Wikimedia Commons, public domain"
+ },
+ "James Joseph Sylvester": {
+  "image": "sylvester",
+  "latin": "James Joseph Sylvester",
+  "years": "1814–1897",
+  "url": "https://en.wikipedia.org/wiki/James_Joseph_Sylvester",
+  "credit": "Wikimedia Commons, public domain"
+ },
+ "Peter Guthrie Tait": {
+  "image": "tait",
+  "latin": "Peter Guthrie Tait",
+  "years": "1831–1901",
+  "url": "https://en.wikipedia.org/wiki/Peter_Guthrie_Tait",
+  "credit": "Wikimedia Commons, \"Dr Adamson of St Andrews\", public domain"
+ }
+}

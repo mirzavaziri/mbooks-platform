@@ -1,0 +1,33 @@
+<div class="row"><label>Number of vertices: <select data-n><option value="6">6</option><option value="7" selected>7</option><option value="8">8</option></select></label><button data-rand>Random K4-free graph</button><button data-step>One symmetrisation step</button><button data-clear>Clear</button></div>
+<svg data-g viewBox="0 0 340 340" role="img" aria-label="A graph whose edges are built by tapping pairs of vertices"></svg><p class="out" aria-live="polite" data-o></p><p class="inf" data-m></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)},n=7,A=[],msg="";
+function P(i){var a=2*Math.PI*i/n;return[170+125*Math.sin(a),170-125*Math.cos(a)]}
+function d(v){var c=0;for(var u=0;u<n;u++)c+=A[v][u];return c}
+function m(){var c=0;for(var v=0;v<n;v++)c+=d(v);return c/2}
+function t3(){var a=Math.floor(n/3),r=n%3,s=n*(n-1)/2;return s-r*(a+1)*a/2-(3-r)*a*(a-1)/2}
+function k4(){for(var a=0;a<n;a++)for(var b=a+1;b<n;b++)if(A[a][b])for(var c=b+1;c<n;c++)if(A[a][c]&&A[b][c])for(var e=c+1;e<n;e++)if(A[a][e]&&A[b][e]&&A[c][e])return[a,b,c,e];return null}
+function clone(x,y){for(var u=0;u<n;u++){if(u!==x){A[x][u]=A[u][x]=(u===y?0:A[y][u])}}}
+function step(){var best=null;
+ for(var u=0;u<n;u++)for(var v=0;v<n;v++)if(u!==v&&!A[u][v]&&d(v)>d(u)&&(!best||d(v)-d(u)>best[2]))best=[u,v,d(v)-d(u)];
+ if(best){clone(best[0],best[1]);return"Vertex "+(best[0]+1)+" was replaced by a copy of the non-adjacent vertex "+(best[1]+1)+", because its degree was larger by "+best[2]+"."}
+ for(u=0;u<n;u++)for(var w=u+1;w<n;w++)if(A[u][w])for(v=0;v<n;v++)if(v!==u&&v!==w&&!A[u][v]&&!A[w][v]){clone(u,v);clone(w,v);return"Vertices "+(u+1)+" and "+(w+1)+" were neighbours, but neither was a neighbour of "+(v+1)+". Both were replaced by copies of "+(v+1)+"."}
+ var cl=[],seen=[];for(u=0;u<n;u++)if(!seen[u]){var c=[];for(v=0;v<n;v++)if(v===u||!A[u][v]){c.push(v);seen[v]=1}cl.push(c)}
+ cl.sort(function(a,b){return b.length-a.length});
+ if(cl.length<3&&cl[0].length>1){var x=cl[0][0];for(v=0;v<n;v++)if(v!==x)A[x][v]=A[v][x]=1;return"The graph had "+cl.length+(cl.length===1?" part":" parts")+". Vertex "+(x+1)+" became a new part."}
+ if(cl[0].length-cl[cl.length-1].length>=2){x=cl[0][0];var to=cl[cl.length-1];for(v=0;v<n;v++)if(v!==x)A[x][v]=A[v][x]=(to.indexOf(v)>=0?0:1);return"Vertex "+(x+1)+" moved from the largest part to the smallest part."}
+ return"The graph is the Turán graph, and no further step remains."}
+function draw(){var K=k4(),s="";
+ for(var a=0;a<n;a++)for(var b=a+1;b<n;b++){var p=P(a),r=P(b),hot=K&&K.indexOf(a)>=0&&K.indexOf(b)>=0;
+  if(A[a][b])s+='<path d="M'+p+"L"+r+'" stroke="'+(hot?"#c0392b":"#6b5a2b")+'" stroke-width="'+(hot?5:2.6)+'"/>';
+  else s+='<path d="M'+p+"L"+r+'" stroke="#bbb" stroke-width="1" stroke-dasharray="3 5"/>';
+  s+='<path data-a="'+a+'" data-b="'+b+'" d="M'+p+"L"+r+'" stroke="transparent" stroke-width="14" style="cursor:pointer"/>'}
+ for(a=0;a<n;a++){p=P(a);s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="15" fill="var(--paper,#fff)" stroke="var(--ink-2)" stroke-width="1.8"/><text x="'+p[0]+'" y="'+(p[1]+6)+'" text-anchor="middle" font-size="16">'+(a+1)+"</text>"}
+ q("svg").innerHTML=s;q("svg").querySelectorAll("[data-a]").forEach(function(el){el.onclick=function(){var a=+el.getAttribute("data-a"),b=+el.getAttribute("data-b");A[a][b]=A[b][a]=1-A[a][b];msg="";draw()}});
+ q("[data-o]").textContent="The number of edges is "+m()+" and t("+n+",3) is "+t3()+". "+(K?"This graph has a K4. Vertices "+K.slice(0,3).map(function(x){return x+1}).join(", ")+" and "+(K[3]+1)+" are pairwise neighbours.":"This graph is K4-free.");
+ q("[data-m]").textContent=msg}
+function reset(){A=[];for(var i=0;i<n;i++){A.push([]);for(var j=0;j<n;j++)A[i].push(0)}}
+q("[data-n]").onchange=function(){n=+q("[data-n]").value;reset();msg="";draw()};
+q("[data-rand]").onclick=function(){reset();var E=[];for(var a=0;a<n;a++)for(var b=a+1;b<n;b++)E.push([a,b]);E.sort(function(){return Math.random()-.5});
+ E.forEach(function(e){if(Math.random()<.8){A[e[0]][e[1]]=A[e[1]][e[0]]=1;if(k4())A[e[0]][e[1]]=A[e[1]][e[0]]=0}});msg="A random K4-free graph has been built.";draw()};
+q("[data-step]").onclick=function(){if(k4()){msg="Symmetrisation only makes sense for a K4-free graph. First remove an edge of the K4.";draw();return}var before=m();msg=step()+" The number of edges went from "+before+" to "+m()+".";draw()};
+q("[data-clear]").onclick=function(){reset();msg="";draw()};reset();draw()})();</script>

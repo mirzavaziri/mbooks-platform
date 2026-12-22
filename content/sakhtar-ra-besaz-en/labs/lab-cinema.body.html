@@ -1,0 +1,21 @@
+<div class="row"><label>Hall: <select data-h><option value="c">Cinema</option><option value="t">Theatre</option></select></label><label>Seats: <select data-n><option>8</option><option selected>10</option><option>12</option><option>15</option><option>18</option><option>24</option></select></label><button data-auto>Random choice for the rest</button><button data-reset>Start again</button></div>
+<div data-g style="display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:center;margin:10px 0"></div>
+<p class="out" aria-live="polite" data-o></p><p class="inf" data-m></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+var MB=[0,0,1,1,2,2,3,3,3,4,5,5,5,5,6,7,7,7,8,8,8,9,10,10,10];
+var n=10,hall="c",seat=[],who=[],order=[],k=0,out=[],msg="";
+function isP(p){if(p<2)return false;for(var d=2;d*d<=p;d++)if(p%d===0)return false;return true}
+function bound(){var P=0;for(var p=Math.floor(n/2)+1;p<=n;p++)if(isP(p))P++;return Math.floor((n-P+1)/2)}
+function allowed(i){var r=[];for(var s=1;s<=n;s++)if((hall==="c"?s%i===0:i%s===0)&&!who[s])r.push(s);return r}
+function advance(){while(k<n){var i=order[k];if(allowed(i).length)return;out.push(i);msg="Spectator "+i+" found no permitted empty seat and went home.";k++}}
+function sit(s){var i=order[k];who[s]=i;seat[i]=s;msg="Spectator "+i+" sat on seat "+s+".";k++;advance();draw()}
+function draw(){var g=q("[data-g]");g.innerHTML="";var cur=k<n?order[k]:0,al=cur?allowed(cur):[];
+ for(var s=1;s<=n;s++){(function(s){var b=document.createElement("button");b.style.cssText="min-width:46px;font-size:16px;line-height:1.3";
+  b.innerHTML="<b>"+s+"</b><br><small>"+(who[s]?"spectator "+who[s]:"empty")+"</small>";
+  if(al.indexOf(s)>=0){b.style.background="#1f6f5c";b.style.color="#fff";b.onclick=function(){sit(s)}}else b.disabled=true;g.appendChild(b)})(s)}
+ var empty=0;for(s=1;s<=n;s++)if(!who[s])empty++;
+ q("[data-o]").textContent=k<n?("It is the turn of spectator "+cur+". The green seats are permitted and empty for them."):("Everyone has come in. "+out.length+(out.length===1?" person went home and ":" people went home and ")+empty+(empty===1?" seat was":" seats were")+" left empty. The best possible number for "+n+" seats is "+MB[n]+", and the prime bound is "+bound()+"."+(out.length===MB[n]?" You reached the best number.":""));
+ q("[data-m]").textContent=msg}
+function reset(){n=+q("[data-n]").value;hall=q("[data-h]").value;seat=[];who=[];out=[];k=0;msg="";order=[];for(var i=1;i<=n;i++)order.push(hall==="c"?i:n+1-i);advance();draw()}
+q("[data-auto]").onclick=function(){while(k<n){var a=allowed(order[k]);who[a[Math.floor(Math.random()*a.length)]]=order[k];k++;advance()}msg="The remaining spectators chose their seats at random.";draw()};
+q("[data-h]").onchange=reset;q("[data-n]").onchange=reset;q("[data-reset]").onclick=reset;reset()})();</script>

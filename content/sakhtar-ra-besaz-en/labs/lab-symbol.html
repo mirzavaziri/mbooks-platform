@@ -1,0 +1,71 @@
+<div class="lab" id="lab-symbol">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>Symbol by Symbol</h3></div>
+<style>
+#lab-symbol [hidden]{display:none!important}
+#lab-symbol .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-symbol button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-symbol button:disabled{opacity:.45;cursor:default}
+#lab-symbol input,#lab-symbol select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-symbol input.num{width:4.5em;direction:ltr}
+#lab-symbol svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-symbol svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-symbol .out{margin:.4rem 0}
+#lab-symbol .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-symbol .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-symbol table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-symbol table.ct th,#lab-symbol table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-symbol table.ct td{color:#1f2a44;border-radius:3px}
+#lab-symbol table.big{font-size:1.15rem}
+#lab-symbol button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-symbol .set{direction:ltr;unicode-bidi:isolate}
+#lab-symbol .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-symbol .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-symbol .two>div{min-width:0}
+#lab-symbol label{max-width:100%;min-width:0}
+#lab-symbol select{max-width:min(100%,17rem)}
+#lab-symbol .inf{padding-inline-start:1.2rem;font-size:.95rem}
+#lab-symbol th{text-transform:none!important;font-variant:normal!important;letter-spacing:0!important;font-family:inherit!important}</style>
+<p>Choose the size of the table, and click on the cells to place or remove the current symbol. The laboratory shows in how many ways the current symbol can be completed, and how many ways the next symbol will have once the current one is complete. After two symbols it also gives the cycle type of the permutation that takes the first symbol to the second, and the prediction of the formula of Section 7.5. The button "A random choice" completes the current symbol in one of the possible ways.</p>
+<div data-lab-body>
+<div class="row"><label>Table size: <select data-n><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option></select></label><button data-rnd>A random choice</button><button data-undo>Remove the current symbol</button><button data-reset>Start again</button></div>
+<div class="tw"><table class="ct big" data-m></table></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-symbol"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x)};
+var N=5,B,S=1,msg="",COL=["#fbeec2","#1f6f5c","#2b4a8f","#b5525c","#6b5a2b","#4a7a3a","#7a4a8a"];
+function fact(m){var f=1;for(var i=2;i<=m;i++)f*=i;return f}
+function C(a,b){if(b<0||b>a)return 0;return fact(a)/(fact(b)*fact(a-b))}
+function U(s){if(s===0)return 2;var t=0;for(var k=0;k<=s;k++)t+=Math.pow(-1,k)*2*s/(2*s-k)*C(2*s-k,k)*fact(s-k);return Math.round(t)}
+function fresh(){B=[];for(var i=0;i<N;i++){B.push([]);for(var j=0;j<N;j++)B[i].push(0)}S=1;msg="";draw()}
+function count(s){var rows=[],cm=0;for(var i=0;i<N;i++){var has=false;for(var j=0;j<N;j++)if(B[i][j]===s){has=true;cm|=1<<j}if(!has)rows.push(i)}
+ var dp={};dp[cm]=1;rows.forEach(function(i){var nd={};for(var m in dp){var mm=+m;for(var j=0;j<N;j++)if(!B[i][j]&&!(mm>>j&1)){var t=mm|1<<j;nd[t]=(nd[t]||0)+dp[m]}}dp=nd});return dp[(1<<N)-1]||0}
+function placed(s){var c=0;for(var i=0;i<N;i++)for(var j=0;j<N;j++)if(B[i][j]===s)c++;return c}
+function perm(s){var p=[];for(var i=0;i<N;i++)for(var j=0;j<N;j++)if(B[i][j]===s)p[i]=j;return p}
+function predict(){var x=perm(1),y=perm(2),xi=[];for(var i=0;i<N;i++)xi[x[i]]=i;var z=y.map(function(c){return xi[c]}),seen=[],L=[];
+ for(var i=0;i<N;i++)if(!seen[i]){var l=0,j=i;while(!seen[j]){seen[j]=1;j=z[j];l++}L.push(l)}L.sort(function(a,b){return b-a});
+ var tot=0;(function go(k,sum){if(k===L.length){tot+=U(Math.abs(sum));return}var e=L[k]>=2?[-1,1]:[-1,0,1];e.forEach(function(v){go(k+1,sum+v*L[k])})})(0,0);
+ return [L,tot/2]}
+function draw(){var h="";for(var i=0;i<N;i++){h+="<tr>";for(var j=0;j<N;j++){var v=B[i][j];
+ h+="<td style='padding:0'><button class='cell' data-i='"+i+"' data-j='"+j+"' style='background:"+COL[v?Math.min(v,6):0]+";"+(v?"color:#fff":"")+"'>"+(v?FA(v):"")+"</button></td>"}h+="</tr>"}
+ q("[data-m]").innerHTML=h;var t=msg;
+ if(S>N)t+=" The table is complete and is a Latin square.";
+ else{var p=placed(S),c=count(S);t+=" The current symbol is "+FA(S)+", and it has been placed "+FA(p)+" of "+FA(N)+" times. ";
+  t+=c?"This symbol can be completed in "+FA(c)+(c===1?" way.":" ways."):"This symbol can no longer be completed. Remove one of its cells.";
+  if(S===3&&p===0){var r=predict();t+=" The cycle lengths of the permutation between the first two symbols are "+FA(r[0].length>1?r[0].slice(0,-1).join(", ")+" and "+r[0][r[0].length-1]:r[0][0])+", and the formula of Section 7.5 predicts "+FA(r[1])+"."}}
+ q("[data-o]").textContent=t;
+ R.querySelectorAll("[data-m] button").forEach(function(b){b.onclick=function(){click(+b.dataset.i,+b.dataset.j)}})}
+function done(){if(S<=N&&placed(S)===N){S++;msg="Symbol "+FA(S-1)+" is complete."+(S<=N?(function(c){return " Symbol "+FA(S)+" can be placed in "+FA(c)+(c===1?" way.":" ways.")})(count(S)):"")}}
+function click(i,j){msg="";if(S>N)return;var v=B[i][j];
+ if(v===S){B[i][j]=0}else if(v){msg="This cell is already filled."}
+ else{var ok=true;for(var k=0;k<N;k++)if(B[i][k]===S||B[k][j]===S)ok=false;if(ok)B[i][j]=S;else msg="The symbol already appears in this row or column."}
+ done();draw()}
+function rnd(){msg="";if(S>N){draw();return}var rows=[];for(var i=0;i<N;i++){var h=false;for(var j=0;j<N;j++)if(B[i][j]===S)h=true;if(!h)rows.push(i)}
+ var used={};for(var i=0;i<N;i++)for(var j=0;j<N;j++)if(B[i][j]===S)used[j]=1;
+ function go(k){if(k===rows.length)return true;var i=rows[k],js=[];for(var j=0;j<N;j++)if(!B[i][j]&&!used[j])js.push(j);js.sort(function(){return Math.random()-0.5});
+  for(var a=0;a<js.length;a++){var j=js[a];B[i][j]=S;used[j]=1;if(go(k+1))return true;B[i][j]=0;delete used[j]}return false}
+ if(!go(0))msg="The current symbol cannot be completed.";done();draw()}
+q("[data-n]").onchange=function(){N=+q("[data-n]").value;fresh()};q("[data-rnd]").onclick=rnd;q("[data-reset]").onclick=fresh;
+q("[data-undo]").onclick=function(){if(S>N)S=N;for(var i=0;i<N;i++)for(var j=0;j<N;j++)if(B[i][j]===S)B[i][j]=0;msg="";draw()};
+fresh()})();</script>
+</div>
+</div>

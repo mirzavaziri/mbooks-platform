@@ -1,0 +1,65 @@
+<div class="lab" id="lab-flow">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>Augmenting paths</h3></div>
+<style>
+#lab-flow [hidden]{display:none!important}
+#lab-flow .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-flow button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-flow button:disabled{opacity:.45;cursor:default}
+#lab-flow input,#lab-flow select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-flow input.num{width:4.5em;direction:ltr}
+#lab-flow svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-flow svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-flow .out{margin:.4rem 0}
+#lab-flow .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-flow .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-flow table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-flow table.ct th,#lab-flow table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-flow table.ct td{color:#1f2a44;border-radius:3px}
+#lab-flow table.big{font-size:1.15rem}
+#lab-flow button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-flow .set{direction:ltr;unicode-bidi:isolate}
+#lab-flow .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-flow .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-flow .two>div{min-width:0}
+#lab-flow label{max-width:100%;min-width:0}
+#lab-flow select{max-width:min(100%,17rem)}
+#lab-flow .inf{padding-inline-start:1.2rem;font-size:.95rem}
+#lab-flow th{text-transform:none!important;font-variant:normal!important;letter-spacing:0!important;font-family:inherit!important}</style>
+<p>In this lab, choose the water network of Arithland or another network, and run the augmenting paths step by step. Each step shows a shortest augmenting path and increases the flow along it. When no path is left, the lab colours the vertices that can still be reached from the spring. The edges leaving these vertices form a minimum cut.</p>
+<div data-lab-body>
+<div class="row"><label>Network: <select data-k><option value="0">Arithland water</option><option value="1">Matching in a bipartite graph</option><option value="2">A network with a backward edge</option></select></label><button data-step>One step</button><button data-all>To the end</button><button data-reset>Start again</button></div>
+<svg data-g viewBox="0 0 460 300" role="img" aria-label="A directed network with the flow and capacity written on each edge"></svg><p class="out" aria-live="polite" data-o></p><p class="inf" data-m></p>
+<script>(function(){var R=document.getElementById("lab-flow"),q=function(s){return R.querySelector(s)};
+var NETS=[
+ {P:{s:[40,150],a:[160,60],b:[160,240],c:[300,60],d:[300,240],t:[420,150]},E:[["s","a",4],["s","b",3],["a","b",1],["a","c",3],["b","d",2],["c","d",1],["c","t",2],["d","t",3]]},
+ {P:{s:[30,150],x1:[150,50],x2:[150,150],x3:[150,250],y1:[310,50],y2:[310,150],y3:[310,250],t:[430,150]},E:[["s","x1",1],["s","x2",1],["s","x3",1],["x1","y1",9],["x1","y2",9],["x2","y1",9],["x3","y1",9],["x3","y3",9],["y1","t",1],["y2","t",1],["y3","t",1]]},
+ {P:{s:[40,150],a:[200,50],b:[200,250],t:[420,150]},E:[["s","a",5],["s","b",5],["a","b",5],["a","t",5],["b","t",5]]}];
+var k=0,f=[],msg="",done=false,S=null,path=null;
+function N(){return NETS[k]}
+function bfs(){var E=N().E,prev={s:null},Q=["s"];for(var h=0;h<Q.length;h++){var u=Q[h];for(var i=0;i<E.length;i++){var e=E[i];
+ if(e[0]===u&&!(e[1] in prev)&&f[i]<e[2]){prev[e[1]]=[i,1];Q.push(e[1])}
+ if(e[1]===u&&!(e[0] in prev)&&f[i]>0){prev[e[0]]=[i,-1];Q.push(e[0])}}}return prev}
+function val(){var v=0;N().E.forEach(function(e,i){if(e[0]==="s")v+=f[i];if(e[1]==="s")v-=f[i]});return v}
+function step(){var prev=bfs();if(!("t" in prev)){done=true;S=Object.keys(prev);path=null;var c=0;N().E.forEach(function(e){if(S.indexOf(e[0])>=0&&S.indexOf(e[1])<0)c+=e[2]});
+ msg="There is no augmenting path left. The coloured vertices can still be reached from s. The capacity of the cut leaving them is "+c+", equal to the value of the flow.";return}
+ var p=[],v="t",eps=1e9;while(v!=="s"){var r=prev[v],e=N().E[r[0]];p.push(r);eps=Math.min(eps,r[1]===1?e[2]-f[r[0]]:f[r[0]]);v=r[1]===1?e[0]:e[1]}
+ p.reverse();var names=["s"];p.forEach(function(r){var e=N().E[r[0]];names.push(r[1]===1?e[1]:e[0])});
+ p.forEach(function(r){f[r[0]]+=r[1]*eps});path=p.map(function(r){return r[0]});
+ var back=p.some(function(r){return r[1]===-1});msg="The path "+names.join(" ")+" was run with slack "+eps+"."+(back?" This path uses a backward edge and takes back part of the earlier flow.":"")}
+function draw(){var P=N().P,E=N().E,s='<defs><marker id="arF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b5a2b"/></marker></defs>';
+ E.forEach(function(e,i){var a=P[e[0]],b=P[e[1]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uy=(b[1]-a[1])/L,hot=path&&path.indexOf(i)>=0;
+  var x1=a[0]+ux*20,y1=a[1]+uy*20,x2=b[0]-ux*22,y2=b[1]-uy*22,col=hot?"#c0392b":(f[i]>0?"#1f6f5c":"#6b5a2b");
+  s+='<path d="M'+x1+" "+y1+"L"+x2+" "+y2+'" stroke="'+col+'" stroke-width="'+(f[i]>0?4:2)+'" marker-end="url(#arF)"/>';
+  var mx=(a[0]+b[0])/2-uy*15,my=(a[1]+b[1])/2+ux*15,cp=e[2]>8?"∞":e[2];
+  s+='<rect x="'+(mx-20)+'" y="'+(my-11)+'" width="40" height="21" rx="6" fill="#fff" stroke="#2b4a8f" stroke-width="1"/><text x="'+mx+'" y="'+(my+5)+'" font-size="14" text-anchor="middle" fill="#2b4a8f" direction="ltr">'+f[i]+"/"+cp+"</text>"});
+ Object.keys(P).forEach(function(v){var p=P[v],inS=S&&S.indexOf(v)>=0;s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="18" fill="'+(inS?"#f6d7a7":"var(--paper,#fff)")+'" stroke="var(--ink-2)" stroke-width="1.8"/><text x="'+p[0]+'" y="'+(p[1]+6)+'" text-anchor="middle" font-size="15" font-style="italic">'+v+"</text>"});
+ q("svg").innerHTML=s;q("[data-o]").textContent="The value of the flow is now "+val()+"."+(done?" This flow is maximum.":"");q("[data-m]").textContent=msg}
+function reset(){f=N().E.map(function(){return 0});done=false;S=null;path=null;msg="";
+ if(k===1)msg="Capacity ∞ means a number larger than the number of vertices. Every integral flow is a matching.";
+ if(k===2){f=[5,0,5,0,5];msg="The starting flow has sent 5 litres along the path s a b t. The next step crosses the edge ab backwards."}draw()}
+q("[data-k]").onchange=function(){k=+q("[data-k]").value;reset()};
+q("[data-step]").onclick=function(){if(!done)step();draw()};
+q("[data-all]").onclick=function(){var g=0;while(!done&&g<50){step();g++}draw()};
+q("[data-reset]").onclick=reset;reset()})();</script>
+</div>
+</div>

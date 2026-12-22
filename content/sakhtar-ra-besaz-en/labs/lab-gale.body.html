@@ -1,0 +1,25 @@
+<div class="row"><label>Row sums: <input data-r value="3,3,2,1,1" style="direction:ltr;width:9em"></label><label>Column sums: <input data-s value="4,3,2,1" style="direction:ltr;width:9em"></label><button data-go>Build</button><button data-ex>Another example</button></div>
+<div class="two"><div><div class="tw"><table class="ct" data-p></table></div></div><div><div class="tw"><table class="ct big" data-m></table></div></div></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+var EX=[["3,3,2,1,1","4,3,2,1"],["3,3,2,1,1","5,4,1,0"],["3,3,2,1,1","5,3,2,0"],["4,3,3,1","4,4,2,1"],["2,2,2,2,2","2,2,2,2,2"]],ei=0;
+var FA=function(x){return String(x)};
+function rd(s){return s.split(/[^0-9]+/).filter(function(x){return x!==""}).map(Number).slice(0,10)}
+function go(){var r=rd(q("[data-r]").value),s=rd(q("[data-s]").value).sort(function(a,b){return b-a}),o=q("[data-o]");
+ q("[data-p]").innerHTML="";q("[data-m]").innerHTML="";
+ if(!r.length||!s.length||Math.max.apply(null,r)>s.length){o.textContent="A row cannot have more 1s than there are columns. Enter the numbers again.";return}
+ var sr=r.reduce(function(a,b){return a+b},0),ss=s.reduce(function(a,b){return a+b},0);
+ if(sr!==ss){o.textContent="The row sums add up to "+FA(sr)+" and the column sums to "+FA(ss)+". These two must be equal.";return}
+ var rs=[],ps=0,pr=0,bad=0,h="<tr><th>k</th><th>Columns</th><th>Conjugate</th></tr>";
+ for(var k=1;k<=s.length;k++){var c=r.filter(function(x){return x>=k}).length;ps+=s[k-1];pr+=c;if(!bad&&ps>pr)bad=k;
+  h+="<tr><td>"+FA(k)+"</td><td style='background:"+(ps>pr?"#f4c7c3":"#dff0e8")+"'>"+FA(ps)+"</td><td>"+FA(pr)+"</td></tr>"}
+ q("[data-p]").innerHTML=h;
+ if(bad){o.textContent="The Gale–Ryser condition fails for k = "+FA(bad)+". So there is no matrix with these sums.";return}
+ var cap=r.slice(),M=r.map(function(){return s.map(function(){return 0})});
+ for(var j=0;j<s.length;j++){var idx=cap.map(function(x,i){return i}).sort(function(a,b){return cap[b]-cap[a]||a-b});
+  for(var t=0;t<s[j];t++){M[idx[t]][j]=1;cap[idx[t]]--}}
+ var m="<tr><th></th>"+s.map(function(x){return "<th>"+FA(x)+"</th>"}).join("")+"</tr>";
+ M.forEach(function(row,i){m+="<tr><th>"+FA(r[i])+"</th>"+row.map(function(x){return "<td style='background:"+(x?"#1f6f5c;color:#fff":"#fbeec2")+"'>"+FA(x)+"</td>"}).join("")+"</tr>"});
+ q("[data-m]").innerHTML=m;o.textContent="The condition holds, and filling the columns greedily, starting from the largest column, has built the matrix. The columns are shown in decreasing order."}
+q("[data-go]").onclick=go;q("[data-ex]").onclick=function(){ei=(ei+1)%EX.length;q("[data-r]").value=EX[ei][0];q("[data-s]").value=EX[ei][1];go()};
+go()})();</script>

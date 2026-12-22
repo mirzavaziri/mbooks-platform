@@ -1,0 +1,59 @@
+<div class="lab" id="lab-echelon">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>Pivot columns and partitions</h3></div>
+<style>
+#lab-echelon [hidden]{display:none!important}
+#lab-echelon .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-echelon button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-echelon button:disabled{opacity:.45;cursor:default}
+#lab-echelon input,#lab-echelon select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-echelon input.num{width:4.5em;direction:ltr}
+#lab-echelon svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-echelon svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-echelon .out{margin:.4rem 0}
+#lab-echelon .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-echelon .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-echelon table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-echelon table.ct th,#lab-echelon table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-echelon table.ct td{color:#1f2a44;border-radius:3px}
+#lab-echelon table.big{font-size:1.15rem}
+#lab-echelon button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-echelon .set{direction:ltr;unicode-bidi:isolate}
+#lab-echelon .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-echelon .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-echelon .two>div{min-width:0}
+#lab-echelon label{max-width:100%;min-width:0}
+#lab-echelon select{max-width:min(100%,17rem)}
+#lab-echelon .inf{padding-inline-start:1.2rem;font-size:.95rem}
+#lab-echelon th{text-transform:none!important;font-variant:normal!important;letter-spacing:0!important;font-family:inherit!important}</style>
+<p>Choose the dimension of the space, the dimension of the subspace and the size of the field, and pick the pivot columns. The lab shows the reduced row echelon matrix with its stars, the corresponding partition in the box and the number of subspaces with these pivot columns. The button "Random subspace" picks a few random vectors and builds the echelon form of the subspace they span. The button "All pivot columns" lists all the choices and adds up the Gaussian coefficient.</p>
+<div data-lab-body>
+<div class="row"><label>n: <select data-n><option>3</option><option>4</option><option selected>5</option><option>6</option></select></label><label>k: <select data-k></select></label><label>q: <select data-q><option selected>2</option><option>3</option></select></label><button data-rnd>Random subspace</button><button data-all>All pivot columns</button></div>
+<p>Choose the pivot columns by clicking the numbers.</p>
+<div data-c></div>
+<div class="two"><div><div class="tw" data-m></div></div><div><div class="tw" data-b></div></div></div>
+<div class="tw" data-t></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-echelon"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x)};
+var n,k,Q,P=[],M=null,msg="";
+function lam(P){return P.map(function(c,i){return n-k-(c-i-1)})}
+function setk(){var s=q("[data-k]"),old=+s.value||2,h="";for(var i=1;i<n;i++)h+="<option"+(i===Math.min(old,n-1)?" selected":"")+">"+i+"</option>";s.innerHTML=h}
+function load(){n=+q("[data-n]").value;setk();k=+q("[data-k]").value;Q=+q("[data-q]").value;P=[];for(var i=1;i<=k;i++)P.push(i);M=null;msg="";draw()}
+function rref(V){var A=V.map(function(r){return r.slice()}),row=0,piv=[];for(var c=0;c<n&&row<A.length;c++){var p=-1;for(var r=row;r<A.length;r++)if(A[r][c]%Q){p=r;break}if(p<0)continue;var t=A[p];A[p]=A[row];A[row]=t;var inv=1;while((A[row][c]*inv)%Q!==1)inv++;A[row]=A[row].map(function(x){return x*inv%Q});for(var r=0;r<A.length;r++)if(r!==row&&A[r][c]%Q){var f=A[r][c];A[r]=A[r].map(function(x,j){return ((x-f*A[row][j])%Q+Q)%Q})}piv.push(c+1);row++}return {A:A.slice(0,row),piv:piv}}
+function rnd(){for(var tries=0;tries<200;tries++){var V=[];for(var i=0;i<k;i++){var r=[];for(var j=0;j<n;j++)r.push(Math.floor(Math.random()*Q));V.push(r)}var E=rref(V);if(E.piv.length===k){P=E.piv;M=E.A;msg="Random vectors have spanned a subspace. Its reduced row echelon form is shown in the table.";draw();return}}}
+function draw(){var h="";for(var c=1;c<=n;c++){var on=P.indexOf(c)>=0;h+="<button class='chip' data-v='"+c+"' style='min-width:2.6em;background:"+(on?"#2b4a8f;color:#fff":"#fbeec2")+"'>"+FA(c)+"</button> "}q("[data-c]").innerHTML=h;
+ var t="";if(P.length!==k){q("[data-m]").innerHTML="";q("[data-b]").innerHTML="";t="You must choose exactly "+FA(k)+(k===1?" pivot column":" pivot columns")+". You have now chosen "+FA(P.length)+(P.length===1?" column.":" columns.");q("[data-o]").textContent=msg+" "+t;bind();return}
+ var L=lam(P),stars=0,m="<table class='ct big'>";for(var i=0;i<k;i++){m+="<tr>";for(var j=1;j<=n;j++){var v;if(j===P[i])v="<b style='color:#2b4a8f'>"+FA(1)+"</b>";else if(j<P[i]||P.indexOf(j)>=0)v=FA(0);else{v=M?"<b style='color:#b5525c'>"+FA(M[i][j-1])+"</b>":"<b style='color:#b5525c'>∗</b>";stars++}m+="<td style='background:"+(v===FA(0)?"#fff":"#fbeec2")+"'>"+v+"</td>"}m+="</tr>"}m+="</table>";q("[data-m]").innerHTML=m;
+ var b="<table class='ct'>";for(var i=0;i<k;i++){b+="<tr>";for(var j=0;j<n-k;j++)b+="<td style='width:1.6em;height:1.6em;border:1px solid #6b5a2b;background:"+(j<L[i]?"#b5525c":"#fff")+"'></td>";b+="</tr>"}b+="</table>";q("[data-b]").innerHTML=b;
+ t="The pivot "+(k===1?"column ":"columns ")+FA(P.join(", "))+(k===1?" gives":" give")+" the partition ("+FA(L.join(", "))+") in the "+FA(k)+"×"+FA(n-k)+" box. There "+(stars===1?"is 1 star":"are "+FA(stars)+" stars")+", so "+(Math.pow(Q,stars)===1?"1 subspace has":FA(Math.pow(Q,stars))+" subspaces have")+" these pivot columns.";
+ q("[data-o]").textContent=(msg?msg+" ":"")+t;bind()}
+function bind(){R.querySelectorAll("[data-c] button").forEach(function(b){b.onclick=function(){var c=+b.dataset.v,i=P.indexOf(c);M=null;msg="";if(i>=0)P.splice(i,1);else P.push(c);P.sort(function(a,b){return a-b});q("[data-t]").innerHTML="";draw()}})}
+function all(){var rows=[],tot=0,by={};(function go(s,acc){if(acc.length===k){var L=lam(acc),w=L.reduce(function(a,b){return a+b},0);rows.push([acc.slice(),L,w]);by[w]=(by[w]||0)+1;tot+=Math.pow(Q,w);return}for(var c=s;c<=n;c++){acc.push(c);go(c+1,acc);acc.pop()}})(1,[]);
+ var h="<table class='ct'><tr><th>Columns</th><th>Partition</th><th>Stars</th></tr>";rows.forEach(function(r){h+="<tr><td>"+FA(r[0].join(","))+"</td><td>"+FA(r[1].join(","))+"</td><td>"+FA(r[2])+"</td></tr>"});h+="</table>";q("[data-t]").innerHTML=h;
+ var poly=Object.keys(by).map(Number).sort(function(a,b){return a-b}).map(function(w){return FA(by[w])+(w?"q"+(w>1?"^"+FA(w):""):"")}).join(" + ");
+ q("[data-o]").textContent="The Gaussian coefficient is "+poly+". With q="+FA(Q)+" the number of all "+FA(k)+"-dimensional subspaces is "+FA(tot)+"."}
+q("[data-n]").onchange=load;q("[data-k]").onchange=function(){k=+q("[data-k]").value;Q=+q("[data-q]").value;P=[];for(var i=1;i<=k;i++)P.push(i);M=null;msg="";q("[data-t]").innerHTML="";draw()};
+q("[data-q]").onchange=function(){Q=+q("[data-q]").value;M=null;draw()};q("[data-rnd]").onclick=rnd;q("[data-all]").onclick=all;
+load()})();</script>
+</div>
+</div>

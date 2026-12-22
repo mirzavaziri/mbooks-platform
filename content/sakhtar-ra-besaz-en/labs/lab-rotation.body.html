@@ -1,0 +1,19 @@
+<div class="row"><label>Graph: <select data-s><option value="K4">K4</option><option value="Q3">Cube</option><option value="K5" selected>K5</option><option value="K33">K3,3</option><option value="P">Petersen</option><option value="K7">K7</option></select></label></div>
+<div class="row"><button data-b>Best</button><button data-z>Reset</button><button data-r>Random</button></div>
+<div class="tw"><table class="ct big" data-t></table></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x)};
+var PRE={"K4":[{"0":[1,2,3],"1":[0,3,2],"2":[0,1,3],"3":[0,2,1]},0],"Q3":[{"0":[1,2,4],"1":[0,5,3],"2":[3,6,0],"3":[2,1,7],"4":[5,0,6],"5":[4,7,1],"6":[7,4,2],"7":[6,3,5]},0],"K5":[{"0":[1,2,3,4],"1":[0,2,3,4],"2":[0,1,4,3],"3":[0,2,1,4],"4":[0,3,1,2]},1],"K33":[{"0":[3,4,5],"1":[3,4,5],"2":[3,4,5],"3":[0,1,2],"4":[0,1,2],"5":[0,1,2]},1],"P":[{"0":[1,4,5],"1":[0,2,6],"2":[1,3,7],"3":[2,4,8],"4":[3,9,0],"5":[0,7,8],"6":[1,9,8],"7":[2,5,9],"8":[3,6,5],"9":[4,6,7]},1],"K7":[{"0":[1,3,2,6,4,5],"1":[2,4,3,0,5,6],"2":[3,5,4,1,6,0],"3":[4,6,5,2,0,1],"4":[5,0,6,3,1,2],"5":[6,1,0,4,2,3],"6":[0,2,1,5,3,4]},1]};
+var rot={};
+function copy(o){var r={};for(var k in o)r[k]=o[k].slice();return r}
+function sorted(){var p=PRE[q("[data-s]").value][0],r={};for(var k in p)r[k]=p[k].slice().sort(function(a,b){return a-b});return r}
+function faces(){var seen={},F=[];for(var v in rot)rot[v].forEach(function(w){var a=+v,b=w,f=0;while(!seen[a+","+b]){seen[a+","+b]=1;f++;var L=rot[b],i=L.indexOf(a),c=L[(i-1+L.length)%L.length];a=b;b=c}if(f)F.push(f)});return F}
+function draw(){var h="";for(var v in rot)h+="<tr><td>"+FA(v)+"</td><td>"+rot[v].map(FA).join(" ")+"</td><td style='padding:0'><button class='cell' data-v='"+v+"'>⇄</button></td></tr>";
+ q("[data-t]").innerHTML=h;R.querySelectorAll("[data-t] button").forEach(function(b){b.onclick=function(){var L=rot[b.dataset.v],t=L[0];L[0]=L[1];L[1]=t;draw()}});
+ var F=faces(),V=Object.keys(rot).length,E=0;for(var v in rot)E+=rot[v].length;E/=2;var g=(2-V+E-F.length)/2,cnt={};F.forEach(function(x){cnt[x]=(cnt[x]||0)+1});
+ var parts=Object.keys(cnt).map(function(x){return FA(cnt[x])+(cnt[x]===1?" face":" faces")+" with "+FA(x)+(+x===1?" edge":" edges")});
+ q("[data-o]").textContent="There are "+FA(V)+" vertices, "+FA(E)+" edges and "+FA(F.length)+(F.length===1?" face":" faces")+" ("+(parts.length>1?parts.slice(0,-1).join(", ")+" and "+parts[parts.length-1]:parts[0])+"). So the genus of the surface is "+FA(g)+(g===0?", and this is an embedding in the plane.":".")}
+function shuffle(){for(var v in rot){var L=rot[v];for(var i=L.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=L[i];L[i]=L[j];L[j]=t}}draw()}
+q("[data-s]").onchange=function(){rot=sorted();draw()};q("[data-b]").onclick=function(){rot=copy(PRE[q("[data-s]").value][0]);draw()};
+q("[data-z]").onclick=function(){rot=sorted();draw()};q("[data-r]").onclick=shuffle;rot=sorted();draw()})();</script>

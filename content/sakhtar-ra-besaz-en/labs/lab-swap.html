@@ -1,0 +1,56 @@
+<div class="lab" id="lab-swap">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>Interchanges</h3></div>
+<style>
+#lab-swap [hidden]{display:none!important}
+#lab-swap .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-swap button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-swap button:disabled{opacity:.45;cursor:default}
+#lab-swap input,#lab-swap select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-swap input.num{width:4.5em;direction:ltr}
+#lab-swap svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-swap svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-swap .out{margin:.4rem 0}
+#lab-swap .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-swap .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-swap table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-swap table.ct th,#lab-swap table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-swap table.ct td{color:#1f2a44;border-radius:3px}
+#lab-swap table.big{font-size:1.15rem}
+#lab-swap button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-swap .set{direction:ltr;unicode-bidi:isolate}
+#lab-swap .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-swap .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-swap .two>div{min-width:0}
+#lab-swap label{max-width:100%;min-width:0}
+#lab-swap select{max-width:min(100%,17rem)}
+#lab-swap .inf{padding-inline-start:1.2rem;font-size:.95rem}
+#lab-swap th{text-transform:none!important;font-variant:normal!important;letter-spacing:0!important;font-family:inherit!important}</style>
+<p>You are given two matrices of the same class. Tap two cells of the working matrix. If these two cells are opposite corners of a two-by-two submatrix that can be interchanged, the interchange is carried out. The cells that differ from the target matrix are coloured. The aim is to reach the target matrix with as few interchanges as possible.</p>
+<div data-lab-body>
+<div class="row"><button data-new>New matrices</button><button data-reset>Start again</button></div>
+<div class="two"><div><p>Working matrix</p><div class="tw"><table class="ct big" data-a></table></div></div><div><p>Target matrix</p><div class="tw"><table class="ct big" data-b></table></div></div></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-swap"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x)};
+var N=5,A0,A,B,sel=null,moves=0,msg="";
+function cp(M){return M.map(function(r){return r.slice()})}
+function rnd(M,t){M=cp(M);for(var s=0;s<t;s++){var i=Math.floor(Math.random()*N),j=Math.floor(Math.random()*N),k=Math.floor(Math.random()*N),l=Math.floor(Math.random()*N);
+ if(i!==j&&k!==l&&M[i][k]===M[j][l]&&M[i][l]===M[j][k]&&M[i][k]!==M[i][l]){M[i][k]^=1;M[j][l]^=1;M[i][l]^=1;M[j][k]^=1}}return M}
+function fresh(){var M=[];for(var i=0;i<N;i++){M.push([]);for(var j=0;j<N;j++)M[i].push((j-i+N)%N<2?1:0)}
+ A0=rnd(M,200);A=cp(A0);do{B=rnd(A0,6)}while(diff()===0);moves=0;sel=null;msg="";draw()}
+function diff(){var d=0;for(var i=0;i<N;i++)for(var j=0;j<N;j++)if(A[i][j]!==B[i][j])d++;return d}
+function draw(){var h="",g="";for(var i=0;i<N;i++){h+="<tr>";g+="<tr>";for(var j=0;j<N;j++){var bad=A[i][j]!==B[i][j],on=sel&&sel[0]===i&&sel[1]===j;
+ h+="<td style='padding:0'><button class='cell' data-i='"+i+"' data-j='"+j+"' style='background:"+(on?"#2b4a8f;color:#fff":bad?"#f4c7c3":"#fbeec2")+"'>"+FA(A[i][j])+"</button></td>";
+ g+="<td style='background:#fbeec2'>"+FA(B[i][j])+"</td>"}h+="</tr>";g+="</tr>"}
+ q("[data-a]").innerHTML=h;q("[data-b]").innerHTML=g;var d=diff();
+ q("[data-o]").textContent=(msg?msg+" ":"")+"Interchanges so far: "+FA(moves)+". "+FA(d)+(d===1?" cell differs":" cells differ")+" from the target."+(d===0?" You have reached the target.":" At least "+FA(Math.ceil(d/4))+(Math.ceil(d/4)===1?" more interchange is":" more interchanges are")+" needed.");
+ R.querySelectorAll("[data-a] button").forEach(function(b){b.onclick=function(){click(+b.dataset.i,+b.dataset.j)}})}
+function click(i,j){if(!sel){sel=[i,j];msg="";draw();return}
+ var a=sel[0],k=sel[1];sel=null;
+ if(a===i||k===j){msg="The two cells must be in different rows and different columns.";draw();return}
+ if(A[a][k]===A[i][j]&&A[a][j]===A[i][k]&&A[a][k]!==A[a][j]){A[a][k]^=1;A[i][j]^=1;A[a][j]^=1;A[i][k]^=1;moves++;msg="Interchange done."}
+ else msg="This 2×2 submatrix cannot be interchanged.";draw()}
+q("[data-new]").onclick=fresh;q("[data-reset]").onclick=function(){A=cp(A0);moves=0;sel=null;msg="";draw()};
+fresh()})();</script>
+</div>
+</div>

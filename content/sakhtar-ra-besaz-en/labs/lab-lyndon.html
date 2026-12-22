@@ -1,0 +1,50 @@
+<div class="lab" id="lab-lyndon">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>Factorisation into Lyndon words</h3></div>
+<style>
+#lab-lyndon [hidden]{display:none!important}
+#lab-lyndon .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-lyndon button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-lyndon button:disabled{opacity:.45;cursor:default}
+#lab-lyndon input,#lab-lyndon select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-lyndon input.num{width:4.5em;direction:ltr}
+#lab-lyndon svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-lyndon svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-lyndon .out{margin:.4rem 0}
+#lab-lyndon .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-lyndon .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-lyndon table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-lyndon table.ct th,#lab-lyndon table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-lyndon table.ct td{color:#1f2a44;border-radius:3px}
+#lab-lyndon table.big{font-size:1.15rem}
+#lab-lyndon button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-lyndon .set{direction:ltr;unicode-bidi:isolate}
+#lab-lyndon .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-lyndon .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-lyndon .two>div{min-width:0}
+#lab-lyndon label{max-width:100%;min-width:0}
+#lab-lyndon select{max-width:min(100%,17rem)}
+#lab-lyndon .inf{padding-inline-start:1.2rem;font-size:.95rem}
+#lab-lyndon th{text-transform:none!important;font-variant:normal!important;letter-spacing:0!important;font-family:inherit!important}</style>
+<p>Write a word made of the letters 0, 1 and 2. The lab shows its Chen–Fox–Lyndon factorisation, tells you whether the word is a Lyndon word, and writes down its smallest rotation. Before you see the answer, guess the last piece. The last piece is the smallest suffix of the word.</p>
+<div data-lab-body>
+<div class="row"><label>Word: <input data-w value="0101100100" style="direction:ltr;width:12em"></label><button data-go>Factorise</button><button data-ex>Another example</button><button data-rand>Random word</button></div>
+<div data-f style="display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:center;margin:10px 0"></div>
+<p class="out" aria-live="polite" data-o></p><p class="inf" data-m></p>
+<script>(function(){var R=document.getElementById("lab-lyndon"),q=function(s){return R.querySelector(s)};
+var EX=["1101011","0010110010","0011011","2102012","001001"],ei=0,msg="";
+function norm(s){return s.replace(/[^012]/g,"")}
+function duval(s){var out=[],i=0,n=s.length;while(i<n){var j=i+1,k=i;while(j<n&&s[k]<=s[j]){k=s[k]<s[j]?i:k+1;j++}while(i<=k){out.push(s.substr(i,j-k));i+=j-k}}return out}
+function minrot(s){var b=s;for(var i=1;i<s.length;i++){var r=s.slice(i)+s.slice(0,i);if(r<b)b=r}return b}
+function draw(){var s=norm(q("[data-w]").value).slice(0,40),f=q("[data-f]");f.innerHTML="";
+ if(!s){q("[data-o]").textContent="Write a word made of the letters 0, 1 and 2.";q("[data-m]").textContent=msg;return}
+ var F=duval(s);F.forEach(function(w,i){var e=document.createElement("span");e.textContent=w;e.style.cssText="padding:3px 9px;border-radius:6px;font-size:1.1rem;color:#fff;background:"+(i===F.length-1?"#c0392b":"#1f6f5c");f.appendChild(e)});
+ var ly=F.length===1,mr=minrot(s);
+ q("[data-o]").textContent="This word has "+s.length+(s.length===1?" letter":" letters")+" and factorises into "+(F.length===1?"1 Lyndon word":F.length+" non-increasing Lyndon words")+". "+(ly?"So it is itself a Lyndon word.":"So it is not a Lyndon word.")+" The red piece is the smallest suffix of the word. The smallest rotation of the word is "+mr+(mr===s?", which is the word itself.":".");
+ q("[data-m]").textContent=msg}
+q("[data-go]").onclick=function(){msg="";draw()};
+q("[data-w]").oninput=function(){msg="";draw()};
+q("[data-ex]").onclick=function(){q("[data-w]").value=EX[ei];ei=(ei+1)%EX.length;msg="";draw()};
+q("[data-rand]").onclick=function(){var s="";for(var i=0;i<10;i++)s+=Math.floor(Math.random()*3);q("[data-w]").value=s;msg="Before you look, guess the last piece.";draw()};
+draw()})();</script>
+</div>
+</div>

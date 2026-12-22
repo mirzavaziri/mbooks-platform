@@ -1,0 +1,23 @@
+<div class="row"><label>Graph: <select data-g><option value="0">Six-cycle C6</option><option value="1" selected>Petersen graph</option><option value="2">Complete bipartite graph K2,3</option><option value="3">Tree of the exercise on the metric dimension of trees</option></select></label><button data-best>A metric basis</button><button data-clear>Clear</button></div>
+<p class="inf" data-e></p>
+<div data-v style="display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:center;margin:8px 0"></div>
+<div data-r style="display:flex;flex-wrap:wrap;gap:4px;direction:ltr;justify-content:center;margin:6px 0"></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+function cyc(n){var E=[];for(var i=0;i<n;i++)E.push([i,(i+1)%n]);return E}
+var G=[{n:6,E:cyc(6)},{n:10,E:cyc(5).concat([[0,5],[1,6],[2,7],[3,8],[4,9],[5,7],[6,8],[7,9],[8,5],[9,6]])},{n:5,E:[[0,2],[0,3],[0,4],[1,2],[1,3],[1,4]]},
+{n:10,E:[[0,1],[1,2],[0,3],[3,4],[0,5],[5,6],[0,7],[7,8],[7,9]]}],g=1,on={};
+function dist(){var n=G[g].n,D=[],i,j,k;for(i=0;i<n;i++){D.push([]);for(j=0;j<n;j++)D[i].push(i===j?0:99)}G[g].E.forEach(function(e){D[e[0]][e[1]]=D[e[1]][e[0]]=1});
+ for(k=0;k<n;k++)for(i=0;i<n;i++)for(j=0;j<n;j++)if(D[i][k]+D[k][j]<D[i][j])D[i][j]=D[i][k]+D[k][j];return D}
+function resolves(D,S){var h={};for(var v=0;v<D.length;v++){var k=S.map(function(s){return D[v][s]}).join(",");if(h[k])return false;h[k]=1}return true}
+function basis(D){var n=D.length;for(var k=1;k<=n;k++){var c=[];for(var i=0;i<k;i++)c.push(i);while(true){if(resolves(D,c))return c;var i=k-1;while(i>=0&&c[i]===n-k+i)i--;if(i<0)break;c[i]++;for(var j=i+1;j<k;j++)c[j]=c[j-1]+1}}}
+function draw(){var n=G[g].n,D=dist(),S=[];for(var v=0;v<n;v++)if(on[v])S.push(v);
+ var vec=[],cnt={};for(v=0;v<n;v++){var k=S.map(function(s){return D[v][s]}).join(",");vec.push(k);cnt[k]=(cnt[k]||0)+1}
+ var V=q("[data-v]");V.innerHTML="";for(v=0;v<n;v++)(function(v){var b=document.createElement("button");b.textContent="v"+(v+1);if(!on[v]){b.style.background="#fbeec2";b.style.color="#1f2a44"}else b.style.background="#1f6f5c";b.onclick=function(){on[v]=!on[v];draw()};V.appendChild(b)})(v);
+ var P=q("[data-r]");P.innerHTML="";var dup=0;for(v=0;v<n;v++){var e=document.createElement("span");e.textContent="v"+(v+1)+": ("+vec[v]+")";e.style.cssText="padding:2px 6px;border-radius:5px;color:#fff;background:"+(cnt[vec[v]]>1?"#c0392b":"#1f6f5c");if(cnt[vec[v]]>1)dup++;P.appendChild(e)}
+ var B=basis(D);
+ q("[data-e]").innerHTML="Edges: <span dir='ltr' style='unicode-bidi:isolate'>"+G[g].E.map(function(e){return "v"+(e[0]+1)+"v"+(e[1]+1)}).join(", ")+"</span>"+".";
+ q("[data-o]").textContent="You have chosen "+S.length+(S.length===1?" landmark. ":" landmarks. ")+(S.length===0?"":dup?dup+" vertices have a repeated list and are red.":"All the lists are distinct, so this set is resolving.")+" The metric dimension of this graph is "+B.length+"."}
+q("[data-g]").onchange=function(){g=+q("[data-g]").value;on={};draw()};
+q("[data-best]").onclick=function(){on={};basis(dist()).forEach(function(v){on[v]=true});draw()};
+q("[data-clear]").onclick=function(){on={};draw()};draw()})();</script>

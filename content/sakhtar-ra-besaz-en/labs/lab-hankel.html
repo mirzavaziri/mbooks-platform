@@ -1,0 +1,56 @@
+<div class="lab" id="lab-hankel">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>Hankel determinants</h3></div>
+<style>
+#lab-hankel [hidden]{display:none!important}
+#lab-hankel .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-hankel button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-hankel button:disabled{opacity:.45;cursor:default}
+#lab-hankel input,#lab-hankel select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-hankel input.num{width:4.5em;direction:ltr}
+#lab-hankel svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-hankel svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-hankel .out{margin:.4rem 0}
+#lab-hankel .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-hankel .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-hankel table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-hankel table.ct th,#lab-hankel table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-hankel table.ct td{color:#1f2a44;border-radius:3px}
+#lab-hankel table.big{font-size:1.15rem}
+#lab-hankel button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-hankel .set{direction:ltr;unicode-bidi:isolate}
+#lab-hankel .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-hankel .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-hankel .two>div{min-width:0}
+#lab-hankel label{max-width:100%;min-width:0}
+#lab-hankel select{max-width:min(100%,17rem)}
+#lab-hankel .inf{padding-inline-start:1.2rem;font-size:.95rem}
+#lab-hankel th{text-transform:none!important;font-variant:normal!important;letter-spacing:0!important;font-family:inherit!important}</style>
+<p>Choose a sequence or enter its terms. The laboratory computes the Hankel determinants and the weights of the Jacobi continued fraction as far as the determinants are non-zero. Before you press the button, guess what pattern the determinants have. Then compare the Catalan sequence with the Catalan sequence with zeros.</p>
+<div data-lab-body>
+<div class="row"><label>Sequence: <select data-s><option value="1,1,2,5,14,42,132,429,1430,4862,16796,58786,208012,742900,2674440,9694845,35357670,129644790,477638700,1767263190">Catalan</option><option value="1,1,2,4,9,21,51,127,323,835,2188,5798,15511,41835,113634,310572,853467,2356779,6536382,18199284">Motzkin</option><option value="1,1,2,5,15,52,203,877,4140,21147,115975,678570,4213597,27644437,190899322,1382958545,10480142147,82864869804,682076806159,5832742205057">Bell</option><option value="1,1,2,5,13,35,96,267,750,2123,6046,17303,49721,143365,414584,1201917,3492117,10165779,29643870,86574831" selected>A005773</option><option value="1,0,1,0,2,0,5,0,14,0,42,0,132,0,429,0,1430,0,4862,0">Catalan with zeros</option><option value="c">Your own sequence</option></select></label></div>
+<div class="row"><label>Terms: <input data-v dir="ltr" style="width:min(100%,24rem)"></label><button data-g>Compute</button></div>
+<div class="tw" data-t></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-hankel"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x).replace(/-/g,"−")};
+function ab(x){return x<0n?-x:x}
+function gcd(a,b){a=ab(a);b=ab(b);while(b){var t=a%b;a=b;b=t}return a}
+function F(n,d){if(d===undefined)d=1n;if(d<0n){n=-n;d=-d}var g=gcd(n,d)||1n;return [n/g,d/g]}
+function add(a,b){return F(a[0]*b[1]+b[0]*a[1],a[1]*b[1])}function mu(a,b){return F(a[0]*b[0],a[1]*b[1])}function dv(a,b){return F(a[0]*b[1],a[1]*b[0])}
+function sh(a){return a[1]===1n?FA(a[0]):FA(a[0])+"/"+FA(a[1])}
+function det(m){var n=m.length;if(!n)return 1n;var A=m.map(function(r){return r.slice()}),s=1n,prev=1n;for(var k=0;k<n-1;k++){if(A[k][k]===0n){var p=-1;for(var r=k+1;r<n;r++)if(A[r][k]!==0n){p=r;break}if(p<0)return 0n;var t=A[k];A[k]=A[p];A[p]=t;s=-s}for(var i=k+1;i<n;i++)for(var j=k+1;j<n;j++)A[i][j]=(A[i][j]*A[k][k]-A[i][k]*A[k][j])/prev;prev=A[k][k]}return s*A[n-1][n-1]}
+function run(){var mu_=q("[data-v]").value.split(/[ ,]+/).filter(function(x){return x.length}).map(function(x){return BigInt(x)});
+ var K=Math.floor((mu_.length+1)/2),h="<table class='ct big'><tr><th>n</th><th>det Hₙ</th><th>bₙ₋₁</th><th>λₙ₋₁</th></tr>";
+ // orthogonal polynomials from the moments
+ var L=function(P){var s=[0n,1n];P.forEach(function(c,i){s=add(s,mu(c,[mu_[i],1n]))});return s};
+ var xP=function(P){return [[0n,1n]].concat(P)},lin=function(P,Q,a,b){var n=Math.max(P.length,Q.length),o=[];for(var i=0;i<n;i++)o.push(add(mu(a,P[i]||[0n,1n]),mu(b,Q[i]||[0n,1n])));return o};
+ var Pm=[],P=[[1n,1n]],nP=L(P),stop=false,bs=[],ls=[];
+ for(var n=0;n<K;n++){if(stop||nP[0]===0n){stop=true;break}var x=xP(P),pr=function(A,B){var o=[];for(var i=0;i<A.length;i++)for(var j=0;j<B.length;j++){o[i+j]=add(o[i+j]||[0n,1n],mu(A[i],B[j]))}return o};
+  if(2*P.length>mu_.length){stop=true;break}var bn=dv(L(pr(x,P)),nP);bs.push(bn);var Q=lin(x,P,[1n,1n],[-bn[0],bn[1]]);if(n){var ln=dv(nP,L(pr(Pm,Pm)));ls.push(ln);Q=lin(Q,Pm,[1n,1n],[-ln[0],ln[1]])}Pm=P;P=Q;if(2*P.length-1>mu_.length){stop=true;break}nP=L(pr(P,P))}
+ var out=[];for(var n=1;n<=K;n++){var m=[];for(var i=0;i<n;i++){m.push([]);for(var j=0;j<n;j++)m[i].push(mu_[i+j])}var d=det(m);out.push(d);h+="<tr><td>"+FA(n)+"</td><td>"+FA(d)+"</td><td>"+(bs[n-1]?sh(bs[n-1]):"")+"</td><td>"+(n>1&&ls[n-2]?sh(ls[n-2]):"")+"</td></tr>"}
+ q("[data-t]").innerHTML=h+"</table>";
+ var z=out.indexOf(0n);q("[data-o]").textContent=z<0?"All the determinants are non-zero, and the weights of the continued fraction have been computed as far as the terms allow.":"The "+FA(z+1)+"×"+FA(z+1)+" determinant is zero, so the sequence has no ordinary Jacobi continued fraction, and the weights after it are not computed."}
+function pick(){var v=q("[data-s]").value;if(v!=="c")q("[data-v]").value=v.split(",").join(", ");run()}
+q("[data-s]").onchange=pick;q("[data-g]").onclick=run;pick()})();</script>
+</div>
+</div>

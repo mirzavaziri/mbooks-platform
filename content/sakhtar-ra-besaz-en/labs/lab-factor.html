@@ -1,0 +1,67 @@
+<div class="lab" id="lab-factor">
+<div class="lab-head"><span class="lab-kicker">Interactive lab</span><h3>The Möbius function of factorisations</h3></div>
+<style>
+#lab-factor [hidden]{display:none!important}
+#lab-factor .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-factor button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-factor button:disabled{opacity:.45;cursor:default}
+#lab-factor input,#lab-factor select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-factor input.num{width:4.5em;direction:ltr}
+#lab-factor svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-factor svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-factor .out{margin:.4rem 0}
+#lab-factor .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-factor .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-factor table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-factor table.ct th,#lab-factor table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-factor table.ct td{color:#1f2a44;border-radius:3px}
+#lab-factor table.big{font-size:1.15rem}
+#lab-factor button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-factor .set{direction:ltr;unicode-bidi:isolate}
+#lab-factor .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-factor .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-factor .two>div{min-width:0}
+#lab-factor label{max-width:100%;min-width:0}
+#lab-factor select{max-width:min(100%,17rem)}
+#lab-factor .inf{padding-inline-start:1.2rem;font-size:.95rem}
+#lab-factor th{text-transform:none!important;font-variant:normal!important;letter-spacing:0!important;font-family:inherit!important}</style>
+<p>Enter a number. The lab lists all its factorisations from the top down, by the number of factors. Tap any factorisation all of whose higher factorisations have been filled in, so that its value of the Möbius function is filled in from the sum of the higher values. If the number has a simple prime factor, the prediction of the theorem of Section 8.6 is shown as well. The "Fill all" button finishes the job and gives the sum of the absolute values.</p>
+<div data-lab-body>
+<div class="row"><label>Number: <input data-n value="60" style="width:6em"></label><button data-go>Show</button><button data-all>Fill all</button><button data-ex>Another example</button></div>
+<div data-list></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-factor"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x).replace(/-/g,"−")};
+var EX=[60,120,210,72,36,24,144,90,2310,5400],ei=0,N,F,MU,CO,msg="",simple=0;
+function primes(n){var o=[],d=2;while(n>1){while(n%d===0){o.push(d);n/=d}d++}return o}
+function key(x){return x.slice().sort(function(a,b){return b-a}).join("×")}
+function facts(n){var out=[];(function go(n,mn,acc){if(n===1){out.push(acc.slice().sort(function(a,b){return b-a}));return}for(var d=mn;d<=n;d++)if(n%d===0&&(d===n||d*d<=n)){acc.push(d);go(n/d,d,acc);acc.pop()}})(n,2,[]);return out}
+function coars(x){var res={};(function go(i,blocks){if(i===x.length){res[key(blocks.map(function(b){return b}))]=1;return}
+ for(var j=0;j<blocks.length;j++){blocks[j]*=x[i];go(i+1,blocks);blocks[j]/=x[i]}blocks.push(x[i]);go(i+1,blocks);blocks.pop()})(0,[]);return Object.keys(res)}
+function H(m,memo){memo=memo||{};if(m===1)return 1;if(memo[m])return memo[m];var s=0;for(var d=1;d<m;d++)if(m%d===0)s+=H(d,memo);return memo[m]=s}
+function fact(k){var r=1;for(var i=2;i<=k;i++)r*=i;return r}
+function predict(x){var c={},s=0;x.forEach(function(d){if(d%simple){c[d]=(c[d]||0)+1}});var den=1;for(var d in c)den*=fact(c[d]);return (x.length%2?1:-1)*fact(x.length-1)/den}
+function load(n){msg="";N=n;var p=primes(n),cnt={};if(n<2||n>100000){msg="Enter a number between 2 and 100000.";F=[];draw();return}
+ if(p.length>8){msg="This number has more than eight prime factors. Choose a smaller number.";F=[];draw();return}
+ p.forEach(function(d){cnt[d]=(cnt[d]||0)+1});simple=0;for(var d in cnt)if(cnt[d]===1){simple=+d}
+ F=facts(n);if(F.length>300){msg="This number has more than 300 factorisations. Choose a smaller number.";F=[];draw();return}
+ F.sort(function(a,b){return a.length-b.length});MU={};CO={};F.forEach(function(x){CO[key(x)]=coars(x).filter(function(k){return k!==key(x)})});draw()}
+function ready(x){return CO[key(x)].every(function(k){return k in MU})}
+function fill(x){var k=key(x);if(k in MU)return;if(!ready(x)){msg="First fill in all the factorisations that can be reached from "+FA(k)+".";return}
+ var s=0;CO[k].forEach(function(y){s+=MU[y]});MU[k]=x.length===1?1:-s;
+ msg="μ("+FA(k)+") is "+FA(MU[k])+(x.length>1?", because the sum of the "+FA(CO[k].length)+(CO[k].length===1?" higher value is ":" higher values is ")+FA(s)+".":".");
+ if(simple)msg+=" The prediction of the theorem of Section 8.6, with the simple factor "+FA(simple)+", is "+FA(predict(x))+"."}
+function draw(){var h="",by={};F.forEach(function(x){(by[x.length]=by[x.length]||[]).push(x)});
+ Object.keys(by).forEach(function(L){h+="<p>"+FA(L)+(+L===1?" factor: ":" factors: ");by[L].forEach(function(x){var k=key(x),v=k in MU;
+  h+="<button class='chip' data-k='"+k+"' style='background:"+(v?"#1f6f5c;color:#fff":ready(x)?"#fbeec2":"#eee")+"'><span class='set'>"+FA(k)+"</span> : <span class='set'>"+(v?FA(MU[k]):"?")+"</span></button> "});h+="</p>"});
+ q("[data-list]").innerHTML=h;var t=msg;
+ if(F.length){var done=F.every(function(x){return key(x) in MU});t+=" "+FA(N)+" has "+FA(F.length)+(F.length===1?" factorisation.":" factorisations.");
+  if(done){var a=0;F.forEach(function(x){a+=Math.abs(MU[key(x)])});t+=" The sum of the absolute values is "+FA(a)+".";if(simple&&F[F.length-1].length>1)t+=" Twice the number of ordered factorisations of "+FA(N/simple)+" is "+FA(2*H(N/simple))+" too."}}
+ q("[data-o]").textContent=t;
+ R.querySelectorAll("[data-list] button").forEach(function(b){b.onclick=function(){var x=b.dataset.k.split("×").map(Number);fill(x);draw()}})}
+q("[data-go]").onclick=function(){load(parseInt(q("[data-n]").value,10))};
+q("[data-ex]").onclick=function(){ei=(ei+1)%EX.length;q("[data-n]").value=EX[ei];load(EX[ei])};
+q("[data-all]").onclick=function(){msg="";for(var r=0;r<F.length;r++)F.forEach(function(x){if(!(key(x) in MU)&&ready(x)){var s=0;CO[key(x)].forEach(function(y){s+=MU[y]});MU[key(x)]=x.length===1?1:-s}});draw()};
+load(60)})();</script>
+</div>
+</div>

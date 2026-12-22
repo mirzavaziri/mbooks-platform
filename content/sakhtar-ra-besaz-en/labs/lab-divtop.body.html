@@ -1,0 +1,25 @@
+<div class="row"><label>Number: <select data-m><option>12</option><option>18</option><option>24</option><option>30</option><option>36</option><option>48</option><option selected>60</option><option>72</option><option>90</option><option>120</option><option>210</option></select></label><button data-close>Closure</button><button data-rnd>A random topology</button><button data-clear>Start again</button></div>
+<div data-d></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x)};
+var M,D,S,ALL,FULL,msg="";
+function g(a,b){while(b){var t=a%b;a=b;b=t}return a}function l(a,b){return a/g(a,b)*b}
+function isp(p){if(p<2)return false;for(var i=2;i*i<=p;i++)if(p%i===0)return false;return true}
+function bad(T){var a=Object.keys(T).map(Number);for(var i=0;i<a.length;i++)for(var j=i+1;j<a.length;j++){if(!T[g(a[i],a[j])])return [a[i],a[j],"the greatest common divisor",g(a[i],a[j])];if(!T[l(a[i],a[j])])return [a[i],a[j],"the least common multiple",l(a[i],a[j])]}return null}
+function omega(n){var c=0,d=2;while(n>1){while(n%d===0){n/=d;c++}d++}return c}
+function full(T){var r={1:1};for(var k=0;k<omega(M);k++){var nr={};for(var d in r)D.forEach(function(e){if(T[e]&&e%d===0&&isp(e/d))nr[e]=1});r=nr}return !!r[M]}
+function enumerate(){ALL=[];var mid=D.slice(1,-1);for(var k=0;k<(1<<mid.length);k++){var T={};T[1]=1;T[M]=1;mid.forEach(function(d,i){if(k>>i&1)T[d]=1});if(!bad(T))ALL.push(T)}FULL=ALL.filter(full).length}
+function pp(){return D.filter(function(d){if(d<2)return false;var p=2;while(d%p)p++;var e=d;while(e%p===0)e/=p;return e===1})}
+function classes(T){var P=pp(),sig=function(x){return D.filter(function(d){return T[d]&&d%x===0}).join(",")},c={};P.forEach(function(x){var s="";P.forEach(function(y){var a=sig(x),b=sig(y);if(a===b)s+=y+"|"});c[s]=s.split("|").filter(Boolean)});return Object.values(c)}
+function load(){M=+q("[data-m]").value;D=[];for(var d=1;d<=M;d++)if(M%d===0)D.push(d);S={};S[1]=1;S[M]=1;msg="";enumerate();draw()}
+function draw(){var h="";D.forEach(function(d){var on=!!S[d];h+="<button class='chip' data-v='"+d+"' style='min-width:3em;background:"+(on?"#1f6f5c;color:#fff":"#fbeec2")+"'>"+FA(d)+"</button> "});q("[data-d]").innerHTML=h;
+ var t=msg+" ";if(!S[1]||!S[M])t+="The set must contain 1 and "+FA(M)+".";else{var b=bad(S);
+  if(b)t+="This set is not a divisor topology, because "+b[2]+" of "+FA(b[0])+" and "+FA(b[1])+", namely "+FA(b[3])+", is not in the set.";
+  else{var c=classes(S);t+="This set is a divisor topology. The classes of the preorder on the prime powers are "+c.map(function(x){return "{"+FA(x.join(", "))+"}"}).join(" ")+". "+(full(S)?"This topology is full.":"This topology is not full.")}}
+ t+=" On "+FA(M)+" there are "+FA(ALL.length)+" divisor topologies in all, and "+FA(FULL)+(FULL===1?" of them is full.":" of them are full.");
+ q("[data-o]").textContent=t;R.querySelectorAll("[data-d] button").forEach(function(b){b.onclick=function(){var v=+b.dataset.v;if(S[v])delete S[v];else S[v]=1;msg="";draw()}})}
+q("[data-m]").onchange=load;q("[data-clear]").onclick=function(){S={};S[1]=1;S[M]=1;msg="";draw()};
+q("[data-close]").onclick=function(){S[1]=1;S[M]=1;var b;while(b=bad(S))S[b[3]]=1;msg="The closure has been built.";draw()};
+q("[data-rnd]").onclick=function(){var T=ALL[Math.floor(Math.random()*ALL.length)];S={};for(var d in T)S[d]=1;msg="";draw()};
+load()})();</script>

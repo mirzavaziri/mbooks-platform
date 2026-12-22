@@ -1,0 +1,49 @@
+<div class="row"><label>Pairs of coins: <select data-n></select></label><label>Weighings: <select data-k></select></label><button data-half>Halving design</button><button data-twelve>Twelve-pair design</button><button data-clear>Clear</button></div>
+<div class="tw"><table class="ct" data-t></table></div>
+<p class="out" aria-live="polite" data-o></p><p class="inf" data-w></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x)};
+var n=7,k=3,P=[],LB=["–","left","right"];
+for(var i=1;i<=12;i++)q("[data-n]").innerHTML+="<option"+(i===7?" selected":"")+">"+FA(i)+"</option>";
+for(var i=1;i<=4;i++)q("[data-k]").innerHTML+="<option"+(i===3?" selected":"")+">"+FA(i)+"</option>";
+function blank(){P=[];for(var c=0;c<2*n;c++){P.push([]);for(var j=0;j<k;j++)P[c].push(0)}}
+function e(c,j){return P[c][j]===1?1:P[c][j]===2?-1:0}   // coins 0..n-1 genuine, n..2n-1 counterfeit
+function sg(x){return x>0?1:x<0?-1:0}
+function outcome(S){var o=[];for(var j=0;j<k;j++){var t=0;S.forEach(function(c){t+=e(c,j)});o.push(sg(t))}return o}
+function same(a,b){return a.join()===b.join()}
+function F(){var f=[];for(var c=n;c<2*n;c++)f.push(c);return f}
+function count(target){var types={};for(var c=0;c<2*n;c++){var key=P[c].join("");types[key]=(types[key]||0)+1}
+ var dp={};dp["0|"+Array(k).fill(0).join(",")]=1;
+ Object.keys(types).forEach(function(key){var v=key.split("").map(function(x){return x==="1"?1:x==="2"?-1:0}),m=types[key],nd={};
+  Object.keys(dp).forEach(function(st){var p=st.split("|"),sz=+p[0],sig=p[1].split(",").map(Number),w=dp[st],b=1;
+   for(var a=0;a<=m&&sz+a<=n;a++){var s2=sig.map(function(x,j){return x+a*v[j]}),kk=(sz+a)+"|"+s2.join(",");nd[kk]=(nd[kk]||0)+w*b;b=b*(m-a)/(a+1)}});dp=nd});
+ var t=0;Object.keys(dp).forEach(function(st){var p=st.split("|");if(+p[0]===n&&same(p[1].split(",").map(function(x){return sg(+x)}),target))t+=dp[st]});return t}
+function witness(target){var f=F();
+ for(var g=0;g<n;g++)for(var y=n;y<2*n;y++){var S=f.filter(function(c){return c!==y}).concat([g]);if(same(outcome(S),target))return [[g],[y]]}
+ for(var g1=0;g1<n;g1++)for(var g2=g1+1;g2<n;g2++)for(var y1=n;y1<2*n;y1++)for(var y2=y1+1;y2<2*n;y2++){var S=f.filter(function(c){return c!==y1&&c!==y2}).concat([g1,g2]);if(same(outcome(S),target))return [[g1,g2],[y1,y2]]}
+ return null}
+function name(c){return c<n?"genuine "+FA(c+1):"counterfeit "+FA(c-n+1)}
+function draw(){var h="<tr><th>Coin</th>";for(var j=0;j<k;j++)h+="<th>"+FA(j+1)+"</th>";h+="</tr>";
+ for(var c=0;c<2*n;c++){h+="<tr><th style='color:"+(c<n?"#1f2a44":"#c0392b")+"'>"+name(c)+"</th>";
+  for(var j=0;j<k;j++)h+="<td style='padding:0'><button class='cell' data-c='"+c+"' data-j='"+j+"' style='background:"+["#fbeec2","#dff0e8","#dfe6f4"][P[c][j]]+"'>"+LB[P[c][j]]+"</button></td>";h+="</tr>"}
+ var ok=true,line="";for(var j=0;j<k;j++){var L=0,Rr=0,fl=0,fr=0;for(var c=0;c<2*n;c++){if(P[c][j]===1){L++;if(c>=n)fl++}if(P[c][j]===2){Rr++;if(c>=n)fr++}}
+  if(L!==Rr)ok=false;line+="Weighing "+FA(j+1)+": "+FA(L)+(L===1?" coin":" coins")+" against "+FA(Rr)+(Rr===1?" coin":" coins")+", "+(L!==Rr?"unequal numbers.":fl>fr?"left heavier.":fl<fr?"right heavier.":"balanced.")+" "}
+ h+="";q("[data-t]").innerHTML=h;
+ R.querySelectorAll("[data-t] button").forEach(function(b){b.onclick=function(){var c=+b.dataset.c,j=+b.dataset.j;P[c][j]=(P[c][j]+1)%3;draw()}});
+ if(!ok){q("[data-o]").textContent=line+"In every weighing the two pans must hold the same number of coins.";q("[data-w]").textContent="";return}
+ var tg=outcome(F()),t=count(tg);
+ q("[data-o]").textContent=line+(t===1?"There is 1 consistent hypothesis.":"There are "+FA(t)+" consistent hypotheses.")+(t===1?" The judge is convinced.":"");
+ if(t>1){var w=witness(tg);q("[data-w]").textContent=w?"The judge cannot rule out this hypothesis: "+w[0].map(name).join(" and ")+(w[0].length===1?" is":" are")+" counterfeit and "+w[1].map(name).join(" and ")+(w[1].length===1?" is":" are")+" genuine.":"Every other consistent hypothesis exchanges more than two pairs of coins."}
+ else q("[data-w]").textContent=""}
+function half(){blank();var m=0;for(var j=0;j<k;j++){var rem=n-m;if(rem<=0)break;var mp,p;
+  if(rem<=m+2){p=rem;mp=rem===1?0:rem-2}else{mp=m;p=m+1}
+  for(var t=0;t<mp;t++){P[t][j]=1;P[n+t][j]=2}
+  for(var t=0;t<p;t++){P[n+m+t][j]=1;P[m+t][j]=2}
+  m+=p}
+ if(m<n)q("[data-w]").textContent="";draw();if(m<n)q("[data-o]").textContent="With "+FA(k)+(k===1?" weighing":" weighings")+" the halving method confirms at most "+FA(Math.pow(2,k))+" pairs."}
+function twelve(){n=12;k=3;q("[data-n]").selectedIndex=11;q("[data-k]").selectedIndex=2;blank();
+ var G=[[3,[1,2,0]],[5,[0,1,2]],[4,[2,2,1]]],Fk=[[4,[1,1,2]],[5,[0,2,1]],[3,[2,1,0]]],c=0;
+ G.forEach(function(g){for(var t=0;t<g[0];t++)P[c++]=g[1].slice()});Fk.forEach(function(g){for(var t=0;t<g[0];t++)P[c++]=g[1].slice()});draw()}
+q("[data-n]").onchange=function(){n=this.selectedIndex+1;blank();draw()};q("[data-k]").onchange=function(){k=this.selectedIndex+1;blank();draw()};
+q("[data-half]").onclick=half;q("[data-twelve]").onclick=twelve;q("[data-clear]").onclick=function(){blank();draw()};
+half()})();</script>
