@@ -1,0 +1,25 @@
+<div class="row"><button data-new>ماتریس‌های تازه</button><button data-reset>از نو</button></div>
+<div class="two"><div><p>ماتریس کار</p><div class="tw"><table class="ct big" data-a></table></div></div><div><p>ماتریس هدف</p><div class="tw"><table class="ct big" data-b></table></div></div></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+var FA=function(x){return String(x).replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})};
+var N=5,A0,A,B,sel=null,moves=0,msg="";
+function cp(M){return M.map(function(r){return r.slice()})}
+function rnd(M,t){M=cp(M);for(var s=0;s<t;s++){var i=Math.floor(Math.random()*N),j=Math.floor(Math.random()*N),k=Math.floor(Math.random()*N),l=Math.floor(Math.random()*N);
+ if(i!==j&&k!==l&&M[i][k]===M[j][l]&&M[i][l]===M[j][k]&&M[i][k]!==M[i][l]){M[i][k]^=1;M[j][l]^=1;M[i][l]^=1;M[j][k]^=1}}return M}
+function fresh(){var M=[];for(var i=0;i<N;i++){M.push([]);for(var j=0;j<N;j++)M[i].push((j-i+N)%N<2?1:0)}
+ A0=rnd(M,200);A=cp(A0);do{B=rnd(A0,6)}while(diff()===0);moves=0;sel=null;msg="";draw()}
+function diff(){var d=0;for(var i=0;i<N;i++)for(var j=0;j<N;j++)if(A[i][j]!==B[i][j])d++;return d}
+function draw(){var h="",g="";for(var i=0;i<N;i++){h+="<tr>";g+="<tr>";for(var j=0;j<N;j++){var bad=A[i][j]!==B[i][j],on=sel&&sel[0]===i&&sel[1]===j;
+ h+="<td style='padding:0'><button class='cell' data-i='"+i+"' data-j='"+j+"' style='background:"+(on?"#2b4a8f;color:#fff":bad?"#f4c7c3":"#fbeec2")+"'>"+FA(A[i][j])+"</button></td>";
+ g+="<td style='background:#fbeec2'>"+FA(B[i][j])+"</td>"}h+="</tr>";g+="</tr>"}
+ q("[data-a]").innerHTML=h;q("[data-b]").innerHTML=g;var d=diff();
+ q("[data-o]").textContent=msg+" تعداد جابه‌جایی‌ها "+FA(moves)+" است و "+FA(d)+" خانه با هدف فرق دارد."+(d===0?" به هدف رسیدید.":" دست‌کم "+FA(Math.ceil(d/4))+" جابه‌جایی دیگر لازم است.");
+ R.querySelectorAll("[data-a] button").forEach(function(b){b.onclick=function(){click(+b.dataset.i,+b.dataset.j)}})}
+function click(i,j){if(!sel){sel=[i,j];msg="";draw();return}
+ var a=sel[0],k=sel[1];sel=null;
+ if(a===i||k===j){msg="دو خانه باید در سطرها و ستون‌های متفاوت باشند.";draw();return}
+ if(A[a][k]===A[i][j]&&A[a][j]===A[i][k]&&A[a][k]!==A[a][j]){A[a][k]^=1;A[i][j]^=1;A[a][j]^=1;A[i][k]^=1;moves++;msg="جابه‌جایی انجام شد."}
+ else msg="این زیرماتریس دو در دو قابل جابه‌جایی نیست.";draw()}
+q("[data-new]").onclick=fresh;q("[data-reset]").onclick=function(){A=cp(A0);moves=0;sel=null;msg="";draw()};
+fresh()})();</script>

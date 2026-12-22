@@ -322,6 +322,6 @@ assert gpoly(7,G45,[2,3,4,5,6])==[1,4,7,7,4,1] and gpoly(7,G45,[0,1,2,3,4,6])==[
 assert gpoly(5,G46)==[1,3,6,6,3,1] and pmul(gpoly(5,G46,[3,4]),gpoly(5,G46,[0,1,2]))!=gpoly(5,G46)
 assert gbin(6,[(0,1),(1,2),(2,0),(2,3),(3,4),(4,5),(5,3)],1,[0,1,2])==2
 assert len(autg(4,[(0,1),(1,2),(2,3)]))==len(autg(4,[(0,1),(1,2)]))==2 and gbin(4,[(0,1),(1,2),(2,3)],1)==2!=gbin(4,[(0,1),(1,2)],1)   # Proposition 2.2 needs the same action, not only isomorphic groups
-has(s,'k-Combinations of an unlabelled graph','(a^2+ab+b^2)(a^5+4a^4b+7a^3b^2+7a^2b^3+4ab^4+b^5)')
+has(s,'k-Combinations of an unlabelled graph','$a^2+ab+b^2$ در','$a^5+4a^4b+7a^3b^2$ $+\\,7a^2b^3+4ab^4+b^5$')
 compare(s,ANS)
 print('chapter 5: all numbers agree')
