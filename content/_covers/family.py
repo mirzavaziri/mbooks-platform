@@ -182,6 +182,20 @@ def m_arrange(d, cx, cy, r, ink, acc, lang='fa'):
         x, y = cx + R * math.cos(a), cy + R * math.sin(a); b = r * .15
         d.ellipse([x - b, y - b, x + b, y + b], fill=(acc if pat[k] else '#ffffff'), outline=ink, width=8)
 
+def m_build(d, cx, cy, r, ink, acc, lang='fa'):
+    """«ساختار را بساز!»: the Petersen graph (chapters 11 and 12: strongly regular with parameters (10, 3, 0, 1), Tait and the four-colour theorem), its five spokes, a perfect matching, in the accent colour."""
+    R, q = r * .86, r * .42
+    o = [(cx + R * math.cos(math.pi / 2.5 * k - math.pi / 2), cy + R * math.sin(math.pi / 2.5 * k - math.pi / 2)) for k in range(5)]
+    n = [(cx + q * math.cos(math.pi / 2.5 * k - math.pi / 2), cy + q * math.sin(math.pi / 2.5 * k - math.pi / 2)) for k in range(5)]
+    for k in range(5):
+        d.line([o[k], o[(k + 1) % 5]], fill=ink, width=14)
+        d.line([n[k], n[(k + 2) % 5]], fill=ink, width=14)
+    for k in range(5):
+        d.line([o[k], n[k]], fill=acc, width=18)
+    b = r * .11
+    for x, y in o + n:
+        d.ellipse([x - b, y - b, x + b, y + b], fill='#ffffff', outline=ink, width=8)
+
 BOOKS = {
     # slug: lang, colour, ink, accent, title, subtitle, author, motif
     'arithland-manifesto': ('fa', '#f7f1e3', '#1f3a5f', '#d4a017', 'مانیفست آریث‌لند', 'نوشته‌هایی از سی سال آموزش ریاضی، و قانون اساسی آریث‌لند', 'مجید میرزاوزیری', m_seal),
@@ -197,6 +211,7 @@ BOOKS = {
     'tabiee-bash': ('fa', '#eaf4f4', '#264653', '#e9c46a', 'طبیعی باش!', 'نظریه‌ی مقدماتی اعداد؛ المپیادی و دانشگاهی', 'مجید میرزاوزیری', m_sieve),
     'amal-kon': ('fa', '#fbf1e4', '#274060', '#f2a541', 'عمل کن!', 'مبانی جبر: نخستین آشنایی با گروه‌ها', 'مجید میرزاوزیری', m_act),
     'bechin-beshmar': ('fa', '#eef5f2', '#1e4d5c', '#ef8354', 'بچین و بشمار!', 'ترکیبیات و کاربردها', 'مجید میرزاوزیری', m_arrange),
+    'sakhtar-ra-besaz': ('fa', '#eef0f8', '#2b3a67', '#e9a23b', 'ساختار را بساز!', 'آنالیز ترکیبی', 'مجید میرزاوزیری', m_build),
     'bechin-beshmar-en': ('en', '#eef5f2', '#1e4d5c', '#ef8354', 'Arrange and Count!', 'Combinatorics and Its Applications', 'Madjid Mirzavaziri', lambda d, *a: m_arrange(d, *a, 'en')),
     'amal-kon-en': ('en', '#fbf1e4', '#274060', '#f2a541', 'Take Action!', 'A First Course in Groups', 'Madjid Mirzavaziri', lambda d, *a: m_act(d, *a, 'en')),
     'behtar-biamooz': ('fa', '#fff4e6', '#5c3d2e', '#2a9d8f', 'بهتر بیاموز!', 'مجموعه کارگاه‌های ده‌گانه آموزش اثربخش', 'مجید میرزاوزیری', m_steps),
