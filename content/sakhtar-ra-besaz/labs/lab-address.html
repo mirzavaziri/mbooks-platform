@@ -1,0 +1,63 @@
+<div class="lab" id="lab-address">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>نشانی‌ها با صفر و یک و ستاره</h3></div>
+<style>
+#lab-address [hidden]{display:none!important}
+#lab-address .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-address button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-address button:disabled{opacity:.45;cursor:default}
+#lab-address input,#lab-address select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-address input.num{width:4.5em;direction:ltr}
+#lab-address svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-address svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-address .out{margin:.4rem 0}
+#lab-address .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-address .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-address table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-address table.ct th,#lab-address table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-address table.ct td{color:#1f2a44;border-radius:3px}
+#lab-address table.big{font-size:1.15rem}
+#lab-address button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-address .set{direction:ltr;unicode-bidi:isolate}
+#lab-address .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-address .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-address .two>div{min-width:0}
+#lab-address label{max-width:100%;min-width:0}
+#lab-address select{max-width:min(100%,17rem)}
+#lab-address .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>یک گراف را برگزینید و روی هر خانه‌ی جدول نشانی‌ها بزنید تا حرف آن خانه از صفر به یک، از یک به ستاره و از ستاره به صفر برود. آزمایشگاه برای هر دو رأس فاصله‌ی آن‌ها در گراف و فاصله‌ی نشانی‌هایشان را کنار هم می‌گذارد. جفت‌هایی که این دو عدد در آن‌ها برابرند، سبز و بقیه قرمزند. هدف این است که همه‌ی جفت‌ها سبز شوند. دکمه‌ی «نمونه‌ی کتاب» نشانی‌دهی‌های این فصل را می‌آورد.</p>
+<div data-lab-body>
+<div class="row"><label>گراف: <select data-g><option value="0">گراف کامل K4</option><option value="1" selected>دور پنج‌تایی C5</option><option value="2">دور شش‌تایی C6</option><option value="3">ستاره با سه برگ</option></select></label><button data-ex>نمونه‌ی کتاب</button><button data-clear>همه صفر</button></div>
+<p class="inf" data-e></p>
+<div class="tw" data-t></div>
+<div data-p style="display:flex;flex-wrap:wrap;gap:4px;direction:ltr;justify-content:center;margin:6px 0"></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-address"),q=function(s){return R.querySelector(s)};
+var G=[{n:4,N:3,E:[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],ex:["0**","10*","110","111"]},
+{n:5,N:4,E:[[0,1],[1,2],[2,3],[3,4],[4,0]],ex:["0000","0001","0011","011*","1**0"]},
+{n:6,N:3,E:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0]],ex:["000","100","110","111","011","001"]},
+{n:4,N:3,E:[[0,1],[0,2],[0,3]],ex:["000","100","010","001"]}],g=1,A=[];
+function dist(){var n=G[g].n,D=[],i,j,k;for(i=0;i<n;i++){D.push([]);for(j=0;j<n;j++)D[i].push(i===j?0:99)}G[g].E.forEach(function(e){D[e[0]][e[1]]=D[e[1]][e[0]]=1});
+ for(k=0;k<n;k++)for(i=0;i<n;i++)for(j=0;j<n;j++)if(D[i][k]+D[k][j]<D[i][j])D[i][j]=D[i][k]+D[k][j];return D}
+function wd(a,b){var c=0;for(var i=0;i<a.length;i++)if((a[i]==="0"&&b[i]==="1")||(a[i]==="1"&&b[i]==="0"))c++;return c}
+function reset(){A=[];for(var i=0;i<G[g].n;i++)A.push(new Array(G[g].N+1).join("0"))}
+function draw(){var n=G[g].n,N=G[g].N,D=dist(),t="<div style='display:grid;grid-template-columns:repeat("+(N+1)+",auto);gap:2px;direction:ltr;justify-content:center;align-items:center;text-align:center'><span></span>";for(var j=0;j<N;j++)t+="<b>"+(j+1)+"</b>";
+ for(var i=0;i<n;i++){t+="<b>v"+(i+1)+"</b>";for(j=0;j<N;j++)t+="<button class='cell' data-c='"+i+","+j+"'>"+A[i][j]+"</button>"}
+ q("[data-t]").innerHTML=t+"</div>";
+ R.querySelectorAll("[data-c]").forEach(function(b){b.onclick=function(){var p=b.getAttribute("data-c").split(","),i=+p[0],j=+p[1],c=A[i][j],nx=c==="0"?"1":c==="1"?"*":"0";A[i]=A[i].slice(0,j)+nx+A[i].slice(j+1);draw()}});
+ var P=q("[data-p]");P.innerHTML="";var bad=0;for(i=0;i<n;i++)for(j=i+1;j<n;j++){var w=wd(A[i],A[j]),e=document.createElement("span");e.textContent="v"+(i+1)+"v"+(j+1)+": "+D[i][j]+" / "+w;
+  e.style.cssText="padding:2px 6px;border-radius:5px;color:#fff;background:"+(w===D[i][j]?"#1f6f5c":"#c0392b");if(w!==D[i][j])bad++;P.appendChild(e)}
+ q("[data-e]").innerHTML="یال‌ها: <span dir='ltr' style='unicode-bidi:isolate'>"+G[g].E.map(function(e){return "v"+(e[0]+1)+"v"+(e[1]+1)}).join(", ")+"</span>"+". طول نشانی‌ها "+N+" است.";
+ q("[data-o]").textContent=bad?"در "+bad+" جفت از "+(n*(n-1)/2)+" جفت، فاصله‌ی نشانی‌ها با فاصله‌ی رأس‌ها برابر نیست. در هر جفت، عدد نخست فاصله در گراف و عدد دوم فاصله‌ی نشانی‌هاست.":"همه‌ی جفت‌ها سبزند. این یک نشانی‌دهی به طول "+N+" است و برای این گراف نشانی‌دهی کوتاه‌تر وجود ندارد."}
+q("[data-g]").onchange=function(){g=+q("[data-g]").value;reset();draw()};
+q("[data-ex]").onclick=function(){A=G[g].ex.slice();draw()};
+q("[data-clear]").onclick=function(){reset();draw()};reset();draw()})();</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-address [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>

@@ -214,5 +214,48 @@ for i,(P,want) in enumerate(zip(EX,(13,15,20,25))):
     Q=[(l,a) if a else (0,0) for l,a in P]; Q=[(l+1,a) if a else (0,0) for l,a in P]
     assert all(a<=SP[i][l-1] for l,a in Q if a) and set(spider(Q))>=set(range(1,want+1))
 assert sorted(abs(a-b) for a,b in combinations((0,1,6,9,11,13),2))[-1]==13
+
+# the two labs of chapter 4: the book addressings are addressings of minimum length, the metric dimensions shown
+import json as _j
+labA=open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../labs/lab-address.body.html').read()
+for blk in re.findall(r'\{n:(\d+),N:(\d+),E:(\[.*?\]\]),ex:(\[.*?\])\}',labA):
+    n,N=int(blk[0]),int(blk[1]); A=from_edges(n,_j.loads(blk[2])); ad=_j.loads(blk[3]); D=dmat(A)
+    assert len(ad)==n and all(len(w)==N for w in ad) and is_addr(D,ad)
+    assert N==max(max(map(max,D)),inertia(D)[0],inertia(D)[1]) or (n,N)==(6,3)
+assert len(re.findall(r'ex:\[',labA))==4
+for n,E,k in ((6,[(i,(i+1)%6) for i in range(6)],2),(10,[(i,(i+1)%5) for i in range(5)]+[(i,i+5) for i in range(5)]+[(5,7),(6,8),(7,9),(8,5),(9,6)],3),(5,[(0,2),(0,3),(0,4),(1,2),(1,3),(1,4)],3),(10,[(0,1),(1,2),(0,3),(3,4),(0,5),(5,6),(0,7),(7,8),(7,9)],3)):
+    assert bases(from_edges(n,E))[0]==k
+# the ruler labelings paper: K_3 example, L(K_k)=l(k), cycles, K_5^+ and K_6^+, deficiency of small graphs, the K_20 ruler
+def ruler_L(n,E):
+    m=len(E); best=None
+    for N in range(m,n-2,-1):
+        for f in permutations(range(N+1),n):
+            if {abs(f[a]-f[b]) for a,b in E}==set(range(1,N+1)): return N
+    return best
+assert {abs(a-b) for a,b in combinations((0,1,2),2)}=={1,2}
+for k in range(2,6): assert ruler_L(k,list(combinations(range(k),2)))==ell(k)
+for n in range(3,9): assert comb(1,1) and ruler_L(n,[(i,(i+1)%n) for i in range(n)])==n-(n%4 in (1,2))
+def plus_labelings(k,N):
+    out=[]
+    for A in combinations(range(N+1),k):
+        dA={b-a for a,b in combinations(A,2)}
+        for p in range(N+1):
+            if p in A: continue
+            for a in A:
+                if dA|{abs(p-a)}==set(range(1,N+1)): out.append((A,p,a))
+    return out
+L5=plus_labelings(5,11); assert ((0,2,7,8,11),1,11) in L5 and all(p not in (0,11) for A,p,a in L5) and len(L5)>0
+assert not plus_labelings(5,12) and ell(5)==9
+assert not plus_labelings(6,16) and not plus_labelings(6,15) and plus_labelings(6,14) and ell(6)==13
+def canon(n,E):
+    return min(tuple(sorted(tuple(sorted((p[a],p[b]))) for a,b in E)) for p in permutations(range(n)))
+for n in range(2,6):
+    seen=set(); dK=comb(n,2)-ell(n)
+    for m in range(1,1<<comb(n,2)):
+        E=[e for i,e in enumerate(combinations(range(n),2)) if m>>i&1]; c=canon(n,E)
+        if c in seen: continue
+        seen.add(c); L=ruler_L(n,E)
+        if L is not None: assert len(E)-L<=dK
+K20=(0,1,2,3,7,14,21,28,43,58,73,88,103,111,119,127,135,136,137,138); assert len(K20)==20 and {b-a for a,b in combinations(K20,2)}==set(range(1,139))
 compare(s,ANS)
 print('chapter 4: all numbers agree')
