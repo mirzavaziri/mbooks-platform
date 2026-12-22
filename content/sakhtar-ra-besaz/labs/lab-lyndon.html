@@ -39,7 +39,7 @@ function draw(){var s=norm(q("[data-w]").value).slice(0,40),f=q("[data-f]");f.in
  if(!s){q("[data-o]").textContent="کلمه‌ای از حرف‌های ۰ و ۱ و ۲ بنویسید.";q("[data-m]").textContent=msg;return}
  var F=duval(s);F.forEach(function(w,i){var e=document.createElement("span");e.textContent=w;e.style.cssText="padding:3px 9px;border-radius:6px;font-size:1.1rem;color:#fff;background:"+(i===F.length-1?"#c0392b":"#1f6f5c");f.appendChild(e)});
  var ly=F.length===1,mr=minrot(s);
- q("[data-o]").textContent="این کلمه "+s.length+" حرف دارد و به "+F.length+" کلمه‌ی لیندن نانزولی تجزیه می‌شود. "+(ly?"پس خودش یک کلمه‌ی لیندن است.":"پس لیندن نیست.")+" تکه‌ی قرمز کوچک‌ترین پسوند کلمه است. کوچک‌ترین چرخش کلمه "+mr+" است"+(mr===s?" و با خود کلمه برابر است.":".");
+ q("[data-o]").textContent="این کلمه "+s.length+" حرف دارد و به "+F.length+" کلمه‌ی لیندن ناصعودی تجزیه می‌شود. "+(ly?"پس خودش یک کلمه‌ی لیندن است.":"پس لیندن نیست.")+" تکه‌ی قرمز کوچک‌ترین پسوند کلمه است. کوچک‌ترین چرخش کلمه "+mr+" است"+(mr===s?" و با خود کلمه برابر است.":".");
  q("[data-m]").textContent=msg}
 q("[data-go]").onclick=function(){msg="";draw()};
 q("[data-w]").oninput=function(){msg="";draw()};

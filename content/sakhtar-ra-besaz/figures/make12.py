@@ -30,7 +30,7 @@ allE=hexe+[('a1','b2'),('a3','b1'),('a2','b3')]
 assert sorted(tuple(sorted(e)) for e in allE)==sorted(tuple(sorted((a,b_))) for a in ('a1','a2','a3') for b_ in ('b1','b2','b3'))
 assert sum(1 for e,f in combinations(hexe+[('a1','b2'),('a3','b1')],2) if not set(e)&set(f) and cross(Q[e[0]],Q[e[1]],Q[f[0]],Q[f[1]]))==1
 b+=''.join(node(x,y,11,FILL if nm[0]=='a' else '#cfe3dc') for nm,(x,y) in Q.items())
-open(H+'/k5-k33.svg','w').write(SVG(560,290,b))
+open(H+'/k5-k33.svg','w').write(SVG(560,330,b))
 # 3. K7 on the torus
 s=56; X=lambda a,b_:60+(a+b_/2+1.2)*s; Y=lambda a,b_:330-(b_+2.3)*s*math.sqrt(3)/2
 lab=lambda a,b_:(a+3*b_)%7
