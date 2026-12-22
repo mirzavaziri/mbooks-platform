@@ -34,3 +34,10 @@
 - **پادزنجیر**: زیرمجموعه‌ای از یک مجموعه‌ی مرتب جزئی که هیچ دو عضوش مقایسه‌پذیر نیستند. — https://en.wikipedia.org/wiki/Antichain
 - **چندجمله‌ای رخ**: چندجمله‌ای‌ای که ضریب‌هایش تعداد راه‌های گذاشتن رخ‌های بی‌تهدید روی خانه‌های یک صفحه است. — https://en.wikipedia.org/wiki/Rook_polynomial
 - **تابع موبیوس**: تابعی روی جفت‌های مقایسه‌پذیر یک مجموعه‌ی مرتب جزئی که مجموع‌های روی بازه‌ها را وارون می‌کند. — https://en.wikipedia.org/wiki/Incidence_algebra#Special_elements
+- **پرماننت**: مجموع حاصل‌ضرب‌های درایه‌ها روی همه‌ی جایگشت‌ها، مانند دترمینان ولی بدون علامت. — https://en.wikipedia.org/wiki/Permanent_(mathematics)
+- **ماتریس دوتصادفی**: ماتریسی با درایه‌های نامنفی که مجموع هر سطر و هر ستون آن یک است. — https://en.wikipedia.org/wiki/Doubly_stochastic_matrix
+- **عدد r-استرلینگ**: تعداد افرازهای مجموعه به k بلوک، وقتی r عضو معین باید در بلوک‌های متفاوت باشند. — https://en.wikipedia.org/wiki/Stirling_numbers_of_the_second_kind
+- **عدد لاه**: تعداد چیدن‌های n شیء در k ردیف ناتهی و بی‌نام، وقتی ترتیب درون هر ردیف مهم است. — https://en.wikipedia.org/wiki/Lah_number
+- **عدد استرلینگ گرافی**: تعداد افرازهای رأس‌های یک گراف به k بلوک که هیچ بلوکی دو رأس همسایه ندارد. — https://en.wikipedia.org/wiki/Chromatic_polynomial
+- **چندجمله‌ای رنگی**: تعداد رنگ‌آمیزی‌های درست رأس‌های یک گراف با x رنگ، به عنوان تابعی از x. — https://en.wikipedia.org/wiki/Chromatic_polynomial
+- **مثلث شبه‌استرلینگ**: آرایه‌ای مثلثی که هر درایه‌اش ترکیبی از دو درایه‌ی سطر قبل با وزن‌های داده‌شده است. — https://en.wikipedia.org/wiki/Stirling_numbers_of_the_second_kind

@@ -27,7 +27,7 @@
 </style>
 <p>یک عدد انتخاب کنید. آزمایشگاه نمودار هاسه‌ی مقسوم‌علیه‌های آن را می‌کشد. مقدارهای تابع موبیوس را گام به گام از پایین به بالا پر کنید و در هر گام ببینید چرا مقدار تازه همان است که هست.</p>
 <div data-lab-body>
-<div class="row"><label>عدد: <select data-n><option>12</option><option selected>60</option><option>72</option><option>36</option><option>210</option><option>48</option></select></label><button data-step>گام بعد</button><button data-all>همه</button><button data-reset>از نو</button></div>
+<div class="row"><label>عدد: <select data-n><option value="12">12</option><option value="60" selected>60</option><option value="72">72</option><option value="36">36</option><option value="210">210</option><option value="48">48</option></select></label><button data-step>گام بعد</button><button data-all>همه</button><button data-reset>از نو</button></div>
 <svg data-s viewBox="0 0 640 420" role="img" aria-label="نمودار هاسه‌ی مقسوم‌علیه‌ها"></svg><p class="out" aria-live="polite" data-o></p>
 <script>(function(){var R=document.getElementById("lab-mobius"),q=function(s){return R.querySelector(s)},n,D,mu,order,k,pos;
 function Om(x){var c=0;for(var p=2;p*p<=x;p++)while(x%p===0){x/=p;c++}return c+(x>1?1:0)}
