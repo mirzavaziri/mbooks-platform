@@ -1,0 +1,53 @@
+<div class="lab" id="lab-volume">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>کران حجم و مقدار واقعی</h3></div>
+<style>
+#lab-volume [hidden]{display:none!important}
+#lab-volume .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-volume button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-volume button:disabled{opacity:.45;cursor:default}
+#lab-volume input,#lab-volume select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-volume input.num{width:4.5em;direction:ltr}
+#lab-volume svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-volume svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-volume .out{margin:.4rem 0}
+#lab-volume .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-volume .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-volume table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-volume table.ct th,#lab-volume table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-volume table.ct td{color:#1f2a44;border-radius:3px}
+#lab-volume table.big{font-size:1.15rem}
+#lab-volume button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-volume .set{direction:ltr;unicode-bidi:isolate}
+#lab-volume .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-volume .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-volume .two>div{min-width:0}
+#lab-volume label{max-width:100%;min-width:0}
+#lab-volume select{max-width:min(100%,17rem)}
+#lab-volume .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>طول فهرست و بازه‌ای از عددها را برگزینید. آزمایشگاه برای هر عدد در آن بازه کران حجم، عدد قضیه‌ی بخش ۲.۳ و عددی را که جست‌وجوی مستقیم وضعیت‌ها می‌دهد کنار هم می‌گذارد و سطرهایی را که زوجیت در آن‌ها یک پرسش می‌گیرد، رنگی می‌کند. پیش از تغییر بازه حدس بزنید استثنای بعدی کجاست.</p>
+<div data-lab-body>
+<div class="row"><label>طول فهرست: <select data-k><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label><label>عددها: <select data-b></select></label></div>
+<div class="tw"><table class="ct" data-t></table></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("lab-volume"),q=function(s){return R.querySelector(s)};
+var AM=1000,RM=16,cache={};
+function cap(k){if(cache[k])return cache[k];var A=[[]];for(var a=0;a<=AM;a++)A[0].push(a<=k?k-a:-1);
+ for(var r=1;r<=RM;r++){var B=A[r-1],row=[];for(var a=0;a<=AM;a++){var best=a<=k?k-a:-1;for(var x=0;x<=a;x++){var y=a-x,u=B[x]-y,v=B[y]-x;if(u>=0&&v>=0&&u+v>best)best=u+v}row.push(best)}A.push(row)}return cache[k]=A}
+function vol(N,k){for(var t=0;;t++)if(N*(t+1)<=k*Math.pow(2,t))return t}
+function thm(N,k){for(var t=0;;t++)if(N*(t+1)<=k*Math.pow(2,t)&&(N%2==0||N*(t+1)+(t-1)<=k*Math.pow(2,t)))return t}
+function srch(N,k){var A=cap(k);for(var t=0;t<=RM;t++)if(A[t][N]>=0)return t;return "?"}
+var sb=q("[data-b]");for(var i=0;i<20;i++){var o=document.createElement("option");o.value=i;o.textContent="از "+(50*i+1)+" تا "+(50*i+50);sb.appendChild(o)}
+function draw(){var k=+q("[data-k]").value,b=+sb.value,h="<tr><th>N</th><th>کران حجم</th><th>قضیه</th><th>جست‌وجو</th></tr>",ex=[];
+ for(var N=50*b+1;N<=50*b+50;N++){var v=vol(N,k),t=thm(N,k),s=srch(N,k);if(t>v)ex.push(N);h+="<tr"+(t>v?' style="background:#f6d9d4"':"")+"><td>"+N+"</td><td>"+v+"</td><td>"+t+"</td><td>"+s+"</td></tr>"}
+ q("[data-t]").innerHTML=h;q("[data-o]").innerHTML=ex.length?("در این بازه زوجیت برای "+ex.join(" و ")+" یک پرسش می‌گیرد."):"در این بازه کران حجم همیشه دقیق است."}
+q("[data-k]").onchange=draw;sb.onchange=draw;draw()})();</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-volume [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>

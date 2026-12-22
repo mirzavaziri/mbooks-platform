@@ -1,0 +1,15 @@
+<div class="row"><label>طول فهرست: <select data-k><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label><label>عددها: <select data-b></select></label></div>
+<div class="tw"><table class="ct" data-t></table></div>
+<p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)};
+var AM=1000,RM=16,cache={};
+function cap(k){if(cache[k])return cache[k];var A=[[]];for(var a=0;a<=AM;a++)A[0].push(a<=k?k-a:-1);
+ for(var r=1;r<=RM;r++){var B=A[r-1],row=[];for(var a=0;a<=AM;a++){var best=a<=k?k-a:-1;for(var x=0;x<=a;x++){var y=a-x,u=B[x]-y,v=B[y]-x;if(u>=0&&v>=0&&u+v>best)best=u+v}row.push(best)}A.push(row)}return cache[k]=A}
+function vol(N,k){for(var t=0;;t++)if(N*(t+1)<=k*Math.pow(2,t))return t}
+function thm(N,k){for(var t=0;;t++)if(N*(t+1)<=k*Math.pow(2,t)&&(N%2==0||N*(t+1)+(t-1)<=k*Math.pow(2,t)))return t}
+function srch(N,k){var A=cap(k);for(var t=0;t<=RM;t++)if(A[t][N]>=0)return t;return "?"}
+var sb=q("[data-b]");for(var i=0;i<20;i++){var o=document.createElement("option");o.value=i;o.textContent="از "+(50*i+1)+" تا "+(50*i+50);sb.appendChild(o)}
+function draw(){var k=+q("[data-k]").value,b=+sb.value,h="<tr><th>N</th><th>کران حجم</th><th>قضیه</th><th>جست‌وجو</th></tr>",ex=[];
+ for(var N=50*b+1;N<=50*b+50;N++){var v=vol(N,k),t=thm(N,k),s=srch(N,k);if(t>v)ex.push(N);h+="<tr"+(t>v?' style="background:#f6d9d4"':"")+"><td>"+N+"</td><td>"+v+"</td><td>"+t+"</td><td>"+s+"</td></tr>"}
+ q("[data-t]").innerHTML=h;q("[data-o]").innerHTML=ex.length?("در این بازه زوجیت برای "+ex.join(" و ")+" یک پرسش می‌گیرد."):"در این بازه کران حجم همیشه دقیق است."}
+q("[data-k]").onchange=draw;sb.onchange=draw;draw()})();</script>

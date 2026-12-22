@@ -1,0 +1,65 @@
+<div class="lab" id="lab-liar">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>میزبان دروغگو</h3></div>
+<style>
+#lab-liar [hidden]{display:none!important}
+#lab-liar .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-liar button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-liar button:disabled{opacity:.45;cursor:default}
+#lab-liar input,#lab-liar select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-liar input.num{width:4.5em;direction:ltr}
+#lab-liar svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-liar svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-liar .out{margin:.4rem 0}
+#lab-liar .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-liar .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-liar table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-liar table.ct th,#lab-liar table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-liar table.ct td{color:#1f2a44;border-radius:3px}
+#lab-liar table.big{font-size:1.15rem}
+#lab-liar button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-liar .set{direction:ltr;unicode-bidi:isolate}
+#lab-liar .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-liar .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-liar .two>div{min-width:0}
+#lab-liar label{max-width:100%;min-width:0}
+#lab-liar select{max-width:min(100%,17rem)}
+#lab-liar .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>تعداد عددها و طول فهرست را برگزینید. تعداد پرسش‌ها را قضیه‌ی بخش ۲.۳ تعیین می‌کند، ولی می‌توانید یک پرسش کمتر هم برگزینید. با زدن روی عددها پرسش را بسازید و دکمه‌ی «بپرس» را بزنید. میزبان بدخواه است: اگر یکی از دو پاسخ وضعیتی بدهد که دیگر برده نمی‌شود، همان را می‌دهد و در غیر این صورت پاسخی را می‌دهد که وزن بیشتری باقی می‌گذارد. آزمایشگاه نامزدهای بی‌تناقض و یک‌تناقضی، وزن برلکمپ و ظرفیت را نشان می‌دهد. پیش از هر پرسش حدس بزنید وزن هر فرزند چند می‌شود.</p>
+<div data-lab-body>
+<div class="row"><label>تعداد عددها: <select data-n><option value="6">6</option><option value="9" selected>9</option><option value="12">12</option><option value="16">16</option><option value="20">20</option></select></label><label>طول فهرست: <select data-k><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label><label>پرسش‌ها: <select data-m><option value="0">به اندازه‌ی قضیه</option><option value="1">یکی کمتر</option></select></label></div>
+<p class="inf">روی عددها بزنید تا در پرسش قرار بگیرند یا از آن بیرون بروند. سپس «بپرس» را بزنید.</p>
+<div data-g style="display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:center;margin:10px 0"></div>
+<div class="row"><button data-ask>بپرس</button><button data-rule>پرسش قاعده</button><button data-new>از نو</button></div>
+<p class="out" aria-live="polite" data-o></p><p class="inf" data-w></p>
+<script>(function(){var R=document.getElementById("lab-liar"),q=function(s){return R.querySelector(s)};
+var N,k,r,st=[],inQ=[],log="";
+function lt(s){return '<span class="set">'+s+'</span>'}
+function qf(N,k){for(var t=0;;t++){if(N*(t+1)<=k*Math.pow(2,t)&&(N%2==0||N*(t+1)+(t-1)<=k*Math.pow(2,t)))return t}}
+function P(a0,a1,r){var s=k*Math.pow(2,r)-a0*(r+1);return a1<=s&&(a0%2==0||s>=r-1)}
+function cnt(){var a0=0,a1=0;for(var x=1;x<=N;x++){if(st[x]==0)a0++;else if(st[x]==1)a1++}return [a0,a1]}
+function draw(){var g=q("[data-g]");g.innerHTML="";for(var x=1;x<=N;x++)(function(x){var b=document.createElement("button");b.className="cell";b.textContent=x;
+ var c=st[x]==0?"#d6ebe4":st[x]==1?"#f3ecd9":"#eeeeee";b.style.cssText="background:"+c+";border:"+(inQ[x]?"3px solid #2b4a8f":"1px solid #bbb")+";border-radius:6px;"+(st[x]==2?"color:#aaa;text-decoration:line-through":"");
+ b.onclick=function(){if(st[x]<2&&r>0){inQ[x]=!inQ[x];draw()}};g.appendChild(b)})(x);
+ var c=cnt(),a0=c[0],a1=c[1],w=a0*(r+1)+a1,cap=k*Math.pow(2,r),done=a0+a1<=k;
+ q("[data-o]").innerHTML="پرسش‌های مانده: "+r+". نامزدهای بی‌تناقض (سبز): "+a0+" و نامزدهای یک‌تناقضی (زرد): "+a1+". وزن برلکمپ "+w+" و ظرفیت "+cap+" است."+(done?" همه‌ی نامزدها در فهرست جا می‌گیرند و شما برنده‌اید.":r==0?" پرسشی نمانده است و نامزدها در فهرست جا نمی‌گیرند. میزبان برد.":P(a0,a1,r)?" بنا بر قضیه، این وضعیت هنوز برده می‌شود.":" بنا بر قضیه، این وضعیت دیگر برده نمی‌شود.");
+ q("[data-w]").innerHTML=log}
+function ask(){if(r==0)return;var c=cnt(),x0=0,x1=0;for(var x=1;x<=N;x++)if(inQ[x]){if(st[x]==0)x0++;else if(st[x]==1)x1++}
+ var y0=c[0]-x0,Y=[x0,x1+y0],No=[y0,c[1]-x1+x0],wY=Y[0]*r+Y[1],wN=No[0]*r+No[1],okY=P(Y[0],Y[1],r-1)||Y[0]+Y[1]<=k,okN=P(No[0],No[1],r-1)||No[0]+No[1]<=k;
+ var yes=(!okY&&okN)?true:(okY&&!okN)?false:wY>wN;
+ for(var x=1;x<=N;x++){if(st[x]==2)continue;if(inQ[x]!=yes)st[x]++}
+ r--;log="پاسخ پرسش "+lt("{"+[].concat.apply([],Array.from({length:N},function(_,i){return inQ[i+1]?[i+1]:[]})).join(", ")+"}")+" «"+(yes?"بله":"خیر")+"» بود. وزن فرزند «بله» "+wY+" و وزن فرزند «خیر» "+wN+" بود.";
+ for(var x=1;x<=N;x++)inQ[x]=false;draw()}
+function rule(){if(r==0)return;var c=cnt(),a0=c[0],a1=c[1],x0=Math.ceil(a0/2),y0=Math.floor(a0/2),SY=k*Math.pow(2,r-1)-x0*r,SN=k*Math.pow(2,r-1)-y0*r,x1=Math.max(0,a1+x0-SN);
+ if(x1>Math.min(a1,SY-y0))x1=Math.min(a1,Math.max(0,SY-y0));var u=0,v=0;for(var x=1;x<=N;x++){inQ[x]=false;if(st[x]==0&&u<x0){inQ[x]=true;u++}else if(st[x]==1&&v<x1){inQ[x]=true;v++}}draw()}
+function reset(){N=+q("[data-n]").value;k=+q("[data-k]").value;r=Math.max(0,qf(N,k)-(+q("[data-m]").value));st=[];inQ=[];for(var x=1;x<=N;x++){st[x]=0;inQ[x]=false}log="میزبان عددی از ۱ تا "+N+" در ذهن دارد و "+r+" پرسش دارید.";draw()}
+q("[data-ask]").onclick=ask;q("[data-rule]").onclick=rule;q("[data-new]").onclick=reset;["[data-n]","[data-k]","[data-m]"].forEach(function(s){q(s).onchange=reset});reset()})();</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-liar [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>

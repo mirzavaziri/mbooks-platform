@@ -6,11 +6,25 @@
   "url": "https://en.wikipedia.org/wiki/George_Pólya",
   "credit": "ویکی‌مدیا کامنز، ETH-Bibliothek Zürich, Portr_13887-19-AL، مالکیت عمومی"
  },
+ "استانیسلاو اولام": {
+  "image": "ulam",
+  "latin": "Stanisław Ulam",
+  "years": "۱۹۰۹–۱۹۸۴",
+  "url": "https://en.wikipedia.org/wiki/Stanislaw_Ulam",
+  "credit": "ویکی‌مدیا کامنز، آزمایشگاه ملی Los Alamos (حدود ۱۹۴۵)، مالکیت عمومی"
+ },
  "برنهارد ریمان": {
   "image": "riemann",
   "latin": "Bernhard Riemann",
   "years": "۱۸۲۶–۱۸۶۶",
   "url": "https://en.wikipedia.org/wiki/Bernhard_Riemann",
   "credit": "ویکی‌مدیا کامنز، مالکیت عمومی"
+ },
+ "آلفرد رنی": {
+  "image": "renyi",
+  "latin": "Alfréd Rényi",
+  "years": "۱۹۲۱–۱۹۷۰",
+  "url": "https://en.wikipedia.org/wiki/Alfréd_Rényi",
+  "credit": "ویکی‌مدیا کامنز، Konrad Jacobs، CC BY-SA 4.0"
  }
 }
