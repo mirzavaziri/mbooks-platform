@@ -1,0 +1,72 @@
+{
+ "آرتور کیلی": {
+  "image": "cayley",
+  "latin": "Arthur Cayley",
+  "years": "۱۸۲۱–۱۸۹۵",
+  "url": "https://en.wikipedia.org/wiki/Arthur_Cayley",
+  "credit": "ویکی‌مدیا کامنز، Herbert Barraud (پیش از ۱۸۸۳)، مالکیت عمومی"
+ },
+ "جورج پولیا": {
+  "image": "polya",
+  "latin": "George Pólya",
+  "years": "۱۸۸۷–۱۹۸۵",
+  "url": "https://en.wikipedia.org/wiki/George_Pólya",
+  "credit": "ویکی‌مدیا کامنز، ETH-Bibliothek Zürich, Portr_13887-19-AL، مالکیت عمومی"
+ },
+ "پال اردوش": {
+  "image": "erdos",
+  "latin": "Paul Erdős",
+  "years": "۱۹۱۳–۱۹۹۶",
+  "url": "https://en.wikipedia.org/wiki/Paul_Erdős",
+  "credit": "ویکی‌مدیا کامنز، Kmhkmh (۱۹۹۲)، CC BY 3.0"
+ },
+ "پال هالموس": {
+  "image": "halmos",
+  "latin": "Paul Halmos",
+  "years": "۱۹۱۶–۲۰۰۶",
+  "url": "https://en.wikipedia.org/wiki/Paul_Halmos",
+  "credit": "ویکی‌مدیا کامنز، George Bergman (۱۹۸۶)، CC BY-SA 4.0"
+ },
+ "هانری پوانکاره": {
+  "image": "poincare",
+  "latin": "Henri Poincaré",
+  "years": "۱۸۵۴–۱۹۱۲",
+  "url": "https://en.wikipedia.org/wiki/Henri_Poincaré",
+  "credit": "ویکی‌مدیا کامنز، Manuel (Paris)، مالکیت عمومی"
+ },
+ "جان لیتلوود": {
+  "image": "littlewood",
+  "latin": "John Edensor Littlewood",
+  "years": "۱۸۸۵–۱۹۷۷",
+  "url": "https://en.wikipedia.org/wiki/John_Edensor_Littlewood",
+  "credit": "ویکی‌مدیا کامنز، Stearn, The Illustrated London News (۱۹۰۵)، مالکیت عمومی"
+ },
+ "استانیسلاو اولام": {
+  "image": "ulam",
+  "latin": "Stanisław Ulam",
+  "years": "۱۹۰۹–۱۹۸۴",
+  "url": "https://en.wikipedia.org/wiki/Stanislaw_Ulam",
+  "credit": "ویکی‌مدیا کامنز، آزمایشگاه ملی Los Alamos (حدود ۱۹۴۵)، مالکیت عمومی"
+ },
+ "دونالد کنوث": {
+  "image": "knuth",
+  "latin": "Donald Knuth",
+  "years": "زاده‌ی ۱۹۳۸",
+  "url": "https://en.wikipedia.org/wiki/Donald_Knuth",
+  "credit": "ویکی‌مدیا کامنز، Alex Handy (۲۰۱۱)، CC BY-SA 2.0"
+ },
+ "لئونارد اویلر": {
+  "image": "euler",
+  "latin": "Leonhard Euler",
+  "years": "۱۷۰۷–۱۷۸۳",
+  "url": "https://en.wikipedia.org/wiki/Leonhard_Euler",
+  "credit": "ویکی‌مدیا کامنز، Jakob Emanuel Handmann (۱۷۵۳)، مالکیت عمومی"
+ },
+ "بلز پاسکال": {
+  "image": "pascal",
+  "latin": "Blaise Pascal",
+  "years": "۱۶۲۳–۱۶۶۲",
+  "url": "https://en.wikipedia.org/wiki/Blaise_Pascal",
+  "credit": "ویکی‌مدیا کامنز، نقاش ناشناس (حدود ۱۶۹۰)، ورسای، مالکیت عمومی"
+ }
+}

@@ -1,0 +1,33 @@
+<div class="row"><label>تعداد رأس‌ها: <select data-n><option value="6">۶</option><option value="7" selected>۷</option><option value="8">۸</option></select></label><button data-rand>گراف تصادفی بی‌K4</button><button data-step>یک گام همسان‌سازی</button><button data-clear>پاک کردن</button></div>
+<svg data-g viewBox="0 0 340 340" role="img" aria-label="گرافی که یال‌هایش با زدن روی جفت رأس‌ها ساخته می‌شوند"></svg><p class="out" aria-live="polite" data-o></p><p class="inf" data-m></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)},n=7,A=[],msg="";
+function P(i){var a=2*Math.PI*i/n;return[170+125*Math.sin(a),170-125*Math.cos(a)]}
+function d(v){var c=0;for(var u=0;u<n;u++)c+=A[v][u];return c}
+function m(){var c=0;for(var v=0;v<n;v++)c+=d(v);return c/2}
+function t3(){var a=Math.floor(n/3),r=n%3,s=n*(n-1)/2;return s-r*(a+1)*a/2-(3-r)*a*(a-1)/2}
+function k4(){for(var a=0;a<n;a++)for(var b=a+1;b<n;b++)if(A[a][b])for(var c=b+1;c<n;c++)if(A[a][c]&&A[b][c])for(var e=c+1;e<n;e++)if(A[a][e]&&A[b][e]&&A[c][e])return[a,b,c,e];return null}
+function clone(x,y){for(var u=0;u<n;u++){if(u!==x){A[x][u]=A[u][x]=(u===y?0:A[y][u])}}}
+function step(){var best=null;
+ for(var u=0;u<n;u++)for(var v=0;v<n;v++)if(u!==v&&!A[u][v]&&d(v)>d(u)&&(!best||d(v)-d(u)>best[2]))best=[u,v,d(v)-d(u)];
+ if(best){clone(best[0],best[1]);return"رأس "+(best[0]+1)+" با رونوشتی از رأس ناهمسایه‌ی "+(best[1]+1)+" عوض شد، چون درجه‌ی آن "+best[2]+" تا بیشتر بود."}
+ for(u=0;u<n;u++)for(var w=u+1;w<n;w++)if(A[u][w])for(v=0;v<n;v++)if(v!==u&&v!==w&&!A[u][v]&&!A[w][v]){clone(u,v);clone(w,v);return"رأس‌های "+(u+1)+" و "+(w+1)+" همسایه بودند ولی هیچ‌کدام همسایه‌ی "+(v+1)+" نبودند. هر دو با رونوشت "+(v+1)+" عوض شدند."}
+ var cl=[],seen=[];for(u=0;u<n;u++)if(!seen[u]){var c=[];for(v=0;v<n;v++)if(v===u||!A[u][v]){c.push(v);seen[v]=1}cl.push(c)}
+ cl.sort(function(a,b){return b.length-a.length});
+ if(cl.length<3&&cl[0].length>1){var x=cl[0][0];for(v=0;v<n;v++)if(v!==x)A[x][v]=A[v][x]=1;return"گراف "+cl.length+" دسته داشت. رأس "+(x+1)+" دسته‌ی تازه‌ای شد."}
+ if(cl[0].length-cl[cl.length-1].length>=2){x=cl[0][0];var to=cl[cl.length-1];for(v=0;v<n;v++)if(v!==x)A[x][v]=A[v][x]=(to.indexOf(v)>=0?0:1);return"رأس "+(x+1)+" از دسته‌ی بزرگ به دسته‌ی کوچک رفت."}
+ return"گراف همان گراف توران است و گام دیگری نمی‌ماند."}
+function draw(){var K=k4(),s="";
+ for(var a=0;a<n;a++)for(var b=a+1;b<n;b++){var p=P(a),r=P(b),hot=K&&K.indexOf(a)>=0&&K.indexOf(b)>=0;
+  if(A[a][b])s+='<path d="M'+p+"L"+r+'" stroke="'+(hot?"#c0392b":"#6b5a2b")+'" stroke-width="'+(hot?5:2.6)+'"/>';
+  else s+='<path d="M'+p+"L"+r+'" stroke="#bbb" stroke-width="1" stroke-dasharray="3 5"/>';
+  s+='<path data-a="'+a+'" data-b="'+b+'" d="M'+p+"L"+r+'" stroke="transparent" stroke-width="14" style="cursor:pointer"/>'}
+ for(a=0;a<n;a++){p=P(a);s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="15" fill="var(--paper,#fff)" stroke="var(--ink-2)" stroke-width="1.8"/><text x="'+p[0]+'" y="'+(p[1]+6)+'" text-anchor="middle" font-size="16">'+(a+1)+"</text>"}
+ q("svg").innerHTML=s;q("svg").querySelectorAll("[data-a]").forEach(function(el){el.onclick=function(){var a=+el.getAttribute("data-a"),b=+el.getAttribute("data-b");A[a][b]=A[b][a]=1-A[a][b];msg="";draw()}});
+ q("[data-o]").textContent="تعداد یال‌ها "+m()+" است و t("+n+",3) برابر "+t3()+" است. "+(K?"این گراف K4 دارد. رأس‌های "+K.map(function(x){return x+1}).join(" و ")+" دوبه‌دو همسایه‌اند.":"این گراف بی‌K4 است.");
+ q("[data-m]").textContent=msg}
+function reset(){A=[];for(var i=0;i<n;i++){A.push([]);for(var j=0;j<n;j++)A[i].push(0)}}
+q("[data-n]").onchange=function(){n=+q("[data-n]").value;reset();msg="";draw()};
+q("[data-rand]").onclick=function(){reset();var E=[];for(var a=0;a<n;a++)for(var b=a+1;b<n;b++)E.push([a,b]);E.sort(function(){return Math.random()-.5});
+ E.forEach(function(e){if(Math.random()<.8){A[e[0]][e[1]]=A[e[1]][e[0]]=1;if(k4())A[e[0]][e[1]]=A[e[1]][e[0]]=0}});msg="یک گراف تصادفی بی‌K4 ساخته شد.";draw()};
+q("[data-step]").onclick=function(){if(k4()){msg="همسان‌سازی فقط برای گراف بی‌K4 معنا دارد. نخست یالی از K4 را بردارید.";draw();return}var before=m();msg=step()+" تعداد یال‌ها از "+before+" به "+m()+" رسید.";draw()};
+q("[data-clear]").onclick=function(){reset();msg="";draw()};reset();draw()})();</script>
