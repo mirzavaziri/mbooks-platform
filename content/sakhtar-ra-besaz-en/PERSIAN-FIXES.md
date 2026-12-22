@@ -1,8 +1,7 @@
 # «ساختار را بساز!»: corrections found while translating
 
-**Not applied**: neither to the Persian sources (`content/sakhtar-ra-besaz/src`) nor to the live book on mbooks. The patch `fixes/persian-patch.json` is ready for `content/_uniform/apply.mjs` (see `content/_uniform/RUNBOOK.md`): every entry replaces a text `old` that must stand exactly once in its block (the guard), so the patch stops, changing nothing, if the live book was edited since. Its `settings` link the Persian book to the English edition (`otherEdition`). The block ids are those of a fresh export of the Persian sources (same ids as the live book). Make it again with `python3 fixes/make_patch.py FA_EXPORT` from the `json` lists at the end of `fixes/ch*.md`; the notes of the translators, with their reasons and questions, are in those files.
+**Applied** on 2026-12-22 (owner's approval): to the live book on mbooks with `content/_uniform/apply.mjs` (25 blocks in one transaction, old versions in `block_history`, a second dry run found 0 to change; `otherEdition` set; backup `~/mbooks-backup-sakhtar-en-20261222` on Arvan), and to the Persian sources (`content/sakhtar-ra-besaz/src`), whose fresh export equals the live text. The English now writes $k\le1$ in Step 3 of the friendship proof, as the corrected Persian does. The patch `fixes/persian-patch.json` stays for the record: every entry replaces a text `old` that must stand exactly once in its block (the guard). Make it again with `python3 fixes/make_patch.py FA_EXPORT` from the `json` lists at the end of `fixes/ch*.md`; the notes of the translators, with their reasons and questions, are in those files.
 
-When the patch is applied, the same corrections should also go into the Persian sources, so that a later rebuild does not undo them.
 
 | # | block | where | old | new | why |
 |---|---|---|---|---|---|
