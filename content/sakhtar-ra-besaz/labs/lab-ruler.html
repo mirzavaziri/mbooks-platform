@@ -1,0 +1,63 @@
+<div class="lab" id="lab-ruler">
+<div class="lab-head"><span class="lab-kicker">آزمایشگاه تعاملی</span><h3>خط‌کش روی عنکبوت</h3></div>
+<style>
+#lab-ruler [hidden]{display:none!important}
+#lab-ruler .row{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;margin:.5rem 0}
+#lab-ruler button{font:inherit;padding:.25rem .8rem;border:1px solid var(--clay);border-radius:4px;background:var(--clay);color:#fff;cursor:pointer}
+#lab-ruler button:disabled{opacity:.45;cursor:default}
+#lab-ruler input,#lab-ruler select{font:inherit;padding:.2rem .4rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper,#fff);color:var(--ink)}
+#lab-ruler input.num{width:4.5em;direction:ltr}
+#lab-ruler svg[data-k]{width:100%;max-width:560px;height:auto;display:block;margin:.6rem auto;touch-action:manipulation;direction:ltr}
+#lab-ruler svg[data-k] text{font-family:inherit;fill:var(--ink)}
+#lab-ruler .out{margin:.4rem 0}
+#lab-ruler .mono{direction:ltr;text-align:left;font-size:.9rem;max-height:15rem;overflow:auto;line-height:1.8;word-spacing:.35em;overflow-wrap:anywhere}
+#lab-ruler .tw{overflow-x:auto;direction:ltr;margin:.6rem 0}
+#lab-ruler table.ct{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto;direction:ltr;font-size:.86rem}
+#lab-ruler table.ct th,#lab-ruler table.ct td{padding:.2rem .35rem;border:0;text-align:center;min-width:1.7em;white-space:nowrap;letter-spacing:0}
+#lab-ruler table.ct td{color:#1f2a44;border-radius:3px}
+#lab-ruler table.big{font-size:1.15rem}
+#lab-ruler button.cell{background:transparent;color:#1f2a44;border:0;width:2.6em;height:2.2em;padding:0}
+#lab-ruler .set{direction:ltr;unicode-bidi:isolate}
+#lab-ruler .chip{display:inline-block;color:#1f2a44;border-radius:5px;padding:.05rem .45rem;margin:.15rem}
+#lab-ruler .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+#lab-ruler .two>div{min-width:0}
+#lab-ruler label{max-width:100%;min-width:0}
+#lab-ruler select{max-width:min(100%,17rem)}
+#lab-ruler .inf{padding-inline-start:1.2rem;font-size:.95rem}
+</style>
+<p>یک عنکبوت را برگزینید و روی رأس‌ها بزنید تا به خط‌کش افزوده یا از آن برداشته شوند. آزمایشگاه همه‌ی فاصله‌های دوبه‌دو را حساب می‌کند. هر عدد از یک تا قطر که پوشانده شده باشد، رنگی می‌شود و عددهایی که بیش از یک بار آمده‌اند، جداگانه نشان داده می‌شوند. عنکبوت آخر شش پا به طول سیزده دارد و قطرش بیست‌وشش است. کسی نمی‌داند که هشت رأس روی یک درخت می‌توانند همه‌ی فاصله‌های یک تا بیست‌وشش را بپوشانند یا نه.</p>
+<div data-lab-body>
+<div class="row"><label>گراف: <select data-sp><option value="0">مسیر به طول ۱۳</option><option value="1" selected>عنکبوت شکل با پاهای ۶، ۵، ۹ و ۱</option><option value="2">عنکبوت با پاهای ۹، ۱۱ و ۸</option><option value="3">عنکبوت با شش پای ۱۳تایی</option></select></label><button data-ex>نمونه‌ی خوب</button><button data-clear>پاک کردن</button></div>
+<div class="tw" data-g style="margin:10px 0"></div>
+<div data-c style="display:flex;flex-wrap:wrap;gap:4px;direction:ltr;justify-content:center;margin:6px 0"></div>
+<p class="out" aria-live="polite" data-o></p><p class="inf" data-m></p>
+<script>(function(){var R=document.getElementById("lab-ruler"),q=function(s){return R.querySelector(s)};
+var SP=[[13],[6,5,9,1],[9,11,8],[13,13,13,13,13,13]];
+var EX=[[[0,0],[0,1],[0,6],[0,9],[0,11],[0,13]],[[3,1],[0,3],[0,4],[0,6],[1,5],[2,9]],[[0,1],[0,3],[0,9],[2,4],[2,7],[2,8],[1,11]],[[-1,0],[1,2],[0,6],[0,7],[4,10],[0,11],[3,12],[4,13]]];
+var sp=1,on={},msg="";
+function key(l,a){return a===0?"o":l+","+a}
+function diam(){var L=SP[sp].slice().sort(function(x,y){return y-x});return L.length===1?L[0]:L[0]+L[1]}
+function pts(){return Object.keys(on).filter(function(k){return on[k]}).map(function(k){if(k==="o")return[-1,0];var p=k.split(",");return[+p[0],+p[1]]})}
+function d(p,r){return(p[0]===r[0]||p[1]===0||r[1]===0)?Math.abs(p[1]-r[1]):p[1]+r[1]}
+function btn(l,a){var b=document.createElement("button"),k=key(l,a);b.textContent=a===0?"o":a;b.style.cssText="min-width:30px;height:30px;padding:0 3px;margin:1px;font-size:14px;background:#fbeec2;color:#1f2a44;border:1px solid #6b5a2b;border-radius:15px";
+ if(on[k]){b.style.background="#1f6f5c";b.style.color="#fff"}b.onclick=function(){on[k]=!on[k];msg="";draw()};return b}
+function draw(){var g=q("[data-g]");g.innerHTML="";var c=document.createElement("div");c.style.cssText="text-align:center";c.appendChild(btn(-1,0));g.appendChild(c);
+ SP[sp].forEach(function(L,l){var r=document.createElement("div");r.style.cssText="white-space:nowrap";var t=document.createElement("span");t.textContent="پای "+(l+1)+": ";t.style.cssText="display:inline-block;min-width:4.5em;direction:rtl";r.appendChild(t);for(var a=1;a<=L;a++)r.appendChild(btn(l,a));g.appendChild(r)});
+ var P=pts(),D=diam(),cnt={},i,j;for(i=0;i<P.length;i++)for(j=i+1;j<P.length;j++){var x=d(P[i],P[j]);cnt[x]=(cnt[x]||0)+1}
+ var cv=q("[data-c]");cv.innerHTML="";var miss=0,rep=[];for(i=1;i<=D;i++){var e=document.createElement("span");e.textContent=i;e.style.cssText="padding:2px 6px;border-radius:5px;border:1px solid #6b5a2b";
+  if(cnt[i]){e.style.background="#1f6f5c";e.style.color="#fff";if(cnt[i]>1){e.style.background="#c0392b";rep.push(i)}}else miss++;cv.appendChild(e)}
+ var k=P.length,kap=2;while(kap*(kap-1)/2<D)kap++;
+ q("[data-o]").textContent="شما "+k+" رأس برگزیده‌اید. قطر این گراف "+D+" است و دست‌کم "+kap+" رأس برای پوشاندن همه‌ی فاصله‌ها لازم است. "+(k<2?"":miss===0?"همه‌ی فاصله‌های ۱ تا "+D+" پوشانده شده‌اند"+(rep.length>1?" و فاصله‌های "+rep.join("، ")+" بیش از یک بار آمده‌اند.":rep.length?" و فاصله‌ی "+rep[0]+" بیش از یک بار آمده است.":" و هر فاصله دقیقاً یک بار آمده است. این یک خط‌کش کامل است."):(miss===1?"یک":miss)+" فاصله هنوز پوشانده نشده است. فاصله‌های تکراری قرمزند.");
+ q("[data-m]").textContent=msg}
+q("[data-sp]").onchange=function(){sp=+q("[data-sp]").value;on={};msg="";draw()};
+q("[data-ex]").onclick=function(){on={};EX[sp].forEach(function(p){on[key(p[0],p[1])]=true});msg=sp===3?"این هشت رأس فاصله‌های ۱ تا ۲۵ را می‌پوشانند. آیا می‌توانید ۲۶ را هم بپوشانید؟":"نمونه‌ای از کتاب برگزیده شد.";draw()};
+q("[data-clear]").onclick=function(){on={};msg="";draw()};draw()})();</script>
+</div>
+<script>
+(function(){var r=document.querySelector("#lab-ruler [data-lab-body]");if(!r)return;var F="۰۱۲۳۴۵۶۷۸۹";
+function c(s){return s.replace(/[0-9]/g,function(d){return F[+d];});}
+function walk(n){if(n.nodeType===3){if(/[0-9]/.test(n.data))n.data=c(n.data);return;}if(n.nodeType!==1||/^(script|style|mjx-container)$/i.test(n.nodeName)||n.hasAttribute("data-tex"))return;
+var a=n.getAttribute("aria-label");if(a&&/[0-9]/.test(a))n.setAttribute("aria-label",c(a));for(var k=n.firstChild;k;k=k.nextSibling)walk(k);}
+walk(r);new MutationObserver(function(l){l.forEach(function(m){var t=m.target.closest?m.target:m.target.parentElement;if(!t||t.closest("mjx-container,[data-tex]"))return;if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk);});}).observe(r,{childList:true,characterData:true,subtree:true});})();
+</script>
+</div>

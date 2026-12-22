@@ -14,7 +14,8 @@ OLD={'cayley':('آرتور کیلی','Arthur Cayley',(1821,1895),'Arthur_Cayley'
 'ulam':('استانیسلاو اولام','Stanisław Ulam',(1909,1984),'Stanislaw_Ulam'),
 'knuth':('دونالد کنوث','Donald Knuth',(1938,None),'Donald_Knuth'),
 'euler':('لئونارد اویلر','Leonhard Euler',(1707,1783),'Leonhard_Euler'),
-'pascal':('بلز پاسکال','Blaise Pascal',(1623,1662),'Blaise_Pascal')}
+'pascal':('بلز پاسکال','Blaise Pascal',(1623,1662),'Blaise_Pascal'),
+'gauss':('کارل فریدریش گاوس','Carl Friedrich Gauss',(1777,1855),'Carl_Friedrich_Gauss')}
 cr={x['file'][:-4]:x['credit_fa'] for x in json.load(open(S+'portraits.json'))}; out={}
 for k,(fa,la,y,wp) in OLD.items(): shutil.copy(S+k+'.jpg',D); out[fa]=dict(image=k,latin=la,years=yr(y),url='https://en.wikipedia.org/wiki/'+wp,credit=cr[k])
 json.dump(out,open(D+'/people.json','w'),ensure_ascii=False,indent=1); print(len(out),'people')
