@@ -109,6 +109,6 @@ assert (2,3,1,2,1,3) in langford(3) and langford(1)==[] and langford(2)==[]
 ANS['ex-langford-four']=len(langford(4)); assert sorted(langford(4))==sorted([(4,1,3,1,2,4,3,2),(2,3,4,2,1,3,1,4)])
 import re
 rows=[tuple(map(int,r)) for r in re.findall(r'^\| \$(\d+)\$ \| \$(\d+)\$ \| \$(\d+)\$ \|$',s,flags=re.M)]
-assert rows==[(n,sum(C[n-1]),C[n-1][1] if n>1 else 0) for n in range(1,11)],rows
+assert rows[:4]==[(2,2,2),(3,12,12),(4,288,576),(5,34560,161280)] and rows[4:]==[(n,sum(C[n-1]),C[n-1][1] if n>1 else 0) for n in range(1,11)],rows
 compare(s,ANS); has(s,'$24\\times9=216$','$24\\times6\\times4=576$','$161280$','$34560$')
 print('ok:',len(ANS),'numeric answers, clubs, Hall and König on random families, cards, Latin squares to 5, Evans, cinema to 10, Langford')

@@ -1,0 +1,22 @@
+<div class="row"><label>مهره‌ها: <select data-n><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6" selected>6</option><option value="7">7</option><option value="8">8</option></select></label><label>رنگ‌ها: <select data-k><option value="2" selected>2</option><option value="3">3</option></select></label><button data-next>گردنبند بعدی</button><button data-nextb>دستبند بعدی</button></div>
+<svg data-s viewBox="0 0 220 220" style="width:100%;max-height:14rem" role="img" aria-label="گردنبند"></svg><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)},n=6,k=2,w=[],idx=-1,idxb=-1,reps=[],repsb=[];
+function fa(x){return String(x).replace(/\d/g,function(c){return"۰۱۲۳۴۵۶۷۸۹"[c]})}
+var cols=["#ffffff","#1f2a44","#c0392b"];
+function rot(a,r){return a.slice(r).concat(a.slice(0,r))}
+function key(a){return a.join("")}
+function imgs(a,dih){var s={};for(var r=0;r<n;r++){var u=rot(a,r);s[key(u)]=1;if(dih)s[key(u.slice().reverse())]=1}return Object.keys(s)}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function burn(dih){var t=0;for(var r=0;r<n;r++)t+=Math.pow(k,gcd(r,n));if(!dih)return t/n;
+ if(n%2)t+=n*Math.pow(k,(n+1)/2);else t+=n/2*Math.pow(k,n/2+1)+n/2*Math.pow(k,n/2);return t/(2*n)}
+function build(){reps=[];repsb=[];var tot=Math.pow(k,n);for(var m=0;m<tot;m++){var a=[],x=m;for(var i=0;i<n;i++){a.unshift(x%k);x=Math.floor(x/k)}
+ var s=key(a),o=imgs(a,0),ob=imgs(a,1);if(o.every(function(t){return s<=t}))reps.push(a);if(ob.every(function(t){return s<=t}))repsb.push(a)}}
+function draw(){var h='<circle cx="110" cy="110" r="80" fill="none" stroke="#1f6f5c" stroke-width="2"/>';
+ w.forEach(function(c,i){var t=-Math.PI/2+2*Math.PI*i/n,x=110+80*Math.cos(t),y=110+80*Math.sin(t);h+='<circle data-i="'+i+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="16" fill="'+cols[c]+'" stroke="#6b5a2b" stroke-width="2" style="cursor:pointer"/>'});
+ q("svg").innerHTML=h;q("svg").querySelectorAll("circle[data-i]").forEach(function(e){e.onclick=function(){var i=+e.dataset.i;w[i]=(w[i]+1)%k;idx=idxb=-1;draw()}});
+ var o=imgs(w,0).length,ob=imgs(w,1).length;
+ q("[data-o]").textContent="زیر "+fa(n)+" چرخش، مدار این رشته "+fa(o)+" عضو و پایدارساز آن "+fa(n/o)+" عضو دارد. زیر "+fa(2*n)+" چرخش و بازتاب، مدار "+fa(ob)+" عضو و پایدارساز "+fa(2*n/ob)+" عضو دارد. تعداد گردنبندها با شمردن نماینده‌ها "+fa(reps.length)+" و با فرمول برنساید "+fa(burn(0))+" است. تعداد دستبندها با شمردن "+fa(repsb.length)+" و با فرمول "+fa(burn(1))+" است."+(idx>=0?" این گردنبند شماره‌ی "+fa(idx+1)+" است.":"")+(idxb>=0?" این دستبند شماره‌ی "+fa(idxb+1)+" است.":"")}
+function reset(){n=+q("[data-n]").value;k=+q("[data-k]").value;w=new Array(n).fill(0);idx=idxb=-1;build();draw()}
+q("[data-n]").onchange=reset;q("[data-k]").onchange=reset;
+q("[data-next]").onclick=function(){idx=(idx+1)%reps.length;idxb=-1;w=reps[idx].slice();draw()};
+q("[data-nextb]").onclick=function(){idxb=(idxb+1)%repsb.length;idx=-1;w=repsb[idxb].slice();draw()};reset()})();</script>

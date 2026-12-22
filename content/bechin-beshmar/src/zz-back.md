@@ -58,4 +58,9 @@
 - **متعامد**: دو مربع لاتین که اگر روی هم گذاشته شوند، همه‌ی جفت‌های نماد درست یک بار بیایند. — https://en.wikipedia.org/wiki/Mutually_orthogonal_Latin_squares
 - **دستگاه سه‌تایی اشتاینر**: خانواده‌ای از سه‌تایی‌ها که هر دو نقطه در درست یکی از آن‌ها هستند. — https://en.wikipedia.org/wiki/Steiner_system
 - **طرح بلوکی**: خانواده‌ای از زیرمجموعه‌های هم‌اندازه که هر دو نقطه در تعداد یکسانی از آن‌ها هستند. — https://en.wikipedia.org/wiki/Block_design
-- **ماتریس هادامار**: ماتریسی با درایه‌های ۱ و منفی ۱ که سطرهایش دوبه‌دو بر هم عمودند. — https://en.wikipedia.org/wiki/Hadamard_matrix
+- **ماتریس آدامار**: ماتریسی با درایه‌های ۱ و منفی ۱ که سطرهایش دوبه‌دو بر هم عمودند. — https://en.wikipedia.org/wiki/Hadamard_matrix
+- **عمل گروه**: قاعده‌ای که هر عضو گروه را به یک جایگشت مجموعه تبدیل می‌کند، به طوری که همانی هیچ چیز را جابه‌جا نکند و ترکیب عضوها با ترکیب جایگشت‌ها بخواند. — https://en.wikipedia.org/wiki/Group_action
+- **مدار**: همه‌ی عضوهایی که یک عضو با عمل گروه به آن‌ها می‌رسد. — https://en.wikipedia.org/wiki/Group_action#Orbits_and_stabilizers
+- **پایدارساز**: زیرگروه عضوهایی از گروه که یک عضو داده‌شده را سر جایش نگه می‌دارند. — https://en.wikipedia.org/wiki/Group_action#Orbits_and_stabilizers
+- **شاخص دوری**: میانگین تک‌جمله‌ای‌هایی که نوع دور جایگشت‌های یک گروه را ثبت می‌کنند. — https://en.wikipedia.org/wiki/Cycle_index
+- **افراز متمایزکننده**: افرازی از رأس‌ها که تنها خودریختی نگه‌دارنده‌ی همه‌ی دسته‌هایش همانی است. — https://en.wikipedia.org/wiki/Distinguishing_coloring
