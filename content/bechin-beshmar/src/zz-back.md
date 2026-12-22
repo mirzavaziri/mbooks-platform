@@ -41,3 +41,13 @@
 - **عدد استرلینگ گرافی**: تعداد افرازهای رأس‌های یک گراف به k بلوک که هیچ بلوکی دو رأس همسایه ندارد. — https://en.wikipedia.org/wiki/Chromatic_polynomial
 - **چندجمله‌ای رنگی**: تعداد رنگ‌آمیزی‌های درست رأس‌های یک گراف با x رنگ، به عنوان تابعی از x. — https://en.wikipedia.org/wiki/Chromatic_polynomial
 - **مثلث شبه‌استرلینگ**: آرایه‌ای مثلثی که هر درایه‌اش ترکیبی از دو درایه‌ی سطر قبل با وزن‌های داده‌شده است. — https://en.wikipedia.org/wiki/Stirling_numbers_of_the_second_kind
+- **عدد موتسکین**: تعداد مسیرهای به طول n با قدم‌های بالا، پایین و صاف که از زمین شروع می‌شوند، زیر زمین نمی‌روند و به زمین برمی‌گردند. — https://en.wikipedia.org/wiki/Motzkin_number
+- **سری توانی صوری**: عبارتی به شکل مجموع a_n x^n که در آن x فقط یک نشانه است و جمع و ضرب آن مانند چندجمله‌ای‌هاست. — https://en.wikipedia.org/wiki/Formal_power_series
+- **تابع مولد نمایی**: سری مجموع a_n x^n/n! که برای شمردن ساختارهای برچسب‌دار به کار می‌رود. — https://en.wikipedia.org/wiki/Generating_function
+- **دترمینان هنکل**: دترمینان ماتریسی که درایه‌ی سطر i و ستون j آن جمله‌ی a_{i+j} یک دنباله است. — https://en.wikipedia.org/wiki/Hankel_matrix
+- **عدد ابرکاتالان**: عدد (2m)!(2n)!/(m!n!(m+n)!) که همیشه صحیح است ولی تفسیر شمارشی کلی آن شناخته نیست. — https://en.wikipedia.org/wiki/Catalan_number
+- **ویژگی لوکا**: دنباله‌ای که برای هر عدد اول p، هر جمله‌اش به پیمانه‌ی p برابر حاصل‌ضرب جمله‌های با اندیس رقم‌های پایه‌ی p است. — https://en.wikipedia.org/wiki/Lucas%27s_theorem
+- **افراز عدد**: نوشتن یک عدد طبیعی به شکل جمع عددهای طبیعی بدون توجه به ترتیب. — https://en.wikipedia.org/wiki/Integer_partition
+- **نمودار فررز**: نمایش یک افراز با سطرهایی از خانه که طول سطر iام جزء iام افراز است. — https://en.wikipedia.org/wiki/Young_diagram
+- **ترتیب تسلط**: ترتیب جزئی روی افرازهای یک عدد که در آن هر مجموع جزئی یک افراز از مجموع جزئی متناظر دیگری کمتر نیست. — https://en.wikipedia.org/wiki/Dominance_order
+- **تجزیه‌ی ضربی**: نوشتن یک عدد به شکل حاصل‌ضرب نامرتب عددهای بزرگ‌تر از یک. — https://en.wikipedia.org/wiki/Multiplicative_partition

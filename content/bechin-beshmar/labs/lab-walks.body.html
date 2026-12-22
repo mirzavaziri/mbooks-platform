@@ -1,0 +1,15 @@
+<div class="row"><label>طول پیاده‌روی: <select data-n><option value="4">4</option><option value="6">6</option><option value="8" selected>8</option><option value="10">10</option><option value="12">12</option></select></label><button data-go>پیاده‌روی تصادفی</button></div>
+<svg data-s viewBox="0 0 340 150" style="max-height:11rem;width:100%" role="img" aria-label="یک پیاده‌روی"></svg><div class="tw"><table class="ct" data-t></table></div><p class="out" aria-live="polite" data-o></p>
+<script>(function(){var R=document.getElementById("LAB_ID"),q=function(s){return R.querySelector(s)},n=8,A=[];
+function fa(x){return String(x).replace(/\d/g,function(c){return"۰۱۲۳۴۵۶۷۸۹"[c]})}
+function table(n){var a=[[1]];for(var i=1;i<=n;i++){var r=new Array(i+1).fill(0);for(var h=0;h<a[i-1].length;h++){var v=a[i-1][h];r[h+1]+=v;r[h]+=v;if(h>0)r[h-1]+=v}a.push(r)}return a}
+function walk(){var w=[],h=0;for(var i=0;i<n;i++){var s=[1,0,-1].filter(function(d){return h+d>=0});
+ var wt=s.map(function(d){return cnt(n-i-1,h+d)}),T=wt.reduce(function(x,y){return x+y},0),r=Math.random()*T,k=0;while(r>=wt[k]){r-=wt[k];k++}h+=s[k];w.push(h)}return w}
+var memo={};function cnt(m,h){var key=m+","+h;if(key in memo)return memo[key];if(m===0)return 1;var t=cnt(m-1,h+1)+cnt(m-1,h)+(h>0?cnt(m-1,h-1):0);memo[key]=t;return t}
+function draw(){A=table(n);var last=A[n],tot=0,s=[0,0,0];last.forEach(function(v,h){tot+=v;s[h%3]+=v});
+ var t="<tr><th>ارتفاع</th>";last.forEach(function(v,h){t+="<th>"+fa(h)+"</th>"});t+="</tr><tr><th>تعداد</th>";last.forEach(function(v,h){t+='<td style="background:'+(h%3===0?"#fbeec2":"transparent")+'">'+fa(v)+"</td>"});q("[data-t]").innerHTML=t+"</tr>";
+ var prev=0;A[n-1].forEach(function(v){prev+=v});
+ q("[data-o]").textContent="از "+fa(tot)+" پیاده‌روی به طول "+fa(n)+"، "+fa(s[0])+" تا ارتفاع پایانی بخش‌پذیر بر سه دارند (خانه‌های رنگی). تعداد همه‌ی پیاده‌روی‌های به طول "+fa(n-1)+" برابر "+fa(prev)+" است. "+fa(last[0])+" تا از پیاده‌روی‌ها مسیر موتسکین‌اند.";
+ var w=walk(),u=320/n,top=Math.max.apply(null,w.concat([1])),v=Math.min(24,110/top),p="M10 130";w.forEach(function(h,i){p+="L"+(10+(i+1)*u)+" "+(130-h*v)});
+ q("svg").innerHTML='<path d="M10 132H330" stroke="#9ec3d6" stroke-width="4"/><path d="'+p+'" fill="none" stroke="#1f6f5c" stroke-width="3" stroke-linejoin="round"/>';q("[data-o]").textContent+=" ارتفاع پایانی پیاده‌روی کشیده‌شده "+fa(w[n-1])+" است."}
+q("[data-n]").onchange=function(){n=+q("[data-n]").value;draw()};q("[data-go]").onclick=draw;draw()})();</script>

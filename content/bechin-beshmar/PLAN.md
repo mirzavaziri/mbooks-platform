@@ -59,14 +59,14 @@
 - مقاله‌ها: Mixed r-Stirling numbers of the second kind (Online J. Anal. Comb. 2016)؛ Vector weighted Stirling numbers and an application in graph theory (EJGTA)؛ Graphical r-Stirling Numbers of the First Kind و دو مقاله‌ی همراه؛ Stirling-like triangles: a matrix calculus and a prover–critic game؛ Separable Stirling-like triangles؛ Chain bases and Stirling-like matrices؛ Mixed Stirling numbers, multiplicative partitions, and the information a recursion must carry؛ The inverse problem for mixed Stirling numbers؛ Arithmetic Properties of Mixed Stirling Numbers of the second kind؛ Prime and Touchard Congruences of Mixed-Type Bell Numbers؛ The twelvefold way… (افراز مجموعه‌های چندگانه).
 - مرحله‌ها: (۱) بازی اثبات‌گر و منتقد مقاله‌ی مثلث‌های شبه‌استرلینگ، به شکل مسیر در گراف حرکت‌ها؛ (۲) افرازهای مجاز یک گراف کوچک را بشمار؛ (۳) $r$-استرلینگ را از جدول بازگشتی پر کن.
 
-## فصل ۸. تابع مولد و بازگشت
+## فصل ۸. تابع مولد و بازگشت (نوشته شد)
 - داستان: مسیرهای پیاده‌روی موتسکین در پارک آریث‌لند (بالا، پایین، صاف) و ارتفاع پایانی به پیمانه‌ی ۳.
 - تعریف‌ها: سری توانی صوری، تابع مولد معمولی و نمایی، ضرب و ترکیب، آرایه‌ی ریوردان، دنباله‌ی دارای ویژگی لوکاس.
 - قضیه‌ها: بازگشت خطی و تابع مولد گویا، کاتالان و موتسکین، وارون‌سازی لاگرانژ (حالت درخت‌ها، پیوند با فصل ۱)، فرمول نمایی، عددهای ابرکاتالان $\frac{(2m)!(2n)!}{m!n!(m+n)!}$ و پرسش «چه چیزی را می‌شمارند؟»، دترمینان هنکل.
 - مقاله‌ها: Meta-counting and super Catalan numbers near the diagonal؛ Meta-counting and rigidity؛ Riordan Arrays and Shifted Hankel Determinants of OEIS A005773؛ On Two Determinant Conjectures of OEIS A005773؛ Integer sequences with the Lucas property and slow growth؛ Discovery Depth of Integer Sequences؛ Some divisibility properties of binomial coefficients (J. Number Theory 2018).
 - مرحله‌ها: (۱) تابع مولد یک مسئله‌ی شمارشی را از روی ساختار آن بنویس؛ (۲) دنباله‌ی داده‌شده را با کمترین عمق کشف کن؛ (۳) برای ابرکاتالان کوچک یک شیء بساز که شمرده شود.
 
-## فصل ۹. افرازها
+## فصل ۹. افرازها (نوشته شد)
 - داستان: تقسیم سکه‌های ۱، ۲ و ۵ تومانی در بازارچه؛ سپس جعبه‌هایی که یکی یکی پایین می‌آیند.
 - تعریف‌ها: افراز عدد، نمودار فررز، مزدوج، مشبکه‌ی تسلط، افراز با جمعوندهای نشان‌دار، افراز ضربی (تجزیه‌ی نامرتب).
 - قضیه‌ها: فرد مساوی متمایز اویلر (دو اثبات)، قضیه‌ی عدد پنج‌ضلعی و بازگشت $p(n)$، تابع مولد $\prod(1-x^k)^{-1}$، ضرایب دوجمله‌ای $q$ و تقارن و یکنوایی (بدون اثبات کامل)، شمردن تجزیه‌ها.
@@ -104,3 +104,6 @@
 
 ### یادداشت درباره‌ی مقاله‌ی Graphical r-Stirling Numbers of the First Kind (فصل ۷)
 برنامه‌ی ver/grs.py و ver/fan.py با تعریف طبیعی (دورهای بلندتر از یک روی یال‌های گراف و عضوهای R در دورهای متفاوت) سه ناسازگاری یافت. تعریف مقاله می‌گوید هر دور یک مجموعه‌ی مستقل است، که با ادعای خود مقاله درباره‌ی گراف کامل نمی‌خواند. قضیه‌ی مسیر فقط وقتی درست است که R عضوهای پشت سر هم از یک سر مسیر باشد. فرمول بادبزن با شمارش مستقیم نمی‌خواند. فرمول درست برای بادبزن جمع روی همه‌ی پاره‌مسیرهای دور مرکز است، با ضریب ۲ برای پاره‌های دست‌کم دوعضوی و ۱ برای یک‌عضوی. فصل ۷ فقط ادعاهای درستی را می‌آورد که برنامه تأیید کرده است.
+
+### یادداشت درباره‌ی مقاله‌های فصل‌های ۸ و ۹
+همه‌ی ادعاهایی که متن از مقاله‌ها می‌آورد با برنامه (check/ch8.py و check/ch9.py) تأیید شدند. یک ناهماهنگی میان چکیده و متن مقاله‌ی Parity-unimodality دیده شد: چکیده می‌گوید حکم برای «همه‌ی خانواده» و برای $9\le m\le300$ بررسی شده است، ولی خارج‌قسمت $\binom{6m}{m}_q/([2m-1]_q[3m-1]_q)$ برای $m\equiv2,3\pmod5$ اصلاً چندجمله‌ای نیست و متن مقاله (قضیه‌ی بررسی و قضیه‌ی مجانبی) درست همین شرط $m\not\equiv2,3\pmod5$ را دارد. برای $m=4,6$ ضریب‌های منفی دیگری هست و برای $m=5$ حکم برقرار نیست، که در متن مقاله آمده است. فصل ۹ فقط حکم را برای $P_n$ نقل می‌کند.
